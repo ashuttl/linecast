@@ -31,10 +31,10 @@ MAX_ZOOM = 9  # the published pyramid's floor: ~300 m per pixel, plenty for a ti
 # widest rung still fits an 80-column terminal
 ATTRIBUTION = "GHSL © EC JRC"
 
-# The published tileset (the linecast-tiles R2 bucket); the
-# environment variable always wins — point it elsewhere or set it
-# empty to turn the layer off.
-DEFAULT_URL = "https://pub-18689fea99e6428ebbc5e51b36dc6d91.r2.dev"
+# The published tileset (the linecast-tiles R2 bucket, behind its own
+# domain and Cloudflare's cache); the environment variable always wins
+# — point it elsewhere or set it empty to turn the layer off.
+DEFAULT_URL = "https://linecast-tiles.ashuttleworth.com"
 
 # decoded tiles, as maps.elevation keeps them: a pan decodes only what is new
 _decoded = DecodeMemo(cap=16)
