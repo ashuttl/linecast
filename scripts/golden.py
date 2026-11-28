@@ -978,13 +978,19 @@ def _mvt_layer(name, kind, points, props):
     return _pbf(3, 2, b"".join(parts))
 
 
-def _street_tiles(bbox, gw, hc, block, lang="en", reserved=(), window=None):
+def _street_tiles(bbox, gw, hc, block, lang="en", reserved=(), window=None,
+                  eye=None, keep=()):
     """The street loader over hand-made tiles laid against the view: a
     harbour over its western half and a named road across the middle."""
     import math
     from linecast.maps import globe as _globe
     from linecast.maps import streets
-    band, _z, keys = streets.view_tiles(bbox, hc, window)
+    # The camera first, as loaders.build_street has it: its footprint
+    # chooses the tiles where the view is not the flat one
+    cam = _globe.Camera.for_bbox(bbox, gw, hc, eye)
+    camera = None if cam.affine else cam
+    band, _z, keys = streets.view_tiles(
+        bbox, hc, window, None if camera is None else camera.footprint)
     minlon, minlat, maxlon, maxlat = bbox
     midlon, midlat, reach = (minlon + maxlon) / 2, (minlat + maxlat) / 2, maxlon - minlon
     tiles = {}
@@ -1003,9 +1009,8 @@ def _street_tiles(bbox, gw, hc, block, lang="en", reserved=(), window=None):
     cells = None
     if window is not None:
         cells = (round((window[0][2] - window[0][0]) / (reach / gw)), window[1])
-    cam = _globe.Camera.for_bbox(bbox, gw, hc)
-    camera = None if _globe.affine_ok(cam.lat, cam.zoom, gw, hc) else cam
-    return streets.build_street_view(bbox, gw, hc, tiles, band, lang, reserved, None, camera, cells)
+    return streets.build_street_view(bbox, gw, hc, tiles, band, lang, reserved, None, camera,
+                                     cells, tuple(keep))
 
 
 def _maps(ctx, view, zoom, live=False, offline=False, fail=False, at=None, **kw):
