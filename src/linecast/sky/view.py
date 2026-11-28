@@ -54,7 +54,7 @@ from linecast.terminal import theme as _theme
 from linecast.terminal.theme import (
     darken, lighten,
 )
-from linecast.astro.ephemeris import mat_apply, mat_mul, mat_transpose
+from linecast.astro.ephemeris import mat_apply, mat_mul, mat_transpose, shown_altitude
 from linecast._i18n import fmt_decimal, fmt_percent, lang_of, setting, upper
 from linecast._location import (
     location_is_pinned, location_tzinfo, machine_tzinfo,
@@ -71,7 +71,7 @@ from linecast.sky import objects as _objects
 from linecast.sky.scene import (
     FOV_DEFAULT, FOV_MAX, FOV_MIN, POINT_RISE_SINE, Scene, alt_az_of, camera_matrix,
     compass_marks, compass_point, compass_points, default_view, easily_seen, extinction,
-    Lens, focal_length, horizontal_vector, point_up, project, shown_altitude, unproject,
+    Lens, focal_length, horizontal_vector, point_up, project, unproject,
 )
 from linecast.sky.i18n import _sk, body_name
 from linecast.sunshine.i18n import clock_label, sky_phase

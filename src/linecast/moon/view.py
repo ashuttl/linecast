@@ -62,6 +62,7 @@ from linecast.radar.i18n import compass_point, rs
 from linecast.astro.ephemeris import (
     moon_azimuth_deg, moon_parallactic_deg, moon_ra_dec,
     moon_age_days, moon_altitude, moon_axis_deg, moon_bright_limb_deg, precess_to_j2000,
+    shown_altitude,
 )
 from linecast.moon.disc import draw_moon_disc
 from linecast.moon.stars import star_overlays
@@ -475,13 +476,6 @@ class _Facts(NamedTuple):
     season_at: datetime
 
 
-def _shown_alt(alt):
-    """The altitude an up Moon is given, in whole degrees. Just risen,
-    its centre is still below the horizon, as the Sun's is just after
-    sunrise, and its upper limb is on it: 0°, never -1°."""
-    return f"{max(0.0, alt):.0f}"
-
-
 def _moon_facts(now_local, lat, lng, runtime):
     """The Moon's _Facts at *now_local*, seen from *lat*, *lng*, its
     times in *now_local*'s zone."""
@@ -671,7 +665,7 @@ def _corners(moon, found, ctx, offset_minutes):
         when_txt = (f"{_day_abbrev(now_local, runtime)} "
                     f"{fmt_month_day(now_local, runtime)} "
                     f"{fmt_time_dt(now_local, use_24h=runtime.use_24h)}")
-        alt_txt = _ms('above_horizon', runtime, alt=_shown_alt(moon.alt))
+        alt_txt = _ms('above_horizon', runtime, alt=shown_altitude(moon.alt, True))
         day_head = [[(when_txt, A, False)],
                     [(f"{alt_txt} · {moon.bearing}", T, False)] if moon.up
                     else [(below_txt, M, False)]]
@@ -680,7 +674,7 @@ def _corners(moon, found, ctx, offset_minutes):
         # whole claim — so the altitude goes short and spends the room
         # on where to actually look.
         day_head = [[(_ms('up_now', runtime), A, False),
-                     (f" · {_shown_alt(moon.alt)}° · {moon.bearing}", T, False)]]
+                     (f" · {shown_altitude(moon.alt, True)}° · {moon.bearing}", T, False)]]
     else:
         day_head = [[(below_txt, M, False)]]
 
