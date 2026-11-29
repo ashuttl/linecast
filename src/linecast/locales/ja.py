@@ -1187,7 +1187,7 @@ CLI = {
     "calendar_help_none": "言語に関係なく暦の行を表示しない",
     "calendar_help_auto": "保存した暦を消去し、言語に従う",
     "calendar_natural": ("--lang zh では chinese、ja では japanese、ko では korean、vi では "
-                         "vietnamese、th では thai、fa と ar では islamic、he では hebrew、is では "
+                         "vietnamese、th では thai、fa、ar と ur では islamic、he では hebrew、is では "
                          "icelandic、それ以外は none"),
     "calendar_set_none": "暦をオフにしました。月のパネルには月相の行だけを表示します",
     "calendar_set_lunisolar": ("暦を {choice} に設定しました：すべての言語で、月の表示に旧暦の"
@@ -1214,7 +1214,7 @@ CLI = {
     "calendar_set_almanac": ("暦を {choice} に設定しました：すべての言語で、月の表示に『Old "
                              "Farmer's Almanac』の園芸の目安とその日のソルナー期間を表示します"),
     "calendar_auto": ("暦を auto（--lang zh では chinese、ja では japanese、ko では korean、vi "
-                      "では vietnamese、th では thai、fa と ar では islamic、he では hebrew、is "
+                      "では vietnamese、th では thai、fa、ar と ur では islamic、he では hebrew、is "
                       "では icelandic、それ以外は none）に設定しました"),
 
     # linecast hours。zmanim、Gr"a、Magen Avraham、alot、tzeit、horae、

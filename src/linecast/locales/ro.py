@@ -1188,7 +1188,7 @@ CLI = {
     "calendar_help_none": "fără rânduri de calendar, indiferent de limbă",
     "calendar_help_auto": "șterge calendarul salvat și urmează limba",
     "calendar_natural": ("chinese cu --lang zh, japanese cu ja, korean cu ko, vietnamese cu vi, "
-                         "thai cu th, islamic cu fa sau ar, hebrew cu he, icelandic cu is; altfel "
+                         "thai cu th, islamic cu fa, ar sau ur, hebrew cu he, icelandic cu is; altfel "
                          "none"),
     "calendar_set_none": "Calendarul a fost dezactivat; panoul Lunii păstrează doar rândurile fazei",
     "calendar_set_lunisolar": ("Calendarul a fost setat la {choice}: Luna arată data lunară, "
@@ -1218,7 +1218,7 @@ CLI = {
                              "din Old Farmer's Almanac și perioadele solunare ale zilei, în toate "
                              "limbile"),
     "calendar_auto": ("Calendarul a fost setat la auto (chinese cu --lang zh, japanese cu ja, "
-                      "korean cu ko, vietnamese cu vi, thai cu th, islamic cu fa sau ar, hebrew "
+                      "korean cu ko, vietnamese cu vi, thai cu th, islamic cu fa, ar sau ur, hebrew "
                       "cu he, icelandic cu is; altfel none)"),
 
     "hours_description": "Arată sau setează sistemul de ore după care sunshine împarte ziua",

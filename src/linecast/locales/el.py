@@ -1295,7 +1295,7 @@ CLI = {
     "calendar_help_none": "χωρίς γραμμές ημερολογίου, ανεξάρτητα από τη γλώσσα",
     "calendar_help_auto": "διαγραφή του αποθηκευμένου ημερολογίου, ώστε να ακολουθείται η γλώσσα",
     "calendar_natural": ("chinese με --lang zh, japanese με ja, korean με ko, vietnamese με vi, "
-                         "thai με th, islamic με fa ή ar, hebrew με he, icelandic με is· αλλιώς "
+                         "thai με th, islamic με fa, ar ή ur, hebrew με he, icelandic με is· αλλιώς "
                          "none"),
     "calendar_set_none": ("Το ημερολόγιο απενεργοποιήθηκε· ο πίνακας της Σελήνης κρατά μόνο τις "
                           "γραμμές της φάσης"),
@@ -1328,7 +1328,7 @@ CLI = {
                              "κηπουρικής του Old Farmer's Almanac και τις ηλιοσεληνιακές περιόδους "
                              "της ημέρας σε κάθε γλώσσα"),
     "calendar_auto": ("Το ημερολόγιο ορίστηκε σε auto (chinese με --lang zh, japanese με ja, "
-                      "korean με ko, vietnamese με vi, thai με th, islamic με fa ή ar, hebrew με "
+                      "korean με ko, vietnamese με vi, thai με th, islamic με fa, ar ή ur, hebrew με "
                       "he, icelandic με is· αλλιώς none)"),
 
     # The Hebrew, Latin and Japanese words and the prayers' names stay as

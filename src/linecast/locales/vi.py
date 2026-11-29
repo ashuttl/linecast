@@ -1168,7 +1168,7 @@ CLI = {
     "calendar_help_none": "không có dòng lịch, bất kể ngôn ngữ",
     "calendar_help_auto": "xóa lịch đã lưu và theo ngôn ngữ",
     "calendar_natural": ("chinese với --lang zh, japanese với ja, korean với ko, vietnamese với "
-                         "vi, thai với th, islamic với fa hoặc ar, hebrew với he, icelandic với "
+                         "vi, thai với th, islamic với fa, ar hoặc ur, hebrew với he, icelandic với "
                          "is; còn lại none"),
     "calendar_set_none": "Đã tắt lịch; bảng mặt trăng chỉ giữ các dòng về pha",
     "calendar_set_lunisolar": ("Đã đặt lịch thành {choice}: chế độ xem mặt trăng hiện ngày âm "
@@ -1197,7 +1197,7 @@ CLI = {
                              "vườn của Old Farmer's và các khoảng solunar trong ngày ở mọi ngôn "
                              "ngữ"),
     "calendar_auto": ("Đã đặt lịch thành auto (chinese với --lang zh, japanese với ja, korean với "
-                      "ko, vietnamese với vi, thai với th, islamic với fa hoặc ar, hebrew với he, "
+                      "ko, vietnamese với vi, thai với th, islamic với fa, ar hoặc ur, hebrew với he, "
                       "icelandic với is; còn lại none)"),
 
     "hours_description": "Hiện hoặc đặt hệ giờ mà sunshine dùng để đọc ngày",

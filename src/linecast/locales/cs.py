@@ -1276,7 +1276,7 @@ CLI = {
     "calendar_help_none": "žádné řádky kalendáře, bez ohledu na jazyk",
     "calendar_help_auto": "smaže uložený kalendář a řídí se jazykem",
     "calendar_natural": ("chinese s --lang zh, japanese s ja, korean s ko, vietnamese s vi, thai s "
-                         "th, islamic s fa nebo ar, hebrew s he, icelandic s is; jinak none"),
+                         "th, islamic s fa, ar nebo ur, hebrew s he, icelandic s is; jinak none"),
     "calendar_set_none": "Kalendář vypnut; panel Měsíce ponechá jen řádky fáze",
     "calendar_set_lunisolar": ("Kalendář nastaven na {choice}: panel Měsíce ukazuje lunární datum, "
                                "solární období a nejbližší svátek ve všech jazycích"),
@@ -1305,7 +1305,7 @@ CLI = {
                              "pravidlo Old Farmer's Almanac a solunární období dne ve všech "
                              "jazycích"),
     "calendar_auto": ("Kalendář nastaven na auto (chinese s --lang zh, japanese s ja, korean s ko, "
-                      "vietnamese s vi, thai s th, islamic s fa nebo ar, hebrew s he, icelandic "
+                      "vietnamese s vi, thai s th, islamic s fa, ar nebo ur, hebrew s he, icelandic "
                       "s is; jinak none)"),
 
     # The prayers keep the names the sunshine view shows (Fajr, Asr,

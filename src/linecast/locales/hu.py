@@ -1360,7 +1360,7 @@ CLI = {
     "calendar_help_none": "nincsenek naptársorok, a nyelvtől függetlenül",
     "calendar_help_auto": "az elmentett naptár törlése és a nyelv követése",
     "calendar_natural": ("--lang zh: chinese, ja: japanese, ko: korean, vi: vietnamese, th: thai, "
-                         "fa vagy ar: islamic, he: hebrew, is: icelandic; egyébként none"),
+                         "fa, ar vagy ur: islamic, he: hebrew, is: icelandic; egyébként none"),
     "calendar_set_none": "Naptár kikapcsolva; a holdpanel csak a holdfázis sorait mutatja",
     "calendar_set_lunisolar": ("Beállított naptár: {choice}; a Hold minden nyelven mutatja a "
                                "holdnaptári dátumot, a napév szakaszát és a következő ünnepet"),
@@ -1387,7 +1387,7 @@ CLI = {
     "calendar_set_almanac": ("Beállított naptár: {choice}; a Hold minden nyelven mutatja az Old "
                              "Farmer's Almanac kertészeti szabályát és a nap szolunáris időszakait"),
     "calendar_auto": ("Beállított naptár: auto (--lang zh: chinese, ja: japanese, ko: korean, vi: "
-                      "vietnamese, th: thai, fa vagy ar: islamic, he: hebrew, is: icelandic; "
+                      "vietnamese, th: thai, fa, ar vagy ur: islamic, he: hebrew, is: icelandic; "
                       "egyébként none)"),
 
     # The zmanim's and the prayers' names stay as the English has them,

@@ -1180,7 +1180,7 @@ CLI = {
     "calendar_help_none": "keine Kalenderzeilen, unabhängig von der Sprache",
     "calendar_help_auto": "den gespeicherten Kalender löschen und der Sprache folgen",
     "calendar_natural": ("chinese mit --lang zh, japanese mit ja, korean mit ko, vietnamese mit "
-                         "vi, thai mit th, islamic mit fa oder ar, hebrew mit he, icelandic mit "
+                         "vi, thai mit th, islamic mit fa, ar oder ur, hebrew mit he, icelandic mit "
                          "is; sonst none"),
     "calendar_set_none": "Kalender ausgeschaltet; die Mondansicht zeigt nur noch die Phasenzeilen",
     "calendar_set_lunisolar": ("Kalender auf {choice} gesetzt: der Mond zeigt in jeder Sprache "
@@ -1210,7 +1210,7 @@ CLI = {
                              "Gartenregel des Old Farmer's Almanac und die Solunar-Zeiten des "
                              "Tages"),
     "calendar_auto": ("Kalender auf auto gesetzt (chinese mit --lang zh, japanese mit ja, korean "
-                      "mit ko, vietnamese mit vi, thai mit th, islamic mit fa oder ar, hebrew mit "
+                      "mit ko, vietnamese mit vi, thai mit th, islamic mit fa, ar oder ur, hebrew mit "
                       "he, icelandic mit is; sonst none)"),
 
     # Fadschr, Ischa: the prayers as German writes them; Asr stays

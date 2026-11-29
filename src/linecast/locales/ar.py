@@ -1241,7 +1241,7 @@ CLI = {
     "calendar_help_none": "بلا أسطر تقويم، أيا كانت اللغة",
     "calendar_help_auto": "مسح التقويم المحفوظ واتباع اللغة",
     "calendar_natural": ("chinese مع --lang zh، وjapanese مع ja، وkorean مع ko، وvietnamese مع vi، "
-                         "وthai مع th، وislamic مع fa أو ar، وhebrew مع he، وicelandic مع is؛ "
+                         "وthai مع th، وislamic مع fa, ar أو ur، وhebrew مع he، وicelandic مع is؛ "
                          "وnone في غير ذلك"),
     "calendar_set_none": "تم إيقاف التقويم؛ تبقى في لوحة القمر أسطر الطور فقط",
     "calendar_set_lunisolar": ("تم ضبط التقويم على {choice}: يعرض القمر تاريخه القمري، والفصل "
@@ -1267,7 +1267,7 @@ CLI = {
     "calendar_set_almanac": ("تم ضبط التقويم على {choice}: يعرض القمر قاعدة البستنة من Old Farmer's "
                              "Almanac وفترات السولونار لليوم في كل اللغات"),
     "calendar_auto": ("تم ضبط التقويم على auto (chinese مع --lang zh، وjapanese مع ja، وkorean مع "
-                      "ko، وvietnamese مع vi، وthai مع th، وislamic مع fa أو ar، وhebrew مع he، "
+                      "ko، وvietnamese مع vi، وthai مع th، وislamic مع fa, ar أو ur، وhebrew مع he، "
                       "وicelandic مع is؛ وnone في غير ذلك)"),
 
     # linecast hours

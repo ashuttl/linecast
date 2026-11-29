@@ -1174,7 +1174,7 @@ CLI = {
     "calendar_help_none": "neniuj kalendaraj linioj, kia ajn la lingvo",
     "calendar_help_auto": "forviŝi la konservitan kalendaron kaj sekvi la lingvon",
     "calendar_natural": ("chinese kun --lang zh, japanese kun ja, korean kun ko, vietnamese kun "
-                         "vi, thai kun th, islamic kun fa aŭ ar, hebrew kun he, icelandic kun is; "
+                         "vi, thai kun th, islamic kun fa, ar aŭ ur, hebrew kun he, icelandic kun is; "
                          "alie none"),
     "calendar_set_none": "Kalendaro malŝaltita; la luna panelo tenas nur la fazajn liniojn",
     "calendar_set_lunisolar": ("Kalendaro agordita al {choice}: la Luno montras sian lunan daton, "
@@ -1204,7 +1204,7 @@ CLI = {
                              "de la Old Farmer's Almanac kaj la solunarajn periodojn de la tago en "
                              "ĉiu lingvo"),
     "calendar_auto": ("Kalendaro agordita al auto (chinese kun --lang zh, japanese kun ja, korean "
-                      "kun ko, vietnamese kun vi, thai kun th, islamic kun fa aŭ ar, hebrew kun "
+                      "kun ko, vietnamese kun vi, thai kun th, islamic kun fa, ar aŭ ur, hebrew kun "
                       "he, icelandic kun is; alie none)"),
 
     "hours_description": "Montri aŭ agordi la horsistemon, laŭ kiu sunshine legas la tagon",

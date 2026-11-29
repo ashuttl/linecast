@@ -1213,7 +1213,7 @@ CLI = {
     "calendar_help_none": "sem linhas de calendário, seja qual for o idioma",
     "calendar_help_auto": "apaga o calendário salvo e segue o idioma",
     "calendar_natural": ("chinese com --lang zh, japanese com ja, korean com ko, vietnamese com vi, "
-                         "thai com th, islamic com fa ou ar, hebrew com he, icelandic com is; none "
+                         "thai com th, islamic com fa, ar ou ur, hebrew com he, icelandic com is; none "
                          "nos demais casos"),
     "calendar_set_none": "Calendário desativado; o painel da Lua mostra só as linhas da fase",
     "calendar_set_lunisolar": ("Calendário definido como {choice}: a Lua mostra a data lunar, o "
@@ -1243,7 +1243,7 @@ CLI = {
                              "do Old Farmer's Almanac e os períodos solunares do dia em todos os "
                              "idiomas"),
     "calendar_auto": ("Calendário definido como auto (chinese com --lang zh, japanese com ja, "
-                      "korean com ko, vietnamese com vi, thai com th, islamic com fa ou ar, hebrew "
+                      "korean com ko, vietnamese com vi, thai com th, islamic com fa, ar ou ur, hebrew "
                       "com he, icelandic com is; none nos demais casos)"),
 
     # linecast hours

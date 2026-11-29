@@ -1249,7 +1249,7 @@ CLI = {
     "calendar_help_none": "bez wierszy kalendarza, niezależnie od języka",
     "calendar_help_auto": "usuwa zapisany kalendarz i kieruje się językiem",
     "calendar_natural": ("chinese z --lang zh, japanese z ja, korean z ko, vietnamese z vi, thai z "
-                         "th, islamic z fa lub ar, hebrew z he, icelandic z is; w pozostałych "
+                         "th, islamic z fa, ar lub ur, hebrew z he, icelandic z is; w pozostałych "
                          "none"),
     "calendar_set_none": "Kalendarz wyłączony; panel Księżyca zachowuje tylko wiersze fazy",
     "calendar_set_lunisolar": ("Ustawiono kalendarz {choice}: panel Księżyca pokazuje datę "
@@ -1280,7 +1280,7 @@ CLI = {
                              "regułę Old Farmer's Almanac i okresy solunarne dnia we wszystkich "
                              "językach"),
     "calendar_auto": ("Ustawiono kalendarz na auto (chinese z --lang zh, japanese z ja, korean z "
-                      "ko, vietnamese z vi, thai z th, islamic z fa lub ar, hebrew z he, "
+                      "ko, vietnamese z vi, thai z th, islamic z fa, ar lub ur, hebrew z he, "
                       "icelandic z is; w pozostałych none)"),
 
     # The prayers keep the names the sunshine view shows (Fajr, Asr,

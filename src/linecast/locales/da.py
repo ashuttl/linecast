@@ -1162,7 +1162,7 @@ CLI = {
     "calendar_help_none": "ingen kalenderlinjer, uanset sprog",
     "calendar_help_auto": "ryd den gemte kalender og følg sproget",
     "calendar_natural": ("chinese med --lang zh, japanese med ja, korean med ko, vietnamese "
-                         "med vi, thai med th, islamic med fa eller ar, hebrew med he, "
+                         "med vi, thai med th, islamic med fa, ar eller ur, hebrew med he, "
                          "icelandic med is; ellers none"),
     "calendar_set_none": "Kalender slået fra; månepanelet viser kun fasen",
     "calendar_set_lunisolar": ("Kalender sat til {choice}: månen viser månekalenderens dato, "
@@ -1190,7 +1190,7 @@ CLI = {
     "calendar_set_almanac": ("Kalender sat til {choice}: månen viser Old Farmer's regel for "
                              "havearbejde og dagens solunarperioder på alle sprog"),
     "calendar_auto": ("Kalender sat til auto (chinese med --lang zh, japanese med ja, korean "
-                      "med ko, vietnamese med vi, thai med th, islamic med fa eller ar, hebrew "
+                      "med ko, vietnamese med vi, thai med th, islamic med fa, ar eller ur, hebrew "
                       "med he, icelandic med is; ellers none)"),
 
     "hours_description": "Vis eller angiv timesystemet sunshine inddeler dagen efter",

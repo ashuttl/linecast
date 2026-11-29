@@ -1236,7 +1236,7 @@ CLI = {
     "calendar_help_none": "ללא שורות לוח שנה, בכל שפה",
     "calendar_help_auto": "מחיקת לוח השנה השמור ומעקב אחר השפה",
     "calendar_natural": ("chinese עם --lang zh, japanese עם ja, korean עם ko, vietnamese עם vi, "
-                         "thai עם th, islamic עם fa או ar, hebrew עם he, icelandic עם is; אחרת "
+                         "thai עם th, islamic עם fa, ar או ur, hebrew עם he, icelandic עם is; אחרת "
                          "none"),
     "calendar_set_none": "לוח השנה כובה; בלוח הירח נשארות רק שורות המופע",
     "calendar_set_lunisolar": ("לוח השנה הוגדר ל־{choice}: הירח מציג את התאריך הירחי, את תקופת "
@@ -1262,7 +1262,7 @@ CLI = {
     "calendar_set_almanac": ("לוח השנה הוגדר ל־{choice}: הירח מציג את כלל הגינון של Old Farmer's "
                              "Almanac ואת התקופות הסולונריות של היום, בכל השפות"),
     "calendar_auto": ("לוח השנה הוגדר ל־auto (chinese עם --lang zh, japanese עם ja, korean עם ko, "
-                      "vietnamese עם vi, thai עם th, islamic עם fa או ar, hebrew עם he, icelandic "
+                      "vietnamese עם vi, thai עם th, islamic עם fa, ar או ur, hebrew עם he, icelandic "
                       "עם is; אחרת none)"),
 
     # linecast hours

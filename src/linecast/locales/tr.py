@@ -1246,7 +1246,7 @@ CLI = {
     "calendar_help_none": "dil ne olursa olsun takvim satırı yok",
     "calendar_help_auto": "kaydedilmiş takvimi sil ve dili izle",
     "calendar_natural": ("--lang zh ile chinese, ja ile japanese, ko ile korean, vi ile vietnamese, "
-                         "th ile thai, fa veya ar ile islamic, he ile hebrew, is ile icelandic; "
+                         "th ile thai, fa, ar veya ur ile islamic, he ile hebrew, is ile icelandic; "
                          "aksi halde none"),
     "calendar_set_none": "Takvim kapatıldı; Ay paneli yalnızca evre satırlarını gösterir",
     "calendar_set_lunisolar": ("Takvim {choice} olarak ayarlandı: Ay, her dilde kameri tarihini, "
@@ -1273,7 +1273,7 @@ CLI = {
     "calendar_set_almanac": ("Takvim {choice} olarak ayarlandı: Ay, her dilde Old Farmer's Almanac "
                              "bahçecilik kuralını ve günün solunar dönemlerini gösterir"),
     "calendar_auto": ("Takvim auto olarak ayarlandı (--lang zh ile chinese, ja ile japanese, ko ile "
-                      "korean, vi ile vietnamese, th ile thai, fa veya ar ile islamic, he ile "
+                      "korean, vi ile vietnamese, th ile thai, fa, ar veya ur ile islamic, he ile "
                       "hebrew, is ile icelandic; aksi halde none)"),
 
     # The prayers by their Turkish names, sabah to yatsı, and the schools
