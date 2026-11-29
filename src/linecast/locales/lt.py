@@ -314,7 +314,7 @@ WEATHER = {
     "this_evening_by": "iki nakties",
     "tonight_by": "iki vidurnakčio",
     "tomorrow_morning_by": "iki rytojaus ryto",
-    "tomorrow_afternoon_by": "iki rytojaus vidurdienio",
+    "tomorrow_afternoon_by": "iki rytojaus popietės",
     "tomorrow_evening_by": "iki rytojaus vakaro",
     # The sky, the week, the wind, the cold, the heat
     "sky_clearing": "{time} pragiedrės",
@@ -625,8 +625,10 @@ CHART_MONTHS = ["sau", "vas", "kov", "bal", "geg", "bir",
                 "lie", "rgp", "rgs", "spa", "lap", "grd"]
 
 
+# Iftaras, the meal that ends the fast, as Lithuanian Wikipedia's
+# "Ramadanas" names it
 HOURS = {"night": "naktis", "in_time": "po {dur}", "koku": "1 koku", "fast": "pasninkas",
-         "midnight": "vidurnaktis", "iftar": "iftar",
+         "midnight": "vidurnaktis", "iftar": "iftaras",
          "candles": "žvakės", "candle_lighting": "žvakių uždegimas"}
 
 
@@ -757,9 +759,10 @@ SOLAR_TERMS = {
 # naujieji metai", "Drakono valčių šventė" and "Rudens vidurio šventė"
 # are article titles, "Žibintų festivalis" and "Chrizantemų šventė" (for
 # 重阳) are "Kinų kalendorius"'s, and "Čisi" is "Tanabata"'s name for the
-# festival it comes from.  The Japanese, Korean and Vietnamese festivals
-# have no Lithuanian names and keep their own; Hùng Kings' Day and the
-# Kitchen Gods' day take their Vietnamese names.
+# festival it comes from.  The Kitchen Gods' day is the same table's
+# "Virtuvės dievo šventė" (12.23, Táo Quân in its Vietnamese column).
+# The Japanese, Korean and Vietnamese festivals have no Lithuanian names
+# and keep their own; Hùng Kings' Day takes its Vietnamese name.
 LUNAR_FESTIVALS = {
     "chinese_new_year": "Kinų naujieji metai",
     "lantern_festival": "Žibintų festivalis",
@@ -779,7 +782,7 @@ LUNAR_FESTIVALS = {
     "tet_doan_ngo": "Tết Đoan Ngọ",
     "vu_lan": "Vu Lan",
     "tet_trung_thu": "Rudens vidurio šventė",
-    "kitchen_gods": "Ông Táo",
+    "kitchen_gods": "Virtuvės dievo šventė",
 }
 
 
@@ -819,13 +822,14 @@ ZODIAC = {
 }
 
 
-# In lower case, as Lithuanian writes the months.  Ramadanas, radžabas,
-# šabanas and šavalas are VLE's ("ramadanas", "Id al Fitras"); the rest
-# are spelled as VLE adapts Arabic names (Id al Fitras, Id al Adcha,
-# Lailat al-kadr), "al" kept apart and the ending added where the name
-# ends in a consonant.  A date takes the genitive.
+# In lower case, as Lithuanian writes the months.  Mucharamas, radžabas,
+# šabanas, ramadanas, šavalas and zul chidža are VLE's ("Ašūra",
+# "hidžra", "ramadanas", "radžabas", "Id al Fitras", "Id al Adcha"), and
+# zul kada takes the same "zul".  The rest have no Lithuanian source and
+# are spelled as VLE adapts Arabic names, "al" kept apart and the ending
+# added where the name ends in a consonant.  A date takes the genitive.
 HIJRI_MONTHS = {
-    "muharram": "muharamas",
+    "muharram": "mucharamas",
     "safar": "safaras",
     "rabi_al_awwal": "rabi al avalis",
     "rabi_al_thani": "rabi al achiras",
@@ -835,9 +839,9 @@ HIJRI_MONTHS = {
     "shaban": "šabanas",
     "ramadan": "ramadanas",
     "shawwal": "šavalas",
-    "dhu_al_qadah": "zu al kada",
-    "dhu_al_hijjah": "zu al hidža",
-    "muharram_in_date": "muharamo",
+    "dhu_al_qadah": "zul kada",
+    "dhu_al_hijjah": "zul chidža",
+    "muharram_in_date": "mucharamo",
     "safar_in_date": "safaro",
     "rabi_al_awwal_in_date": "rabi al avalio",
     "rabi_al_thani_in_date": "rabi al achiro",
@@ -847,8 +851,8 @@ HIJRI_MONTHS = {
     "shaban_in_date": "šabano",
     "ramadan_in_date": "ramadano",
     "shawwal_in_date": "šavalo",
-    "dhu_al_qadah_in_date": "zu al kados",
-    "dhu_al_hijjah_in_date": "zu al hidžos",
+    "dhu_al_qadah_in_date": "zul kados",
+    "dhu_al_hijjah_in_date": "zul chidžos",
 }
 
 
@@ -934,8 +938,9 @@ SKY_CULTURES = {
 # In lower case, as Lithuanian writes the months.  Nisanas, sivanas,
 # tišrei, kislevas, tevetas, adaras and ve-adaras (the second Adar) are
 # VLE's (its "Pesachas", "Šavuotas", "Sukotas", "Chanuka", "Purimas");
-# "Adaras I" is Lithuanian Wikipedia's ("Hebrajų kalendorius"); the rest
-# are spelled the way VLE spells those.  A date takes the genitive, as
+# "Adaras I" is Lithuanian Wikipedia's ("Hebrajų kalendorius"), and so is
+# elulas ("5369 m. Elulo 18 d.", "Maharalas iš Prahos"); the rest are
+# spelled the way VLE spells those.  A date takes the genitive, as
 # VLE's "nisano 15 dieną"; tišrei does not decline ("tišrei mėnesio").
 HEBREW_MONTHS = {
     "nisan": "nisanas",
@@ -943,7 +948,7 @@ HEBREW_MONTHS = {
     "sivan": "sivanas",
     "tammuz": "tamuzas",
     "av": "avas",
-    "elul": "elulis",
+    "elul": "elulas",
     "tishrei": "tišrei",
     "cheshvan": "chešvanas",
     "kislev": "kislevas",
@@ -957,7 +962,7 @@ HEBREW_MONTHS = {
     "sivan_in_date": "sivano",
     "tammuz_in_date": "tamuzo",
     "av_in_date": "avo",
-    "elul_in_date": "elulio",
+    "elul_in_date": "elulo",
     "cheshvan_in_date": "chešvano",
     "kislev_in_date": "kislevo",
     "tevet_in_date": "teveto",
@@ -1144,7 +1149,7 @@ CLI = {
                         "(numatytasis: į Mėnulį, jei jis virš horizonto, kitaip į ryškią "
                         "planetą, kitaip į pietus)"),
     "sky_at_help": ("atverti dangaus objektą pagal pavadinimą arba katalogo ID (Vega, "
-                    "Jupiteris, Orionas, M31), priartintą, kad tilptų"),
+                    "Jupiteris, Orion, M31), priartintą, kad tilptų"),
     "sky_fov_help": ("kiek dangaus laipsnių telpa ekrano plotyje, nuo 6 iki 236 (numatytasis "
                      "110; mastelį keičia + ir -)"),
     # TAS, Tarptautinė astronomijos sąjunga
@@ -1161,7 +1166,7 @@ CLI = {
     "radar_layer_help": ("{choices}\nKą rodo žemėlapis: radaro lietų ir sniegą arba valandinę "
                          "palydovinę debesų mozaiką; S juos perjungia. Numatytasis: radar"),
     "radar_layers_help": ("{choices}\nPapildomai: temperatūra kaip atspalvis ir vėjas kaip "
-                          "rodyklės; c ir W juos perjungia. Numatytoji: nė vienas"),
+                          "rodyklės; c ir W juos perjungia. Numatytasis: nė vienas"),
     "radar_source_help": ("librewxr, rainviewer arba iem (NEXRAD, tik JAV): vienas kadrų "
                           "šaltinis vietoj parinkto vietai, kad būtų galima palyginti, ką rodo "
                           "kiekvienas"),
@@ -1233,8 +1238,8 @@ CLI = {
     "tides_no_station_matching": ("Stočių, atitinkančių „{query}“, nėra. `linecast tides "
                                   "--nearby` išvardys artimiausias stotis."),
     "tides_location_unknown": "Nepavyko nustatyti vietos potvynių stočiai rasti.",
-    "tides_no_station": ("Per 100 jūrmylių nėra potvynių stoties, o pasaulinis potvynių modelis "
-                         "šios vietos neapima (žemyno gilumoje?)."),
+    "tides_no_station": ("100 jūrmylių spinduliu nėra potvynių stoties, o pasaulinis potvynių "
+                         "modelis šios vietos neapima (žemyno gilumoje?)."),
     "tides_no_station_try": ("Išbandykite `linecast tides --nearby`, kad pamatytumėte "
                              "artimiausias stotis, arba `linecast tides --station <id arba "
                              "pavadinimas>`."),
