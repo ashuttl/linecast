@@ -13,10 +13,13 @@ whether it answered.  --offline skips the probes;
 --json prints the same information as one object with stable keys.
 
 The human page is in the command line's language: its titles, labels
-and the phrases that explain a value come from the DOCTOR table.  The
-values themselves -- versions, paths, variables, settings and where
-each came from -- and the providers section stay as they are, and so
-does everything --json prints.
+and the phrases that explain a value come from the DOCTOR table, and
+the clock and a hidden location are named in it as the settings
+commands name them.  The values themselves -- versions, paths,
+variables, settings as typed, and where each came from (auto and what
+it went by, config for config.json, a variable's name, --lang) -- and
+the providers section stay as they are, and so does everything --json
+prints.
 """
 
 import json
@@ -28,7 +31,7 @@ from pathlib import Path
 
 from linecast._parsers import doctor_parser
 from linecast._log import exits_on_user_error, set_debug
-from linecast.cli_i18n import DOCTOR, counted, ds
+from linecast.cli_i18n import DOCTOR, counted, cs, ds
 
 PROBE_TIMEOUT = 4        # seconds per host; every probe runs at once
 _PROBE_GRACE = 1         # seconds past that before a probe is given up on
@@ -662,17 +665,23 @@ def render(report, lang="en"):
             prefs["units"], prefs["units_source"]):
         units += say("joiner") + say("tides_units", units=prefs["tides_units"],
                             source=prefs["tides_units_source"])
+    # The words among the values, as the settings commands say them;
+    # --json keeps "24-hour", "(set)" and "flag"
+    clock = cs("clock_value", lang, n=prefs["clock"].removesuffix("-hour"))
+    location = f"({say('set')})" if prefs["location"] == "(set)" else prefs["location"]
+    language_source = ("--lang" if prefs["language_source"] == "flag"
+                       else prefs["language_source"])
     rows = [
         (say("units"), units),
         (say("wind"), f"{prefs['wind']} ({prefs['wind_source']})"),
-        (say("clock"), f"{prefs['clock']} ({prefs['clock_source']})"),
+        (say("clock"), f"{clock} ({prefs['clock_source']})"),
         (say("week"), f"{prefs['week']} ({prefs['week_source']})"),
         (say("dates"), f"{prefs['dates']} ({prefs['dates_source']})"),
         (say("digits"), f"{prefs['digits']} ({prefs['digits_source']})"),
-        (say("location"), prefs["location"]
+        (say("location"), location
          + ("" if prefs["location_source"] == "auto"
             else f" ({prefs['location_source']})")),
-        (say("language"), f"{prefs['language']} ({prefs['language_source']})"),
+        (say("language"), f"{prefs['language']} ({language_source})"),
         (say("calendar"), f"{prefs['calendar']} ({prefs['calendar_source']})"),
         (say("culture"), f"{prefs['culture']} ({prefs['culture_source']})"),
         (say("hours"), f"{prefs['hours']} ({prefs['hours_source']})"),

@@ -639,6 +639,21 @@ class TestTheLanguagesPunctuation:
         _, out, _ = _run("--offline", "--json", "--lang", "el", monkeypatch=monkeypatch)
         assert json.loads(out)["terminal"]["bidi"] == _collect_bidi(konsole)
 
+    def test_the_words_among_the_preferences_are_the_languages(self, monkeypatch):
+        import linecast.cli_i18n as cli_i18n
+        monkeypatch.setitem(cli_i18n.CLI, "ja", {"clock_value": "{n}時間制"})
+        monkeypatch.setitem(cli_i18n.DOCTOR, "ja", {"set": "設定済み"})
+        monkeypatch.setenv("WEATHER_LOCATION", "1.5,2.5")
+        _, out, _ = _run("--offline", "--lang", "ja", monkeypatch=monkeypatch)
+        assert "  clock     24時間制 (auto)" in out
+        assert "  location  (設定済み) (WEATHER_LOCATION)" in out
+        # where each came from is code: the flag by its name
+        assert "  language  ja (--lang)" in out
+        _, out, _ = _run("--offline", "--json", "--lang", "ja", monkeypatch=monkeypatch)
+        prefs = json.loads(out)["preferences"]
+        assert (prefs["clock"], prefs["location"], prefs["language_source"]) == (
+            "24-hour", "(set)", "flag")
+
     def test_sizes_and_counts_are_written_the_languages_way(self, monkeypatch):
         doctor = _doctor()
         assert doctor._human(512) == "512 B"

@@ -1969,6 +1969,9 @@ DOCTOR = {
     "size_unknown": "unknown (not a terminal)",
     # In brackets, for a variable that is not set.
     "unset": "unset",
+    # In brackets, the location row's value when a place is saved or a
+    # variable gives one: the report keeps the place itself private.
+    "set": "set",
     # In brackets after the color mode: output is going to a pipe or a
     # file, not a terminal.
     "not_tty": "stdout is not a tty",
