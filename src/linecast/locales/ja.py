@@ -5,6 +5,9 @@ left out here reads in English.
 """
 
 
+LANGUAGE_NAME = "日本語"
+
+
 SETTINGS = {
     # kanji and kana: さいたま市 and ファミリーマート are read as they
     # are, not as Saitama-shi

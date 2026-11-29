@@ -5,6 +5,9 @@ left out here reads in English.
 """
 
 
+LANGUAGE_NAME = "Kiswahili"
+
+
 SETTINGS = {
     "absolute_seasons": True,
     # Swahili time: the hours counted from dawn, saa moja at seven.

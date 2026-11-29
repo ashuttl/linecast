@@ -35,13 +35,13 @@ class LanguageCommandTests(ConfigDirMixin):
         out = io.StringIO()
         with redirect_stdout(out):
             language._cmd_show()
-        self.assertIn("fr  French  [fixed]", out.getvalue())
+        self.assertIn("fr  Français  [fixed]", out.getvalue())
 
     def test_show_names_the_locale_that_decided(self):
         out = io.StringIO()
         with patch.dict(os.environ, {"LANG": "ja_JP.UTF-8"}), redirect_stdout(out):
             language._cmd_show()
-        self.assertIn("ja  Japanese  [auto: LANG=ja_JP.UTF-8]", out.getvalue())
+        self.assertIn("ja  日本語  [auto: LANG=ja_JP.UTF-8]", out.getvalue())
         self.assertIn("linecast language <code>", out.getvalue())
 
     def test_auto_reports_what_the_terminal_gives(self):
@@ -51,7 +51,7 @@ class LanguageCommandTests(ConfigDirMixin):
         with patch.dict(os.environ, {"LANG": "de_DE.UTF-8"}), redirect_stdout(out):
             language._cmd_auto()
         self.assertIsNone(_config.saved("language"))
-        self.assertIn("auto (de German, from LANG)", out.getvalue())
+        self.assertIn("auto (de Deutsch, from LANG)", out.getvalue())
 
         out = io.StringIO()
         with redirect_stdout(out):
@@ -66,6 +66,29 @@ class LanguageCommandTests(ConfigDirMixin):
         self.assertIn("en  English  [default]", text)
         for code in LANGUAGE_CODES:
             self.assertIn(f" {code} ", text)
+
+    def test_every_language_is_listed_under_its_own_name(self):
+        from linecast._i18n import LOCALE_CODES, own_name
+        names = {code: own_name(code) for code in LOCALE_CODES}
+        self.assertTrue(all(names.values()), names)
+        self.assertEqual(len(set(names.values())), len(names))
+        self.assertEqual((names["ja"], names["fr-CA"], names["fa"]),
+                         ("日本語", "Français canadien", "فارسی"))
+        self.assertIsNone(own_name("hi"))
+
+    def test_the_list_lines_its_codes_up_by_cells(self):
+        # 日本語 is six cells in three characters; the codes under ja
+        # still start in the same column
+        from linecast.terminal.textwidth import visible_len
+        rows = language._grid(LANGUAGE_CODES, 78)
+        self.assertTrue(all(visible_len(row) <= 78 for row in rows))
+        ja = next(row for row in rows if " ja " in row)
+        ko = next(row for row in rows if " ko " in row)
+        self.assertEqual(visible_len(ja[:ja.index(" ja ")]), visible_len(ko[:ko.index(" ko ")]))
+        tr = next(row for row in rows if " tr " in row)
+        zh = next(row for row in rows if " zh-Hant " in row)
+        self.assertEqual(visible_len(tr[:tr.index(" tr ")]),
+                         visible_len(zh[:zh.index(" zh-Hant ")]))
 
     def test_auto_clears_the_saved_language(self):
         with redirect_stdout(io.StringIO()):
@@ -106,7 +129,7 @@ class ResolveLangTests(ConfigDirMixin):
         with redirect_stdout(out):
             language._cmd_set("sw")
             language._cmd_show()
-        self.assertIn("sw  Swahili  [fixed]", out.getvalue())
+        self.assertIn("sw  Kiswahili  [fixed]", out.getvalue())
         args = weather_parser().parse_args(["--print"])
         self.assertEqual(RuntimeConfig.from_sources(args, environ={}).lang, "sw")
 
@@ -198,7 +221,7 @@ class ResolveLangTests(ConfigDirMixin):
         out = io.StringIO()
         with redirect_stdout(out):
             language._cmd_show()
-        self.assertIn("zh-Hant  Traditional Chinese  [fixed]", out.getvalue())
+        self.assertIn("zh-Hant  繁體中文  [fixed]", out.getvalue())
 
     def test_main_takes_every_spelling_lang_takes(self):
         # --lang zh_Hant and --lang es-419 work, so the setting should too.

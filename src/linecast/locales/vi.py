@@ -5,6 +5,9 @@ left out here reads in English.
 """
 
 
+LANGUAGE_NAME = "Tiếng Việt"
+
+
 SETTINGS = {
     "decimal": ",",
     "numeric_month_axis": True,

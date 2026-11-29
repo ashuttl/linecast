@@ -5,6 +5,9 @@ left out here reads in English.
 """
 
 
+LANGUAGE_NAME = "Français"
+
+
 SETTINGS = {
     "decimal": ",",
     # French sets the percent sign off with a space: "40 %".

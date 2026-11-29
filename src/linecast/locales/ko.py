@@ -5,6 +5,9 @@ left out here reads in English.
 """
 
 
+LANGUAGE_NAME = "한국어"
+
+
 SETTINGS = {
     "script": "HANGUL",
     "capitals": False,

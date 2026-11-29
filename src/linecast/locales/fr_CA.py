@@ -4,6 +4,9 @@ A key left out here reads as in French, then English.
 """
 
 
+LANGUAGE_NAME = "Français canadien"
+
+
 HELP = {
             "key_wheel": "roulette",
             "target": "aller à l’objet; puis à son lever",

@@ -4,6 +4,9 @@ A key left out here reads as in Spanish, then English.
 """
 
 
+LANGUAGE_NAME = "Español de España"
+
+
 SETTINGS = {
     # Latin American Spanish keeps the point, as Mexico and most of the
     # region do; Spain takes the comma.

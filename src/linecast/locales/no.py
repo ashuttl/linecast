@@ -5,6 +5,9 @@ left out here reads in English.
 """
 
 
+LANGUAGE_NAME = "Norsk"
+
+
 SETTINGS = {
     "decimal": ",",
     "metric_wind": "m/s",

@@ -42,7 +42,7 @@ The names in the sky are not in these files. The asterisms' names are in [src/li
 
 Each file starts with `SETTINGS`: how the language writes numbers, percentages, and durations, which plural rule it follows, whether it reads right to left, and what else follows it, such as metres per second for the wind or a traditional calendar. `en.py` lists every setting with a note on each and its default, and another language's file lists only the ones where it differs.
 
-To add a language, start from a copy of `en.py`, go through its settings, add the code to `LANGUAGES` in `src/linecast/_i18n.py`, and say in the pull request what you are unsure of. Some grammar lives in code rather than in the files, such as the plural rules themselves and the precipitation nouns' agreement in `weather/i18n.py`. If your language needs something there, describe it in the pull request and we can work it out together.
+To add a language, start from a copy of `en.py`, give the language's name in itself as `LANGUAGE_NAME`, go through its settings, add the code to `LANGUAGES` in `src/linecast/_i18n.py`, and say in the pull request what you are unsure of. Some grammar lives in code rather than in the files, such as the plural rules themselves and the precipitation nouns' agreement in `weather/i18n.py`. If your language needs something there, describe it in the pull request and we can work it out together.
 
 ## Changelog and commit messages
 

@@ -5,6 +5,9 @@ left out here reads in English.
 """
 
 
+LANGUAGE_NAME = "繁體中文"
+
+
 SETTINGS = {
     "script": "CJK",
     "capitals": False,

@@ -5,6 +5,15 @@ for; a key another language leaves out reads in English.
 """
 
 
+# The language's name in itself, as `linecast language` lists it:
+# "English", "Français", "日本語".  Every interface language shows
+# the same name, so a reader finds their own language in the list
+# whatever the list is in.  CLDR's name for the language in that
+# language, capitalised as the language starts an entry in a list or
+# a menu.  A regional variant names itself ("Français canadien").
+LANGUAGE_NAME = "English"
+
+
 # How the language writes numbers, times, and durations, and what else
 # follows it.  Another language's file lists only the settings where it
 # differs from the default each note gives; a regional variant's, only
@@ -1487,9 +1496,10 @@ CLI = {
     "location_auto": "Location set to auto (IP geolocation)",
 
     # `linecast language`.  {code} is a language's code, {name} its
-    # name; a code linecast has no words in is named by
-    # language_unspoken, which says the app stays in English but a
-    # provider (India's alerts) may publish in it.
+    # name in itself ("Français", whatever language this is in); a code
+    # linecast has no words in is named by language_unspoken, which
+    # says the app stays in English but a provider (India's alerts) may
+    # publish in it.
     "language_description": "Show or set the language linecast speaks",
     "language_help_action": ("show the current language (default), save a language code, or "
                              "auto to follow the terminal's language"),
@@ -1504,10 +1514,11 @@ CLI = {
     # The bracket's word when nothing chose a language and English is
     # the default.
     "language_default": "default",
-    # Over the list of languages, and before the regional variants'
-    # part of it; <code> is a placeholder, as typed.
+    # Over the list of languages, and over the regional variants' part
+    # of it; <code> is a placeholder, as typed.  The languages are
+    # listed each under its own name (LANGUAGE_NAME), in every language.
     "language_pick": "Run 'linecast language <code>' to pick one of:",
-    "language_variants": "or a regional variant: {variants}",
+    "language_variants": "or a regional variant:",
     "language_run_auto": "Run 'linecast language auto' to follow the terminal's language.",
     "language_set": "Language set to {code} ({name})",
     # {source} is the variable that gave the terminal's language, LANG.

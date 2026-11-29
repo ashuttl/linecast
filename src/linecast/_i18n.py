@@ -486,6 +486,22 @@ def lookup(table, key, lang, **kwargs):
     return text.format(**kwargs) if kwargs else text
 
 
+# Each language's name in itself, from its own file: "English",
+# "Français", "日本語".  `linecast language` lists the languages by these,
+# the same in every interface language, so a reader finds their own
+# whatever the list is in; LANGUAGES' English names stay for the docs,
+# the tests and the code.  A new language names itself in its file and
+# nowhere else.
+_OWN_NAMES = LocaleTable("LANGUAGE_NAME")
+
+
+def own_name(code):
+    """*code*'s name in itself, or None for a code linecast has no file
+    for.  A regional variant has its own ("Français canadien").  Only
+    *code*'s file is read."""
+    return _OWN_NAMES.get(code)
+
+
 # ---------------------------------------------------------------------------
 # Words more than one view uses
 # ---------------------------------------------------------------------------

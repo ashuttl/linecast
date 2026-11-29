@@ -14,6 +14,9 @@ A number is written in figures, which do not mutate.
 """
 
 
+LANGUAGE_NAME = "Cymraeg"
+
+
 SETTINGS = {
     # CLDR's Welsh rule: a form each for 0, 1, 2, 3, and 6, and one for
     # the rest.  The noun after a number is singular, so the forms differ

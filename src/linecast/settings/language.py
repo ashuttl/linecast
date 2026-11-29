@@ -13,7 +13,7 @@ import os
 from types import SimpleNamespace
 
 from linecast._i18n import (
-    LANGUAGES, LANGUAGE_NAMES, VARIANT_NAMES, VARIANTS, canonical_language, is_language_code,
+    LANGUAGE_CODES, VARIANTS, canonical_language, is_language_code, own_name,
 )
 from linecast._commands import fill, formatter_class, parser_class
 from linecast._runtime import LOCALE_VARS, cli_lang, resolve_lang
@@ -25,17 +25,38 @@ from linecast._log import exits_on_user_error
 
 
 def _describe(code, lang):
-    if code in VARIANT_NAMES:
-        return VARIANT_NAMES[code]
-    return LANGUAGE_NAMES.get(code) or cs("language_unspoken", lang)
+    """A language's name in itself; a code linecast has no words in is
+    said to read in English."""
+    return own_name(code) or cs("language_unspoken", lang)
+
+
+def _grid(codes, width):
+    """*codes* and their own names in columns, down and then across, as
+    many columns as fit in *width* terminal cells; each column's codes
+    and names are padded by cells, so the codes line up whatever script
+    the names are in."""
+    from linecast.terminal.textwidth import pad, visible_len
+    entries = [(code, own_name(code)) for code in codes]
+    for columns in range(len(entries), 0, -1):
+        rows = -(-len(entries) // columns)
+        cols = [entries[i:i + rows] for i in range(0, len(entries), rows)]
+        sizes = [(max(len(c) for c, _n in col), max(visible_len(n) for _c, n in col))
+                 for col in cols]
+        if columns == 1 or 2 + sum(c + 1 + n for c, n in sizes) + 2 * (len(cols) - 1) <= width:
+            break
+    return ["  " + "  ".join(
+        f"{pad(c, cw)} {pad(n, nw)}" for (c, n), (cw, nw) in
+        ((col[r], size) for col, size in zip(cols, sizes) if r < len(col))).rstrip()
+            for r in range(rows)]
 
 
 def _languages(lang):
-    """The lines that list the languages to pick from."""
-    return (cs("language_pick", lang),
-            "  " + ", ".join(f"{code} {name}" for code, name in LANGUAGES),
-            "  " + cs("language_variants", lang, variants=", ".join(
-                f"{code} {name}" for code, name in VARIANT_NAMES.items())))
+    """The lines that list the languages to pick from, each under its
+    own name."""
+    import shutil
+    width = shutil.get_terminal_size().columns - 2
+    return (cs("language_pick", lang), *_grid(LANGUAGE_CODES, width),
+            "  " + cs("language_variants", lang), *_grid(tuple(VARIANTS), width))
 
 
 def _cmd_show():
@@ -72,7 +93,7 @@ def _cmd_auto():
 
 @exits_on_user_error
 def main():
-    codes = ", ".join(code for code, _name in LANGUAGES)
+    codes = ", ".join(LANGUAGE_CODES)
     variants = ", ".join(VARIANTS)
     parser = parser_class()(
         prog="linecast language",

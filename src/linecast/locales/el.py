@@ -5,6 +5,9 @@ left out here reads in English.
 """
 
 
+LANGUAGE_NAME = "Ελληνικά"
+
+
 SETTINGS = {
     "decimal": ",",
     "sentence_12h": True,

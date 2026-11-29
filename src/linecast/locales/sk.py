@@ -9,6 +9,9 @@ sneženie, prehánky, búrky; ráno, dopoludnia, popoludní, večer, v noci.
 """
 
 
+LANGUAGE_NAME = "Slovenčina"
+
+
 SETTINGS = {
     "decimal": ",",
     # Unlike Czech, Slovak spaces the sign whether it stands for the

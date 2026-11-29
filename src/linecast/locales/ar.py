@@ -4,6 +4,9 @@ Strings are in logical order; terminal.bidi handles their display.
 Durations use unit abbreviations, independent of grammatical number.
 """
 
+LANGUAGE_NAME = "العربية"
+
+
 SETTINGS = {
     "rtl": True,
     "script": "ARABIC",

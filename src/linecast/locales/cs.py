@@ -5,6 +5,9 @@ left out here reads in English.
 """
 
 
+LANGUAGE_NAME = "Čeština"
+
+
 SETTINGS = {
     "decimal": ",",
     # In Czech "40%" reads as the adjective, forty-percent.

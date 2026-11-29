@@ -5,6 +5,9 @@ left out here reads in English.
 """
 
 
+LANGUAGE_NAME = "Español"
+
+
 DAY_NAMES = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
 
 

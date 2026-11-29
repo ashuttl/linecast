@@ -4,6 +4,9 @@ A key left out here reads as in Portuguese, then English.
 """
 
 
+LANGUAGE_NAME = "Português europeu"
+
+
 HELP = {
             "turn_moon": "rodar a Lua",
             "look": "olhar em redor",

@@ -4,6 +4,9 @@ A key left out here reads as in Traditional Chinese, then English.
 """
 
 
+LANGUAGE_NAME = "中文（香港）"
+
+
 HELP = {
             "key_space": "空格鍵",
             "alert": "閱讀警告",

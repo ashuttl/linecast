@@ -15,6 +15,9 @@ zivatar", "a köd feloszlik", "50-60 km/h-s széllökések".
 """
 
 
+LANGUAGE_NAME = "Magyar"
+
+
 SETTINGS = {
     "decimal": ",",
 }
