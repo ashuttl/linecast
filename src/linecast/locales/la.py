@@ -23,6 +23,9 @@ the subject.
 """
 
 
+LANGUAGE_NAME = "Latina"
+
+
 # Every setting is the default: the decimal point, as Vicipaedia
 # writes it; the 24-hour clock in sentences; one and many for plurals;
 # the unit letters for a duration, which read as hora and minutum;
