@@ -172,14 +172,14 @@ class ResolveLangTests(ConfigDirMixin):
     def test_a_code_is_two_ascii_letters(self):
         from linecast._i18n import is_language_code
         self.assertTrue(is_language_code("eo"))
-        for value in ("ĝĝ", "e", "eng", "e1", 7, None):
+        for value in ("ĝĝ", "e", "eng", "csb_PL", "e1", 7, None):
             self.assertFalse(is_language_code(value), repr(value))
 
     def test_a_code_may_carry_a_script_or_be_a_locale_s_name(self):
         from linecast._i18n import is_language_code
         for value in ("zh-Hant", "zh-hant", "zh-TW", "zh-tw", "zh-HK", "zh-MO",
                       "fr-CA", "pt_PT", "es-AR", "zh-Hant-TW", "zh_Hant", "zh_Hant_TW",
-                      "es-419", "es_419"):
+                      "es-419", "es_419", "fil", "fil_PH", "fil-PH"):
             self.assertTrue(is_language_code(value), value)
         self.assertFalse(is_language_code("fr-CAN"))
         self.assertFalse(is_language_code("fr-"))
@@ -218,7 +218,19 @@ class ResolveLangTests(ConfigDirMixin):
         for value in ("zh_CN.UTF-8", "zh_SG", "zh-Hans", "zh"):
             self.assertEqual(resolve_lang(None, {"LANG": value}), ("zh", "LANG"), value)
         self.assertEqual(resolve_lang(None, {"LANGUAGE": "zh_HK:en_US"}), ("zh-HK", "LANGUAGE"))
-        self.assertEqual(resolve_lang(None, {"LANG": "fil_PH.UTF-8"}), ("en", "default"))
+
+    def test_filipino_by_any_of_its_codes_reads_tl(self):
+        # glibc names Filipino fil_PH and older systems tl_PH; CLDR's code
+        # is fil and ISO 639-1's tl.  All of them are the one language, tl.
+        for value in ("fil_PH.UTF-8", "fil_PH", "fil", "tl_PH.UTF-8", "tl"):
+            self.assertEqual(resolve_lang(None, {"LANG": value}), ("tl", "LANG"), value)
+        for value in ("fil", "FIL", "fil-PH", "tl", "tl-PH"):
+            self.assertEqual(resolve_lang(None, {"LINECAST_LANG": value}),
+                             ("tl", "LINECAST_LANG"), value)
+        args = weather_parser().parse_args(["--print", "--lang", "fil"])
+        self.assertEqual(resolve_lang(args, {}), ("tl", "flag"))
+        self.assertEqual(resolve_lang(None, {"LANGUAGE": "fil_PH:en", "LANG": "de_DE.UTF-8"}),
+                         ("tl", "LANGUAGE"))
 
     def test_setting_traditional_chinese_by_any_of_its_names(self):
         for value in ("zh-hant", "zh-tw"):
@@ -248,6 +260,11 @@ class ResolveLangTests(ConfigDirMixin):
         with redirect_stdout(io.StringIO()):
             language._cmd_set("nb")
         self.assertEqual(_config.read_config()["language"], "no")
+        for value in ("fil", "fil_PH", "FIL-ph"):
+            with patch("sys.argv", ["linecast language", value]), \
+                    redirect_stdout(io.StringIO()):
+                language.main()
+            self.assertEqual(_config.read_config()["language"], "tl", value)
 
     def test_junk_env_value_falls_through(self):
         _config.write_config({"language": "fr"})
@@ -276,7 +293,7 @@ class ResolveLangTests(ConfigDirMixin):
         self.assertEqual(resolve_lang(None, env), ("de", "LANG"))
 
     def test_a_language_list_skips_entries_that_name_none(self):
-        self.assertEqual(resolve_lang(None, {"LANGUAGE": "C:fil_PH:pt_BR"}),
+        self.assertEqual(resolve_lang(None, {"LANGUAGE": "C:csb_PL:pt_BR"}),
                          ("pt", "LANGUAGE"))
 
     def test_a_language_list_reads_down_to_a_language_linecast_speaks(self):
@@ -305,16 +322,20 @@ class ResolveLangTests(ConfigDirMixin):
         for env in ({"LC_ALL": "C", "LANG": "de_DE.UTF-8"},
                     {"LC_ALL": "C.UTF-8", "LANGUAGE": "de:fr", "LANG": "de_DE.UTF-8"},
                     {"LC_MESSAGES": "POSIX", "LANG": "de_DE.UTF-8"},
-                    {"LC_ALL": "fil_PH.UTF-8", "LANG": "de_DE.UTF-8"}):
+                    {"LC_ALL": "csb_PL.UTF-8", "LANG": "de_DE.UTF-8"}):
             with self.subTest(env=env):
                 self.assertEqual(resolve_lang(None, env), ("en", "default"))
         self.assertEqual(resolve_lang(None, {"LANGUAGE": "de", "LANG": "en_US.UTF-8"}),
                          ("de", "LANGUAGE"))
 
     def test_a_three_letter_code_is_not_trimmed_to_two(self):
-        # fil_PH is Filipino, not Finnish
-        self.assertEqual(resolve_lang(None, {"LANG": "fil_PH"}), ("en", "default"))
-        self.assertEqual(resolve_lang(None, {"LINECAST_LANG": "fil"}), ("en", "default"))
+        # Kashubian's csb_PL is not Czech, nor Tharu's the_NP Thai: a
+        # three-letter code no alias names is no language linecast reads
+        for value in ("csb_PL.UTF-8", "the_NP", "csb"):
+            self.assertEqual(resolve_lang(None, {"LANG": value}), ("en", "default"), value)
+        self.assertEqual(resolve_lang(None, {"LINECAST_LANG": "csb"}), ("en", "default"))
+        # and fil, the alias, is Filipino, not Finnish
+        self.assertEqual(resolve_lang(None, {"LANG": "fil_PH"}), ("tl", "LANG"))
 
     def test_an_english_locale_is_english_from_the_locale(self):
         self.assertEqual(resolve_lang(None, {"LANG": "en_GB.UTF-8"}), ("en", "LANG"))
