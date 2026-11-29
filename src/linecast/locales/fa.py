@@ -557,15 +557,37 @@ MOON = {
     "summer_solstice": "انقلاب تابستانی",
     "autumn_equinox": "اعتدال پاییزی",
     "winter_solstice": "انقلاب زمستانی",
+    "hijri_date": "{day} {month} {year} {era}",
+    "hijri_era": "ق",
 }
 
 
-HIJRI_MONTHS = ("محرم", "صفر", "ربیع\u200cالاول", "ربیع\u200cالثانی",
-                "جمادی\u200cالاول", "جمادی\u200cالثانی", "رجب", "شعبان",
-                "رمضان", "شوال", "ذی\u200cالقعده", "ذی\u200cالحجه")
+HIJRI_MONTHS = {
+    "muharram": "محرم",
+    "safar": "صفر",
+    "rabi_al_awwal": "ربیع\u200cالاول",
+    "rabi_al_thani": "ربیع\u200cالثانی",
+    "jumada_al_ula": "جمادی\u200cالاول",
+    "jumada_al_thani": "جمادی\u200cالثانی",
+    "rajab": "رجب",
+    "shaban": "شعبان",
+    "ramadan": "رمضان",
+    "shawwal": "شوال",
+    "dhu_al_qadah": "ذی\u200cالقعده",
+    "dhu_al_hijjah": "ذی\u200cالحجه",
+}
 
 
-HIJRI_ERA = "ق"
+HIJRI_OBSERVANCES = {
+    "new_year": "آغاز سال قمری",
+    "ashura": "عاشورا",
+    "mawlid": "میلاد پیامبر",
+    "ramadan": "آغاز ماه رمضان",
+    "qadr": "شب قدر",
+    "eid_fitr": "عید فطر",
+    "arafah": "روز عرفه",
+    "eid_adha": "عید قربان",
+}
 
 
 HIJRI_SIGHTING_NOTE = "به تقویم ام\u200cالقری؛ در ایران ممکن است یک روز فرق کند"

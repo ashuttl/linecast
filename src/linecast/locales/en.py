@@ -731,6 +731,13 @@ MOON = {
     # panel's countdown to the next, and the same on the day itself
     "wan_phra": "Wan Phra",
     "wan_phra_today": "Wan Phra today",
+    # The Islamic (Hijri) date, beside the phase and in the month grid's
+    # hover chip; {day} and {year} are numbers, {month} is one of
+    # HIJRI_MONTHS, and {era} is hijri_era: "23 Ramadan 1447 AH"
+    "hijri_date": "{day} {month} {year} {era}",
+    # The era the Hijri year is counted in, after the year in the date
+    # and in the month grid's title: AH, anno Hegirae
+    "hijri_era": "AH",
 }
 
 
@@ -838,12 +845,47 @@ ZODIAC = {
 }
 
 
-HIJRI_MONTHS = ("Muharram", "Safar", "Rabiʻ al-Awwal", "Rabiʻ al-Thani",
-                "Jumada al-Ula", "Jumada al-Thani", "Rajab", "Shaʻban",
-                "Ramadan", "Shawwal", "Dhu al-Qaʻdah", "Dhu al-Hijjah")
+# The months of the Islamic (Hijri) calendar, Muharram to Dhu al-Hijjah:
+# in the date beside the phase, the panel's coming month, the month
+# grid's title, and the corner of each day's cell.  These are the
+# customary English transliterations; a language whose own sources write
+# the months another way (Ramazan, Şevval) uses its own.
+HIJRI_MONTHS = {
+    "muharram": "Muharram",
+    "safar": "Safar",
+    "rabi_al_awwal": "Rabiʻ al-Awwal",
+    "rabi_al_thani": "Rabiʻ al-Thani",
+    "jumada_al_ula": "Jumada al-Ula",
+    "jumada_al_thani": "Jumada al-Thani",
+    "rajab": "Rajab",
+    "shaban": "Shaʻban",
+    "ramadan": "Ramadan",
+    "shawwal": "Shawwal",
+    "dhu_al_qadah": "Dhu al-Qaʻdah",
+    "dhu_al_hijjah": "Dhu al-Hijjah",
+}
 
 
-HIJRI_ERA = "AH"
+# The observances of the Islamic calendar, counted down to in the moon
+# panel and named in their cells of the month grid.
+HIJRI_OBSERVANCES = {
+    # 1 Muharram
+    "new_year": "Islamic New Year",
+    # 10 Muharram
+    "ashura": "Ashura",
+    # The Prophet's birthday, 12 Rabiʻ al-Awwal
+    "mawlid": "Mawlid",
+    # 1 Ramadan, the first day of the fast
+    "ramadan": "Ramadan begins",
+    # The Night of Power, 27 Ramadan
+    "qadr": "Laylat al-Qadr",
+    # 1 Shawwal, the end of the fast
+    "eid_fitr": "Eid al-Fitr",
+    # 9 Dhu al-Hijjah
+    "arafah": "Day of Arafah",
+    # 10 Dhu al-Hijjah
+    "eid_adha": "Eid al-Adha",
+}
 
 
 YEAR_TURN = "Nowruz {year}"

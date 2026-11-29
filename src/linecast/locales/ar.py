@@ -510,6 +510,8 @@ MOON = {
     "summer_solstice": "الانقلاب الصيفي",
     "autumn_equinox": "الاعتدال الخريفي",
     "winter_solstice": "الانقلاب الشتوي",
+    "hijri_date": "{day} {month} {year} {era}",
+    "hijri_era": "هـ",
 }
 
 SKY = {
@@ -627,21 +629,30 @@ ON_DAY = {
     6: "يوم الأحد",
 }
 
-HIJRI_MONTHS = (
-    "محرم",
-    "صفر",
-    "ربيع الأول",
-    "ربيع الآخر",
-    "جمادى الأولى",
-    "جمادى الآخرة",
-    "رجب",
-    "شعبان",
-    "رمضان",
-    "شوال",
-    "ذو القعدة",
-    "ذو الحجة",
-)
+HIJRI_MONTHS = {
+    "muharram": "محرم",
+    "safar": "صفر",
+    "rabi_al_awwal": "ربيع الأول",
+    "rabi_al_thani": "ربيع الآخر",
+    "jumada_al_ula": "جمادى الأولى",
+    "jumada_al_thani": "جمادى الآخرة",
+    "rajab": "رجب",
+    "shaban": "شعبان",
+    "ramadan": "رمضان",
+    "shawwal": "شوال",
+    "dhu_al_qadah": "ذو القعدة",
+    "dhu_al_hijjah": "ذو الحجة",
+}
 
-HIJRI_ERA = "هـ"
+HIJRI_OBSERVANCES = {
+    "new_year": "رأس السنة الهجرية",
+    "ashura": "عاشوراء",
+    "mawlid": "المولد النبوي",
+    "ramadan": "بداية رمضان",
+    "qadr": "ليلة القدر",
+    "eid_fitr": "عيد الفطر",
+    "arafah": "يوم عرفة",
+    "eid_adha": "عيد الأضحى",
+}
 
 HIJRI_SIGHTING_NOTE = "بحسب تقويم أم القرى؛ قد تختلف الرؤية المحلية بيوم"

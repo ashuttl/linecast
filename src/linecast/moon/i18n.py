@@ -413,51 +413,38 @@ def anahulu_name(night):
 
 # ---------------------------------------------------------------------------
 # The Islamic calendar's names (see astro/calendars/hijri.py for the calendar itself).
-# Arabic is not a UI language, so the months are transliterated for
-# most readers; Indonesian gets the spellings its dictionary
-# standardizes, and Persian the names Iranian calendars print, with the
-# era as ق (qamari, lunar).
+# Arabic writes the months in Arabic, Persian as Iranian calendars print
+# them with the era ق (qamari, lunar), and Indonesian with the spellings
+# its dictionary standardizes; a language without its own names reads
+# the customary English transliterations.
 # ---------------------------------------------------------------------------
 
 _HIJRI_MONTHS = LocaleTable("HIJRI_MONTHS")
-
-_HIJRI_ERA = LocaleTable("HIJRI_ERA")
+_HIJRI_MONTH_KEYS = ("muharram", "safar", "rabi_al_awwal", "rabi_al_thani",
+                     "jumada_al_ula", "jumada_al_thani", "rajab", "shaban",
+                     "ramadan", "shawwal", "dhu_al_qadah", "dhu_al_hijjah")
 
 # Observance names by the keys hijri's next_observance returns.
-_HIJRI_OBSERVANCES = {
-    "new_year": {"ar": "رأس السنة الهجرية", "en": "Islamic New Year", "id": "Tahun Baru Islam", "fa": "آغاز سال قمری"},
-    "ashura": {"ar": "عاشوراء", "en": "Ashura", "id": "Asyura", "fa": "عاشورا"},
-    "mawlid": {"ar": "المولد النبوي", "en": "Mawlid", "id": "Maulid Nabi", "fa": "میلاد پیامبر"},
-    "ramadan": {"ar": "بداية رمضان", "en": "Ramadan begins", "id": "Awal Ramadan", "fa": "آغاز ماه رمضان"},
-    "qadr": {"ar": "ليلة القدر", "en": "Laylat al-Qadr", "id": "Lailatulqadar", "fa": "شب قدر"},
-    "eid_fitr": {"ar": "عيد الفطر", "en": "Eid al-Fitr", "id": "Idulfitri", "fa": "عید فطر"},
-    "arafah": {"ar": "يوم عرفة", "en": "Day of Arafah", "id": "Hari Arafah", "fa": "روز عرفه"},
-    "eid_adha": {"ar": "عيد الأضحى", "en": "Eid al-Adha", "id": "Iduladha", "fa": "عید قربان"},
-}
-
-
-def hijri_lang(lang):
-    """The language the Islamic calendar's names are written in."""
-    base = base_language(lang)
-    return base if base in _HIJRI_MONTHS else "en"
+HIJRI_OBSERVANCES = LocaleTable("HIJRI_OBSERVANCES")
 
 
 def hijri_era(lang):
     """The era the Hijri year is written with: AH, H, ق."""
-    return _HIJRI_ERA[hijri_lang(lang)]
+    return lookup(_MOON_STRINGS, "hijri_era", lang)
 
 
 def hijri_month_name(month, lang):
-    return _HIJRI_MONTHS[hijri_lang(lang)][month - 1]
+    return lookup(_HIJRI_MONTHS, _HIJRI_MONTH_KEYS[month - 1], lang)
 
 
 def hijri_date_label(year, month, day, lang):
     """23 Ramadan 1447 AH — the Hijri date as it is customarily written."""
-    return f"{day} {hijri_month_name(month, lang)} {year} {hijri_era(lang)}"
+    return lookup(_MOON_STRINGS, "hijri_date", lang, day=day, month=hijri_month_name(month, lang),
+                  year=year, era=hijri_era(lang))
 
 
 def hijri_observance_name(key, lang):
-    return _HIJRI_OBSERVANCES[key][hijri_lang(lang)]
+    return lookup(HIJRI_OBSERVANCES, key, lang)
 
 
 # Iran fixes the lunar months by its own sighting of the crescent, so its

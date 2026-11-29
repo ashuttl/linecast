@@ -474,15 +474,37 @@ MOON = {
     "summer_solstice": "Solstis musim panas",
     "autumn_equinox": "Ekuinoks musim gugur",
     "winter_solstice": "Solstis musim dingin",
+    "hijri_date": "{day} {month} {year} {era}",
+    "hijri_era": "H",
 }
 
 
-HIJRI_MONTHS = ("Muharam", "Safar", "Rabiulawal", "Rabiulakhir",
-                "Jumadilawal", "Jumadilakhir", "Rajab", "Syakban",
-                "Ramadan", "Syawal", "Zulkaidah", "Zulhijah")
+HIJRI_MONTHS = {
+    "muharram": "Muharam",
+    "safar": "Safar",
+    "rabi_al_awwal": "Rabiulawal",
+    "rabi_al_thani": "Rabiulakhir",
+    "jumada_al_ula": "Jumadilawal",
+    "jumada_al_thani": "Jumadilakhir",
+    "rajab": "Rajab",
+    "shaban": "Syakban",
+    "ramadan": "Ramadan",
+    "shawwal": "Syawal",
+    "dhu_al_qadah": "Zulkaidah",
+    "dhu_al_hijjah": "Zulhijah",
+}
 
 
-HIJRI_ERA = "H"
+HIJRI_OBSERVANCES = {
+    "new_year": "Tahun Baru Islam",
+    "ashura": "Asyura",
+    "mawlid": "Maulid Nabi",
+    "ramadan": "Awal Ramadan",
+    "qadr": "Lailatulqadar",
+    "eid_fitr": "Idulfitri",
+    "arafah": "Hari Arafah",
+    "eid_adha": "Iduladha",
+}
 
 
 SKY = {
