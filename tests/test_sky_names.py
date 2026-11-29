@@ -26,6 +26,8 @@ ACCEPTED = {
         "la": "The IAU names are Latin already.",
         "ca": "The catalogue was baked before Catalan was a display language; Wikidata has "
               "Catalan labels (Ossa Major, Orió, Cigne) for the next bake to read.",
+        "ga": "The catalogue was baked before Irish was a display language; Wikidata has "
+              "Irish labels (an Béar Mór, An Reithe, an Cúpla) for the next bake to read.",
     },
     "stars": {
         "id": "Indonesian Wikipedia titles the stars by their IAU names or Bayer letters.",
@@ -34,11 +36,15 @@ ACCEPTED = {
               "baked with Latin labels.",
         "ca": "The catalogue was baked before Catalan was a display language (Wikidata has "
               "Sírius).",
+        "ga": "The catalogue was baked before Irish was a display language (Wikidata has "
+              "Sirius as it stands).",
     },
     "deep_sky": {
         "sw": "Swahili takes only sourced names, and none is sourced for a Messier object.",
         "ca": "The deep-sky objects were baked before Catalan was a display language (Wikidata "
               "has Gran galàxia d'Andròmeda).",
+        "ga": "The deep-sky objects were baked before Irish was a display language (Wikidata "
+              "has Réaltra Andraiméide).",
     },
 }
 

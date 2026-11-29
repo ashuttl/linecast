@@ -28,6 +28,7 @@ The command line speaks it too: `linecast --help`, each command's `--help`, the 
 | `sk` | Slovak | `he` | Hebrew (experimental) |
 | `ar` | Arabic (experimental) | `cy` | Welsh |
 | `la` | Latin | `ca` | Catalan |
+| `ga` | Irish | | |
 
 A regional variant changes only the words that differ in its country, and Hong Kong Chinese also uses the Hong Kong Observatory's words for the weather. The terminal's locale chooses the variant, so `fr_CA` reads Canadian French and `pt_BR` reads Portuguese. Macau's `zh_MO` reads Hong Kong Chinese, Singapore's `zh_SG` reads simplified Chinese, and Norway's `nb_NO` and `nn_NO` both read Norwegian.
 
@@ -35,7 +36,7 @@ A regional variant changes only the words that differ in its country, and Hong K
 
 - **Units.** With metric units, wind speeds are in meters per second in Japanese, Korean, Danish, Norwegian, Swedish, Icelandic, Finnish, Russian, Ukrainian, Czech, and Slovak, as those countries' forecasts give them, and in km/h elsewhere. `linecast wind` chooses km/h, m/s, mph, or knots (`kn`) in any language, and `--wind-units` chooses one for a single run.
 - **The moon's calendar.** In Chinese, Japanese, Korean, Vietnamese, and Thai, `moon` shows that language's traditional calendar; in Persian and Arabic, the Islamic; in Hebrew, the Hebrew calendar; and in Icelandic, the old Icelandic calendar. See [calendars.md](calendars.md).
-- **The sky.** In Chinese, `sky` draws the Chinese sky; in every other language, the IAU constellations. Star, constellation, and Messier object names come from Wikidata and d3-celestial where the language has them, and asterism names from the language's own Wikipedia. Indonesian keeps the Latin constellation names and the IAU star names, as Indonesian astronomers write them. Swahili names Crux, Scorpius, Leo, and Gemini; other stars and constellations keep their catalogue names. Welsh names 26 constellations in Welsh, among them Yr Arth Fawr, Llys Dôn, Y Ci Mawr, and the twelve of the zodiac, where Welsh Wikipedia, the Welsh dictionaries, or a Welsh-language star guide give them, and keeps the Latin for the rest. In Latin the IAU names are the language's own. Catalan names the asterisms, such as the Carro Gros and the Triangle d'estiu, and shows the constellations and stars by their Latin and IAU names.
+- **The sky.** In Chinese, `sky` draws the Chinese sky; in every other language, the IAU constellations. Star, constellation, and Messier object names come from Wikidata and d3-celestial where the language has them, and asterism names from the language's own Wikipedia. Indonesian keeps the Latin constellation names and the IAU star names, as Indonesian astronomers write them. Swahili names Crux, Scorpius, Leo, and Gemini; other stars and constellations keep their catalogue names. Welsh names 26 constellations in Welsh, among them Yr Arth Fawr, Llys Dôn, Y Ci Mawr, and the twelve of the zodiac, where Welsh Wikipedia, the Welsh dictionaries, or a Welsh-language star guide give them, and keeps the Latin for the rest. In Latin the IAU names are the language's own. Catalan names the asterisms, such as the Carro Gros and the Triangle d'estiu, and shows the constellations and stars by their Latin and IAU names. Irish does the same, with An Camchéachta, Slat an Rí, and Triantán an tSamhraidh.
 - **The hours.** In Swahili, `sunshine` reads the day in Swahili time. See [hours.md](hours.md).
 - **Place names on maps.** On the radar, the globe, and the terrain map, cities, seas, and lakes are named in the language where Natural Earth or Wikidata has a name for them, so London is ロンドン in Japanese, ลอนดอน in Thai, Lontoo in Finnish, and Llundain in Welsh. A place with no name in the language keeps its usual one, and so does a sea or lake whose only name in the language would not say it is water. The street map takes its names from the map tiles, which carry a name in the language where OpenStreetMap's mappers have given one. See [sources.md](sources.md).
 
@@ -56,6 +57,10 @@ Some text is not linecast's to translate, and some has no form in a language.
 ## Catalan
 
 Catalan (`ca`) is central Catalan, as written in Barcelona, and its weather words are those of the Servei Meteorològic de Catalunya: cel serè to cobert, plugim, ruixats, xàfecs. Every Catalan locale reads it, from Andorra and Roussillon to Alghero, and so does a Valencian one (`ca_ES@valencia`). Times in a sentence are written as the Institut d'Estudis Catalans sets them, "cap a les 15 h"; numbers take the decimal comma, and the percent sign is spaced, "40 %".
+
+## Irish
+
+Irish (`ga`) is the standard written language, An Caighdeán Oifigiúil, rather than any one dialect. Its weather words are Met Éireann's and those of téarma.ie, the national terminology database: ceobhrán, ceathanna, modartha, ceo seaca. Ireland's locale `ga_IE` reads it, and so does Northern Ireland's `ga_GB`. Times in a sentence are on the 24-hour clock, "thart ar 15:00", and numbers take the decimal point. After a number the noun changes its first letter as Irish counts, "3 chomhad", "7 gcomhad", "20 comhad".
 
 ## Latin
 

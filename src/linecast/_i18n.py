@@ -12,14 +12,14 @@ import unicodedata
 from collections.abc import MutableMapping
 
 # The display order shared by help, `linecast language`, and completions;
-# keep both READMEs in step. English first, with Welsh beside it, then
+# keep both READMEs in step. English first, with Welsh and Irish beside it, then
 # loose regional clusters:
 # Romance, German/Dutch, Nordic, Central European, East Slavic, Greek,
 # Turkish, Persian, Hebrew, Arabic, Swahili, East Asian, Southeast Asian, and
 # Esperanto and Latin, the two that belong to no country, last. Keep both
 # Chinese scripts together.
 LANGUAGES = (
-    ("en", "English"), ("cy", "Welsh"),
+    ("en", "English"), ("cy", "Welsh"), ("ga", "Irish"),
     ("fr", "French"), ("es", "Spanish"), ("ca", "Catalan"), ("pt", "Portuguese"),
     ("it", "Italian"), ("ro", "Romanian"),
     ("de", "German"), ("nl", "Dutch"),
