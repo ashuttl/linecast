@@ -355,8 +355,13 @@ class LocationTzinfoTests(unittest.TestCase):
         from zoneinfo import ZoneInfo
         with patch.dict(os.environ, {"TZ": "America/Los_Angeles"}):
             time.tzset()
+            known = time.tzname[0] == "PST"
             zone = _location.machine_tzinfo()
         time.tzset()
+        if not known:
+            # a build sandbox with no zone database keeps its clock on UTC
+            # whatever TZ names, and the fixed offset is then the right answer
+            self.skipTest("the system has no zone database")
         self.assertEqual(zone, ZoneInfo("America/Los_Angeles"))
         self.assertEqual(datetime(2026, 11, 20, tzinfo=zone).utcoffset().total_seconds(),
                          -8 * 3600)
