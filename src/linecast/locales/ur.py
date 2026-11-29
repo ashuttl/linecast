@@ -112,7 +112,7 @@ HELP = {
     "figures": "مجمع النجوم کی شکلیں / نام",
     "cultures": "آسمان کی روایات",
     "play_time": "وقت چلائیں: فی سیکنڈ ایک گھنٹہ / دن / ہفتہ",
-    "compass": "آٹھ سمتوں کی طرف رخ، شمال سے شمال\u200cمغرب تک",
+    "compass": "آٹھ سمتوں کی طرف رخ، شمال سے شمال مغرب تک",
     "zenith": "سیدھا اوپر سمت الراس کی طرف دیکھیں",
     "moon": "چاند افق سے اوپر ہو تو اس کی طرف رخ",
     "frames": "فریم بہ فریم اور وقفہ",
@@ -650,8 +650,11 @@ MOON = {
     "year_day": "{total} میں سے دن {n}",
     "week_of_summer": "گرمیوں کا ہفتہ {n}",
     "week_of_winter": "سردیوں کا ہفتہ {n}",
-    "light_of_moon": "بڑھتے چاند کے دن",
-    "dark_of_moon": "گھٹتے چاند کے دن",
+    # The almanac's halves of the month, after the phase on its line
+    # (which already says بڑھتا or گھٹتا چاند): the moonlit evenings and
+    # the dark ones, as the Thai dates below count them too
+    "light_of_moon": "چاندنی راتیں",
+    "dark_of_moon": "اندھیری راتیں",
     "good_for": "{things} کے لیے موزوں",
     "hold_off": "{things} مؤخر کریں",
     "light_good": "زمین کے اوپر اگنے والی فصلوں کی بوائی، پیوند کاری، پنیری لگانا",
@@ -669,8 +672,9 @@ MOON = {
     "lunar_date_leap": "اضافی مہینہ {month}، دن {day}",
     "lunar_month_start": "ماہ {month}",
     "thai_month": "مہینہ {month}",
-    "thai_waxing": "{month} · بڑھتا چاند، دن {day}",
-    "thai_waning": "{month} · گھٹتا چاند، دن {day}",
+    # The Thai count is of nights (ค่ำ) in the light half and the dark
+    "thai_waxing": "{month} · چاندنی رات {day}",
+    "thai_waning": "{month} · اندھیری رات {day}",
     # {animal} in the oblique case that کا asks for (ZODIAC)
     "animal_year": "{animal} کا سال",
     "wan_phra": "وان پھرا",
@@ -727,7 +731,7 @@ LUNAR_FESTIVALS = {
     "dragon_boat": "ڈریگن بوٹ تہوار",
     "qixi": "Qixi",
     "mid_autumn": "وسط خزاں کا تہوار",
-    "double_ninth": "Double Ninth",
+    "double_ninth": "Chongyang",
     "tsukimi": "Tsukimi",
     "jusanya": "Jūsan'ya",
     "seollal": "Seollal",
@@ -950,7 +954,7 @@ CLI = {
     "blurb_tides": "قریب ترین اسٹیشن کا مد و جزر، یا نہ ہو تو عالمی ماڈل",
     "blurb_radar": "نقشے پر موسمی ریڈار، گزشتہ گھنٹہ اور اگلا",
     "blurb_maps": "سڑکوں کے نقشے، سایہ دار زمینی خدوخال اور راستے",
-    "blurb_link": "linecast کے ساتھ weather, moon, … مختصر کمانڈز بنائیں",
+    "blurb_link": "linecast کے ساتھ مختصر کمانڈز: weather, moon وغیرہ",
     "blurb_doctor": "فائلیں کہاں ہیں، ٹرمینل کیا دکھاتا ہے، کون جواب دیتا ہے",
     "blurb_completion": "bash, zsh, fish یا nushell کے لیے تکمیل کا اسکرپٹ",
     "blurb_location": "ایک مقررہ جگہ، اس جگہ کے بجائے جو آپ کا IP پتا بتاتا ہے",
@@ -1103,7 +1107,7 @@ CLI = {
                        "0.05، خدوخال میں 4)"),
     # The choices beside what they are, since they are typed in Latin
     "maps_view_help": ("سڑکوں کا نقشہ (street)، زمینی خدوخال (terrain)، یا now: دن کی روشنی اور "
-                       "بادلوں کے ساتھ آہستہ گھومتا ہوا کرۂ ارض، متن اور نام چھپے ہوئے (t, l, r "
+                       "بادلوں کے ساتھ آہستہ گھومتا ہوا کرہ ارض، متن اور نام چھپے ہوئے (t, l, r "
                        "آن / آف کرتے ہیں)۔ طے شدہ: street"),
     "maps_to_help": "روانگی کی جگہ سے کسی جگہ یا 'lat,lng' تک راستہ",
     "maps_from_help": "کسی جگہ یا 'lat,lng' سے راستہ (طے شدہ: آپ کا مقام)",
@@ -1332,7 +1336,7 @@ CLI = {
                          "ساتھ hebrew، is کے ساتھ icelandic؛ ورنہ none"),
     "calendar_set_none": "کیلنڈر بند ہو گیا؛ چاند کا پینل صرف مرحلے کی سطریں دکھاتا ہے",
     "calendar_set_lunisolar": ("کیلنڈر {choice} پر طے ہو گیا: چاند ہر زبان میں اپنی قمری تاریخ، "
-                               "شمسی اصطلاح اور اگلا تہوار دکھاتا ہے"),
+                               "شمسی دور اور اگلا تہوار دکھاتا ہے"),
     "calendar_set_hawaiian": ("کیلنڈر {choice} پر طے ہو گیا: چاند ہر زبان میں ہر رات کا نام دکھاتا "
                               "ہے — pō mahina، اس کا anahulu اور اس کی ہدایت"),
     "calendar_set_samoan": ("کیلنڈر {choice} پر طے ہو گیا: چاند ہر زبان میں امریکی ساموا کے قمری "
@@ -1477,8 +1481,8 @@ DOCTOR = {
     "glyphs_assumed": "فرض کردہ؛ ٹرمینل نے جواب نہیں دیا",
     "bidi_off": "ترتیب نہیں دی گئی (LINECAST_BIDI=off)",
     "bidi_terminal_set": ("ٹرمینل (LINECAST_BIDI=terminal) ہر ٹکڑے کو ترتیب دیتا اور حروف جوڑتا "
-                          "ہے، جبکہ ترتیبِ صفحہ linecast کی ہے"),
-    "bidi_terminal_known": "{terminal} ہر ٹکڑے کو ترتیب دیتا اور حروف جوڑتا ہے، جبکہ ترتیبِ صفحہ linecast کی ہے",
+                          "ہے، جبکہ صفحے کی ترتیب linecast کی ہے"),
+    "bidi_terminal_known": "{terminal} ہر ٹکڑے کو ترتیب دیتا اور حروف جوڑتا ہے، جبکہ صفحے کی ترتیب linecast کی ہے",
     "bidi_misplaces": ("{terminal} دائیں سے بائیں متن کے بعد آنے والی چیز کو بہت دائیں دکھاتا ہے، جو "
                        "linecast درست نہیں کر سکتا: اردو، فارسی، عربی یا عبرانی کے لیے کوئی اور ٹرمینل "
                        "استعمال کریں"),
