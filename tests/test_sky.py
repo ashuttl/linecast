@@ -681,9 +681,9 @@ class TestCatalogue:
             # Indonesian charts print the Latin names, as the IAU does.
             # Swahili keeps Latin where a local name has not been verified.
             # In Latin the IAU's names are the language's own.
-            # Catalan, Croatian and Latvian came after the catalogue was
-            # baked (test_sky_names).
-            if code not in ("en", "id", "sw", "la", "ca", "hr", "lv"):
+            # The languages after Latin came after the catalogue was baked
+            # (test_sky_names).
+            if code not in ("en", "id", "sw", "la", "ca", "hr", "lv", "et"):
                 assert sky.record_name(ursa, code) != ursa["name"], code
         assert sky.record_name(ursa, "pl") == "Wielka Niedźwiedzica"
         assert sky.record_name(ursa, "cy") == "Yr Arth Fawr"

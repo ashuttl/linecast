@@ -776,6 +776,76 @@ class TestLatvianWeather:
         assert gregorian_date_label(datetime(2026, 9, 23), "lv") == "2026. gada 23. sept."
 
 
+class TestEstonianWeather:
+    def test_the_comparison_counts_in_the_partitive(self):
+        # The reference day stands in the nominative after kui, or after
+        # mis when it is the same, and a number above one takes the
+        # partitive singular
+        runtime = SimpleNamespace(lang="et", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == "Homne kõrgeim temperatuur on 4\u00a0kraadi kõrgem kui tänane"
+        assert same == "Homne kõrgeim temperatuur on umbes sama mis tänane"
+        assert _s("degrees_one", runtime, n="1") == "1 kraad"
+
+    def test_what_falls_is_partitive_after_sadama(self):
+        runtime = SimpleNamespace(lang="et", use_24h=True)
+        now = datetime(2026, 8, 24, 12, 10)
+
+        def hourly(code, chance):
+            return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                    "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                    "weather_code": [0, 0, 0, 0, 0, code]}
+        assert "Umbes kell\u00a017 hakkab tõenäoliselt sadama vihma" in (
+            _precipitation_line(hourly(63, 70), now, runtime))
+        assert "Umbes kell\u00a017 hakkab tõenäoliselt sadama hooglund" in (
+            _precipitation_line(hourly(85, 70), now, runtime))
+        assert "Umbes kell\u00a017 võib sadada äikesevihma" in (
+            _precipitation_line(hourly(95, 40), now, runtime))
+
+    def test_snow_grains_stop_in_the_plural(self):
+        from linecast.weather.i18n import _precip_s
+        runtime = SimpleNamespace(lang="et")
+        assert _precip_s("ending", 77, runtime, desc="lumeterad",
+                         time="öösel") == "lumeterad lakkavad öösel"
+        assert _precip_s("ending", 63, runtime, desc="vihm", time="öösel") == "vihm lakkab öösel"
+
+    def test_the_hour_is_named_with_kell(self):
+        from linecast._timefmt import fmt_hour_phrase
+        runtime = SimpleNamespace(lang="et")
+        assert fmt_hour_phrase(15, True, "et") == "kell 15"
+        assert _s("around", runtime, time=fmt_hour_phrase(1, True, "et")) == "umbes kell 1"
+
+    def test_days_take_their_cases(self):
+        from linecast.weather.narrative import _day_span, _time_phrase
+        runtime = SimpleNamespace(lang="et", use_24h=True)
+        now = datetime(2026, 8, 24, 12)     # a Monday
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        assert _day_span([wednesday, thursday], now, runtime) == "kolmapäeval ja neljapäeval"
+        assert _day_span([thursday, friday, saturday], now, runtime) == "neljapäevast laupäevani"
+        assert _day_span([tuesday, wednesday, thursday], now, runtime) == "homsest neljapäevani"
+        # The weekday in full in the adessive, not its one-letter abbreviation
+        assert _time_phrase(datetime(2026, 8, 26, 15), now, runtime) == "kolmapäeval"
+        assert _time_phrase(datetime(2026, 8, 28, 15), now, runtime) == "reedel"
+
+    def test_past_precipitation_takes_the_decimal_comma(self):
+        runtime = SimpleNamespace(lang="et", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "Viimase 24 tunni jooksul on sadanud 4,0 mm vihma" in (
+            _past_precip_line(hourly, now, runtime))
+
+    def test_dates_are_written_in_figures(self):
+        from datetime import date
+        from linecast.moon.i18n import gregorian_date_label, gregorian_month_day
+        assert gregorian_month_day(date(2026, 11, 29), "et") == "29.11"
+        assert gregorian_date_label(date(2026, 11, 29), "et") == "29.11.2026"
+        assert DAY_NAMES["et"] == ["E", "T", "K", "N", "R", "L", "P"]
+
+
 class TestMixedDays:
     def test_a_freezing_day_s_chance_is_named_in_words(self):
         """The hover names the kind as the past day's total does, not by

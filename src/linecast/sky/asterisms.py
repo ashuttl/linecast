@@ -44,7 +44,10 @@ ASTERISMS = [
                # Croatian folk astronomy.
                "hr": "Velika kola",
                # lv: lv.wikipedia "Lielais Lācis", lead and text.
-               "lv": "Lielie Greizie Rati"}},
+               "lv": "Lielie Greizie Rati",
+               # et: et.wikipedia "Suur Vanker": "Suure Vankri asterism", known
+               # in Estonian folk astronomy.
+               "et": "Suur Vanker"}},
     {"name": "Little Dipper",
      "stars": ["α UMi", "β UMi", "γ UMi", "δ UMi", "ε UMi", "ζ UMi", "η UMi"],
      "aliases": [],
@@ -66,7 +69,10 @@ ASTERISMS = [
                # hr: hr.wikipedia "Mali medvjed", lead.
                "hr": "Mala kola",
                # lv: lv.wikipedia "Mazais Lācis", lead.
-               "lv": "Mazie Greizie Rati"}},
+               "lv": "Mazie Greizie Rati",
+               # et: et.wikipedia "Väike Vanker", a name "from Estonian folk
+               # astronomy".
+               "et": "Väike Vanker"}},
     {"name": "Summer Triangle",
      "stars": ["α Lyr", "α Cyg", "α Aql"],
      "aliases": [],
@@ -89,7 +95,9 @@ ASTERISMS = [
                # hr: the article title.
                "hr": "Ljetni trokut",
                # lv: lv.wikipedia "Asterisms", its list.
-               "lv": "Vasaras trijstūris"}},
+               "lv": "Vasaras trijstūris",
+               # et: the article title.
+               "et": "Suvekolmnurk"}},
     {"name": "Winter Triangle",
      "stars": ["α CMa", "α CMi", "α Ori"],
      "aliases": [],
@@ -227,7 +235,9 @@ ASTERISMS = [
                # mowers).
                "hr": "Orionov pojas",
                # lv: the article title.
-               "lv": "Oriona josta"}},
+               "lv": "Oriona josta",
+               # et: the article title.
+               "et": "Orioni vöö"}},
     {"name": "Teapot",
      "stars": ["λ Sgr", "φ Sgr", "δ Sgr", "ε Sgr", "ζ Sgr", "σ Sgr", "τ Sgr", "γ Sgr"],
      "aliases": [],

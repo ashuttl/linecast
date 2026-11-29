@@ -89,6 +89,9 @@ def gregorian_date_label(dt, lang):
         # Latvian dates run from the year too, with its word: "2026. gada
         # 23. sept."
         return f"{dt.year}. gada {md}"
+    if base == "et":
+        # Estonian writes the date in figures, "23.9.2026"
+        return f"{md}.{dt.year}"
     return f"{md} {dt.year}"
 
 
