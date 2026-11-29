@@ -17,14 +17,19 @@ from linecast.sky.asterisms import ASTERISMS
 ACCEPTED = {
     "asterisms": {
         "sw": "No Swahili source names an asterism.",
+        "la": "No Latin asterism name has been sourced yet (Vicipaedia, or Plaustrum and "
+              "Septentriones for the Big Dipper from the classical authors).",
     },
     "constellations": {
         "id": "Indonesian astronomers write the Latin names (langitselatan.com), and "
               "Indonesian Wikipedia's list of the constellations gives them in Latin.",
+        "la": "The IAU names are Latin already.",
     },
     "stars": {
         "id": "Indonesian Wikipedia titles the stars by their IAU names or Bayer letters.",
         "sw": "Swahili keeps the IAU star names until a source names one (STARS.md).",
+        "la": "The IAU star names are the ones Latin astronomy writes; the catalogue was not "
+              "baked with Latin labels.",
     },
     "deep_sky": {
         "sw": "Swahili takes only sourced names, and none is sourced for a Messier object.",
