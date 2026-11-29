@@ -24,7 +24,7 @@ LANGUAGES = (
     ("it", "Italian"), ("ro", "Romanian"),
     ("de", "German"), ("nl", "Dutch"),
     ("da", "Danish"), ("no", "Norwegian"), ("sv", "Swedish"),
-    ("is", "Icelandic"), ("fi", "Finnish"),
+    ("is", "Icelandic"), ("fi", "Finnish"), ("et", "Estonian"),
     ("cs", "Czech"), ("sk", "Slovak"), ("pl", "Polish"), ("hu", "Hungarian"),
     ("ru", "Russian"), ("uk", "Ukrainian"),
     ("el", "Greek"), ("tr", "Turkish"), ("fa", "Persian"),

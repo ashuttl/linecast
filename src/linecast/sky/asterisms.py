@@ -39,7 +39,10 @@ ASTERISMS = [
                # (אסטרונומיה)", lead.
                "pt": "Grande Carro", "ar": "بنات نعش الكبرى", "he": "העגלה הגדולה",
                # ca: the article title.
-               "ca": "Carro Gros"}},
+               "ca": "Carro Gros",
+               # et: et.wikipedia "Suur Vanker": "Suure Vankri asterism", known
+               # in Estonian folk astronomy.
+               "et": "Suur Vanker"}},
     {"name": "Little Dipper",
      "stars": ["α UMi", "β UMi", "γ UMi", "δ UMi", "ε UMi", "ζ UMi", "η UMi"],
      "aliases": [],
@@ -57,7 +60,10 @@ ASTERISMS = [
                "he": "העגלה הקטנה", "ar": "بنات نعش الصغرى", "fi": "Pieni Otava",
                "nl": "Kleine Steelpan", "ja": "小北斗七星", "id": "Biduk Kecil",
                # ca: ca.wikipedia "Constel·lació de l'Ossa Menor", lead.
-               "ca": "Carro Petit"}},
+               "ca": "Carro Petit",
+               # et: et.wikipedia "Väike Vanker", a name "from Estonian folk
+               # astronomy".
+               "et": "Väike Vanker"}},
     {"name": "Summer Triangle",
      "stars": ["α Lyr", "α Cyg", "α Aql"],
      "aliases": [],
@@ -76,7 +82,9 @@ ASTERISMS = [
                "he": "משולש הקיץ", "ar": "مثلث الصيف", "th": "สามเหลี่ยมฤดูร้อน",
                "cy": "Triongl yr Haf", "id": "Segitiga Musim Panas",
                # ca: the article title.
-               "ca": "Triangle d'estiu"}},
+               "ca": "Triangle d'estiu",
+               # et: the article title.
+               "et": "Suvekolmnurk"}},
     {"name": "Winter Triangle",
      "stars": ["α CMa", "α CMi", "α Ori"],
      "aliases": [],
@@ -192,7 +200,9 @@ ASTERISMS = [
                "th": "ดาวไถ", "ko": "오리온의 허리띠", "he": "חגורת אוריון",
                "is": "Fjósakonurnar",
                # ca: the article title.
-               "ca": "Cinturó d'Orió"}},
+               "ca": "Cinturó d'Orió",
+               # et: the article title.
+               "et": "Orioni vöö"}},
     {"name": "Teapot",
      "stars": ["λ Sgr", "φ Sgr", "δ Sgr", "ε Sgr", "ζ Sgr", "σ Sgr", "τ Sgr", "γ Sgr"],
      "aliases": [],

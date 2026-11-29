@@ -53,6 +53,9 @@ _HOUR_24 = {
     # it: "18 h".  The spaces are unbreakable, so a paragraph never parts
     # an hour from its word for it.
     "fr": "{h}\u00a0h",
+    # Estonian names the hour with kell, as ilmateenistus.ee and the
+    # Institute of the Estonian Language write it: "umbes kell 15".
+    "et": "kell\u00a0{h}",
     # Catalan writes the hour with its symbol, as the IEC sets it: "cap a
     # les 15 h", "a la 1 h", one o'clock by the "_one" templates.
     "ca": "{h}\u00a0h",
