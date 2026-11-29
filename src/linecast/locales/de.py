@@ -669,7 +669,7 @@ HIJRI_MONTHS = {
     "rajab": "Radschab",
     "shaban": "Schaʿbān",
     "ramadan": "Ramadan",
-    "shawwal": "Schawwal",
+    "shawwal": "Schawwāl",
     "dhu_al_qadah": "Dhū l-Qaʿda",
     "dhu_al_hijjah": "Dhū l-Hiddscha",
 }
@@ -807,9 +807,9 @@ CLI = {
     "blurb_tides": "Gezeitenkurve der nächsten Station, sonst eines globalen Modells",
     "blurb_radar": "Wetterradar auf der Karte, letzte und nächste Stunde",
     "blurb_maps": "Straßenkarten, Gelände mit Schummerung und Routen",
-    "blurb_link": "weather, moon, … als kurze Befehle neben linecast anlegen",
+    "blurb_link": "weather, moon, … als Kurzbefehle neben linecast anlegen",
     "blurb_doctor": "Wo Dateien liegen, was das Terminal kann, welche Dienste antworten",
-    "blurb_completion": "Shell-Vervollständigung für bash, zsh, fish oder nushell",
+    "blurb_completion": "Shell-Vervollständigung: bash, zsh, fish oder nushell",
     "blurb_location": "Ein fester Ort statt des Orts, den die IP-Adresse nahelegt",
     "blurb_units": "{choices}",
     "blurb_wind": "{choices}: die Einheit für Wind, unabhängig von den übrigen Einheiten",
@@ -894,8 +894,8 @@ CLI = {
 
     "tides_metric_help": "Höhen in Metern",
     "tides_imperial_help": "Höhen in Fuß",
-    "tides_location_help": ("die nächste Station zu 'lat,lng' oder einem Ortsnamen suchen statt "
-                            "zum eigenen Standort"),
+    "tides_location_help": ("die nächstgelegene Station für 'lat,lng' oder einen Ortsnamen suchen "
+                            "statt für den eigenen Standort"),
     "tides_station_help": "Stations-ID oder -name (jeder Anbieter)",
     "tides_search_help": "eine Station suchen und beenden; ohne Suchbegriff wie --nearby",
     "tides_nearby_help": "die nächsten Gezeitenstationen auflisten und beenden",
@@ -914,7 +914,7 @@ CLI = {
     "sunshine_dst_help": ("in der Jahresansicht Zeitumstellungen als Stufen zeigen, jeden Tag mit "
                           "seinem eigenen UTC-Versatz (Standard: der heutige Versatz das ganze "
                           "Jahr)"),
-    "sunshine_hours_help": ("{choices}\nTeilt den Tag in die Stunden einer Tradition ein. Die "
+    "sunshine_hours_help": ("{choices}\nDen Tag in die Stunden einer Tradition einteilen. Die "
                             "Gebetszeiten nach einer bestimmten Konvention oder Rechtsschule, etwa "
                             "islamic-mwl, listet 'linecast hours --help'. Standard: die eigenen "
                             "der Sprache, falls vorhanden; 'linecast hours' speichert eine Wahl"),
@@ -922,8 +922,8 @@ CLI = {
     "moon_no_text_help": "den Text der Scheibenansicht ausblenden (t schaltet um; Kalender unverändert)",
     "moon_month_help": ("mit der Monatsansicht öffnen: ein Kalender der Mondphasen des Monats "
                         "(v wechselt zwischen den Ansichten)"),
-    "moon_calendar_help": ("{choices}\nFügt einen traditionellen Kalender und seine Feste hinzu "
-                           "oder den Old Farmer's Almanac. Standard: der eigene Kalender der "
+    "moon_calendar_help": ("{choices}\nEinen traditionellen Kalender mit seinen Festen oder den "
+                           "Old Farmer's Almanac hinzufügen. Standard: der eigene Kalender der "
                            "Sprache, falls vorhanden; 'linecast calendar' speichert eine Wahl"),
     "moon_week_start_help": ("der Tag, mit dem die Woche der Monatsansicht beginnt. Standard: wie "
                              "in den Kalendern des eigenen Landes; 'linecast week' speichert eine "
@@ -936,8 +936,8 @@ CLI = {
                     "Orion, M31), passend gezoomt"),
     "sky_fov_help": ("wie viele Grad Himmel die Bildschirmbreite zeigt, 6 bis 236 (Standard 110; "
                      "live zoomen mit + und -)"),
-    "sky_culture_help": ("{choices}\nZeichnet die Sternbilder und Sternnamen einer anderen "
-                         "Tradition statt derer der IAU; t blättert live durch sie. Standard: der "
+    "sky_culture_help": ("{choices}\nDie Sternbilder und Sternnamen einer anderen Tradition statt "
+                         "derer der IAU zeichnen; t blättert live durch sie. Standard: der "
                          "eigene Himmel der Sprache, falls vorhanden; 'linecast culture' "
                          "speichert eine Wahl"),
 
@@ -1112,8 +1112,8 @@ CLI = {
     "clock_help_12": "12-Stunden-Uhr überall",
     "clock_help_24": "24-Stunden-Uhr überall",
     "clock_help_auto": "das gespeicherte Format löschen und das des eigenen Landes verwenden",
-    "clock_value": "{n}-Stunden",
-    "clock_auto_unknown": "auto: Land unbekannt, daher 24-Stunden",
+    "clock_value": "{n}-Stunden-Format",
+    "clock_auto_unknown": "auto: Land unbekannt, daher 24-Stunden-Format",
     "clock_set": "Uhrzeit auf {n}-Stunden-Format gesetzt",
     "clock_auto": "Uhrzeit auf auto gesetzt (folgt dem Land)",
 
