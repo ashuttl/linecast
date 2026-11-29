@@ -26,6 +26,24 @@ FULL_MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
                "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 
 
+# The months as the Turkish Wikipedia's İran takvimi writes them, the
+# Persian names Ottoman Turkish already used
+SOLAR_HIJRI_MONTHS = {
+    "farvardin": "Ferverdin",
+    "ordibehesht": "Ürdibehişt",
+    "khordad": "Hordâd",
+    "tir": "Tir",
+    "mordad": "Mordad",
+    "shahrivar": "Şehriver",
+    "mehr": "Mihr",
+    "aban": "Âbân",
+    "azar": "Âzer",
+    "dey": "Dey",
+    "bahman": "Behmen",
+    "esfand": "İsfendârmâz",
+}
+
+
 MOON_PHASES = ["Yeni Ay", "Büyüyen hilal", "İlk dördün", "Büyüyen şişkin Ay",
                "Dolunay", "Küçülen şişkin Ay", "Son dördün", "Küçülen hilal"]
 
@@ -113,6 +131,7 @@ WEATHER = {
     "forecast_stale": "Bu tahmin {day} gününe ait; daha yenisi alınamadı.",
     "forecast_stale_at": "Bu tahmin {day} gününe ait; {time} itibarıyla daha yenisi alınamadı.",
     "forecast_fetching": "Daha yeni tahmin alınıyor…",
+    "loading": "Yükleniyor",
     "alerts_unavailable": "Uyarılar kontrol edilemedi.",
     "alerts_stale": "Uyarılar {when} itibarıyla; daha yenileri alınamadı.",
     "retry_run": "Yeniden denemek için tekrar çalıştırın.",
@@ -189,6 +208,7 @@ WEATHER = {
     "Snow": "Kar",
     "Rain": "Yağmur",
     "Mix": "Karışık",
+    "alert_unnamed": "Bilinmeyen",
     "q_to_close": "kapatmak için q",
     "o_to_open": "tarayıcıda açmak için o",
     "scroll": "kaydır",
@@ -350,6 +370,8 @@ RADAR = {
     "echo_pct": "%{pct} yankı",
     "cloud_pct": "%{pct} bulut",
     "radar_unavailable": "radar kullanılamıyor ({err})",
+    # The source's name leads, so it takes no suffix
+    "credit_model": "{source} yağış modeli (burada radar yok)",
     "no_frames": "radar karesi yok",
 }
 
@@ -357,6 +379,11 @@ RADAR = {
 MAPS = {
     "hint": "wasd · v görünüm · / ara · ? yardım",
     "hint_route": "D yol tarifi · n temizle",
+    "credit_terrain": "Arazi: {source}",
+    "credit_lights": "Işıklar: {source}",
+    "credit_clouds": "Bulutlar: {source}",
+    "credit_lake_depths": "Göl derinliği: {source}",
+    "credit_directions": "Yol tarifi: {source}",
     "unavailable": "arazi kullanılamıyor ({err})",
     "streets_unavailable": "sokak karoları kullanılamıyor ({err})",
     "offline": "karo yok",
@@ -430,6 +457,9 @@ TIDES = {
     "waves": "Dalgalar",
     "swell": "Soluğan",
     "tide_model": "Open-Meteo gelgit modeli",
+    "model_point": "Gelgit modeli",
+    "station_id": "İstasyon {id}",
+    "loading": "Yükleniyor",
     "no_tides": "{name} için gelgit tahmini yok.",
     "load_failed": "{name} için gelgit bilgisi yüklenemedi. Lütfen tekrar deneyin.",
     "high": "Met",
@@ -482,7 +512,53 @@ SUNSHINE = {
 
 
 HOURS = {"night": "gece", "in_time": "{dur} sonra", "koku": "1 koku", "fast": "oruç",
-         "midnight": "gece yarısı", "iftar": "iftar"}
+         "midnight": "gece yarısı", "iftar": "iftar",
+         # Turkey's Jewish community's "Şabat mum yakma"
+         "candles": "mumlar", "candle_lighting": "mum yakma",
+         "koku_half": "{name} ½"}
+
+
+# The koku by the strokes of their bell, "şafak altısı" as one says
+# "akşam ezanı", and in full with the hour of the animal, as ZODIAC
+# names them
+EDO_HOURS = {
+    # 明六つ
+    "ake_mutsu": "şafak altısı",
+    "ake_mutsu_full": "şafak altısı, Tavşan saati",
+    # 朝五つ
+    "asa_itsutsu": "sabah beşi",
+    "asa_itsutsu_full": "sabah beşi, Ejderha saati",
+    # 朝四つ
+    "asa_yotsu": "sabah dördü",
+    "asa_yotsu_full": "sabah dördü, Yılan saati",
+    # 昼九つ
+    "hiru_kokonotsu": "öğle dokuzu",
+    "hiru_kokonotsu_full": "öğle dokuzu, At saati",
+    # 昼八つ
+    "hiru_yatsu": "gündüz sekizi",
+    "hiru_yatsu_full": "gündüz sekizi, Keçi saati",
+    # 夕七つ
+    "yuu_nanatsu": "akşamüstü yedisi",
+    "yuu_nanatsu_full": "akşamüstü yedisi, Maymun saati",
+    # 暮六つ
+    "kure_mutsu": "akşam altısı",
+    "kure_mutsu_full": "akşam altısı, Horoz saati",
+    # 夜五つ
+    "yoru_itsutsu": "gece beşi",
+    "yoru_itsutsu_full": "gece beşi, Köpek saati",
+    # 夜四つ
+    "yoru_yotsu": "gece dördü",
+    "yoru_yotsu_full": "gece dördü, Domuz saati",
+    # 夜九つ
+    "yoru_kokonotsu": "gece yarısı dokuzu",
+    "yoru_kokonotsu_full": "gece yarısı dokuzu, Fare saati",
+    # 夜八つ
+    "yoru_yatsu": "gece sekizi",
+    "yoru_yatsu_full": "gece sekizi, Öküz saati",
+    # 暁七つ
+    "akatsuki_nanatsu": "seher yedisi",
+    "akatsuki_nanatsu_full": "seher yedisi, Kaplan saati",
+}
 
 
 PRAYERS = {
@@ -528,6 +604,163 @@ MOON = {
     "summer_solstice": "Yaz gündönümü",
     "autumn_equinox": "Sonbahar ekinoksu",
     "winter_solstice": "Kış gündönümü",
+    "lunar_date": "{month}. ay {day}. gün",
+    "lunar_date_leap": "artık {month}. ay {day}. gün",
+    "lunar_month_start": "{month}. ay",
+    # "ay 8/8" for the doubled month, where "8/8. ay" would not read
+    "thai_month": "ay {month}",
+    "thai_waxing": "{month} · büyüyen {day}",
+    "thai_waning": "{month} · küçülen {day}",
+    "animal_year": "{animal} yılı",
+    "wan_phra": "Wan Phra",
+    "wan_phra_today": "Bugün Wan Phra",
+    "hijri_date": "{day} {month} {year} {era}",
+    # Hicrî, after the year as the month grid's title sets it
+    "hijri_era": "H.",
+    "year_turn": "Nevruz {year}",
+    "hebrew_date": "{day} {month} {year}",
+    "rosh_chodesh": "Roş Hodeş {month}",
+}
+
+
+# The renderings of The Epoch Times Türkçe's list of the 24 terms and
+# CRI Türkçe's "böceklerin uyanışı"; where those calque the English
+# (Kulaktaki Tahıl, Donun İnişi, Sıcaklığın Sonu), the Chinese sense in
+# plain Turkish: grain in the ear (başak), hoarfrost falling, the end of
+# the hot days.  The equinoxes and solstices as MOON names them.
+SOLAR_TERMS = {
+    "spring_equinox": "İlkbahar ekinoksu",          # 春分
+    "clear_and_bright": "Parlak ve berrak",         # 清明
+    "grain_rain": "Tahıl yağmuru",                  # 谷雨
+    "start_of_summer": "Yazın başlangıcı",          # 立夏
+    "grain_buds": "Tahıl tomurcukları",             # 小满
+    "grain_in_ear": "Başaktaki tahıl",              # 芒种
+    "summer_solstice": "Yaz gündönümü",             # 夏至
+    "minor_heat": "Küçük sıcak",                    # 小暑
+    "major_heat": "Büyük sıcak",                    # 大暑
+    "start_of_autumn": "Sonbaharın başlangıcı",     # 立秋
+    "end_of_heat": "Sıcakların sonu",               # 处暑
+    "white_dew": "Beyaz çiy",                       # 白露
+    "autumn_equinox": "Sonbahar ekinoksu",          # 秋分
+    "cold_dew": "Soğuk çiy",                        # 寒露
+    "frosts_descent": "Kırağı düşmesi",             # 霜降
+    "start_of_winter": "Kışın başlangıcı",          # 立冬
+    "minor_snow": "Küçük kar",                      # 小雪
+    "major_snow": "Büyük kar",                      # 大雪
+    "winter_solstice": "Kış gündönümü",             # 冬至
+    "minor_cold": "Küçük soğuk",                    # 小寒
+    "major_cold": "Büyük soğuk",                    # 大寒
+    "start_of_spring": "İlkbaharın başlangıcı",     # 立春
+    "rain_water": "Bahar yağmurları",               # 雨水
+    "awakening_of_insects": "Böceklerin uyanışı",   # 惊蛰
+}
+
+
+# The Turkish Wikipedia's titles (Çin Yeni Yılı, Fener Festivali,
+# Ejderha Teknesi Festivali, Qixi Festivali, Ay Festivali, Çifte
+# Dokuzlar Festivali); the Japanese, Korean and Vietnamese names it
+# keeps as they are, and so does this table.
+LUNAR_FESTIVALS = {
+    "chinese_new_year": "Çin Yeni Yılı",
+    "lantern_festival": "Fener Festivali",
+    "dragon_boat": "Ejderha Teknesi Festivali",
+    "qixi": "Qixi Festivali",
+    "mid_autumn": "Ay Festivali",
+    "double_ninth": "Çifte Dokuzlar Festivali",
+    "tsukimi": "Tsukimi",
+    "jusanya": "Jūsan'ya",
+    "seollal": "Seollal",
+    "daeboreum": "Daeboreum",
+    "dano": "Dano",
+    "chuseok": "Chuseok",
+    "tet": "Tết",
+    "tet_nguyen_tieu": "Tết Nguyên Tiêu",
+    "hung_kings": "Hùng Kralları Günü",
+    "tet_doan_ngo": "Tết Đoan Ngọ",
+    "vu_lan": "Vu Lan",
+    "tet_trung_thu": "Ay Festivali",
+    "kitchen_gods": "Mutfak Tanrıları Günü",
+}
+
+
+# Turkish writes the Thai festivals by their Thai names, as English does
+THAI_FESTIVALS = {
+    "makha": "Makha Bucha",
+    "visakha": "Visakha Bucha",
+    "asalha": "Asalha Bucha",
+    "khao_phansa": "Khao Phansa",
+    "ok_phansa": "Ok Phansa",
+    "loy_krathong": "Loy Krathong",
+    "songkran": "Songkran",
+}
+
+
+PACIFIC_COUNSEL = {
+    "source": "Kaynak: {site}",
+}
+
+
+# The animals as the Turkish press names the Chinese zodiac's years
+# ("Ejderha yılı")
+ZODIAC = {
+    "rat": "Fare",
+    "ox": "Öküz",
+    "tiger": "Kaplan",
+    "rabbit": "Tavşan",
+    "dragon": "Ejderha",
+    "snake": "Yılan",
+    "horse": "At",
+    "goat": "Keçi",
+    "monkey": "Maymun",
+    "rooster": "Horoz",
+    "dog": "Köpek",
+    "pig": "Domuz",
+}
+
+
+# The Diyanet's names for the months
+HIJRI_MONTHS = {
+    "muharram": "Muharrem",
+    "safar": "Safer",
+    "rabi_al_awwal": "Rebiülevvel",
+    "rabi_al_thani": "Rebiülahir",
+    "jumada_al_ula": "Cemaziyelevvel",
+    "jumada_al_thani": "Cemaziyelahir",
+    "rajab": "Recep",
+    "shaban": "Şaban",
+    "ramadan": "Ramazan",
+    "shawwal": "Şevval",
+    "dhu_al_qadah": "Zilkade",
+    "dhu_al_hijjah": "Zilhicce",
+}
+
+
+# The Diyanet's dini günler list.  Arefe is its spelling for the eve of
+# the Bayram; the Diyanet keeps Mevlid Kandili and Kadir Gecesi on the
+# evening before the day, 11 Rebiülevvel and 26 Ramazan.
+HIJRI_OBSERVANCES = {
+    "new_year": "Hicri yılbaşı",
+    "ashura": "Aşure Günü",
+    "mawlid": "Mevlid Kandili",
+    "ramadan": "Ramazan başlangıcı",
+    "qadr": "Kadir Gecesi",
+    "eid_fitr": "Ramazan Bayramı",
+    "arafah": "Arefe",
+    "eid_adha": "Kurban Bayramı",
+}
+
+
+# Nevruz, Mihrican and Yelda Gecesi as the Turkish Wikipedia has them;
+# Sade its title for Sadeh, Çarşamba Suri as Turkish writes the Iranian
+# bonfire night; Sizdah Bedar and Tirgan have no Turkish name
+SOLAR_HIJRI_OBSERVANCES = {
+    "nowruz": "Nevruz",
+    "sizdah_bedar": "Sizdah Bedar",
+    "tirgan": "Tirgan",
+    "mehregan": "Mihrican",
+    "yalda": "Yelda Gecesi",
+    "sadeh": "Sade",
+    "chaharshanbe_suri": "Çarşamba Suri",
 }
 
 
@@ -541,6 +774,8 @@ SKY = {
     "overhead": "başucunda",
     "planets_none": "gökte gezegen yok",
     "star": "yıldız",
+    # kadir, Turkish astronomy's word for magnitude, after the number
+    "magnitude": "{mag} kadir",
     "search_prompt": "ad veya katalog numarası",
     "search_none": "bu adla bir şey yok",
     # The clock time comes after the verb so it carries no suffix;
@@ -575,4 +810,609 @@ SKY_CULTURES = {
     "tukano": "Tukano",
     "snt": "Batı (Sky & Telescope)",
     "rey": "Batı (H.A.Rey)",
+}
+
+
+# The Turkish Wikipedia's İbrani takvimi
+HEBREW_MONTHS = {
+    "nisan": "Nisan",
+    "iyar": "İyar",
+    "sivan": "Sivan",
+    "tammuz": "Tamuz",
+    "av": "Av",
+    "elul": "Elul",
+    "tishrei": "Tişri",
+    "cheshvan": "Heşvan",
+    "kislev": "Kislev",
+    "tevet": "Tevet",
+    "shevat": "Şevat",
+    "adar": "Adar",
+    "adar_2": "Adar II",
+    "adar_1": "Adar I",
+}
+
+
+# The names Turkey's Jewish community uses, as the Turkish Wikipedia
+# gives them in its titles or beside them (Roş Aşana, Yom Kipur, Pesah,
+# where Hamursuz Bayramı is the Bible's)
+HEBREW_HOLIDAYS = {
+    "rosh_hashanah": "Roş Aşana",
+    "yom_kippur": "Yom Kipur",
+    "sukkot": "Sukot",
+    "shemini_atzeret": "Şemini Atseret",
+    "simchat_torah": "Simhat Tora",
+    "shemini_atzeret_simchat_torah": "Şemini Atseret / Simhat Tora",
+    "hanukkah": "Hanuka",
+    "tu_bishvat": "Tu Bişvat",
+    "purim": "Purim",
+    "pesach": "Pesah",
+    "shavuot": "Şavuot",
+    "tisha_bav": "Tişa Beav",
+}
+
+
+# A slotted word cannot take a suffix, whose vowel would have to agree
+# with it, so a slot leads its clause, follows a colon, or stands before
+# a noun that takes the suffix in its place ("{commands} komutunu",
+# "{directory} dizinine", "{choice} olarak").  The choices, commands and
+# flags stay as they are typed; km/sa is what the views show for km/h.
+CLI = {
+    "or_two": "{first} veya {last}",
+    "or_more": "{rest} veya {last}",
+
+    "usage_description": ("linecast {version} — terminal için hava durumu, güneş ışığı, Ay, "
+                          "gökyüzü, gelgitler, radar ve haritalar"),
+    "section_commands": "komutlar",
+    "section_settings": "ayarlar (tek başına gösterir, değer verilince kaydeder)",
+    "section_housekeeping": "bakım",
+    "usage_epilog": ("Tek bir çalıştırma için bir seçenek ayarın yerini tutar: --location "
+                     "\"İzmir\" veya 41.88,-87.63, --lang fr, --imperial, --24h. Seçenekler için "
+                     "herhangi bir komutu --help ile çalıştırın."),
+    "moon_tonight": "{icon} {name}, {percent} aydınlık",
+    "blurb_weather": "Şu anki hava, günün sıcaklık eğrisi, tahmin ve uyarılar",
+    "blurb_sunshine": "Güneşin gökyüzündeki yayı, şafaktan akşama ya da bütün yıl",
+    "blurb_moon": "Ay'ın bu geceki görünümü, doğuşu ve batışı, bir de aylık takvim",
+    "blurb_sky": "Üstünüzdeki yıldızlar, gezegenler ve Samanyolu, gözünüzle göreceğiniz gibi",
+    "blurb_tides": "En yakın istasyonun gelgit grafiği, istasyon yoksa küresel bir model",
+    "blurb_radar": "Harita üzerinde hava radarı, geçen bir saat ve gelecek bir saat",
+    "blurb_maps": "Sokak haritaları, gölgelendirilmiş arazi ve rotalar",
+    "blurb_link": "weather, moon, … kısa komutlarını linecast ile aynı yere kurar",
+    "blurb_doctor": "Dosyaların yeri, terminalin destekledikleri, yanıt veren sağlayıcılar",
+    "blurb_completion": "bash, zsh, fish veya nushell için kabuk tamamlama betiği",
+    "blurb_location": "IP adresinizin gösterdiği yer yerine sabit bir konum",
+    "blurb_units": "{choices}",
+    "blurb_wind": "{choices}: diğer birimlerden bağımsız olarak rüzgar hızı birimi",
+    "blurb_clock": "12 saatlik veya 24 saatlik",
+    "blurb_week": "{choices}: Ay'ın aylık görünümünde haftanın başladığı gün",
+    "blurb_dates": "{choices}: tarihlerin yazıldığı takvim (Farsçada varsayılan solar-hijri)",
+    "blurb_digits": ("latin (0-9) veya native: sayıların yazıldığı rakamlar (Farsçada varsayılan "
+                     "native, ۰-۹)"),
+    "blurb_icons": "{choices}",
+    "blurb_calendar": "{choices}: Ay'ın izlediği geleneksel takvim",
+    "blurb_culture": ("chinese, hawaiian, norse, maori, boorong ve on yedi tane daha ya da none: "
+                      "gökyüzünün hangi geleneğin takımyıldızlarını çizdiği"),
+    "blurb_hours": ("halachic, halachic-mga, roman, japanese, islamic, swahili veya none: "
+                    "sunshine komutunun günü okuduğu saatler"),
+
+    "argparse_usage": "kullanım: ",
+    "argparse_options": "seçenekler",
+    "argparse_positionals": "konumsal argümanlar",
+    "argparse_error": "{prog}: hata: {message}",
+
+    "help_flag": "bu yardım mesajını göster ve çık",
+    "version_flag": "programın sürüm numarasını göster ve çık",
+    "debug_flag": "tanılama bilgilerini stderr çıkışına yaz",
+
+    "view_epilog": "Canlı görünümde denetimler için ? tuşuna basın; Esc yardımı kapatır.",
+    "group_units_clock_language": "birimler, saat ve dil",
+    "group_units_language": "birimler ve dil",
+    "group_clock_language": "saat ve dil",
+    "group_language": "dil",
+    "group_icons_colors": "simgeler ve renkler",
+    "group_output": "çıktı",
+    "group_other": "diğer",
+
+    "location_help": "'lat,lng' ya da yer adı olarak konum",
+    "celsius_help": "diğer birimlerden bağımsız olarak santigrat sıcaklıklar",
+    "fahrenheit_help": "diğer birimlerden bağımsız olarak Fahrenhayt sıcaklıklar",
+    "kn_knots": "kn (knot)",
+    "wind_units_help": ("{choices}\nRüzgar hızları, diğer birimlerden bağımsız olarak bu birimle. "
+                        "Varsayılan: emperyal birimlerle mph; metrik birimlerle, tahminleri m/s "
+                        "kullanan dillerde m/s, diğerlerinde km/h; 'linecast wind' birini kaydeder"),
+    "clock_24_help": "24 saat biçimi",
+    "clock_12_help": "12 saat biçimi",
+    "lang_help": ("{codes}; ya da bölgesel bir varyant: {variants}\nArayüz dili. Varsayılan: "
+                  "terminalin dili; 'linecast language' birini kaydeder"),
+    "icons_help": ("Nerd Font glifleri, standart emoji ya da düz Unicode. Varsayılan: terminalin "
+                   "gösterebildiği; 'linecast icons' birini kaydeder"),
+    "classic_colors_help": "terminalin renklerine uyan bir palet yerine sabit bir palet",
+    "print_help": "canlı görünüm yerine bir kez yazdır",
+    "width_help": ("hücre sayısı ya da terminal yüzdesi olarak çizim genişliği, ör. 80 veya 50% "
+                   "(--print anlamına gelir)"),
+    "height_help": ("hücre sayısı ya da terminal yüzdesi olarak çizim yüksekliği, ör. 24 veya 50% "
+                    "(--print anlamına gelir)"),
+    "oneline_help": "durum çubuğu veya istem için tek bir satır",
+    "prose_help": "tahmini düzyazı olarak yazdır; --oneline ile birlikte verilince onun ardından gelir",
+    "json_help": "makinece okunabilir JSON çıktısı (--print anlamına gelir)",
+    "search_help": "bir konum ara ve çık",
+
+    "zoom_invalid": "0'dan büyük bir derece bekleniyordu, verilen: {value}",
+    "dimension_invalid": "pozitif bir hücre sayısı veya yüzde bekleniyordu (0 < % <= 100)",
+    "wind_units_invalid": "{choices} bekleniyordu, verilen: {value}",
+    "flags_together": "{first} ile {second} birlikte kullanılamaz",
+    "size_flags_together": ("--width ve --height bir görünümü boyutlandırır; şunlarla "
+                            "kullanılamaz: {flags}"),
+    "view_flag_refused_today": ("{flag} için {mode} çıktısı yok ({flag} bir görünümdür; {mode} "
+                                "bugünü anlatır)"),
+    "view_flag_refused_now": ("{flag} için {mode} çıktısı yok ({flag} bir görünümdür; {mode} şu "
+                              "anı anlatır)"),
+
+    "weather_metric_help": "metrik birimler: santigrat, km/sa (bunu kullanan dillerde m/s), mm",
+    "weather_imperial_help": "emperyal birimler: Fahrenhayt, mph, inç",
+    "weather_temp_range_help": ("sıcaklık grafiğinin ölçeği: buradaki tipik bir yıl (climate), "
+                                "yalnızca bu tahmin (forecast) ya da -40 ile 50°C arası (world). "
+                                "Varsayılan: auto, pencere yeterince yüksekse climate"),
+    "weather_no_shading_help": "saatlik grafiğin arkasında gece ve gündüz gölgelendirmesi olmasın",
+    "weather_year_help": ("yıl görünümünde aç: en yüksek ve en düşük sıcaklıklar ve yağış, son on "
+                          "yılla karşılaştırmalı (v tahmin / ay / yıl arasında geçer)"),
+    "weather_month_help": ("bu ayın saatlik sıcaklıklarıyla aç (oklar aylar arasında gezinir; m "
+                           "sıcaklık / sapma arasında geçer)"),
+    "weather_month_departure_help": "bu ayın on yıllık saatlik ortalamadan sapmalarıyla aç",
+
+    "tides_metric_help": "yükseklikler metre olarak",
+    "tides_imperial_help": "yükseklikler fit olarak",
+    "tides_location_help": ("konumunuz yerine 'lat,lng' ya da bir yer adına en yakın istasyonu "
+                            "bul"),
+    "tides_station_help": "istasyon kimliği veya adı (herhangi bir sağlayıcıdan)",
+    "tides_search_help": "bir istasyon ara ve çık; sorgu verilmezse --nearby ile aynı",
+    "tides_nearby_help": "en yakın gelgit istasyonlarını listele ve çık",
+    "tides_month_help": ("ay görünümünde aç: her günün gelgitleri için bir satır (v görünümler "
+                         "arasında geçer)"),
+    "tides_year_help": ("yıl görünümünde aç: tahmini günlük aralıklar ve, varsa, ölçülen uç "
+                        "değerler; yıl boyu tahmin sunan bir kaynak gerekir"),
+    "tides_makeup_help": ("gelgiti oluşturanlarla aç: ay, yıl ve Ay'ın uzun döngüsü boyunca "
+                          "nedenleri; yıl boyu tahmin sunan bir kaynak gerekir"),
+
+    "sunshine_no_text_help": "konum ve saat dışındaki yardımcı metni gizle (t açar/kapatır)",
+    "sunshine_year_help": ("yıl görünümünde aç: yılın her günü gündüz ve gece gökyüzünden bir "
+                           "sütun olarak (v görünümler arasında geçer)"),
+    "sunshine_dst_help": ("yıl görünümünde saat değişikliklerini basamak olarak göster, her gün "
+                          "kendi UTC farkıyla (varsayılan: bugünkü fark bütün yıl)"),
+    "sunshine_hours_help": ("{choices}\nGünü bir geleneğin saatleriyle okur. Belirli bir hesaplama "
+                            "yöntemine ya da mezhebe göre namaz vakitleri, örneğin islamic-mwl, "
+                            "'linecast hours --help' içinde listelenir. Varsayılan: varsa dilinizin "
+                            "kendi saatleri; 'linecast hours' birini kaydeder"),
+
+    "moon_no_text_help": "disk görünümünün metnini gizle (t açar/kapatır; takvim değişmez)",
+    "moon_month_help": ("aylık görünümde aç: ayın günlerinde Ay'ın evrelerini gösteren bir takvim "
+                        "(v görünümler arasında geçer)"),
+    "moon_calendar_help": ("{choices}\nGeleneksel bir takvimi ve bayramlarını ya da Old Farmer's "
+                           "Almanac kılavuzunu ekler. Varsayılan: varsa dilinizin kendi takvimi; "
+                           "'linecast calendar' birini kaydeder"),
+    "moon_week_start_help": ("aylık görünümde haftanın başladığı gün. Varsayılan: ülkenizin "
+                             "takvimlerinin kullandığı gün; 'linecast week' birini kaydeder"),
+
+    "sky_facing_help": ("bakılacak yön: bir pusula noktası (N, NE, E, …) ya da derece cinsinden "
+                        "bir açı (varsayılan: gökteyse Ay, değilse parlak bir gezegen, o da yoksa "
+                        "güney)"),
+    "sky_at_help": ("bir gök cismini adıyla ya da katalog numarasıyla, çerçeveye sığacak biçimde "
+                    "yakınlaştırarak aç (Vega, Jüpiter, Avcı, M31)"),
+    "sky_fov_help": ("ekranın bir ucundan öbürüne kaç derece gökyüzü, 6 ile 236 arası (varsayılan "
+                     "110; canlı görünümde + ve - ile yakınlaştırın)"),
+    "sky_culture_help": ("{choices}\nIAU takımyıldızları yerine başka bir geleneğin "
+                         "takımyıldızlarını ve yıldız adlarını çizer; t canlı görünümde aralarında "
+                         "geçer. Varsayılan: varsa dilinizin kendi gökyüzü; 'linecast culture' "
+                         "birini kaydeder"),
+
+    "radar_metric_help": "metrik birimler: santigrat, km/sa (bunu kullanan dillerde m/s), kilometre",
+    "radar_imperial_help": "emperyal birimler: Fahrenhayt, mph, mil",
+    "radar_zoom_help": "yukarıdan aşağıya gösterilen enlem derecesi (varsayılan 6)",
+    "radar_theme_help": ("{choices}\nYağmur ve karın çizildiği renk ölçeği; t canlı görünümde "
+                         "birini seçer. Varsayılan: terminal, terminalinizin kendi paletinden "
+                         "yapılmış bir ölçek"),
+    "radar_layer_help": ("{choices}\nHaritanın gösterdiği: radardan yağmur ve kar ya da bulutların "
+                         "saatlik uydu mozaiği; S canlı görünümde aralarında geçer. Varsayılan: "
+                         "radar"),
+    "radar_layers_help": ("{choices}\nÜstüne eklenenler: renk tonu olarak sıcaklık, oklar olarak "
+                          "rüzgar; c ve W canlı görünümde açar/kapatır. Varsayılan: hiçbiri"),
+    "radar_source_help": ("librewxr, rainviewer veya iem (NEXRAD, yalnızca ABD): kareler için, yere "
+                          "göre seçilen yerine tek bir kaynak; her birinin ne gösterdiğini "
+                          "karşılaştırmak için"),
+
+    "maps_metric_help": "metrik birimler: kilometre ve metre",
+    "maps_imperial_help": "emperyal birimler: mil ve fit",
+    "maps_no_text_help": "üst ve alt bilgiyi gizle (t açar/kapatır; l etiketleri denetler)",
+    "maps_zoom_help": ("yukarıdan aşağıya gösterilen enlem derecesi (varsayılan sokak görünümünde "
+                       "0.05, arazide 4)"),
+    # The choices beside their sense, since street and terrain are
+    # typed as they are
+    "maps_view_help": ("street (sokak haritası), terrain (arazi kabartması) ya da now: gün ışığı ve "
+                       "bulutlarla, metin ve etiketler gizli, yavaşça dönen arazi küresi (t, l, r "
+                       "açar/kapatır). Varsayılan: street"),
+    "maps_to_help": "başlangıç noktasından bir yere ya da 'lat,lng' noktasına rota",
+    "maps_from_help": "bir yerden ya da 'lat,lng' noktasından rota (varsayılan: konumunuz)",
+    "maps_profile_help": "{choices}: rotanın nasıl gidileceği (varsayılan car)",
+
+    "completion_description": ("Her komutu, seçeneği ve kısa adları kapsayan bir kabuk tamamlama "
+                               "betiği yazdır"),
+    "completion_epilog": ("Bash ve zsh: source <(linecast completion bash). Fish: linecast "
+                          "completion fish | source. Nushell: betiği ~/.config/nushell/completions "
+                          "altına kaydedin ve config.nu içinden `use` ile yükleyin; o zamana kadar "
+                          "`linecast link` komutunun oluşturduğu kısa adları kapsar."),
+    "completion_shell_help": "bash, zsh, fish veya nu (nushell)",
+    "completion_unknown_shell": "linecast completion: bilinmeyen kabuk '{shell}'",
+    "completion_shells": "Beklenenlerden biri: {shells}",
+
+    "link_description": "Kısa komutları linecast komutuna bağlantı olarak oluştur (ya da kaldır)",
+    "link_dir_help": "bağlantıların konacağı yer (varsayılan: linecast ile aynı dizin)",
+    "link_remove_help": "bu komutun oluşturduğu bağlantıları kaldır",
+    "link_in": "{directory} dizininde:",
+    "link_linked": "{name}: linecast komutuna bağlandı",
+    "link_copied": "{name}: linecast komutunun kopyası olarak oluşturuldu",
+    "link_kept": "zaten bağlı: {names}",
+    "link_refused": ("{name}: burada başka bir şey kurulu, dokunulmadı (bunun yerine: alias "
+                     "{name}='linecast {name}')"),
+    "link_not_on_path": "{directory} dizini PATH değişkeninizde yok.",
+    "link_removed": "kaldırıldı: {names}",
+    "link_none_removed": "kaldırılacak bir şey yok",
+    "link_not_ours": "{name}: linecast komutuna bir bağlantı değil, dokunulmadı",
+    "link_no_binary": ("linecast link, kurulu linecast programını gerektirir; python -m üzerinden "
+                       "değil, `linecast link` olarak çalıştırın."),
+    "link_not_a_directory": "{directory} bir dizin değil.",
+    "link_cannot_write": ("{directory} dizinine yazılamıyor: {reason}. --dir, bağlantıları PATH "
+                          "üzerindeki kendi dizinlerinizden birine koyar, örneğin ~/.local/bin."),
+
+    "unknown_command": "linecast: bilinmeyen komut '{command}'",
+    "did_you_mean": "Şunu mu demek istediniz: '{command}'?",
+    "run_help": "Kullanım için 'linecast --help' komutunu çalıştırın.",
+    "place_not_found": "\"{query}\" ile eşleşen konum yok.",
+    "place_off_planet": ("\"{query}\" gezegende değil: enlem -90 ile 90, boylam -180 ile 180 "
+                         "arasındadır."),
+    "search_failed": "Arama başarısız oldu: {error}",
+    "location_unknown": "Konum belirlenemedi.",
+    "weather_unavailable": "Hava durumu verileri alınamadı.",
+    # "veya:" padded to the width of "Kullanım:"
+    "search_usage_flag": "Kullanım: {prog} --location LAT,LNG",
+    "search_usage_or": "    veya: linecast location set LAT,LNG",
+    "search_usage": "Kullanım: linecast location set LAT,LNG",
+    "maps_invalid_profile": "maps: geçersiz profil '{profile}' — şunlardan birini seçin: {choices}",
+    "maps_geocoder_unreachable": "maps: {flag} için bir coğrafi kodlama hizmetine ulaşılamadı",
+    "radar_unknown_theme": "Bilinmeyen radar teması \"{theme}\". Temalar: {themes}.",
+    "radar_unknown_layers": "\"{layers}\" içinde bilinmeyen radar katmanı. Katmanlar: temp, wind.",
+    "radar_unknown_layer": "Bilinmeyen radar katmanı. Katmanlar: radar, satellite.",
+    "radar_unknown_source": "Bilinmeyen radar kaynağı. Kaynaklar: librewxr, rainviewer, iem.",
+    "sky_not_a_direction": "bir yön değil: {text}",
+    "sky_not_found": "gökyüzünde {name} adlı bir şey yok",
+    # The question particle would have to agree with the name, so the
+    # name follows a colon
+    "sky_not_found_near": "gökyüzünde {name} adlı bir şey yok; bunu mu demek istediniz: {near}?",
+    "tides_no_station_matching": ("\"{query}\" ile eşleşen istasyon yok. En yakın istasyonları "
+                                  "listelemek için `linecast tides --nearby` komutunu deneyin."),
+    "tides_location_unknown": "Gelgit istasyonu araması için konum belirlenemedi.",
+    "tides_no_station": ("100 deniz mili içinde gelgit istasyonu yok ve küresel gelgit modeli "
+                         "burayı kapsamıyor (iç kesimde mi?)."),
+    "tides_no_station_try": ("En yakın istasyonları listelemek için `linecast tides --nearby` ya da "
+                             "`linecast tides --station <id or name>` komutunu deneyin."),
+    "tides_tidecheck_hint": ("Daha fazla istasyon için LINECAST_TIDECHECK_KEY değişkenini ayarlayın "
+                             "(tidecheck.com adresinde ücretsiz)."),
+    "tides_view_unavailable": ("{flag} şu istasyon için kullanılamıyor: {station}. Bu kaynağın yıl "
+                               "boyu tahminleri yok; --month deneyin"),
+    "tides_nearest": "En yakın gelgit istasyonları:",
+    "tides_more_stations": "... ve {n} tane daha",
+    "tides_station_hint": "Birini görüntülemek için `linecast tides --station <id or name>` kullanın.",
+    "unit_km": "km",
+    "unit_mi": "mil",
+    "tidecheck_used": ("TideCheck: bugün ücretsiz katmandaki {limit} istekten {used} tanesi "
+                       "kullanıldı (UTC)"),
+    "tidecheck_spent": ("TideCheck: bugün ücretsiz katmandaki {limit} isteğin tümü kullanıldı "
+                        "(UTC); sıfırlanana kadar yalnızca önbellekteki sonuçlar"),
+    "tidecheck_sent": "TideCheck: bugün {used} istek gönderildi (UTC)",
+
+    "doctor_description": ("Dosyaların nerede tutulduğunu, terminalin neleri desteklediğini ve "
+                           "hangi sağlayıcıların yanıt verdiğini göster"),
+    "doctor_offline_help": "sağlayıcı yoklamalarını atla",
+    "doctor_json_help": "hata bildirimleri için aynı rapor, tek bir JSON nesnesi olarak",
+
+    "setting_fixed": "sabit",
+    "setting_overridden": "Kaydedilmiş ayarı ({saved}) {source} geçersiz kılıyor.",
+    "setting_run_to_fix": "Sabitlemek için {commands} komutunu çalıştırın.",
+    "setting_run_to_fix_one": "Birini sabitlemek için {commands} komutunu çalıştırın.",
+    "setting_run_auto_default": "Varsayılana dönmek için '{command}' komutunu çalıştırın.",
+    "setting_run_auto_again": "Yeniden dili izlemek için '{command}' komutunu çalıştırın.",
+    "setting_run_auto_instead": "Bunun yerine dili izlemek için '{command}' komutunu çalıştırın.",
+    "setting_help_show": "geçerli {name} ayarını göster (varsayılan)",
+    "setting_help_auto_language": "kaydedilmiş ayarı sil ve dili izle",
+    "config_unsaved": "Ayarlar {path} dosyasına kaydedilemedi: {reason}",
+    "config_unreadable": "dosya okunamadı ({error}); düzeltin ya da silin, sonra yeniden deneyin",
+    "config_not_object": "dosyada bir JSON nesnesi yok; düzeltin ya da silin, sonra yeniden deneyin",
+
+    "location_description": "IP konum tespitinin yerine geçen sabit bir konumu göster ya da ayarla",
+    "location_help_set": "sabit bir konum kaydet",
+    "location_help_place": "yer adı ya da 'lat,lng'",
+    "location_help_auto": "sabit konumu sil ve IP konum tespitini kullan",
+    "location_help_search": "bir sorguyla eşleşen yerleri listele",
+    "location_help_query": "bir yer adının bir kısmı",
+    "location_auto_tag": "auto (IP konum tespiti)",
+    "location_run_auto": ("IP konum tespitine dönmek için 'linecast location auto' komutunu "
+                          "çalıştırın."),
+    "location_set": "Konum ayarlandı: {label} ({latlng})",
+    "location_auto": "Konum auto olarak ayarlandı (IP konum tespiti)",
+
+    "language_description": "Arayüz dilini göster ya da ayarla",
+    "language_help_action": ("geçerli dili göster (varsayılan), bir dil kodu kaydet ya da "
+                             "terminalin dilini izlemek için auto"),
+    "language_epilog": ("Diller: {codes}; bölgesel varyantlar: {variants}. Yerel ayar adları da "
+                        "çalışır (zh-TW, zh-Hant; pt_BR, pt demektir); başka iki harfli bir kod da o "
+                        "dilde yayın yapan sağlayıcılar için tutulur (örneğin Hindistan'ın "
+                        "uyarıları), geri kalanı İngilizce kalır."),
+    "language_invalid": "'{value}' bir dil kodu değil; şunlardan birini seçin: {codes}",
+    "language_unspoken": ("linecast bu dili konuşmuyor; bir sağlayıcı o dilde yayın yapmıyorsa "
+                          "İngilizce"),
+    "language_default": "varsayılan",
+    "language_pick": "Birini seçmek için 'linecast language <code>' komutunu çalıştırın:",
+    "language_variants": "ya da bölgesel bir varyant:",
+    "language_run_auto": ("Terminalin dilini izlemek için 'linecast language auto' komutunu "
+                          "çalıştırın."),
+    "language_set": "Dil ayarlandı: {code} ({name})",
+    "language_auto_locale": "Dil auto olarak ayarlandı ({code} {name}, kaynak: {source})",
+    "language_auto_english": "Dil auto olarak ayarlandı (İngilizce)",
+
+    "units_description": "Tercih edilen ölçü birimlerini göster ya da ayarla",
+    "units_help_metric": "her yerde santigrat, km/sa (bazı dillerde m/s), mm ve metre",
+    "units_help_imperial": "her yerde Fahrenhayt, mph, inç ve fit",
+    "units_help_auto": "kaydedilmiş birimleri sil ve ülkenizinkileri kullan",
+    "units_auto_unknown": "auto: ülke bilinmiyor, bu yüzden metric",
+    "units_set_metric": "Birimler metric olarak ayarlandı (santigrat, km/sa ya da m/s, mm, metre)",
+    "units_set_imperial": "Birimler imperial olarak ayarlandı (Fahrenhayt, mph, inç, fit)",
+    "units_auto": "Birimler auto olarak ayarlandı (metric; ABD'de imperial)",
+
+    "wind_description": "weather ve radar komutlarında rüzgar hızı birimini göster ya da ayarla",
+    "wind_help_kmh": "diğer birimlerden bağımsız olarak saatte kilometre",
+    "wind_help_ms": "diğer birimlerden bağımsız olarak saniyede metre",
+    "wind_help_mph": "diğer birimlerden bağımsız olarak saatte mil",
+    "wind_help_kn": "diğer birimlerden bağımsız olarak knot",
+    "wind_help_auto": "kaydedilmiş rüzgar birimini sil; birimleri ve dili izle",
+    # "dil" added before the code, which reads bare otherwise
+    "wind_auto_tag": "auto: birimler {units}, dil {code}",
+    "wind_set": "Rüzgar hızları şu birime ayarlandı: {unit}",
+    "wind_auto": "Rüzgar hızları auto olarak ayarlandı (birimleri ve dili izler)",
+
+    "clock_description": "Tercih edilen saat biçimini göster ya da ayarla (12 saatlik ya da 24 saatlik)",
+    "clock_help_12": "her yerde 12 saat biçimi",
+    "clock_help_24": "her yerde 24 saat biçimi",
+    "clock_help_auto": "kaydedilmiş saat biçimini sil ve ülkenizinkini kullan",
+    "clock_value": "{n} saatlik",
+    "clock_auto_unknown": "auto: ülke bilinmiyor, bu yüzden 24 saatlik",
+    "clock_set": "Saat biçimi {n} saatlik olarak ayarlandı",
+    "clock_auto": "Saat biçimi auto olarak ayarlandı (ülkeyi izler)",
+
+    "week_description": "Ay'ın aylık görünümünde haftanın başladığı günü göster ya da ayarla",
+    "week_help_monday": "haftayı her yerde Pazartesi başlat",
+    "week_help_sunday": "haftayı her yerde Pazar başlat",
+    "week_help_saturday": "haftayı her yerde Cumartesi başlat",
+    "week_help_auto": "kaydedilmiş haftayı sil ve ülkenizinkini kullan",
+    "week_auto_unknown": "auto: ülke bilinmiyor, bu yüzden monday",
+    "week_set": "Haftanın ilk günü ayarlandı: {week}",
+    "week_auto": "Hafta auto olarak ayarlandı (ülkeyi izler)",
+
+    "dates_description": "Tarihlerin yazıldığı takvimi göster ya da ayarla",
+    "dates_help_gregorian": "her dilde Miladi tarihler",
+    "dates_help_solar_hijri": "her dilde, İran'ın resmî takvimi olan Hicri-şemsi tarihler",
+    "dates_auto_tag": "auto: --lang fa ile solar-hijri, aksi halde gregorian",
+    "dates_set": "Tarihler her dilde {choice} takvimine ayarlandı",
+    "dates_auto": "Tarihler auto olarak ayarlandı (--lang fa ile solar-hijri, aksi halde gregorian)",
+
+    "digits_description": "Sayıların yazıldığı rakamları göster ya da ayarla",
+    "digits_help_latin": "her dilde 0-9",
+    "digits_help_native": ("dilin kendi rakamları (Farsçada Farsça ۰-۹); kendi rakamları olmayan "
+                           "diller etkilenmez"),
+    "digits_auto_tag": "auto: dilin kendi rakamları varsa onlar, yoksa 0-9",
+    "digits_set_latin": "Rakamlar her dilde 0-9 olarak ayarlandı",
+    "digits_set_native": "Rakamlar, varsa her dilin kendi rakamlarına ayarlandı",
+    "digits_auto": "Rakamlar auto olarak ayarlandı (dilin kendi rakamları varsa onlar, yoksa 0-9)",
+
+    "icons_description": "Tercih edilen simge setini göster ya da ayarla",
+    "icons_help_nerd": "her yerde Nerd Font glifleri (yazı tipiniz bir Nerd Font olmalı)",
+    "icons_help_emoji": "her yerde standart emoji",
+    "icons_help_plain": "her yerde düz Unicode",
+    "icons_help_auto": "kaydedilmiş simgeleri sil ve terminalden algıla",
+    "icons_detected": "Terminalden algılandı; yönlendirilen çıktı her zaman plain olur.",
+    "icons_set_nerd": "Simgeler nerd olarak ayarlandı (Nerd Font glifleri)",
+    "icons_set_emoji": "Simgeler emoji olarak ayarlandı (standart emoji)",
+    "icons_set_plain": "Simgeler plain olarak ayarlandı (düz Unicode)",
+    "icons_auto": "Simgeler auto olarak ayarlandı (terminalden algılanır)",
+
+    "calendar_description": "Ay'ın izlediği geleneksel takvimi göster ya da ayarla",
+    "calendar_help_chinese": "农历 — UTC+8 saat dilimine göre yeni aylarla başlayan aylar",
+    "calendar_help_japanese": "旧暦 — aynı kurallar, UTC+9 saat dilimine göre",
+    "calendar_help_korean": "음력 — aynı kurallar, UTC+9 saat dilimine göre",
+    "calendar_help_vietnamese": "âm lịch — aynı kurallar, UTC+7 saat dilimine göre",
+    "calendar_help_thai": "จันทรคติไทย — Suriyayart hesabı; วันพระ günleri ve bayramlarla",
+    "calendar_help_hawaiian": ("Kaulana Mahina — Hawaiʻi üzerinde görülen ilk hilalden sayılan "
+                               "geceler"),
+    "calendar_help_samoan": ("American Samoa — Pago Pago üzerinde görülen ilk hilalden sayılan "
+                             "geceler"),
+    "calendar_help_chamorro": "Guam — Hagåtña üzerinde görülen ilk hilalden sayılan geceler",
+    "calendar_help_refaluwasch": "CNMI — aynı geceler, CHamoru ve Refaluwasch adları birlikte",
+    # The festivals by the names the moon panel gives them
+    "calendar_help_islamic": ("Umm al-Qura — Suudi Arabistan'ın resmî kuralına göre Hicri tarih; "
+                              "Ramazan, iki bayram ve diğer dini günlerle"),
+    "calendar_help_hebrew": ("İbrani — sabit takvime göre tarih; Roş Aşana, Pesah ve diğer "
+                             "bayramlarla"),
+    "calendar_help_icelandic": ("Misseristal — eski İzlanda takviminin yaz ve kış haftaları, Harpa "
+                                "ile Einmánuður arasındaki ayları, adı olan günleri ve kameri "
+                                "ayları"),
+    "calendar_help_almanac": "Old Farmer's Almanac — Ay'a göre bahçecilik ve solunar dönemler",
+    "calendar_help_none": "dil ne olursa olsun takvim satırı yok",
+    "calendar_help_auto": "kaydedilmiş takvimi sil ve dili izle",
+    "calendar_natural": ("--lang zh ile chinese, ja ile japanese, ko ile korean, vi ile vietnamese, "
+                         "th ile thai, fa veya ar ile islamic, he ile hebrew, is ile icelandic; "
+                         "aksi halde none"),
+    "calendar_set_none": "Takvim kapatıldı; Ay paneli yalnızca evre satırlarını gösterir",
+    "calendar_set_lunisolar": ("Takvim {choice} olarak ayarlandı: Ay, her dilde kameri tarihini, "
+                               "güneş dönemini ve sıradaki bayramı gösterir"),
+    "calendar_set_hawaiian": ("Takvim {choice} olarak ayarlandı: Ay her geceyi adlandırır — pō "
+                              "mahina, anahulu ve tavsiyesi — her dilde"),
+    "calendar_set_samoan": ("Takvim {choice} olarak ayarlandı: Ay her geceyi Amerikan Samoası ay "
+                            "takvimine göre adlandırır — Masina Fou ile Masina Maunā arası — her "
+                            "dilde"),
+    "calendar_set_chamorro": ("Takvim {choice} olarak ayarlandı: Ay her geceyi Guam ay takvimine "
+                              "göre adlandırır — Sinahen Håcha ile Sinahi arası — her dilde"),
+    "calendar_set_refaluwasch": ("Takvim {choice} olarak ayarlandı: Ay her geceyi CNMI ay takvimine "
+                                 "göre, CHamoru adını Refaluwasch adıyla yan yana vererek, her "
+                                 "dilde adlandırır"),
+    "calendar_set_islamic": ("Takvim {choice} olarak ayarlandı: Ay, her dilde Umm al-Qura takvimine "
+                             "göre Hicri tarihi, gelecek ayı ve sıradaki dini günü gösterir"),
+    "calendar_set_hebrew": ("Takvim {choice} olarak ayarlandı: Ay, her dilde İbrani tarihini, "
+                            "gelecek ayı ve sıradaki bayramı gösterir"),
+    "calendar_set_icelandic": ("Takvim {choice} olarak ayarlandı: Ay, her dilde eski İzlanda "
+                               "takviminin yaz ya da kış haftasını, ayını, adı olan günlerini ve "
+                               "kameri aylarını gösterir"),
+    "calendar_set_thai": ("Takvim {choice} olarak ayarlandı: Ay, her dilde kameri tarihini, "
+                          "sıradaki วันพระ gününü ve sıradaki bayramı gösterir"),
+    "calendar_set_almanac": ("Takvim {choice} olarak ayarlandı: Ay, her dilde Old Farmer's Almanac "
+                             "bahçecilik kuralını ve günün solunar dönemlerini gösterir"),
+    "calendar_auto": ("Takvim auto olarak ayarlandı (--lang zh ile chinese, ja ile japanese, ko ile "
+                      "korean, vi ile vietnamese, th ile thai, fa veya ar ile islamic, he ile "
+                      "hebrew, is ile icelandic; aksi halde none)"),
+
+    # The prayers by their Turkish names, sabah to yatsı, and the schools
+    # as Turkish writes them (Hanefi, Şafii)
+    "hours_description": "sunshine komutunun günü okuduğu saat sistemini göster ya da ayarla",
+    "hours_help_halachic": ("zmanim, Gr\"a görüşüne göre: gün doğumundan batımına on iki parça, "
+                            "günün vakitleriyle"),
+    "hours_help_halachic_mga": ("zmanim, Magen Avraham görüşüne göre: alot ile tzeit arası, her iki "
+                                "yanda yetmiş iki dakika"),
+    "hours_help_roman": "gündüz on iki horae, gece dört vigiliae",
+    "hours_help_japanese": "不定時法 — Edo çanlarına göre altı gündüz koku ve altı gece koku",
+    "hours_help_islamic": ("ülkenin hesaplama yöntemine göre sabahtan yatsıya namaz vakitleri ve "
+                           "Ramazan'da oruç"),
+    "hours_help_islamic_hanafi": "aynısı, Hanefi ikindisiyle",
+    "hours_help_islamic_shafii": "aynısı, Şafii ikindisiyle",
+    "hours_help_method": "{name} yöntemi",
+    "hours_help_swahili": "Svahili saati: saa 1 asubuhi sabah yedide, saa 1 usiku akşam yedide",
+    "hours_help_none": "dil ne olursa olsun saat sistemi yok",
+    "hours_help_auto": "kaydedilmiş saat sistemini sil ve dili izle",
+    "hours_natural": "--lang sw ile swahili, aksi halde none",
+    "hours_run_to_choose": "Günü bunlardan biriyle okumak için {commands} komutunu çalıştırın.",
+    "hours_run_auto": "Ayarı silmek için '{command}' komutunu çalıştırın.",
+    "hours_set_none": "Saat sistemi kapatıldı; sunshine resmî saati kullanır",
+    "hours_set_halachic": ("Saat sistemi {choice} olarak ayarlandı: sunshine günü Gr\"a görüşüne "
+                           "göre zmanim ile okur: gün doğumundan batımına on iki saat ve alot ile "
+                           "tzeit arasında günün vakitleri"),
+    "hours_set_halachic_mga": ("Saat sistemi {choice} olarak ayarlandı: sunshine günü Magen Avraham "
+                               "görüşüne göre zmanim ile okur: alot ile tzeit arasında on iki saat, "
+                               "Güneş'in doğuşundan önce ve batışından sonra yetmiş iki dakika"),
+    "hours_set_roman": ("Saat sistemi {choice} olarak ayarlandı: sunshine günü gündüzün on iki "
+                        "horae ve gecenin dört vigiliae birimiyle okur"),
+    "hours_set_japanese": ("Saat sistemi {choice} olarak ayarlandı: sunshine günü, Edo çanlarının "
+                           "çaldığı gibi, 明六つ ile 暮六つ arasında gündüzün ve gecenin altışar "
+                           "koku birimiyle okur"),
+    "hours_set_islamic": ("Saat sistemi {choice} olarak ayarlandı: sunshine günü ülkenin hesaplama "
+                          "yöntemine göre sabahtan yatsıya namaz vakitleriyle ve Ramazan'da "
+                          "oruçla okur"),
+    "hours_set_swahili": ("Saat sistemi {choice} olarak ayarlandı: sunshine günü Svahili saatiyle "
+                          "okur: sabah altıdan başlayan on iki saat ve akşam altıdan başlayan on "
+                          "iki saat; saa 1 asubuhi sabah yedidir"),
+    "hours_set_islamic_hanafi": ("Saat sistemi {choice} olarak ayarlandı: sunshine günü Hanefi "
+                                 "mezhebinin daha geç ikindi vaktiyle namaz vakitlerine göre okur"),
+    "hours_set_islamic_shafii": ("Saat sistemi {choice} olarak ayarlandı: sunshine günü, ülke ne "
+                                 "olursa olsun, Şafii mezhebinin ikindi vaktiyle namaz vakitlerine "
+                                 "göre okur"),
+    "hours_set_method": ("Saat sistemi {choice} olarak ayarlandı: sunshine günü, ülke ne olursa "
+                         "olsun, {name} yöntemine göre namaz vakitleriyle okur"),
+    "hours_auto": "Saat sistemi auto olarak ayarlandı (--lang sw ile swahili, aksi halde none)",
+
+    "culture_description": ("sky komutunun çizdiği gök kültürünü göster ya da ayarla: hangi "
+                            "geleneğin takımyıldızlarını ve yıldız adlarını kullandığını"),
+    "culture_help_none": "dil ne olursa olsun IAU gökyüzü",
+    "culture_help_auto": "kaydedilmiş kültürü sil ve dili izle",
+    "culture_natural": "--lang zh ile chinese; aksi halde IAU gökyüzü",
+    "culture_run_to_fix": ("Birini sabitlemek için 'linecast culture NAME' komutunu çalıştırın; "
+                           "'linecast culture --help' hepsini listeler."),
+    "culture_set_none": "Kültür kapatıldı; gökyüzü IAU takımyıldızlarını ve adlarını kullanır",
+    "culture_set": ("Kültür {choice} olarak ayarlandı: gökyüzü her dilde şu geleneğin "
+                    "takımyıldızlarını ve yıldız adlarını çizer: {title}"),
+    "culture_auto": "Kültür auto olarak ayarlandı (--lang zh ile chinese; aksi halde IAU gökyüzü)",
+}
+
+
+DOCTOR = {
+    "paths": "yollar",
+    "terminal": "terminal",
+    "preferences": "tercihler",
+    "environment": "ortam",
+    "providers": "sağlayıcılar",
+    "version": "sürüm",
+    "platform": "platform",
+    "install": "kurulum",
+    "settings": "ayarlar",
+    "cache": "önbellek",
+    "map_tiles": "harita karoları",
+    "color": "renk",
+    "size": "boyut",
+    "icons": "simgeler",
+    "glyph_check": "glif denetimi",
+    "glyph_width": "glif genişliği",
+    "theme": "tema",
+    "right_to_left": "sağdan sola",
+    "script_check": "yazı denetimi",
+    "units": "birimler",
+    "wind": "rüzgar",
+    "clock": "saat",
+    "week": "hafta",
+    "dates": "tarihler",
+    "digits": "rakamlar",
+    "location": "konum",
+    "language": "dil",
+    "calendar": "takvim",
+    "culture": "kültür",
+    "hours": "saatler",
+    "install_temporary": "geçici (get.sh); kalıcı olması için `pip install linecast`",
+    "settings_exists": "var; {keys}",
+    "settings_ignored": "{name} (yok sayıldı)",
+    "settings_no_keys": "anahtar yok",
+    "not_created": "henüz oluşturulmadı",
+    "cache_exists": "var; {count} dosya, {size}",
+    # "{count} üzerinde", where "{count}'den fazla" would put a suffix on
+    # the number
+    "more_than": "{count} üzerinde",
+    "cache_writable": "yazılabilir",
+    "cache_not_writable": "yazılabilir DEĞİL ({reason})",
+    "map_tiles_size": "bunun {size} kadarı (üst sınır {cap}, maps başlarken temizlenir)",
+    "cache_legacy": "eski konum; bu silinince ~/Library/Caches/linecast devralır",
+    "size_unknown": "bilinmiyor (terminal değil)",
+    "unset": "ayarlanmamış",
+    "not_tty": "stdout bir tty değil",
+    "theme_classic": "sabit palet (--classic-colors)",
+    "theme_probed": "terminal paleti (yoklandı)",
+    "theme_not_tty": "sabit palet (yoklanmadı: stdout bir tty değil)",
+    "theme_no_answer": "sabit palet (terminal yoklamaya yanıt vermedi)",
+    "theme_tmux": "{name} içinde; terminal paletinin iletilmesi tmux 3.6 veya daha yenisini gerektirir",
+    "icons_nerd": "nerd font (bu terminal glifleri içeriyor)",
+    "icons_emoji": ("emoji (etkileşimli terminal; yazı tipiniz bir Nerd Font ise 'linecast icons "
+                    "nerd' komutunu çalıştırın)"),
+    "icons_plain_not_tty": "plain (stdout bir tty değil)",
+    "icons_plain_console": ("plain (bu konsolun emoji çizdiği bilinmiyor; 'linecast icons' bir set "
+                            "seçer)"),
+    "glyphs_measured": "bu terminalin kendi yanıtları",
+    "glyphs_assumed": "varsayıldı; terminal yoklamaya yanıt vermedi",
+    "bidi_off": "sıralanmıyor (LINECAST_BIDI=off)",
+    "bidi_terminal_set": ("linecast yerleşimi yapar; terminal (LINECAST_BIDI=terminal) her parçayı "
+                          "sıralar ve harfleri birleştirir"),
+    "bidi_terminal_known": ("linecast yerleşimi yapar; {terminal} her parçayı sıralar ve harfleri "
+                            "birleştirir"),
+    "bidi_misplaces": ("{terminal}, sağdan sola metinden sonra geleni fazla sağa çizer ve linecast "
+                       "bunu düzeltemez: Farsça, Arapça ya da İbranice için başka bir terminal "
+                       "kullanın"),
+    "bidi_reads_backwards": ("Farsça, Arapça ya da İbranice ters okunuyorsa terminalin kendi bidi "
+                             "işlemesi kapalıdır: LINECAST_BIDI=linecast ayarlayın"),
+    "bidi_linecast": ("linecast harfleri sıralar ve birleştirir, terminalden onları gönderildiği "
+                      "gibi çizmesini ister"),
+    "bidi_tmux": ("tmux içinde istek dış terminale yalnızca 'set -g allow-passthrough on' ile "
+                  "ulaşır"),
+    "tides_units": "gelgitler {units} ({source})",
+    "location_auto": "auto (IP konum tespiti)",
+    "nothing_set": "hiçbiri ayarlanmamış",
+    "providers_skipped": "atlandı (--offline)",
 }
