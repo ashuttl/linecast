@@ -1137,6 +1137,17 @@ class TestWeatherLocaleImprovements:
         assert warmer == "Huomenna ylin lämpötila on 4\u00a0astetta korkeampi kuin tänään"
         assert cooler == "Huomenna ylin lämpötila on 4\u00a0astetta alempi kuin tänään"
 
+    def test_finnish_sets_the_percent_sign_off_with_a_space(self):
+        # as its own MOON.illuminated does, so the usage screen's moon
+        # line and the views agree with it
+        from linecast._i18n import fmt_percent
+        from linecast.cli_i18n import cs
+        runtime = SimpleNamespace(lang="fi")
+        nbsp = "\N{NO-BREAK SPACE}"
+        assert fmt_percent(73, runtime) == f"73{nbsp}%"
+        assert cs("moon_tonight", "fi", icon="◕", name="Vähenevä kuu",
+                  percent=fmt_percent(73, runtime)) == f"◕ Vähenevä kuu, 73{nbsp}% valaistunut"
+
     def test_standard_german_and_dutch_weekday_abbreviations(self):
         assert DAY_NAMES["de"] == ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
         assert DAY_NAMES["nl"] == ["ma", "di", "wo", "do", "vr", "za", "zo"]

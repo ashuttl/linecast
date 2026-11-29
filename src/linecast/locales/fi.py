@@ -10,6 +10,9 @@ LANGUAGE_NAME = "Suomi"
 
 SETTINGS = {
     "decimal": ",",
+    # Finnish sets the percent sign off with a space, "40 %", as
+    # MOON.illuminated below does (Kielitoimiston ohjepankki).
+    "percent": "{n} %",
     "metric_wind": "m/s",
 }
 
