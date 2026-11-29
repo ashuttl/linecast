@@ -86,10 +86,14 @@ class LanguageCommandTests(ConfigDirMixin):
         ja = next(row for row in rows if " ja " in row)
         ko = next(row for row in rows if " ko " in row)
         self.assertEqual(visible_len(ja[:ja.index(" ja ")]), visible_len(ko[:ko.index(" ko ")]))
-        tr = next(row for row in rows if " tr " in row)
-        zh = next(row for row in rows if " zh-Hant " in row)
-        self.assertEqual(visible_len(tr[:tr.index(" tr ")]),
-                         visible_len(zh[:zh.index(" zh-Hant ")]))
+        # and every column's codes, down the column, whatever is beside
+        # them (a right-to-left name, zh-Hant's long code)
+        columns = {}
+        for i, code in enumerate(LANGUAGE_CODES):
+            row = rows[i % len(rows)]
+            columns.setdefault(i // len(rows), set()).add(
+                visible_len(row[:row.index(f" {code} ")]))
+        self.assertTrue(all(len(starts) == 1 for starts in columns.values()), columns)
 
     def test_auto_clears_the_saved_language(self):
         with redirect_stdout(io.StringIO()):

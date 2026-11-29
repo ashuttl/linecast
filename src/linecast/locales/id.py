@@ -5,7 +5,7 @@ left out here reads in English.
 """
 
 
-LANGUAGE_NAME = "Indonesia"
+LANGUAGE_NAME = "Bahasa Indonesia"
 
 
 SETTINGS = {
