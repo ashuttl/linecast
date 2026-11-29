@@ -664,7 +664,9 @@ HIJRI_MONTHS = {
 }
 
 
-# lex.dk and da.wikipedia; Arafat-dagen as no.wikipedia's "Arafat-dagen"
+# lex.dk ("eid al-fitr", "eid al-adha") and da.wikipedia; Arafat-dagen on
+# the mountain's Danish name (da.wikipedia "Hajj": "ved Arafat"), as no
+# Danish reference names the day
 HIJRI_OBSERVANCES = {
     "new_year": "Islamisk nytår",
     "ashura": "Ashura",
@@ -794,7 +796,7 @@ CLI = {
     "blurb_tides": "Tidevandsdiagram fra nærmeste station, eller en global model hvor der ingen er",
     "blurb_radar": "Vejrradar over et kort, den seneste time og den næste",
     "blurb_maps": "Gadekort, terræn med relief og ruter",
-    "blurb_link": "Opret weather, moon, … som korte kommandoer ved siden af linecast",
+    "blurb_link": "Opret weather, moon, … som links ved siden af linecast",
     "blurb_doctor": "Hvor filerne ligger, hvad terminalen kan, og hvilke udbydere der svarer",
     "blurb_completion": "Fuldførelsesscript til bash, zsh, fish eller nushell",
     "blurb_location": "Et fast sted frem for det din IP-adresse peger på",
