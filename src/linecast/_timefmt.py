@@ -53,6 +53,9 @@ _HOUR_24 = {
     # it: "18 h".  The spaces are unbreakable, so a paragraph never parts
     # an hour from its word for it.
     "fr": "{h}\u00a0h",
+    # Catalan writes the hour with its symbol, as the IEC sets it: "cap a
+    # les 15 h", "a la 1 h", one o'clock by the "_one" templates.
+    "ca": "{h}\u00a0h",
     # Spanish and Portuguese drop the leading zero in running text: "hacia
     # las 9:00", "por volta das 9h".  One o'clock takes the singular
     # article ("hacia la 1:00", "por volta da 1h"), by the "_one" forms of

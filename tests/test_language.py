@@ -199,6 +199,14 @@ class ResolveLangTests(ConfigDirMixin):
             self.assertEqual(resolve_lang(None, {"LINECAST_LANG": code.lower()}),
                              (code, "LINECAST_LANG"))
 
+    def test_every_catalan_locale_reads_catalan(self):
+        # Spain, Andorra, France and Sardinia's Alghero, and the Valencian
+        # modifier, all read the one Catalan file
+        for value in ("ca_ES.UTF-8", "ca_AD.UTF-8", "ca_FR.UTF-8", "ca_IT.UTF-8",
+                      "ca_ES@valencia", "ca"):
+            self.assertEqual(resolve_lang(None, {"LANG": value}), ("ca", "LANG"), value)
+        self.assertEqual(resolve_lang(None, {"LINECAST_LANG": "ca-ES"}), ("ca", "LINECAST_LANG"))
+
     def test_chinese_locales_name_their_script(self):
         # Taiwan, Hong Kong, and Macau write the traditional characters,
         # Hong Kong and Macau with their own words; the mainland and
@@ -275,6 +283,7 @@ class ResolveLangTests(ConfigDirMixin):
         # As gettext reads it: a Basque desktop that falls back to
         # Spanish gets Spanish, a Kazakh one Russian
         for value, code in (("eu:es:en", "es"), ("eu_ES.UTF-8:es_ES", "es-ES"),
+                            ("ca:es:en", "ca"),
                             ("kk:ru", "ru"), ("en_GB:de", "en"), ("sk:cs", "sk")):
             with self.subTest(value=value):
                 self.assertEqual(resolve_lang(None, {"LANGUAGE": value, "LANG": "de_DE.UTF-8"}),
