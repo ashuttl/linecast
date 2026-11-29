@@ -762,7 +762,7 @@ class ModelAskedAheadTests(unittest.TestCase):
     SLOW = 0.4     # a provider waiting on the network
 
     def _lookup(self, noaa=(None, None), model=("om:43.6800,-70.3600", None),
-                noaa_wait=0.0):
+                noaa_wait=0.0, ahead=AHEAD):
         import time
         events = []
 
@@ -777,7 +777,7 @@ class ModelAskedAheadTests(unittest.TestCase):
             if isinstance(model, Exception):
                 raise model
             return model
-        with patch.object(_tides_stations, "_AHEAD_S", self.AHEAD), \
+        with patch.object(_tides_stations, "_AHEAD_S", ahead), \
              patch.object(_tides_noaa, "find_nearest_station", side_effect=nearest_noaa), \
              patch.object(_tides_ticon, "find_nearest_station_ticon",
                           return_value=(None, None)), \
@@ -803,11 +803,23 @@ class ModelAskedAheadTests(unittest.TestCase):
         self.assertIn("model asked", events)
 
     def test_a_quick_lookup_asks_the_model_only_in_its_turn(self):
-        picked, events = self._lookup()
-        self.assertEqual(picked[0], OPENMETEO)
-        self.assertEqual(events, ["noaa asked", "noaa answered", "model asked"])
-        _picked, events = self._lookup(noaa=("8418150", "PORTLAND"))
-        self.assertNotIn("model asked", events)
+        # The wait is a minute, so no machine is slow enough to ask ahead;
+        # what is checked instead is that each lookup disarmed its timer.
+        armed = []
+        real = _tides_stations._Ahead
+
+        def arm(*args):
+            armed.append(real(*args))
+            return armed[-1]
+        with patch.object(_tides_stations, "_Ahead", side_effect=arm):
+            picked, events = self._lookup(ahead=60.0)
+            self.assertEqual(picked[0], OPENMETEO)
+            self.assertEqual(events, ["noaa asked", "noaa answered", "model asked"])
+            _picked, events = self._lookup(noaa=("8418150", "PORTLAND"), ahead=60.0)
+            self.assertNotIn("model asked", events)
+        self.assertEqual(len(armed), 2)
+        for model in armed:
+            self.assertTrue(model._timer.finished.is_set())
 
     def test_a_model_asked_ahead_that_could_not_be_reached_is_unreachable(self):
         from linecast.tides.common import Unreachable
