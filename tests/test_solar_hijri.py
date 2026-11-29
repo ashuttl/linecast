@@ -17,8 +17,6 @@ import pytest
 from linecast.astro.calendars.solar_hijri import (
     CHAHARSHANBE_SURI,
     IRST,
-    MONTH_NAMES_EN,
-    MONTH_NAMES_FA,
     OBSERVANCES,
     _true_noon_utc,
     chaharshanbe_suri,
@@ -262,9 +260,11 @@ def test_next_month_start():
 
 
 def test_month_names():
-    assert len(MONTH_NAMES_FA) == len(MONTH_NAMES_EN) == 12
-    assert MONTH_NAMES_FA[0] == "فروردین" and MONTH_NAMES_FA[11] == "اسفند"
-    assert MONTH_NAMES_EN[6] == "Mehr" and MONTH_NAMES_EN[9] == "Dey"
+    from linecast.astro.calendars.civil import solar_hijri_month_name
+    assert solar_hijri_month_name(1, "fa") == "فروردین"
+    assert solar_hijri_month_name(12, "fa") == "اسفند"
+    assert solar_hijri_month_name(7, "en") == "Mehr"
+    assert solar_hijri_month_name(10, "fr") == "Dey"
 
 
 # ── observances ──────────────────────────────────────────────────────

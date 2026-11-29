@@ -499,6 +499,10 @@ FULL_DAY_NAMES = LocaleTable("FULL_DAY_NAMES")
 MONTHS = LocaleTable("MONTHS")
 # In full, for a title: a language that numbers its months has none
 FULL_MONTHS = LocaleTable("FULL_MONTHS")
+# The Solar Hijri months, Farvardin to Esfand, wherever the dates are
+# Solar Hijri (astro/calendars/civil.py): the moon's panel and grid and
+# sunshine's year
+SOLAR_HIJRI_MONTHS = LocaleTable("SOLAR_HIJRI_MONTHS")
 MOON_PHASES = LocaleTable("MOON_PHASES")
 
 

@@ -103,6 +103,27 @@ FULL_MONTHS = ["January", "February", "March", "April", "May", "June",
                "July", "August", "September", "October", "November", "December"]
 
 
+# The months of the Solar Hijri calendar, Iran's civil calendar, in
+# which Persian writes every date and which `linecast dates solar-hijri`
+# chooses in any language: the moon's panel and month grid and the
+# sunshine year's axis and hover ("1 Mehr 1405").  These are the
+# customary English transliterations of فروردین to اسفند.
+SOLAR_HIJRI_MONTHS = {
+    "farvardin": "Farvardin",
+    "ordibehesht": "Ordibehesht",
+    "khordad": "Khordad",
+    "tir": "Tir",
+    "mordad": "Mordad",
+    "shahrivar": "Shahrivar",
+    "mehr": "Mehr",
+    "aban": "Aban",
+    "azar": "Azar",
+    "dey": "Dey",
+    "bahman": "Bahman",
+    "esfand": "Esfand",
+}
+
+
 MONTH_DAY = "{month} {day}"
 
 
@@ -738,6 +759,10 @@ MOON = {
     # The era the Hijri year is counted in, after the year in the date
     # and in the month grid's title: AH, anno Hegirae
     "hijri_era": "AH",
+    # The moment the Persian year turns, at the March equinox, which the
+    # panel counts down to in the month before Nowruz where the dates are
+    # Solar Hijri; {year} is the Solar Hijri year it begins: "Nowruz 1406"
+    "year_turn": "Nowruz {year}",
 }
 
 
@@ -888,7 +913,22 @@ HIJRI_OBSERVANCES = {
 }
 
 
-YEAR_TURN = "Nowruz {year}"
+# The Persian year's observances, which the moon panel counts down to
+# where the dates are Solar Hijri; the sunshine view also names Yalda
+# on its night.  The Persian name and the date are beside each.
+SOLAR_HIJRI_OBSERVANCES = {
+    # The new year, at the March equinox
+    "nowruz": "Nowruz",                        # نوروز, 1 Farvardin
+    # The thirteenth day of the new year, spent outdoors
+    "sizdah_bedar": "Sizdah Bedar",            # سیزده بدر, 13 Farvardin
+    "tirgan": "Tirgan",                        # جشن تیرگان, 13 Tir
+    "mehregan": "Mehregan",                    # جشن مهرگان, 10 Mehr
+    # The longest night of the year
+    "yalda": "Yalda Night",                    # شب یلدا, 30 Azar
+    "sadeh": "Sadeh",                          # جشن سده, 10 Bahman
+    # The eve of the year's last Wednesday, with its bonfires
+    "chaharshanbe_suri": "Chaharshanbe Suri",  # چهارشنبه سوری
+}
 
 
 SKY = {

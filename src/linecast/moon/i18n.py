@@ -461,34 +461,21 @@ def hijri_sighting_note(lang):
 # ---------------------------------------------------------------------------
 # The Solar Hijri observances (see astro/calendars/solar_hijri.py), by the keys
 # its next_observance returns: Persian names for Persian, the customary
-# English transliterations for everyone else. Nowruz is also counted
-# down to the moment of the equinox, تحویل سال, the turn of the year.
+# English transliterations where a language has none of its own. Nowruz
+# is also counted down to the moment of the equinox, تحویل سال, the
+# turn of the year.
 # ---------------------------------------------------------------------------
 
-_SOLAR_HIJRI_OBSERVANCES = {
-    "nowruz": {"fa": "نوروز", "en": "Nowruz"},
-    "sizdah_bedar": {"fa": "سیزده‌بدر", "en": "Sizdah Bedar"},
-    "tirgan": {"fa": "جشن تیرگان", "en": "Tirgan"},
-    "mehregan": {"fa": "جشن مهرگان", "en": "Mehregan"},
-    "yalda": {"fa": "شب یلدا", "en": "Yalda Night"},
-    "sadeh": {"fa": "جشن سده", "en": "Sadeh"},
-    "chaharshanbe_suri": {"fa": "چهارشنبه‌سوری", "en": "Chaharshanbe Suri"},
-}
-
-_YEAR_TURN = LocaleTable("YEAR_TURN")
-
-
-def _solar_hijri_lang(lang):
-    return "fa" if base_language(lang) == "fa" else "en"
+SOLAR_HIJRI_OBSERVANCES = LocaleTable("SOLAR_HIJRI_OBSERVANCES")
 
 
 def solar_hijri_observance_name(key, lang):
-    return _SOLAR_HIJRI_OBSERVANCES[key][_solar_hijri_lang(lang)]
+    return lookup(SOLAR_HIJRI_OBSERVANCES, key, lang)
 
 
 def year_turn_label(year, lang):
     """`تحویل سال 1406`: the moment Nowruz is counted down to."""
-    return _YEAR_TURN[_solar_hijri_lang(lang)].format(year=year)
+    return lookup(_MOON_STRINGS, "year_turn", lang, year=year)
 
 
 # ---------------------------------------------------------------------------

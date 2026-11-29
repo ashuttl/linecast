@@ -17,7 +17,7 @@ puts them in the reader's digits.
 from datetime import datetime
 
 from linecast.astro.calendars import solar_hijri
-from linecast._i18n import base_language, setting
+from linecast._i18n import SOLAR_HIJRI_MONTHS, lookup, setting
 
 GREGORIAN = "gregorian"
 SOLAR_HIJRI = "solar_hijri"
@@ -47,18 +47,21 @@ def civil_calendar(lang, environ=None):
 # Writing a Solar Hijri date
 # ---------------------------------------------------------------------------
 # Persian writes the months in full, day before month before year:
-# ۱ مهر ۱۴۰۵. Every other language gets the customary transliterations
-# (1 Mehr 1405), in the same order, which is how the Solar Hijri date
-# is written in English too.
+# ۱ مهر ۱۴۰۵. Other languages write them by the SOLAR_HIJRI_MONTHS
+# table, in the customary transliterations (1 Mehr 1405) where they have
+# none of their own, in the same order, which is how the Solar Hijri
+# date is written in English too.
+
+_MONTH_KEYS = ("farvardin", "ordibehesht", "khordad", "tir", "mordad", "shahrivar",
+               "mehr", "aban", "azar", "dey", "bahman", "esfand")
+
 
 def _as_date(d):
     return d.date() if isinstance(d, datetime) else d
 
 
 def solar_hijri_month_name(month, lang):
-    names = (solar_hijri.MONTH_NAMES_FA if base_language(lang or "en") == "fa"
-             else solar_hijri.MONTH_NAMES_EN)
-    return names[month - 1]
+    return lookup(SOLAR_HIJRI_MONTHS, _MONTH_KEYS[month - 1], lang or "en")
 
 
 def solar_hijri_day_month(d, lang):

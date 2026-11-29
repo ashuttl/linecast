@@ -36,6 +36,22 @@ MONTHS = ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژو�
           "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"]
 
 
+SOLAR_HIJRI_MONTHS = {
+    "farvardin": "فروردین",
+    "ordibehesht": "اردیبهشت",
+    "khordad": "خرداد",
+    "tir": "تیر",
+    "mordad": "مرداد",
+    "shahrivar": "شهریور",
+    "mehr": "مهر",
+    "aban": "آبان",
+    "azar": "آذر",
+    "dey": "دی",
+    "bahman": "بهمن",
+    "esfand": "اسفند",
+}
+
+
 # After fa.wikipedia's گام\u200cهای ماه: ماه نو, تربیع اول, تربیع دوم, and
 # افزاینده and کاهنده for waxing and waning; کوژ for gibbous, and
 # ماه کامل, the everyday name for بدر.
@@ -559,6 +575,7 @@ MOON = {
     "winter_solstice": "انقلاب زمستانی",
     "hijri_date": "{day} {month} {year} {era}",
     "hijri_era": "ق",
+    "year_turn": "تحویل سال {year}",
 }
 
 
@@ -593,7 +610,15 @@ HIJRI_OBSERVANCES = {
 HIJRI_SIGHTING_NOTE = "به تقویم ام\u200cالقری؛ در ایران ممکن است یک روز فرق کند"
 
 
-YEAR_TURN = "تحویل سال {year}"
+SOLAR_HIJRI_OBSERVANCES = {
+    "nowruz": "نوروز",
+    "sizdah_bedar": "سیزده\u200cبدر",
+    "tirgan": "جشن تیرگان",
+    "mehregan": "جشن مهرگان",
+    "yalda": "شب یلدا",
+    "sadeh": "جشن سده",
+    "chaharshanbe_suri": "چهارشنبه\u200cسوری",
+}
 
 
 SKY = {
