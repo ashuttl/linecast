@@ -587,6 +587,13 @@ MOON = {
     "rosh_chodesh": "ראש חודש {month}",
 }
 
+# The glosses of CRI Hebrew's "לוח השנה הסיני: 24 המפרקים" (2010), as
+# he.wikipedia's תקופות חמה (לוח השנה הסיני) repeats them, some
+# shortened (טל לבן for אגלי טל לבנים).  Ours departs where the source
+# misreads the Chinese: סוף החום for 处暑 (it has החום בשיאו, but 处 is
+# to end), ירידת הכפור for 霜降 (it has צינה יורדת; 霜 is frost), and
+# he.wikipedia's גרגרים בשיבולת where CRI calques "ear" (גרגרים באוזן).
+# התעוררות החרקים is a plain rendering; CRI has הזוחלים מתעוררים משנתם.
 SOLAR_TERMS = {
     "spring_equinox": "השוויון האביבי",
     "clear_and_bright": "בהיר וצלול",

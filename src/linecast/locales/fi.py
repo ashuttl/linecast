@@ -621,7 +621,9 @@ MOON = {
 
 
 # The aurinkojaksot (jieqi) as fi.wikipedia's Kiinalainen kalenteri
-# names them
+# names them, the one Finnish set; fengshuimestari.fi's calendar uses
+# the same names.  Helteen varasto for 处暑 follows its table, which
+# reads 處 as chù (a store) where the term means the heat's end (chǔ).
 SOLAR_TERMS = {
     "spring_equinox": "Kevätpäiväntasaus",
     "clear_and_bright": "Kirkas-kuulas",
