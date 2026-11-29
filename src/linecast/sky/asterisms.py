@@ -37,7 +37,9 @@ ASTERISMS = [
                "sk": "Veľký voz", "hu": "Göncölszekér", "cy": "Yr Aradr",
                # pt, ar: the article titles. he: he.wikipedia "אסטריזם
                # (אסטרונומיה)", lead.
-               "pt": "Grande Carro", "ar": "بنات نعش الكبرى", "he": "העגלה הגדולה"}},
+               "pt": "Grande Carro", "ar": "بنات نعش الكبرى", "he": "העגלה הגדולה",
+               # ca: the article title.
+               "ca": "Carro Gros"}},
     {"name": "Little Dipper",
      "stars": ["α UMi", "β UMi", "γ UMi", "δ UMi", "ε UMi", "ζ UMi", "η UMi"],
      "aliases": [],
@@ -53,7 +55,9 @@ ASTERISMS = [
                # Steelpan". ja: ja.wikipedia "こぐま座",
                # lead. id: id.wikipedia "Ursa Minor", lead.
                "he": "העגלה הקטנה", "ar": "بنات نعش الصغرى", "fi": "Pieni Otava",
-               "nl": "Kleine Steelpan", "ja": "小北斗七星", "id": "Biduk Kecil"}},
+               "nl": "Kleine Steelpan", "ja": "小北斗七星", "id": "Biduk Kecil",
+               # ca: ca.wikipedia "Constel·lació de l'Ossa Menor", lead.
+               "ca": "Carro Petit"}},
     {"name": "Summer Triangle",
      "stars": ["α Lyr", "α Cyg", "α Aql"],
      "aliases": [],
@@ -70,7 +74,9 @@ ASTERISMS = [
                # he, ar, th, cy: the article titles. id: id.wikipedia
                # "Asterisma (astronomi)", lead.
                "he": "משולש הקיץ", "ar": "مثلث الصيف", "th": "สามเหลี่ยมฤดูร้อน",
-               "cy": "Triongl yr Haf", "id": "Segitiga Musim Panas"}},
+               "cy": "Triongl yr Haf", "id": "Segitiga Musim Panas",
+               # ca: the article title.
+               "ca": "Triangle d'estiu"}},
     {"name": "Winter Triangle",
      "stars": ["α CMa", "α CMi", "α Ori"],
      "aliases": [],
@@ -86,7 +92,9 @@ ASTERISMS = [
                "sk": "Zimný trojuholník", "hu": "Nagy Téli Háromszög",
                # ar, th, cy, id: the article titles.
                "ar": "مثلث الشتاء", "th": "สามเหลี่ยมฤดูหนาว", "cy": "Triongl y Gaeaf",
-               "id": "Segitiga Musim Dingin"}},
+               "id": "Segitiga Musim Dingin",
+               # ca: the article title.
+               "ca": "Triangle Hivernal"}},
     {"name": "Winter Hexagon",
      "stars": ["α CMa", "α CMi", "β Gem", "α Aur", "α Tau", "β Ori"],
      "aliases": ["Winter Circle"],
@@ -102,7 +110,9 @@ ASTERISMS = [
                # "Asterisme", the section on it.
                "he": "משושה החורף", "ar": "مسدس الشتاء", "th": "หกเหลี่ยมฤดูหนาว",
                "no": "Vintersekskanten", "sv": "Vintersexhörningen",
-               "pt": "Hexágono do Inverno", "da": "Vintersekskanten"}},
+               "pt": "Hexágono do Inverno", "da": "Vintersekskanten",
+               # ca: the article title.
+               "ca": "Hexàgon hivernal"}},
     {"name": "Spring Triangle",
      "stars": ["α Boo", "α Vir", "α Leo"],
      "aliases": [],
@@ -118,7 +128,9 @@ ASTERISMS = [
                # he, ar, cy: the article titles. sv: sv.wikipedia "Asterism".
                # pt: pt.wikipedia "Asterismo (astronomia)".
                "he": "משולש האביב", "ar": "مثلث الربيع", "cy": "Triongl y Gwanwyn",
-               "sv": "Vårtriangeln", "pt": "Triângulo da Primavera"}},
+               "sv": "Vårtriangeln", "pt": "Triângulo da Primavera",
+               # ca: the article title.
+               "ca": "Triangle de Primavera"}},
     {"name": "Great Square of Pegasus",
      "stars": ["α Peg", "β Peg", "γ Peg", "α And"],
      "aliases": ["Great Square", "Square of Pegasus"],
@@ -138,7 +150,9 @@ ASTERISMS = [
                "ar": "مربع الخريف", "ko": "가을의 대사각형", "pl": "Wielki Kwadrat Pegaza",
                "sv": "Den stora kvadraten i Pegasus", "he": "ריבוע פגסוס",
                "pt": "Quadrado do Pégaso", "fi": "Pegasuksen neliö",
-               "da": "Pegasus-firkanten"}},
+               "da": "Pegasus-firkanten",
+               # ca: the article title.
+               "ca": "Quadrat del Pegàs"}},
     {"name": "Northern Cross",
      "stars": ["α Cyg", "β Cyg", "γ Cyg", "δ Cyg", "ε Cyg"],
      "aliases": [],
@@ -155,7 +169,9 @@ ASTERISMS = [
                "he": "הצלב הצפוני", "el": "Βόρειος Σταυρός", "ar": "الصليب الشمالي",
                "sv": "Norra korset", "da": "Nordkorset", "no": "Nordkorset",
                "is": "Norðurkrossinn", "id": "Salib Utara", "ko": "북십자성",
-               "th": "กางเขนเหนือ", "pt": "Cruz do Norte"}},
+               "th": "กางเขนเหนือ", "pt": "Cruz do Norte",
+               # ca: the article title.
+               "ca": "Creu del Nord"}},
     {"name": "Orion's Belt",
      "stars": ["δ Ori", "ε Ori", "ζ Ori"],
      "aliases": ["Belt of Orion", "Three Kings", "Three Sisters", "Tres Marías",
@@ -174,7 +190,9 @@ ASTERISMS = [
                # is.wikipedia "Veiðimaðurinn", the milkmaids.
                "el": "Ζώνη του Ωρίωνα", "ar": "نطاق الجبار", "id": "Sabuk Orion",
                "th": "ดาวไถ", "ko": "오리온의 허리띠", "he": "חגורת אוריון",
-               "is": "Fjósakonurnar"}},
+               "is": "Fjósakonurnar",
+               # ca: the article title.
+               "ca": "Cinturó d'Orió"}},
     {"name": "Teapot",
      "stars": ["λ Sgr", "φ Sgr", "δ Sgr", "ε Sgr", "ζ Sgr", "σ Sgr", "τ Sgr", "γ Sgr"],
      "aliases": [],
@@ -187,7 +205,9 @@ ASTERISMS = [
                # "Asterism". da: da.wikipedia "Asterisme", the section on it.
                # id: langitselatan.com, "Nova Baru di Teko Teh Rasi
                # Sagittarius".
-               "pl": "Imbryk", "sv": "Tekannan", "da": "Tepotten", "id": "Teko Teh"}},
+               "pl": "Imbryk", "sv": "Tekannan", "da": "Tepotten", "id": "Teko Teh",
+               # ca: ca.wikipedia "Constel·lació del Sagitari", "la tetera".
+               "ca": "Tetera"}},
     {"name": "Sickle of Leo",
      "stars": ["α Leo", "η Leo", "γ Leo", "ζ Leo", "μ Leo", "ε Leo"],
      "aliases": ["Sickle"],
@@ -197,7 +217,9 @@ ASTERISMS = [
                "eo": "Falĉilo de Leono", "tr": "Aslan'ın Orağı", "ru": "Серп Льва",
                # The articles on Leo in sv, is, el, pl, vi and fa Wikipedia.
                "sv": "Skäran", "is": "Sigðin", "el": "Δρεπάνι", "pl": "Sierp",
-               "vi": "Lưỡi Liềm", "fa": "داس"}},
+               "vi": "Lưỡi Liềm", "fa": "داس",
+               # ca: ca.wikipedia "Constel·lació del Lleó", a caption, "la Falç".
+               "ca": "Falç"}},
     {"name": "Keystone",
      "stars": ["ε Her", "ζ Her", "η Her", "π Her"],
      "aliases": ["Keystone of Hercules"],
@@ -216,7 +238,9 @@ ASTERISMS = [
                # ar.wikipedia "صورة نجمية".
                "pl": "Fałszywy Krzyż", "ko": "가짜 십자", "ja": "ニセ十字",
                "fi": "Väärä risti", "vi": "Chữ Thập Giả", "sv": "Falska korset",
-               "ar": "الصليب الكاذب"}},
+               "ar": "الصليب الكاذب",
+               # ca: the article title.
+               "ca": "Falsa Creu"}},
     {"name": "Southern Pointers",
      "stars": ["α Cen", "β Cen"],
      "aliases": ["Pointers", "The Pointers"],

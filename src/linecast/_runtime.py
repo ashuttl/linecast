@@ -273,7 +273,7 @@ def resolve_lang(namespace=None, environ=None):
     locale = env[name].strip() if name else ""
     if not re.fullmatch(r"(c|posix)(\..*)?", locale.lower()):
         # The list is in order of preference, and gettext reads down it to
-        # the first language it has words in: "ca:es" is Spanish.  One
+        # the first language it has words in: "eu:es" is Spanish.  One
         # linecast has no words in still stands ahead of English, for the
         # providers that publish in it: "hi:en" is Hindi.
         unspoken = None

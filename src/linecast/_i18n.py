@@ -20,7 +20,7 @@ from collections.abc import MutableMapping
 # Chinese scripts together.
 LANGUAGES = (
     ("en", "English"), ("cy", "Welsh"),
-    ("fr", "French"), ("es", "Spanish"), ("pt", "Portuguese"),
+    ("fr", "French"), ("es", "Spanish"), ("ca", "Catalan"), ("pt", "Portuguese"),
     ("it", "Italian"), ("ro", "Romanian"),
     ("de", "German"), ("nl", "Dutch"),
     ("da", "Danish"), ("no", "Norwegian"), ("sv", "Swedish"),

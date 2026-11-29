@@ -565,6 +565,62 @@ class TestLatinWeather:
             _past_precip_line(hourly, now, runtime))
 
 
+class TestCatalanWeather:
+    def test_the_comparison_agrees_with_the_maximum_and_elides(self):
+        # The subject is la màxima, and "de" elides before avui and ahir
+        runtime = SimpleNamespace(lang="ca", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == "La màxima de demà serà 4° més alta que la d'avui"
+        assert same == "La màxima de demà serà semblant a la d'avui"
+
+    def test_the_verb_takes_the_number_of_what_falls(self):
+        runtime = SimpleNamespace(lang="ca", use_24h=True)
+        now = datetime(2026, 8, 24, 12, 10)
+
+        def hourly(code, chance):
+            return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                    "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                    "weather_code": [0, 0, 0, 0, 0, code]}
+        assert "És probable que la pluja comenci cap a les 17 h" in (
+            _precipitation_line(hourly(63, 70), now, runtime))
+        assert "És probable que els ruixats comencin cap a les 17 h" in (
+            _precipitation_line(hourly(81, 70), now, runtime))
+        assert "És possible que hi hagi tempestes cap a les 17 h" in (
+            _precipitation_line(hourly(95, 40), now, runtime))
+
+    def test_one_o_clock_takes_the_singular_article(self):
+        from linecast._timefmt import fmt_hour_phrase
+        runtime = SimpleNamespace(lang="ca")
+        assert fmt_hour_phrase(15, True, "ca") == "15 h"
+        assert _s("around", runtime, time=fmt_hour_phrase(1, True, "ca")) == "cap a la 1 h"
+        assert _s("around", runtime, time=fmt_hour_phrase(13, True, "ca")) == "cap a les 13 h"
+
+    def test_days_stand_whole_without_a_preposition(self):
+        from linecast.weather.narrative import _day_span, _time_phrase
+        runtime = SimpleNamespace(lang="ca", use_24h=True)
+        now = datetime(2026, 8, 24, 12)     # a Monday
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        assert _day_span([wednesday, thursday], now, runtime) == "dimecres i dijous"
+        assert _day_span([thursday, friday, saturday], now, runtime) == "de dijous a dissabte"
+        assert _day_span([tuesday, wednesday, thursday], now, runtime) == "de demà a dijous"
+        # The weekday in full in the prose, not its abbreviation "dc."
+        assert _time_phrase(datetime(2026, 8, 26, 15), now, runtime) == "dimecres"
+
+    def test_past_precipitation_takes_the_decimal_comma(self):
+        runtime = SimpleNamespace(lang="ca", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "4,0 mm de pluja en les últimes 24 hores" in (
+            _past_precip_line(hourly, now, runtime))
+
+    def test_weekdays_use_the_iec_abbreviations(self):
+        assert DAY_NAMES["ca"] == ["dl.", "dt.", "dc.", "dj.", "dv.", "ds.", "dg."]
+
+
 class TestMixedDays:
     def test_a_freezing_day_s_chance_is_named_in_words(self):
         """The hover names the kind as the past day's total does, not by
