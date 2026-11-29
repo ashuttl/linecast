@@ -822,36 +822,37 @@ ZODIAC = {
 }
 
 
-# In lower case, as Lithuanian writes the months.  Mucharamas, radžabas,
-# šabanas, ramadanas, šavalas and zul chidža are VLE's ("Ašūra",
-# "hidžra", "ramadanas", "radžabas", "Id al Fitras", "Id al Adcha"), and
-# zul kada takes the same "zul".  The rest have no Lithuanian source and
-# are spelled as VLE adapts Arabic names, "al" kept apart and the ending
-# added where the name ends in a consonant.  A date takes the genitive.
+# Mucharamas, radžabas, šabanas, ramadanas, šavalas and zul chidža are
+# VLE's ("Ašūra", "hidžra", "ramadanas", "radžabas", "Id al Fitras",
+# "Id al Adcha"), in lower case as Lithuanian writes the months, and take
+# the genitive in a date.  No Lithuanian source names the other six, so
+# they keep the international transliteration, as English writes them,
+# and do not decline; in a date "mėn." (mėnesio) carries the genitive for
+# them, as VLE writes "mucharamo mėn. 10 d.": "1448 A.H. Safar mėn. 12 d."
 HIJRI_MONTHS = {
     "muharram": "mucharamas",
-    "safar": "safaras",
-    "rabi_al_awwal": "rabi al avalis",
-    "rabi_al_thani": "rabi al achiras",
-    "jumada_al_ula": "džumada al ula",
-    "jumada_al_thani": "džumada al achira",
+    "safar": "Safar",
+    "rabi_al_awwal": "Rabiʻ al-Awwal",
+    "rabi_al_thani": "Rabiʻ al-Thani",
+    "jumada_al_ula": "Jumada al-Ula",
+    "jumada_al_thani": "Jumada al-Thani",
     "rajab": "radžabas",
     "shaban": "šabanas",
     "ramadan": "ramadanas",
     "shawwal": "šavalas",
-    "dhu_al_qadah": "zul kada",
+    "dhu_al_qadah": "Dhu al-Qaʻdah",
     "dhu_al_hijjah": "zul chidža",
     "muharram_in_date": "mucharamo",
-    "safar_in_date": "safaro",
-    "rabi_al_awwal_in_date": "rabi al avalio",
-    "rabi_al_thani_in_date": "rabi al achiro",
-    "jumada_al_ula_in_date": "džumada al ulos",
-    "jumada_al_thani_in_date": "džumada al achiros",
+    "safar_in_date": "Safar mėn.",
+    "rabi_al_awwal_in_date": "Rabiʻ al-Awwal mėn.",
+    "rabi_al_thani_in_date": "Rabiʻ al-Thani mėn.",
+    "jumada_al_ula_in_date": "Jumada al-Ula mėn.",
+    "jumada_al_thani_in_date": "Jumada al-Thani mėn.",
     "rajab_in_date": "radžabo",
     "shaban_in_date": "šabano",
     "ramadan_in_date": "ramadano",
     "shawwal_in_date": "šavalo",
-    "dhu_al_qadah_in_date": "zul kados",
+    "dhu_al_qadah_in_date": "Dhu al-Qaʻdah mėn.",
     "dhu_al_hijjah_in_date": "zul chidžos",
 }
 
@@ -935,38 +936,41 @@ SKY_CULTURES = {
 }
 
 
-# In lower case, as Lithuanian writes the months.  Nisanas, sivanas,
-# tišrei, kislevas, tevetas, adaras and ve-adaras (the second Adar) are
-# VLE's (its "Pesachas", "Šavuotas", "Sukotas", "Chanuka", "Purimas");
-# "Adaras I" is Lithuanian Wikipedia's ("Hebrajų kalendorius"), and so is
-# elulas ("5369 m. Elulo 18 d.", "Maharalas iš Prahos"); the rest are
-# spelled the way VLE spells those.  A date takes the genitive, as
-# VLE's "nisano 15 dieną"; tišrei does not decline ("tišrei mėnesio").
+# Nisanas, sivanas, tišrei, kislevas, tevetas, adaras and ve-adaras (the
+# second Adar) are VLE's (its "Pesachas", "Šavuotas", "Sukotas",
+# "Chanuka", "Purimas"); "Adaras I" is Lithuanian Wikipedia's ("Hebrajų
+# kalendorius"), and so is elulas ("5369 m. Elulo 18 d.", "Maharalas iš
+# Prahos").  These are in lower case, as Lithuanian writes the months,
+# and take the genitive in a date, as VLE's "nisano 15 dieną"; tišrei
+# does not decline ("tišrei mėnesio").  No Lithuanian source names Iyar,
+# Tammuz, Av, Cheshvan or Shevat, so they keep the international
+# transliteration, as English writes them, and do not decline; in a date
+# "mėn." carries the genitive for them: "5787 m. Cheshvan mėn. 19 d."
 HEBREW_MONTHS = {
     "nisan": "nisanas",
-    "iyar": "ijaras",
+    "iyar": "Iyar",
     "sivan": "sivanas",
-    "tammuz": "tamuzas",
-    "av": "avas",
+    "tammuz": "Tammuz",
+    "av": "Av",
     "elul": "elulas",
     "tishrei": "tišrei",
-    "cheshvan": "chešvanas",
+    "cheshvan": "Cheshvan",
     "kislev": "kislevas",
     "tevet": "tevetas",
-    "shevat": "ševatas",
+    "shevat": "Shevat",
     "adar": "adaras",
     "adar_2": "ve-adaras",
     "adar_1": "adaras I",
     "nisan_in_date": "nisano",
-    "iyar_in_date": "ijaro",
+    "iyar_in_date": "Iyar mėn.",
     "sivan_in_date": "sivano",
-    "tammuz_in_date": "tamuzo",
-    "av_in_date": "avo",
+    "tammuz_in_date": "Tammuz mėn.",
+    "av_in_date": "Av mėn.",
     "elul_in_date": "elulo",
-    "cheshvan_in_date": "chešvano",
+    "cheshvan_in_date": "Cheshvan mėn.",
     "kislev_in_date": "kislevo",
     "tevet_in_date": "teveto",
-    "shevat_in_date": "ševato",
+    "shevat_in_date": "Shevat mėn.",
     "adar_in_date": "adaro",
     "adar_2_in_date": "ve-adaro",
     "adar_1_in_date": "adaro I",
