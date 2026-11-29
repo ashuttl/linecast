@@ -27,14 +27,14 @@ FULL_MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin",
                "juillet", "août", "septembre", "octobre", "novembre", "décembre"]
 
 
-# As the French Wikipedia's "Calendrier persan" writes them
+# As the French Wikipedia's "Calendrier persan" writes them in its prose
 SOLAR_HIJRI_MONTHS = {
     "farvardin": "Farvardin",
-    "ordibehesht": "Ordibehešt",
+    "ordibehesht": "Ordibehesht",
     "khordad": "Khordâd",
     "tir": "Tir",
     "mordad": "Mordâd",
-    "shahrivar": "Šahrivar",
+    "shahrivar": "Shahrivar",
     "mehr": "Mehr",
     "aban": "Âbân",
     "azar": "Âzar",
@@ -805,15 +805,15 @@ HEBREW_HOLIDAYS = {
     "rosh_hashanah": "Roch Hachana",
     "yom_kippur": "Yom Kippour",
     "sukkot": "Souccot",
-    "shemini_atzeret": "Chemini Atzeret",
+    "shemini_atzeret": "Chemini Atseret",
     "simchat_torah": "Sim'hat Torah",
-    "shemini_atzeret_simchat_torah": "Chemini Atzeret / Sim'hat Torah",
+    "shemini_atzeret_simchat_torah": "Chemini Atseret / Sim'hat Torah",
     "hanukkah": "Hanoucca",
     "tu_bishvat": "Tou Bichvat",
     "purim": "Pourim",
     "pesach": "Pessa'h",
     "shavuot": "Chavouot",
-    "tisha_bav": "Tisha beAv",
+    "tisha_bav": "Tisha Beav",
 }
 
 
@@ -951,7 +951,7 @@ CLI = {
     "sunshine_dst_help": ("dans la vue année, montrer les changements d’heure en marches, "
                           "chaque jour à son propre décalage UTC (par défaut\u00a0: le décalage "
                           "d’aujourd’hui toute l’année)"),
-    "sunshine_hours_help": ("{choices}\nDécoupe la journée selon les heures d’une tradition. "
+    "sunshine_hours_help": ("{choices}\nDécouper la journée selon les heures d’une tradition. "
                             "Les heures de prière selon une convention ou une école nommée, "
                             "comme islamic-mwl, sont listées dans 'linecast hours --help'. Par "
                             "défaut\u00a0: celles de votre langue, s’il y en a ('linecast hours' "
@@ -960,7 +960,7 @@ CLI = {
     "moon_no_text_help": "masquer le texte de la vue disque (t bascule, le calendrier reste)",
     "moon_month_help": ("ouvrir la vue mois\u00a0: un calendrier des phases du mois (v alterne "
                         "les vues)"),
-    "moon_calendar_help": ("{choices}\nAjoute un calendrier traditionnel et ses fêtes, ou le "
+    "moon_calendar_help": ("{choices}\nAjouter un calendrier traditionnel et ses fêtes, ou l’"
                            "Old Farmer's Almanac. Par défaut\u00a0: le calendrier de votre "
                            "langue, s’il y en a un ('linecast calendar' en enregistre un)"),
     "moon_week_start_help": ("le jour qui ouvre la semaine dans la vue mois. Par défaut\u00a0: "
@@ -974,7 +974,7 @@ CLI = {
                     "(Véga, Jupiter, Orion, M31), cadré à sa taille"),
     "sky_fov_help": ("nombre de degrés de ciel sur la largeur de l’écran, de 6 à 236 (110 par "
                      "défaut, zoom en direct avec + et -)"),
-    "sky_culture_help": ("{choices}\nDessine les constellations et les noms d’étoiles d’une "
+    "sky_culture_help": ("{choices}\nDessiner les constellations et les noms d’étoiles d’une "
                          "autre tradition à la place de ceux de l’UAI. La touche t les fait "
                          "défiler en direct. Par défaut\u00a0: le ciel de votre langue, s’il y "
                          "en a un ('linecast culture' en enregistre un)"),
@@ -1009,7 +1009,7 @@ CLI = {
     "maps_from_help": "itinéraire depuis un lieu ou 'lat,lng' (par défaut\u00a0: votre position)",
     "maps_profile_help": "{choices}\u00a0: mode de déplacement (car par défaut)",
 
-    "completion_description": ("Affiche un script de complétion pour le shell, couvrant chaque "
+    "completion_description": ("Afficher un script de complétion pour le shell, couvrant chaque "
                                "commande, chaque option et les noms courts"),
     "completion_epilog": ("Bash et zsh\u00a0: source <(linecast completion bash). Fish\u00a0: "
                           "linecast completion fish | source. Nushell\u00a0: enregistrez le "
@@ -1020,7 +1020,7 @@ CLI = {
     "completion_unknown_shell": "linecast completion\u00a0: shell inconnu «\u00a0{shell}\u00a0»",
     "completion_shells": "Valeurs possibles\u00a0: {shells}",
 
-    "link_description": "Crée (ou supprime) les commandes courtes, en liens vers linecast",
+    "link_description": "Créer (ou supprimer) les commandes courtes, en liens vers linecast",
     "link_dir_help": "où placer les liens (par défaut\u00a0: à côté de linecast)",
     "link_remove_help": "supprimer les liens créés par cette commande",
     "link_in": "dans {directory}\u00a0:",
@@ -1089,7 +1089,7 @@ CLI = {
     "tidecheck_sent": "TideCheck\u00a0: {used} requêtes envoyées aujourd’hui (UTC)",
     "tidecheck_sent_one": "TideCheck\u00a0: {used} requête envoyée aujourd’hui (UTC)",
 
-    "doctor_description": ("Montre où linecast garde ses fichiers, ce qu’il voit du terminal et "
+    "doctor_description": ("Montrer où linecast garde ses fichiers, ce qu’il voit du terminal et "
                            "quels fournisseurs répondent"),
     "doctor_offline_help": "ne pas interroger les fournisseurs",
     "doctor_json_help": "le même rapport en un seul objet JSON, pour les rapports de bogue",
@@ -1109,7 +1109,7 @@ CLI = {
     "config_not_object": ("le fichier ne contient pas d’objet JSON. Corrigez-le ou supprimez-le, "
                           "puis réessayez"),
 
-    "location_description": "Affiche ou définit un lieu fixe qui remplace la géolocalisation par IP",
+    "location_description": "Afficher ou définir un lieu fixe qui remplace la géolocalisation par IP",
     "location_help_set": "enregistrer un lieu fixe",
     "location_help_place": "nom de lieu ou 'lat,lng'",
     "location_help_auto": "effacer le lieu fixe et utiliser la géolocalisation par IP",
@@ -1120,14 +1120,14 @@ CLI = {
     "location_set": "Lieu fixé\u00a0: {label} ({latlng})",
     "location_auto": "Lieu réglé sur auto (géolocalisation par IP)",
 
-    "language_description": "Affiche ou définit la langue de linecast",
+    "language_description": "Afficher ou définir la langue de linecast",
     "language_help_action": ("afficher la langue actuelle (par défaut), enregistrer un code de "
                              "langue, ou auto pour suivre la langue du terminal"),
     "language_epilog": ("Langues\u00a0: {codes}. Variantes régionales\u00a0: {variants}. Un nom "
                         "de locale fonctionne aussi (zh-TW donne zh-Hant, pt_BR donne pt), et un "
                         "autre code de deux lettres est gardé pour les fournisseurs qui publient "
                         "dans cette langue (les alertes de l’Inde, par exemple), le reste "
-                        "restant en anglais."),
+                        "demeurant en anglais."),
     "language_invalid": ("«\u00a0{value}\u00a0» n’est pas un code de langue (choix "
                          "possibles\u00a0: {codes})"),
     "language_unspoken": ("pas une langue de linecast, donc l’anglais, sauf chez un fournisseur "
@@ -1140,7 +1140,7 @@ CLI = {
     "language_auto_locale": "Langue réglée sur auto ({code} {name}, d’après {source})",
     "language_auto_english": "Langue réglée sur auto (anglais)",
 
-    "units_description": "Affiche ou définit les unités de mesure préférées",
+    "units_description": "Afficher ou définir les unités de mesure préférées",
     "units_help_metric": "Celsius, km/h (m/s dans certaines langues), mm et mètres partout",
     "units_help_imperial": "Fahrenheit, mph, pouces et pieds partout",
     "units_help_auto": "effacer les unités enregistrées et utiliser celles de votre pays",
@@ -1149,7 +1149,7 @@ CLI = {
     "units_set_imperial": "Unités réglées sur imperial (Fahrenheit, mph, pouces, pieds)",
     "units_auto": "Unités réglées sur auto (metric, ou imperial aux États-Unis)",
 
-    "wind_description": "Affiche ou définit l’unité des vitesses du vent dans weather et radar",
+    "wind_description": "Afficher ou définir l’unité des vitesses du vent dans weather et radar",
     "wind_help_kmh": "kilomètres par heure, quelles que soient les autres unités",
     "wind_help_ms": "mètres par seconde, quelles que soient les autres unités",
     "wind_help_mph": "miles par heure, quelles que soient les autres unités",
@@ -1159,7 +1159,7 @@ CLI = {
     "wind_set": "Vitesses du vent réglées sur {unit}",
     "wind_auto": "Vitesses du vent réglées sur auto (selon les unités et la langue)",
 
-    "clock_description": "Affiche ou définit le format horaire préféré (12 heures ou 24 heures)",
+    "clock_description": "Afficher ou définir le format horaire préféré (12 heures ou 24 heures)",
     "clock_help_12": "format 12 heures partout",
     "clock_help_24": "format 24 heures partout",
     "clock_help_auto": "effacer le format enregistré et utiliser celui de votre pays",
@@ -1168,7 +1168,7 @@ CLI = {
     "clock_set": "Format horaire réglé sur {n} heures",
     "clock_auto": "Format horaire réglé sur auto (selon le pays)",
 
-    "week_description": ("Affiche ou définit le jour qui ouvre la semaine dans la vue mois de la "
+    "week_description": ("Afficher ou définir le jour qui ouvre la semaine dans la vue mois de la "
                          "Lune"),
     "week_help_monday": "commencer la semaine le lundi partout",
     "week_help_sunday": "commencer la semaine le dimanche partout",
@@ -1178,7 +1178,7 @@ CLI = {
     "week_set": "Début de semaine réglé sur {week}",
     "week_auto": "Début de semaine réglé sur auto (selon le pays)",
 
-    "dates_description": "Affiche ou définit le calendrier dans lequel les dates sont écrites",
+    "dates_description": "Afficher ou définir le calendrier dans lequel les dates sont écrites",
     "dates_help_gregorian": "dates grégoriennes dans toutes les langues",
     "dates_help_solar_hijri": ("dates du calendrier hégirien solaire, le calendrier civil de "
                                "l’Iran, dans toutes les langues"),
@@ -1186,7 +1186,7 @@ CLI = {
     "dates_set": "Dates réglées sur le calendrier {choice} dans toutes les langues",
     "dates_auto": "Dates réglées sur auto (solar-hijri avec --lang fa, gregorian sinon)",
 
-    "digits_description": "Affiche ou définit les chiffres dans lesquels les nombres sont écrits",
+    "digits_description": "Afficher ou définir les chiffres dans lesquels les nombres sont écrits",
     "digits_help_latin": "0-9 dans toutes les langues",
     "digits_help_native": ("les chiffres propres à la langue (۰-۹ en persan), sans effet sur les "
                            "langues qui n’en ont pas"),
@@ -1196,7 +1196,7 @@ CLI = {
     "digits_auto": ("Chiffres réglés sur auto (les chiffres propres à la langue s’il y en a, 0-9 "
                     "sinon)"),
 
-    "icons_description": "Affiche ou définit le jeu d’icônes préféré",
+    "icons_description": "Afficher ou définir le jeu d’icônes préféré",
     "icons_help_nerd": "glyphes Nerd Font partout (votre police doit être une Nerd Font)",
     "icons_help_emoji": "émojis standard partout",
     "icons_help_plain": "Unicode simple partout",
@@ -1207,7 +1207,7 @@ CLI = {
     "icons_set_plain": "Icônes réglées sur plain (Unicode simple)",
     "icons_auto": "Icônes réglées sur auto (détectées d’après le terminal)",
 
-    "calendar_description": "Affiche ou définit le calendrier traditionnel que suit la Lune",
+    "calendar_description": "Afficher ou définir le calendrier traditionnel que suit la Lune",
     "calendar_help_chinese": "农历 — mois comptés depuis les nouvelles lunes à UTC+8",
     "calendar_help_japanese": "旧暦 — les mêmes règles à UTC+9",
     "calendar_help_korean": "음력 — les mêmes règles à UTC+9",
@@ -1250,7 +1250,7 @@ CLI = {
                               "selon le calendrier lunaire de Guam — de Sinahen Håcha à Sinahi — "
                               "dans toutes les langues"),
     "calendar_set_refaluwasch": ("Calendrier réglé sur {choice}\u00a0: la Lune nomme chaque nuit "
-                                 "selon le calendrier lunaire des Îles Mariannes du Nord, le nom "
+                                 "selon le calendrier lunaire des îles Mariannes du Nord, le nom "
                                  "CHamoru suivi du nom Refaluwasch, dans toutes les langues"),
     "calendar_set_islamic": ("Calendrier réglé sur {choice}\u00a0: la Lune affiche la date "
                              "hégirienne du calendrier Umm al-Qura, le mois à venir et la "
@@ -1264,13 +1264,13 @@ CLI = {
     "calendar_set_thai": ("Calendrier réglé sur {choice}\u00a0: la Lune affiche sa date lunaire, "
                           "le prochain วันพระ et la prochaine fête, dans toutes les langues"),
     "calendar_set_almanac": ("Calendrier réglé sur {choice}\u00a0: la Lune affiche la règle de "
-                             "jardinage du Old Farmer's Almanac et les périodes solunaires du "
+                             "jardinage de l’Old Farmer's Almanac et les périodes solunaires du "
                              "jour, dans toutes les langues"),
     "calendar_auto": ("Calendrier réglé sur auto (chinese avec --lang zh, japanese avec ja, "
                       "korean avec ko, vietnamese avec vi, thai avec th, islamic avec fa ou ar, "
                       "hebrew avec he, icelandic avec is, none sinon)"),
 
-    "hours_description": ("Affiche ou définit le système d’heures selon lequel sunshine découpe "
+    "hours_description": ("Afficher ou définir le système d’heures selon lequel sunshine découpe "
                           "la journée"),
     "hours_help_halachic": ("les zmanim selon le Gr\"a\u00a0: douze heures du lever au coucher du "
                             "soleil, avec les repères du jour"),
@@ -1319,7 +1319,7 @@ CLI = {
                          "heures de prière de la convention {name}, quel que soit le pays"),
     "hours_auto": "Heures réglées sur auto (swahili avec --lang sw, sinon none)",
 
-    "culture_description": ("Affiche ou définit la tradition du ciel que dessine la commande "
+    "culture_description": ("Afficher ou définir la tradition du ciel que dessine la commande "
                             "sky\u00a0: les constellations et les noms d’étoiles qu’elle utilise"),
     "culture_help_none": "le ciel de l’UAI, quelle que soit la langue",
     "culture_help_auto": "effacer la tradition enregistrée et suivre la langue",
