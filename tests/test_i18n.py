@@ -623,14 +623,15 @@ class TestCatalanWeather:
 
 class TestEstonianWeather:
     def test_the_comparison_counts_in_the_partitive(self):
-        # The reference day stands in the nominative after kui, and a
-        # number above one takes the partitive singular
+        # The reference day stands in the nominative after kui, or after
+        # mis when it is the same, and a number above one takes the
+        # partitive singular
         runtime = SimpleNamespace(lang="et", celsius=True)
         now = datetime(2026, 8, 24, 15)
         warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
         same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
         assert warmer == "Homne kõrgeim temperatuur on 4\u00a0kraadi kõrgem kui tänane"
-        assert same == "Homne kõrgeim temperatuur on umbes sama kui tänane"
+        assert same == "Homne kõrgeim temperatuur on umbes sama mis tänane"
         assert _s("degrees_one", runtime, n="1") == "1 kraad"
 
     def test_what_falls_is_partitive_after_sadama(self):

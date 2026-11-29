@@ -78,11 +78,13 @@ SOLAR_HIJRI_MONTHS = {
 MONTH_DAY = "{day}.{mnum}"
 
 
-# et.wikipedia's "Kuu faasid": kuu loomine when no Moon shows, noorkuu
-# for the young crescent (as the EKI dictionary defines it), vanakuu for
-# the old one
-MOON_PHASES = ["Kuu loomine", "Noorkuu", "Esimene veerand", "Kasvav kuu",
-               "Täiskuu", "Kahanev kuu", "Viimane veerand", "Vanakuu"]
+# The four principal phases as Tartu Observatory's "Tähetorni kalender"
+# prints them ("noorkuu 18-ndal kell 21.52", the conjunction); the EKI
+# explanatory dictionary gives noorkuu the same astronomical sense and
+# marks "Kuu loomine" as dated.  The crescents are the sirp, as the
+# calendar's "noorkuu sirp", growing and shrinking like the gibbous moons
+MOON_PHASES = ["Noorkuu", "Kasvav sirp", "Esimene veerand", "Kasvav kuu",
+               "Täiskuu", "Kahanev kuu", "Viimane veerand", "Kahanev sirp"]
 
 
 # The keys' hints, in the singular imperative of the GNU tools' Estonian
@@ -122,7 +124,7 @@ HELP = {
     "moon_times": "faas ning tõusu- ja loojanguajad",
     "day": "ava päev kettavaates",
     "look": "vaata ringi",
-    "target": "mine objekti juurde; uuesti tõusuaega",
+    "target": "mine objekti juurde; uuesti tõusuajale",
     "figures": "tähtkujude kujutised / nimed",
     "cultures": "taevakultuurid",
     "play_time": "kiirenda aega: tund / päev / nädal sekundis",
@@ -213,7 +215,9 @@ WEATHER = {
     # reference day stands in the nominative after kui
     "degrees": "{n} kraadi",
     "degrees_one": "{n} kraad",
-    "same_temp": "umbes sama kui {ref_day}",
+    # Bare sama takes mis, as ÕS has it ("sama mis õel"); kui follows a
+    # comparative, or sama before an adjective
+    "same_temp": "umbes sama mis {ref_day}",
     "bit_warmer": "veidi kõrgem kui {ref_day}",
     "bit_cooler": "veidi madalam kui {ref_day}",
     "warmer": "kõrgem kui {ref_day}",
@@ -332,8 +336,12 @@ WEATHER = {
     "rain_run_then": "{sentence}, {day} aga {with_art}",
     "rain_run_heaviest_with": "{sentence}, kõige rohkem {day}, mil sajab ka {with_art}",
     "gusts_to": "{time} on tuulepuhanguid kuni {speed}",
-    "with_gusts": "{sentence}, puhanguti kuni {speed}",
-    "freeze_tonight": "{time} langeb temperatuur alla nulli, kuni {temp}",
+    # Puhanguti belongs to the wind: the forecasts set it after the
+    # wind's own clause ("…, rannikul puhanguti 15 m/s"), so after a rain
+    # sentence the wind is named
+    "with_gusts": "{sentence}, tuul puhanguti kuni {speed}",
+    # The freezing point, not zero, which is wrong in Fahrenheit
+    "freeze_tonight": "{time} langeb temperatuur alla külmumispunkti, kuni {temp}",
     "feels_ahead_hot": "{time} on tajutav temperatuur kuni {temp}",
     "feels_ahead_hot_humid": "Õhuniiskuse tõttu on tajutav temperatuur {time} kuni {temp}",
     "feels_ahead_hot_sun": "Päikese tõttu on tajutav temperatuur {time} kuni {temp}",
@@ -495,7 +503,9 @@ MAPS = {
     "profile_foot": "jalgsi",
     "dir_from": "kust",
     "dir_to": "kuhu",
-    "dir_mode": "viis",
+    # The third of the panel's question words: "viis autoga" read as
+    # "took it by car"
+    "dir_mode": "kuidas",
     "steps_hint": "↑↓ samm · esc sulge",
     "help_zoom_pointer": "suumi kursori juurde",
     "help_reset": "tagasi algusesse",
@@ -578,7 +588,7 @@ TIDES = {
     "makeup_key_size": "Iga kõrgus on pool selle põhjuse tekitatud madal- ja kõrgvee vahest.",
     "makeup_key_gain": "× võrdleb seda sama panusega ideaalses ookeanis.",
     "makeup_key_sea": "Mere kuju ja sügavus muudavad, kui suureks see siin kasvab.",
-    "makeup_key_phases": "kuu loomine, täiskuu",
+    "makeup_key_phases": "noorkuu, täiskuu",
     # p for perigee, as English has it; the compass's north is N here
     "makeup_mark_near": "p",
     "makeup_key_near": "Kuu lähimas punktis",
@@ -658,8 +668,12 @@ MOON = {
     "year_day": "Päev {n} / {total}",
     "week_of_summer": "suve {n}. nädal",
     "week_of_winter": "talve {n}. nädal",
-    "light_of_moon": "kasvav kuu",
-    "dark_of_moon": "kahanev kuu",
+    # The almanac's light and dark of the moon are the folk calendar's
+    # noore kuu and vana kuu aeg (ÕS: "noore kuu v noorkuu, vana kuu
+    # ajal"), the times for sowing and for root crops; "kahanev kuu" here
+    # repeated the phase beside it
+    "light_of_moon": "noore kuu aeg",
+    "dark_of_moon": "vana kuu aeg",
     "good_for": "Soodne: {things}",
     "hold_off": "Ebasoodne: {things}",
     "light_good": "maapealsete kultuuride külv, pookimine, ümberistutamine",
@@ -930,7 +944,8 @@ HEBREW_HOLIDAYS = {
 # ("väljasta see abiinfo ja lõpeta töö") and the plural for what the
 # program asks of the reader ("proovige").  A slot stands where it needs
 # no case: as the subject, after a colon, in quotes, or after a noun that
-# names it ("kataloogis {directory}").
+# names it ("kataloogis {directory}").  Quotation marks in prose are
+# ÕS's „…“, the closing one high and turned.
 CLI = {
     "or_two": "{first} või {last}",
     "or_more": "{rest} või {last}",
@@ -1040,8 +1055,8 @@ CLI = {
 
     "tides_metric_help": "kõrgused meetrites",
     "tides_imperial_help": "kõrgused jalgades",
-    "tides_location_help": ("otsi oma asukoha asemel lähim jaam punktile 'lat,lng' või "
-                            "kohanimele"),
+    "tides_location_help": ("leia oma asukoha asemel punktile 'lat,lng' või kohanimele "
+                            "lähim jaam"),
     "tides_station_help": "jaama tunnus või nimi (mis tahes teenusepakkujalt)",
     "tides_search_help": "otsi jaama ja lõpeta töö; ilma päringuta sama mis --nearby",
     "tides_nearby_help": "loetle lähimad loodete jaamad ja lõpeta töö",
@@ -1101,7 +1116,7 @@ CLI = {
     "maps_view_help": ("tänavakaart, maastiku reljeef või now: aeglaselt pöörlev maakera "
                        "päevavalguse ja pilvedega, tekst ja sildid peidetud (t, l, r lülitavad). "
                        "Vaikimisi: street"),
-    "maps_to_help": "teekond lähtekohast kohta või punkti 'lat,lng'",
+    "maps_to_help": "teekond lähtekohast kohani või punktini 'lat,lng'",
     "maps_from_help": "teekond kohast või punktist 'lat,lng' (vaikimisi: teie asukoht)",
     "maps_profile_help": "{choices}: liikumisviis (vaikimisi car)",
 
@@ -1138,8 +1153,8 @@ CLI = {
     "unknown_command": "linecast: tundmatu käsk '{command}'",
     "did_you_mean": "Kas mõtlesite '{command}'?",
     "run_help": "Kasutusjuhend: 'linecast --help'.",
-    "place_not_found": "Päringule „{query}” ei leitud ühtegi kohta.",
-    "place_off_planet": ("„{query}” ei ole Maal: laiuskraad on vahemikus -90 kuni 90 ja "
+    "place_not_found": "Päringule „{query}“ ei leitud ühtegi kohta.",
+    "place_off_planet": ("„{query}“ ei ole Maal: laiuskraad on vahemikus -90 kuni 90 ja "
                          "pikkuskraad -180 kuni 180."),
     "search_failed": "Otsing ebaõnnestus: {error}",
     "location_unknown": "Asukohta ei õnnestunud määrata.",
@@ -1149,8 +1164,8 @@ CLI = {
     "search_usage": "Kasutamine: linecast location set LAT,LNG",
     "maps_invalid_profile": "maps: vigane liikumisviis '{profile}' – valige {choices}",
     "maps_geocoder_unreachable": "maps: kohaotsinguga ei saadud ühendust ({flag})",
-    "radar_unknown_theme": "Tundmatu radari teema „{theme}”. Teemad: {themes}.",
-    "radar_unknown_layers": "Tundmatu radari kiht väärtuses „{layers}”. Kihid: temp, wind.",
+    "radar_unknown_theme": "Tundmatu radari teema „{theme}“. Teemad: {themes}.",
+    "radar_unknown_layers": "Tundmatu radari kiht väärtuses „{layers}“. Kihid: temp, wind.",
     "radar_unknown_layer": "Tundmatu radari kiht. Kihid: radar, satellite.",
     "radar_unknown_source": "Tundmatu radari allikas. Allikad: librewxr, rainviewer, iem.",
     "sky_not_a_direction": "pole suund: {text}",
@@ -1158,7 +1173,7 @@ CLI = {
     # The nearest name is quoted, as did_you_mean quotes its command:
     # mõtlema would want it in the elative
     "sky_not_found_near": "taevas pole midagi nimega {name}; kas mõtlesite '{near}'?",
-    "tides_no_station_matching": ("Päringule „{query}” ei leitud ühtegi jaama. Lähimad jaamad "
+    "tides_no_station_matching": ("Päringule „{query}“ ei leitud ühtegi jaama. Lähimad jaamad "
                                   "loetleb `linecast tides --nearby`."),
     "tides_location_unknown": "Loodete jaama otsimiseks ei õnnestunud asukohta määrata.",
     "tides_no_station": ("100 meremiili raadiuses pole loodete jaama ja ülemaailmne loodete mudel "
@@ -1297,7 +1312,7 @@ CLI = {
     # The calendars' own names open their lines and stay as they are; the
     # Northern Mariana Islands are et.wikipedia's Põhja-Mariaanid
     "calendar_description": "Näita või määra traditsiooniline kalender, mida Kuu järgib",
-    "calendar_help_chinese": "农历 – kuud algavad kuu loomisega, UTC+8",
+    "calendar_help_chinese": "农历 – kuud algavad noorkuuga, UTC+8",
     "calendar_help_japanese": "旧暦 – samad reeglid, UTC+9",
     "calendar_help_korean": "음력 – samad reeglid, UTC+9",
     "calendar_help_vietnamese": "âm lịch – samad reeglid, UTC+7",
@@ -1360,7 +1375,7 @@ CLI = {
                            "ramadaanil"),
     "hours_help_islamic_hanafi": "sama, Asr hanafi koolkonna järgi",
     "hours_help_islamic_shafii": "sama, Asr šafii koolkonna järgi",
-    "hours_help_method": "arvestusviis „{name}”",
+    "hours_help_method": "arvestusviis „{name}“",
     "hours_help_swahili": ("suahiili aeg: saa 1 asubuhi kell seitse, saa 1 usiku kell seitse "
                            "õhtul"),
     "hours_help_none": "tunde pole, keelest olenemata",
@@ -1389,7 +1404,7 @@ CLI = {
     "hours_set_islamic_shafii": ("Tundideks on määratud {choice}: sunshine loeb päeva palveaegade "
                                  "järgi, Asr šafii koolkonna järgi, riigist olenemata"),
     "hours_set_method": ("Tundideks on määratud {choice}: sunshine loeb päeva palveaegade järgi "
-                         "arvestusviisi „{name}” alusel, riigist olenemata"),
+                         "arvestusviisi „{name}“ alusel, riigist olenemata"),
     "hours_auto": "Tundideks on määratud auto (--lang sw: swahili, muidu none)",
 
     "culture_description": ("Näita või määra taevakultuur, mida käsk sky joonistab: kelle "
