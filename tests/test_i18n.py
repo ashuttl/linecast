@@ -699,6 +699,10 @@ class TestLatvianWeather:
     def test_weekdays_use_the_cldr_abbreviations(self):
         assert DAY_NAMES["lv"] == ["Pr", "Ot", "Tr", "Ce", "Pk", "Se", "Sv"]
 
+    def test_a_date_with_its_year_runs_from_the_year(self):
+        from linecast.moon.i18n import gregorian_date_label
+        assert gregorian_date_label(datetime(2026, 9, 23), "lv") == "2026. gada 23. sept."
+
 
 class TestMixedDays:
     def test_a_freezing_day_s_chance_is_named_in_words(self):

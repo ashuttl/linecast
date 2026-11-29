@@ -82,6 +82,10 @@ def gregorian_date_label(dt, lang):
         return f"{md}, {dt.year}"
     if base == "hu":
         return f"{dt.year}. {md}"
+    if base == "lv":
+        # Latvian dates run from the year too, with its word: "2026. gada
+        # 23. sept."
+        return f"{dt.year}. gada {md}"
     return f"{md} {dt.year}"
 
 
