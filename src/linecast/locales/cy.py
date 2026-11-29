@@ -932,13 +932,13 @@ CLI = {
     "blurb_tides": "Siart llanw o'r orsaf agosaf, neu fodel byd-eang lle nad oes un",
     "blurb_radar": "Radar tywydd dros fap, yr awr ddiwethaf a'r nesaf",
     "blurb_maps": "Mapiau strydoedd, tirwedd gysgodol a llwybrau",
-    "blurb_link": "Gwneud weather, moon, … yn orchmynion byr wrth ymyl linecast",
+    "blurb_link": "Gwneud weather, moon, … yn orchmynion byr ger linecast",
     "blurb_doctor": "Ble mae'r ffeiliau, gallu'r derfynell, a pha ddarparwyr sy'n ateb",
-    "blurb_completion": "Sgript cwblhau ar gyfer cragen bash, zsh, fish neu nushell",
+    "blurb_completion": "Sgript cwblhau ar gyfer bash, zsh, fish neu nushell",
     "blurb_location": "Lleoliad sefydlog, yn lle'r un y mae eich cyfeiriad IP yn ei awgrymu",
     "blurb_units": "{choices}",
     "blurb_wind": "{choices}: yr uned ar gyfer cyflymder gwynt, beth bynnag yw'r unedau eraill",
-    "blurb_clock": "cloc 12 awr neu 24 awr",
+    "blurb_clock": "Cloc 12 awr neu 24 awr",
     "blurb_week": "{choices}: lle mae'r wythnos yn dechrau yng ngolwg mis y lleuad",
     "blurb_dates": "{choices}, ar gyfer ysgrifennu dyddiadau (solar-hijri yw'r rhagosodiad ym Mherseg)",
     "blurb_digits": ("latin (0-9) neu native, ar gyfer ysgrifennu rhifau (native, ۰-۹, yw'r "
@@ -1185,9 +1185,9 @@ CLI = {
     "setting_help_show": "dangos y gosodiad presennol ar gyfer {name} (rhagosodiad)",
     "setting_help_auto_language": "clirio'r gosodiad a gadwyd a dilyn yr iaith",
     "config_unsaved": "Nid oedd modd cadw'r gosodiadau ({path}): {reason}",
-    "config_unreadable": ("nid oedd modd darllen y ffeil ({error}); trwsiwch neu dilëwch hi, yna "
+    "config_unreadable": ("nid oedd modd darllen y ffeil ({error}); trwsiwch neu ddilëwch hi, yna "
                           "rhowch gynnig arall arni"),
-    "config_not_object": ("nid yw'r ffeil yn cynnwys gwrthrych JSON; trwsiwch neu dilëwch hi, yna "
+    "config_not_object": ("nid yw'r ffeil yn cynnwys gwrthrych JSON; trwsiwch neu ddilëwch hi, yna "
                           "rhowch gynnig arall arni"),
 
     "location_description": "Dangos neu osod lleoliad sefydlog sy'n diystyru geoleoliad IP",
