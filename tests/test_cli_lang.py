@@ -243,3 +243,62 @@ class TestRightToLeft:
         before = (bidi._ui_rtl, bidi._digits)
         bidi.printed(self.LINE, "en", _Terminal())
         assert (bidi._ui_rtl, bidi._digits) == before
+
+
+def drawn(text, lang="fa", mode="linecast"):
+    """*text* as printed() sends it to a terminal under LINECAST_BIDI=*mode*."""
+    from linecast.terminal.bidi import printed
+    return printed(text, lang, _Terminal(), {"LINECAST_BIDI": mode})
+
+
+LRM = "\u200e"
+
+
+class TestTypedInRightToLeft:
+    """What a person types keeps the order it is typed in, inside
+    right-to-left text: drawn so by linecast, and marked at each end for
+    a terminal that orders the text itself."""
+
+    def test_a_flag_keeps_its_dashes_on_the_left(self):
+        text = "--prose را نمی\u200cتوان با --oneline به کار برد؛ chinese با --lang zh"
+        out = drawn(text)
+        assert "--prose" in out and "--oneline" in out
+        assert "prose--" not in out and "oneline--" not in out
+        assert "--lang zh" in out                   # a flag and its value, one run
+        out = drawn(text, mode="terminal")
+        assert f"{LRM}--prose{LRM}" in out and f"{LRM}--oneline{LRM}" in out
+        # written onto the Arabic "and"
+        assert "--height" in drawn("يحدد --width و--height حجم العرض", "ar")
+
+    def test_a_quoted_command_reads_as_typed(self):
+        out = drawn("برای انتخاب یکی از این\u200cها، 'linecast language <code>' را اجرا کنید:")
+        assert "'linecast language <code>'" in out
+        out = drawn("(به\u200cجای آن: alias sky='linecast sky')")
+        assert "alias sky='linecast sky'" in out
+        out = drawn("ב־'linecast hours --help'.", "he", "terminal")
+        assert f"{LRM}'linecast hours --help'{LRM}" in out
+
+    def test_a_comparison_keeps_its_order(self):
+        text = "مقدار مورد انتظار: تعداد مثبتی از خانه\u200cها یا درصد (0 < % <= 100)"
+        out = drawn(text)
+        assert "(0 < % <= 100)" in out
+        assert "=>" not in out
+        assert f"{LRM}(0 < % <= 100){LRM}" in drawn(text, mode="terminal")
+
+    def test_a_hyphenated_code_is_one_word(self):
+        text = "زبان: zh-Hant یا fr-CA؛ تاریخ solar-hijri؛ گزینهٔ --no-shading و -h"
+        out = drawn(text)
+        for code in ("zh-Hant", "fr-CA", "solar-hijri", "--no-shading", "-h"):
+            assert code in out
+        out = drawn(text, mode="terminal")
+        assert f"{LRM}zh-Hant" not in out and f"zh{LRM}" not in out   # a hyphen is not a flag
+        assert f"{LRM}--no-shading{LRM}" in out and f"{LRM}-h{LRM}" in out
+
+    def test_a_number_is_not_a_flag(self):
+        out = drawn("یا 41.88,-87.63 و ۰-۹", mode="terminal")
+        assert f"{LRM}41.88,-87.63{LRM}" in out
+        assert f"{LRM}-87" not in out and f"{LRM}-۹" not in out
+
+    def test_left_to_right_languages_are_left_alone(self):
+        for mode in ("linecast", "terminal"):
+            assert LRM not in drawn("--lang fa (فارسی), --prose", "en", mode)

@@ -522,9 +522,11 @@ def printed(text, lang="en", stream=None, environ=None):
     right-to-left `lang`, and the whole asked to be drawn as sent where
     this pass does the ordering.  The digits are left as they are typed,
     whatever the language: such text is full of flags and values to
-    type, --24h and 41.88,-87.63.  To a pipe it goes in logical order.
-    Text with no right-to-left letter comes back as it is.  The view's
-    own settings are put back afterwards."""
+    type, --24h and 41.88,-87.63.  In a right-to-left `lang`, what a
+    person types keeps the order it is typed in (_typed_marked).  To a
+    pipe it goes in logical order.  Text with no right-to-left letter
+    comes back as it is.  The view's own settings are put back
+    afterwards."""
     import sys
     global _ui_rtl, _digits, _to_latin, _reorder, _visual
     if not text or not _RTL_OR_CONTROL.search(text):
@@ -542,12 +544,54 @@ def printed(text, lang="en", stream=None, environ=None):
     _ui_rtl, _digits, _to_latin = is_rtl(base_language(lang or "en")), None, False
     _reorder, _visual = mode != "off", mode == "linecast"
     try:
+        if _ui_rtl and _reorder:
+            text = "\n".join(_typed_marked(line) for line in text.split("\n"))
         out = display(text)
         from linecast.terminal.live import bidi_modes
         explicit, implicit = bidi_modes()
         return f"{explicit}{out}{implicit}"
     finally:
         _ui_rtl, _digits, _to_latin, _reorder, _visual = saved
+
+
+# What a person types, in printed text: a flag (--prose, -h, --no-shading,
+# not the minus of -87.63, nor the hyphen of zh-Hant), a command in quotes
+# or backticks ('linecast wind km/h'), a path (~/.config/nushell), a
+# coordinate pair (41.88,-87.63), and a comparison in brackets
+# ((0 < % <= 100)).  A double-dash flag may follow a letter it is written
+# onto, as Arabic writes و ("and") onto the next word: و--height.  A
+# quoted command holds no right-to-left letter, so a Hebrew geresh typed
+# as ' never opens one.
+_LRM = "\u200e"
+_RTL_LETTERS = "\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff"
+_TYPED = re.compile(
+    rf"(?<!\w)'[A-Za-z0-9<~/.-][^'\n{_RTL_LETTERS}]*?'(?!\w)"
+    rf"|(?<!\w)`[A-Za-z0-9<~/.-][^`\n{_RTL_LETTERS}]*?`(?!\w)"
+    r"|\([0-9۰-۹%٪. ]*[<>≤≥][0-9۰-۹%٪.<>=≤≥ ]*\)"
+    r"|(?<![\w/.~-])~?/[A-Za-z0-9_.][A-Za-z0-9_./-]*(?<![.-])"
+    r"|(?<![\w.,-])-?[0-9]+\.[0-9]+,-?[0-9]+\.[0-9]+(?![\w]|\.[0-9])"
+    r"|(?<![A-Za-z0-9_-])--[A-Za-z0-9][A-Za-z0-9-]*"
+    r"|(?<![\w-])-[A-Za-z][A-Za-z0-9-]*")
+
+
+def _typed_marked(line):
+    """`line`, when it holds right-to-left text, with a left-to-right
+    mark at each end of what a person types in it.
+
+    The dashes of a flag, the quotes and brackets around a command, the
+    operators of a comparison are neutral characters, which take the
+    direction of the text around them: beside right-to-left text, --prose
+    read prose-- and <= turned into =>.  Between two marks they read left
+    to right with the letters and digits inside.  A mark is an ordinary
+    strong character, where an isolate would stand to the text around it
+    as one neutral: it changes nothing on a side that already reads left
+    to right, so --lang fr and alias sky='linecast sky' stay one run, as
+    they were.  A terminal that orders the text itself reads the same
+    marks (doing so has been in the algorithm since its first version, as
+    isolates have not), and this pass draws them as nothing."""
+    if not _RTL_OR_CONTROL.search(line):
+        return line
+    return _TYPED.sub(lambda m: f"{_LRM}{m.group()}{_LRM}", line)
 
 
 def _localise(ch):
