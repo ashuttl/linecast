@@ -13,48 +13,49 @@ Unicode when piped).
 """
 
 from linecast._config import saved
-from linecast.settings._command import forget, remember, run, show
+from linecast.cli_i18n import cs, say
+from linecast.settings._command import auto_line, fix_line, forget, remember, run, show, show_help
 from linecast._log import exits_on_user_error
 
-_DESCRIBE = {
-    "nerd": "Nerd Font glyphs",
-    "emoji": "standard emoji",
-    "plain": "plain Unicode",
-}
+
+def _lang():
+    from linecast._runtime import cli_lang
+    return cli_lang()
 
 
 def _cmd_show():
     """What the next run will use, and why."""
     import os
     from linecast._runtime import resolve_icons
+    lang = _lang()
     icons, source = resolve_icons(None, os.environ)
     show(icons, source,
-         ("auto",
-          "Detected from the terminal; piped output is always plain.",
-          "Run 'linecast icons nerd|emoji|plain' to fix it."),
-         "Run 'linecast icons auto' to return to the default.",
-         saved("icons"))
+         ("auto", cs("icons_detected", lang), fix_line("icons", ("nerd|emoji|plain",), lang)),
+         auto_line("icons", lang), lang, saved("icons"))
 
 
 def _cmd_set(icons):
-    remember("icons", icons)
-    print(f"Icons set to {icons} ({_DESCRIBE[icons]})")
+    lang = _lang()
+    remember("icons", icons, lang)
+    say(cs(f"icons_set_{icons}", lang), lang)
 
 
 def _cmd_auto():
-    forget("icons")
-    print("Icons set to auto (detected from the terminal)")
+    lang = _lang()
+    forget("icons", lang)
+    say(cs("icons_auto", lang), lang)
 
 
 @exits_on_user_error
 def main():
+    lang = _lang()
     run("linecast icons", "%(prog)s [show | nerd | emoji | plain | auto]",
-        "Show or set the preferred icon set",
-        (("show", "show the current icons setting (default)"),
-         ("nerd", "Nerd Font glyphs everywhere (your font must be a Nerd Font)"),
-         ("emoji", "standard emoji everywhere"),
-         ("plain", "plain Unicode everywhere"),
-         ("auto", "clear the saved icons and detect from the terminal")),
+        cs("icons_description", lang),
+        (("show", show_help("icons", lang)),
+         ("nerd", cs("icons_help_nerd", lang)),
+         ("emoji", cs("icons_help_emoji", lang)),
+         ("plain", cs("icons_help_plain", lang)),
+         ("auto", cs("icons_help_auto", lang))),
         _cmd_set, _cmd_auto, _cmd_show)
 
 

@@ -87,6 +87,8 @@ def or_list(items, lang):
     """*items*, choices typed as they are, joined with the language's
     "or": "radar or satellite", "km/h, m/s, mph, or kn"."""
     items = list(items)
+    if len(items) == 1:
+        return items[0]
     if len(items) == 2:
         return cs("or_two", lang, first=items[0], last=items[1])
     return cs("or_more", lang, rest=", ".join(items[:-1]), last=items[-1])

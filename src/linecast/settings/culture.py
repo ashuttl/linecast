@@ -10,52 +10,52 @@ the UI language (--lang zh) > the IAU sky.
 """
 
 from linecast._config import SETTING, saved
-from linecast.settings._command import forget, remember, run, show
+from linecast.cli_i18n import cs, say
+from linecast.settings._command import auto_line, forget, remember, run, show, show_help
 from linecast._log import exits_on_user_error
 
-_NATURAL = "chinese with --lang zh; the IAU sky otherwise"
+
+def _lang():
+    from linecast._runtime import cli_lang
+    return cli_lang()
 
 
 def _cmd_show():
+    lang = _lang()
     kept = saved("culture")
     show(kept or "auto", "config" if kept else "auto",
-         (_NATURAL,
-          "Run 'linecast culture NAME' to fix one; 'linecast culture --help' "
-          "lists them."),
-         "Run 'linecast culture auto' to follow the language again." if kept == "none"
-         else "Run 'linecast culture auto' to follow the language instead.")
+         (cs("culture_natural", lang), cs("culture_run_to_fix", lang)),
+         auto_line("culture", lang, "setting_run_auto_again" if kept == "none"
+                   else "setting_run_auto_instead"), lang)
 
 
 def _cmd_set(choice):
-    from linecast._runtime import resolve_lang
     from linecast.sky.catalogue import culture_title
-    lang = resolve_lang()[0]
-    remember("culture", choice)
+    lang = _lang()
+    remember("culture", choice, lang)
     if choice == "none":
-        print("Culture turned off; the sky keeps the IAU constellations and names")
+        say(cs("culture_set_none", lang), lang)
     else:
-        print(f"Culture set to {choice}: the sky draws the {culture_title(choice, lang)} "
-              f"constellations and star names in every language")
+        say(cs("culture_set", lang, choice=choice, title=culture_title(choice, lang)), lang)
 
 
 def _cmd_auto():
-    forget("culture")
-    print(f"Culture set to auto ({_NATURAL})")
+    lang = _lang()
+    forget("culture", lang)
+    say(cs("culture_auto", lang), lang)
 
 
 @exits_on_user_error
 def main():
-    from linecast._runtime import resolve_lang
     from linecast.sky.catalogue import culture_title
-    lang = resolve_lang()[0]
+    lang = _lang()
     run("linecast culture", "%(prog)s [show | <culture> | auto]",
-        "Show or set the sky culture the sky command draws: whose "
-        "constellations and star names it uses",
-        (("show", "show the current culture setting (default)"),
+        cs("culture_description", lang),
+        (("show", show_help("culture", lang)),
          *((choice, culture_title(choice, lang))
            for choice in SETTING["culture"].choices if choice != "none"),
-         ("none", "the IAU sky, whatever the language"),
-         ("auto", "clear the saved culture and follow the language")),
+         ("none", cs("culture_help_none", lang)),
+         ("auto", cs("culture_help_auto", lang))),
         _cmd_set, _cmd_auto, _cmd_show, metavar="<culture>")
 
 

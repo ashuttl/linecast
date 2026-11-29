@@ -65,9 +65,9 @@ def write_config(data: dict[str, Any]) -> None:
     except FileNotFoundError:
         current = {}
     except ValueError as exc:
-        raise OSError(f"it could not be read ({exc}); fix or remove it, then try again") from exc
+        raise ConfigUnreadable("config_unreadable", exc) from exc
     if not isinstance(current, dict):
-        raise OSError("it does not hold a JSON object; fix or remove it, then try again")
+        raise ConfigUnreadable("config_not_object")
     # A config.json linked in from a dotfiles repository is written
     # where the link points; replacing the link would leave the repo's
     # copy behind, and the link gone
@@ -77,18 +77,32 @@ def write_config(data: dict[str, Any]) -> None:
     write_bytes_atomic(path, (json.dumps(data, indent=2) + "\n").encode())
 
 
-def save_config(data: dict[str, Any]) -> None:
+class ConfigUnreadable(OSError):
+    """A config.json that is there but will not read, which write_config
+    will not write over: the reason as a CLI key, and the parser's
+    complaint where it had one."""
+
+    def __init__(self, key, detail=None):
+        from linecast.cli_i18n import cs
+        super().__init__(cs(key, "en", error=detail))
+        self.key, self.detail = key, detail
+
+
+def save_config(data: dict[str, Any], lang: str = "en") -> None:
     """write_config for the settings commands.
 
     A config directory that cannot be written is a fact about the
     machine, not a bug, so the command ends with one line naming the
-    file and the reason rather than a traceback: a UserError.
+    file and the reason rather than a traceback: a UserError, in
+    *lang*.
     """
+    from linecast.cli_i18n import cs
     try:
         write_config(data)
     except OSError as exc:
-        raise UserError(
-            f"Could not save settings to {config_file()}: {exc.strerror or exc}") from exc
+        reason = (cs(exc.key, lang, error=exc.detail) if isinstance(exc, ConfigUnreadable)
+                  else exc.strerror or exc)
+        raise UserError(cs("config_unsaved", lang, path=config_file(), reason=reason)) from exc
 
 
 def _choice(value, choices):

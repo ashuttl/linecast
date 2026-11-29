@@ -80,7 +80,7 @@ class TestDispatch:
         _config.write_config({})
         out, _err, _code = run("language", "--lang", "ja")
         assert _config.saved("language") is None
-        assert "[flag]" in out
+        assert "[--lang]" in out
 
     def test_doctor_takes_it(self):
         out, err, code = run("doctor", "--offline", "--json", "--lang", "ja")
@@ -119,6 +119,21 @@ class TestPrinted:
         assert code == 2
         assert err.startswith("usage: linecast radar [options]\n")
         assert "linecast radar: error: argument --zoom: expected degrees above 0, got '0'" in err
+
+    def test_a_settings_command_describes_and_speaks_the_runs_language(self):
+        CLI["ja"] = {"wind_auto_tag": "auto: {units}単位・{code}",
+                     "setting_run_to_fix": "固定するには {commands}",
+                     "or_more": "{rest}、{last}", "wind_set": "風速の単位: {unit}"}
+        try:
+            out, _err, _code = run("wind", "--lang", "ja")
+            # m/s, as Japanese forecasts give it, and said in Japanese
+            assert out.startswith("m/s  [auto: metric単位・ja]\n")
+            assert ("固定するには 'linecast wind km/h', 'linecast wind m/s', "
+                    "'linecast wind mph'、'linecast wind kn'") in out
+            out, _err, _code = run("--lang", "ja", "wind", "kn")
+            assert out == "風速の単位: kn\n"
+        finally:
+            del CLI["ja"]
 
     def test_without_its_own_words_a_language_reads_english(self):
         out, _err, _code = run("--lang", "sw", "--help")

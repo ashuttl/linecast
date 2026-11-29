@@ -1429,4 +1429,320 @@ CLI = {
                            "and which providers answer"),
     "doctor_offline_help": "skip the provider probes",
     "doctor_json_help": "the same report as one JSON object, for bug reports",
+
+    # The settings commands: `linecast units`, `linecast wind`, and the
+    # rest.  Run alone, one says what is in force on its first line, the
+    # value and, in brackets, where it came from ("m/s  [auto: metric
+    # units, ja]", "imperial  [fixed]", "kn  [LINECAST_WIND_UNITS]"),
+    # then how to change it.  The value, the choices, the commands and
+    # the variables' names are code and stay as they are.  A "tag" key
+    # below is what the brackets hold for the default: "auto" opens it
+    # as the choice's name, typed as it is.
+    #
+    # The bracket's word for a value saved by the command.
+    "setting_fixed": "fixed",
+    # Under the first line when a variable or the flag overrides the
+    # saved setting: {saved} is the saved value, {source} the variable's
+    # name or --lang.
+    "setting_overridden": "The saved setting ({saved}) is overridden by {source}.",
+    # How to fix a setting the default chose.  {commands} is the
+    # commands, quoted and joined by or_two or or_more: "Run 'linecast
+    # units metric' or 'linecast units imperial' to fix it."  The second
+    # is for a setting with many choices, of which you would fix one.
+    "setting_run_to_fix": "Run {commands} to fix it.",
+    "setting_run_to_fix_one": "Run {commands} to fix one.",
+    # Under a saved setting: how to clear it.  {command} is the command,
+    # 'linecast units auto'.  The default is what the command's own
+    # default is (the country's units); again and instead are for the
+    # settings whose default follows the language: again when the saved
+    # choice turned the feature off, instead when it picked another.
+    "setting_run_auto_default": "Run '{command}' to return to the default.",
+    "setting_run_auto_again": "Run '{command}' to follow the language again.",
+    "setting_run_auto_instead": "Run '{command}' to follow the language instead.",
+    # In each settings command's --help, beside show: {name} is the
+    # command's name as typed (wind, units, clock), which stays as it is.
+    "setting_help_show": "show the current {name} setting (default)",
+    # Beside auto in `linecast dates --help` and `linecast digits --help`.
+    "setting_help_auto_language": "clear the saved setting and follow the language",
+    # Why a setting could not be saved: {path} is config.json's path,
+    # {reason} the system's reason or one of the two after it, which
+    # say that config.json is there but cannot be read; {error} is the
+    # JSON parser's complaint, in English.
+    "config_unsaved": "Could not save settings to {path}: {reason}",
+    "config_unreadable": "it could not be read ({error}); fix or remove it, then try again",
+    "config_not_object": "it does not hold a JSON object; fix or remove it, then try again",
+
+    # `linecast location`.  IP geolocation is the guess at the place
+    # from the internet address.  {label} is the place's name, {latlng}
+    # its coordinates.
+    "location_description": "Show or set a fixed location that overrides IP geolocation",
+    "location_help_set": "save a fixed location",
+    "location_help_place": "place name or 'lat,lng'",
+    "location_help_auto": "clear the fixed location and use IP geolocation",
+    "location_help_search": "list places matching a query",
+    "location_help_query": "part of a place name",
+    "location_auto_tag": "auto (IP geolocation)",
+    "location_run_auto": "Run 'linecast location auto' to return to IP geolocation.",
+    "location_set": "Location set to {label} ({latlng})",
+    "location_auto": "Location set to auto (IP geolocation)",
+
+    # `linecast language`.  {code} is a language's code, {name} its
+    # name; a code linecast has no words in is named by
+    # language_unspoken, which says the app stays in English but a
+    # provider (India's alerts) may publish in it.
+    "language_description": "Show or set the language linecast speaks",
+    "language_help_action": ("show the current language (default), save a language code, or "
+                             "auto to follow the terminal's language"),
+    # The page's last paragraph: {codes} and {variants} are the codes.
+    # zh-TW, zh-Hant, pt_BR and pt are codes, as typed.
+    "language_epilog": ("Languages: {codes}; the regional variants {variants}. A locale's name "
+                        "works too (zh-TW is zh-Hant, pt_BR is pt), and another two-letter code "
+                        "is kept for the providers that publish in it (India's alerts, for one) "
+                        "while the rest stays in English."),
+    "language_invalid": "'{value}' is not a language code; choose from {codes}",
+    "language_unspoken": "not one linecast speaks, so English except where a provider has it",
+    # The bracket's word when nothing chose a language and English is
+    # the default.
+    "language_default": "default",
+    # Over the list of languages, and before the regional variants'
+    # part of it; <code> is a placeholder, as typed.
+    "language_pick": "Run 'linecast language <code>' to pick one of:",
+    "language_variants": "or a regional variant: {variants}",
+    "language_run_auto": "Run 'linecast language auto' to follow the terminal's language.",
+    "language_set": "Language set to {code} ({name})",
+    # {source} is the variable that gave the terminal's language, LANG.
+    "language_auto_locale": "Language set to auto ({code} {name}, from {source})",
+    "language_auto_english": "Language set to auto (English)",
+
+    # `linecast units`.  metric and imperial are the choices, as typed;
+    # the US is the United States.
+    "units_description": "Show or set the preferred measurement units",
+    "units_help_metric": "celsius, km/h (m/s in some languages), mm, and meters everywhere",
+    "units_help_imperial": "fahrenheit, mph, inches, and feet everywhere",
+    "units_help_auto": "clear the saved units and use your country's",
+    # The tag when the country could not be found, so the default is
+    # metric.
+    "units_auto_unknown": "auto: country unknown, so metric",
+    "units_set_metric": "Units set to metric (celsius, km/h or m/s, mm, meters)",
+    "units_set_imperial": "Units set to imperial (fahrenheit, mph, inches, feet)",
+    "units_auto": "Units set to auto (metric; imperial in the US)",
+
+    # `linecast wind`.  km/h, m/s, mph and kn are the choices, as typed.
+    "wind_description": "Show or set the unit for wind speeds in weather and radar",
+    "wind_help_kmh": "kilometers per hour, whatever the other units",
+    "wind_help_ms": "meters per second, whatever the other units",
+    "wind_help_mph": "miles per hour, whatever the other units",
+    "wind_help_kn": "knots, whatever the other units",
+    "wind_help_auto": "clear the saved wind units and follow the units and the language",
+    # The tag: the default follows the units ({units}: metric or
+    # imperial) and the language ({code}, its code).
+    "wind_auto_tag": "auto: {units} units, {code}",
+    "wind_set": "Wind speeds set to {unit}",
+    "wind_auto": "Wind speeds set to auto (follows the units and the language)",
+
+    # `linecast clock`.  The choices are typed 12 and 24.
+    "clock_description": "Show or set the preferred clock style (12-hour or 24-hour)",
+    "clock_help_12": "12-hour clock everywhere",
+    "clock_help_24": "24-hour clock everywhere",
+    "clock_help_auto": "clear the saved clock and use your country's",
+    # The value shown for a clock, {n} 12 or 24: "24-hour".
+    "clock_value": "{n}-hour",
+    "clock_auto_unknown": "auto: country unknown, so 24-hour",
+    "clock_set": "Clock set to {n}-hour",
+    "clock_auto": "Clock set to auto (follows the country)",
+
+    # `linecast week`: the day the moon's month view starts its weeks
+    # on.  monday, sunday and saturday are the choices, as typed.
+    "week_description": "Show or set the day the week opens on in the moon's month view",
+    "week_help_monday": "open the week on Monday everywhere",
+    "week_help_sunday": "open the week on Sunday everywhere",
+    "week_help_saturday": "open the week on Saturday everywhere",
+    "week_help_auto": "clear the saved week and use your country's",
+    "week_auto_unknown": "auto: country unknown, so monday",
+    # {week} is the choice, as typed: "Week set to open on sunday".
+    "week_set": "Week set to open on {week}",
+    "week_auto": "Week set to auto (follows the country)",
+
+    # `linecast dates`.  gregorian and solar-hijri are the choices, as
+    # typed; the Solar Hijri calendar is Iran's civil calendar.
+    "dates_description": "Show or set the calendar dates are written in",
+    "dates_help_gregorian": "Gregorian dates in every language",
+    "dates_help_solar_hijri": "Solar Hijri dates, Iran's civil calendar, in every language",
+    "dates_auto_tag": "auto: solar-hijri with --lang fa, gregorian otherwise",
+    "dates_set": "Dates set to the {choice} calendar in every language",
+    "dates_auto": "Dates set to auto (solar-hijri with --lang fa, gregorian otherwise)",
+
+    # `linecast digits`.  latin and native are the choices, as typed;
+    # 0-9 and ۰-۹ are the digits themselves.
+    "digits_description": "Show or set the digits numbers are written in",
+    "digits_help_latin": "0-9 in every language",
+    "digits_help_native": ("the language's own digits (Persian ۰-۹ in Persian); languages "
+                           "without their own are unaffected"),
+    "digits_auto_tag": "auto: the language's own digits where it has them, 0-9 otherwise",
+    "digits_set_latin": "Digits set to 0-9 in every language",
+    "digits_set_native": "Digits set to each language's own, where it has them",
+    "digits_auto": "Digits set to auto (the language's own digits where it has them, 0-9 otherwise)",
+
+    # `linecast icons`.  nerd, emoji and plain are the choices, as
+    # typed; a Nerd Font is a font with extra icons patched in.
+    "icons_description": "Show or set the preferred icon set",
+    "icons_help_nerd": "Nerd Font glyphs everywhere (your font must be a Nerd Font)",
+    "icons_help_emoji": "standard emoji everywhere",
+    "icons_help_plain": "plain Unicode everywhere",
+    "icons_help_auto": "clear the saved icons and detect from the terminal",
+    # Under the first line when the terminal decided.
+    "icons_detected": "Detected from the terminal; piped output is always plain.",
+    "icons_set_nerd": "Icons set to nerd (Nerd Font glyphs)",
+    "icons_set_emoji": "Icons set to emoji (standard emoji)",
+    "icons_set_plain": "Icons set to plain (plain Unicode)",
+    "icons_auto": "Icons set to auto (detected from the terminal)",
+
+    # `linecast calendar`: the traditional calendar the moon view shows.
+    # The choices are typed as they are.  Each calendar's line in
+    # --help opens with its own name, in its own script where it has
+    # one (农历, 旧暦, 음력, âm lịch, จันทรคติไทย, Kaulana Mahina,
+    # Misseristal): keep those names as they are, and the places, the
+    # holidays and the months' names too.  UTC+8 is a time zone.
+    "calendar_description": "Show or set the traditional calendar the moon follows",
+    "calendar_help_chinese": "农历 — months from new moons at UTC+8",
+    "calendar_help_japanese": "旧暦 — the same rules at UTC+9",
+    "calendar_help_korean": "음력 — the same rules at UTC+9",
+    "calendar_help_vietnamese": "âm lịch — the same rules at UTC+7",
+    # วันพระ are the Buddhist holy days; Suriyayart is the Thai
+    # calendar's arithmetic.
+    "calendar_help_thai": "จันทรคติไทย — the Suriyayart arithmetic, with วันพระ and festivals",
+    "calendar_help_hawaiian": ("Kaulana Mahina — nights counted from the first visible crescent "
+                               "over Hawaiʻi"),
+    "calendar_help_samoan": ("American Samoa — nights counted from the first visible crescent "
+                             "over Pago Pago"),
+    "calendar_help_chamorro": "Guam — nights counted from the first visible crescent over Hagåtña",
+    # CHamoru and Refaluwasch are the two languages of the Northern
+    # Mariana Islands (CNMI).
+    "calendar_help_refaluwasch": "CNMI — the same nights, CHamoru and Refaluwasch names together",
+    "calendar_help_islamic": ("Umm al-Qura — the Hijri date by Saudi Arabia's civil rule, with "
+                              "Ramadan, the Eids, and the other observances"),
+    "calendar_help_hebrew": ("Hebrew — the date by the fixed calendar, with Rosh Hashanah, "
+                             "Pesach, and the other holidays"),
+    "calendar_help_icelandic": ("Misseristal — the old Icelandic calendar's weeks of summer and "
+                                "winter, its months from Harpa to Einmánuður, and its named "
+                                "days and moons"),
+    # The Old Farmer's Almanac is a book's title; solunar periods are
+    # the hours the Moon is said to favour fishing and hunting.
+    "calendar_help_almanac": "Old Farmer's Almanac — gardening by the moon and solunar periods",
+    "calendar_help_none": "no calendar lines, whatever the language",
+    "calendar_help_auto": "clear the saved calendar and follow the language",
+    # The tag when the language decides: which calendar comes with which
+    # --lang.  The codes and the choices stay as they are.
+    "calendar_natural": ("chinese with --lang zh, japanese with ja, korean with ko, vietnamese "
+                         "with vi, thai with th, islamic with fa or ar, hebrew with he, "
+                         "icelandic with is; none otherwise"),
+    "calendar_set_none": "Calendar turned off; the moon panel keeps the phase lines only",
+    # What the moon shows once a calendar is set; {choice} is the
+    # choice, as typed.  The lunisolar line is for chinese, japanese,
+    # korean and vietnamese.  The pō mahina are the Hawaiian nights of
+    # the moon, the anahulu its three ten-night periods; Masina Fou,
+    # Masina Maunā, Sinahen Håcha and Sinahi are night names.
+    "calendar_set_lunisolar": ("Calendar set to {choice}: the moon shows its lunar date, solar "
+                               "term, and next festival in every language"),
+    "calendar_set_hawaiian": ("Calendar set to {choice}: the moon names each night — the pō "
+                              "mahina, its anahulu, and its counsel — in every language"),
+    "calendar_set_samoan": ("Calendar set to {choice}: the moon names each night by the American "
+                            "Samoa lunar calendar — Masina Fou to Masina Maunā — in every "
+                            "language"),
+    "calendar_set_chamorro": ("Calendar set to {choice}: the moon names each night by the Guam "
+                              "lunar calendar — Sinahen Håcha to Sinahi — in every language"),
+    "calendar_set_refaluwasch": ("Calendar set to {choice}: the moon names each night by the "
+                                 "CNMI lunar calendar, the CHamoru name with the Refaluwasch "
+                                 "beside it, in every language"),
+    "calendar_set_islamic": ("Calendar set to {choice}: the moon shows the Hijri date by the "
+                             "Umm al-Qura calendar, the coming month, and the next observance "
+                             "in every language"),
+    "calendar_set_hebrew": ("Calendar set to {choice}: the moon shows the Hebrew date, the "
+                            "coming month, and the next holiday in every language"),
+    "calendar_set_icelandic": ("Calendar set to {choice}: the moon shows the week of summer or "
+                               "winter, the month, and the named days and moons of the old "
+                               "Icelandic calendar in every language"),
+    "calendar_set_thai": ("Calendar set to {choice}: the moon shows its lunar date, the coming "
+                          "วันพระ, and the next festival in every language"),
+    "calendar_set_almanac": ("Calendar set to {choice}: the moon shows the Old Farmer's "
+                             "gardening rule and the day's solunar periods in every language"),
+    "calendar_auto": ("Calendar set to auto (chinese with --lang zh, japanese with ja, korean "
+                      "with ko, vietnamese with vi, thai with th, islamic with fa or ar, hebrew "
+                      "with he, icelandic with is; none otherwise)"),
+
+    # `linecast hours`: the system of hours sunshine reads the day in.
+    # The choices are typed as they are.  The zmanim are the halachic
+    # times of day; the Gr"a and the Magen Avraham are two authorities,
+    # alot and tzeit dawn and nightfall; the horae and vigiliae are the
+    # Roman hours and night watches; koku are the Edo hours, 明六つ and
+    # 暮六つ the bells at dawn and dusk, 不定時法 the system's Japanese
+    # name; Fajr, Asr and Isha are prayers, and Hanafi and Shafi'i
+    # schools; "saa 1 asubuhi" is Swahili for seven in the morning.
+    # Keep those words as they are, or as your language writes them.
+    "hours_description": "Show or set the system of hours sunshine reads the day in",
+    "hours_help_halachic": "the zmanim by the Gr\"a: sunrise to sunset in twelve, with the day's marks",
+    "hours_help_halachic_mga": ("the zmanim by the Magen Avraham: alot to tzeit, seventy-two "
+                                "minutes either side"),
+    "hours_help_roman": "twelve horae by day, four vigiliae by night",
+    "hours_help_japanese": "不定時法 — six koku of day and six of night, by the Edo bells",
+    "hours_help_islamic": ("the prayer times, Fajr to Isha, by the country's convention, and "
+                           "the fast in Ramadan"),
+    "hours_help_islamic_hanafi": "the same, with the Hanafi Asr",
+    "hours_help_islamic_shafii": "the same, with the Shafi'i Asr",
+    # Each prayer-time convention's line: {name} is the body whose
+    # convention it is, "Muslim World League", in English.
+    "hours_help_method": "the {name} convention",
+    "hours_help_swahili": "Swahili time: saa 1 asubuhi at seven, saa 1 usiku at seven in the evening",
+    "hours_help_none": "no hours, whatever the language",
+    "hours_help_auto": "clear the saved hours and follow the language",
+    # The tag when nothing is saved: the language decides.
+    "hours_natural": "swahili with --lang sw, else none",
+    # {commands} as setting_run_to_fix's.
+    "hours_run_to_choose": "Run {commands} to read the day in one.",
+    "hours_run_auto": "Run '{command}' to clear the setting.",
+    "hours_set_none": "Hours turned off; sunshine keeps the civil clock",
+    # What sunshine shows once hours are set; {choice} is the choice, as
+    # typed.
+    "hours_set_halachic": ("Hours set to {choice}: sunshine reads the day in the zmanim by the "
+                           "Gr\"a: twelve hours from sunrise to sunset, and the day's marks "
+                           "from alot to tzeit"),
+    "hours_set_halachic_mga": ("Hours set to {choice}: sunshine reads the day in the zmanim by "
+                               "the Magen Avraham: twelve hours from alot to tzeit, seventy-two "
+                               "minutes either side of the Sun"),
+    "hours_set_roman": ("Hours set to {choice}: sunshine reads the day in the twelve horae of "
+                        "the day and the four vigiliae of the night"),
+    "hours_set_japanese": ("Hours set to {choice}: sunshine reads the day in the six koku of day "
+                           "and night, 明六つ to 暮六つ, as the Edo bells struck them"),
+    "hours_set_islamic": ("Hours set to {choice}: sunshine reads the day in the prayer times, "
+                          "Fajr to Isha, by the country's convention, and the fast in Ramadan"),
+    "hours_set_swahili": ("Hours set to {choice}: sunshine reads the day in Swahili time: twelve "
+                          "hours from six in the morning and twelve from six in the evening, "
+                          "saa 1 asubuhi at seven"),
+    "hours_set_islamic_hanafi": ("Hours set to {choice}: sunshine reads the day in the prayer "
+                                 "times with the Hanafi school's later Asr"),
+    "hours_set_islamic_shafii": ("Hours set to {choice}: sunshine reads the day in the prayer "
+                                 "times with the Shafi'i school's Asr, whatever the country"),
+    # {name} as hours_help_method's.
+    "hours_set_method": ("Hours set to {choice}: sunshine reads the day in the prayer times by "
+                         "the {name} convention, whatever the country"),
+    "hours_auto": "Hours set to auto (swahili with --lang sw, else none)",
+
+    # `linecast culture`: whose constellations the sky draws.  Each
+    # culture's own line in --help is its name from SKY_CULTURES.  The
+    # IAU is the International Astronomical Union; NAME is a
+    # placeholder, as typed.
+    "culture_description": ("Show or set the sky culture the sky command draws: whose "
+                            "constellations and star names it uses"),
+    "culture_help_none": "the IAU sky, whatever the language",
+    "culture_help_auto": "clear the saved culture and follow the language",
+    "culture_natural": "chinese with --lang zh; the IAU sky otherwise",
+    "culture_run_to_fix": "Run 'linecast culture NAME' to fix one; 'linecast culture --help' lists them.",
+    "culture_set_none": "Culture turned off; the sky keeps the IAU constellations and names",
+    # {choice} is the choice as typed; {title} the culture's name as
+    # SKY_CULTURES gives it in your language ("Norse").  Where your
+    # grammar would bend the name, set it apart instead (in quotes,
+    # after a colon), so it reads as it stands.
+    "culture_set": ("Culture set to {choice}: the sky draws the {title} constellations and star "
+                    "names in every language"),
+    "culture_auto": "Culture set to auto (chinese with --lang zh; the IAU sky otherwise)",
 }
