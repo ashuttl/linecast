@@ -31,7 +31,7 @@ from pathlib import Path
 
 from linecast._parsers import doctor_parser
 from linecast._log import exits_on_user_error, set_debug
-from linecast.cli_i18n import DOCTOR, counted, cs, ds
+from linecast.cli_i18n import DOCTOR, counted, cs, ds, own
 
 PROBE_TIMEOUT = 4        # seconds per host; every probe runs at once
 _PROBE_GRACE = 1         # seconds past that before a probe is given up on
@@ -671,9 +671,14 @@ def render(report, lang="en"):
     location = f"({say('set')})" if prefs["location"] == "(set)" else prefs["location"]
     language_source = ("--lang" if prefs["language_source"] == "flag"
                        else prefs["language_source"])
+    # The wind's default is tagged as `linecast wind` tags it, in a
+    # language with words for it; English keeps "auto: imperial, en"
+    wind_source = prefs["wind_source"]
+    if wind_source.startswith("auto:") and own("wind_auto_tag", lang):
+        wind_source = cs("wind_auto_tag", lang, units=prefs["units"], code=prefs["language"])
     rows = [
         (say("units"), units),
-        (say("wind"), f"{prefs['wind']} ({prefs['wind_source']})"),
+        (say("wind"), f"{prefs['wind']} ({wind_source})"),
         (say("clock"), f"{clock} ({prefs['clock_source']})"),
         (say("week"), f"{prefs['week']} ({prefs['week_source']})"),
         (say("dates"), f"{prefs['dates']} ({prefs['dates_source']})"),

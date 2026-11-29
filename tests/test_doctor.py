@@ -671,3 +671,27 @@ class TestTheLanguagesPunctuation:
         _, out, _ = _run("--offline", "--json", "--lang", "fr", monkeypatch=monkeypatch)
         paths = json.loads(out)["paths"]
         assert (paths["cache_files"], paths["cache_bytes"]) == (1204, 3_140_000)
+
+    def test_a_count_cut_short_takes_the_form_of_the_number_shown(self, monkeypatch):
+        # The walk stops at its limit, which is the number "more than"
+        # prints, so the noun agrees with it
+        doctor = _doctor()
+        Path(os.environ["LINECAST_CACHE_DIR"]).mkdir(parents=True, exist_ok=True)
+        monkeypatch.setattr(doctor, "cache_usage",
+                            lambda root, **k: (doctor._WALK_LIMIT, 3_140_000, False))
+        _, out, _ = _run("--offline", monkeypatch=monkeypatch)
+        assert "more than 50,000 files" in out
+        _, out, _ = _run("--offline", "--lang", "cs", monkeypatch=monkeypatch)
+        assert "více než 50 000 souborů" in out
+
+    def test_the_wind_default_is_tagged_as_the_wind_command_tags_it(self, monkeypatch):
+        from linecast.cli_i18n import cs
+        _, out, _ = _run("--offline", "--json", "--lang", "cs", monkeypatch=monkeypatch)
+        prefs = json.loads(out)["preferences"]
+        assert prefs["wind_source"] == f"auto: {prefs['units']}, cs"     # --json as it was
+        _, out, _ = _run("--offline", "--lang", "cs", monkeypatch=monkeypatch)
+        tag = cs("wind_auto_tag", "cs", units=prefs["units"], code="cs")
+        assert f"{prefs['wind']} ({tag})" in out
+        # English keeps its own shorter tag
+        _, out, _ = _run("--offline", monkeypatch=monkeypatch)
+        assert f"({'auto: ' + prefs['units']}, en)" in out
