@@ -3,7 +3,7 @@ the hour as each language writes it in a sentence.
 
 A chart's axis says "6a" or "06", a header "2:14p" or "14:14"; the
 forecast in words says "around 3pm", "gegen 15 Uhr" or "klo 15", and
-Swahili and Hong Kong Chinese count the hours their own way."""
+Swahili, Amharic and Hong Kong Chinese count the hours their own way."""
 
 from datetime import datetime
 
@@ -90,6 +90,8 @@ def fmt_hour_phrase(hour, use_24h=False, lang="en"):
     hour = hour % 24
     if base_language(lang) == "sw":
         return _swahili_hour(hour)
+    if base_language(lang) == "am":
+        return _amharic_hour(hour)
     if lang == "zh-HK":
         return _hong_kong_hour(hour)
     if use_24h:
@@ -135,6 +137,19 @@ def _urdu_hour(hour):
     part = ("رات" if hour < 4 or hour >= 20 else "صبح" if hour < 12
             else "دوپہر" if hour < 15 else "سہ پہر" if hour < 17 else "شام")
     return f"{part}\u00a0{hour % 12 or 12}\u00a0بجے"
+
+
+def _amharic_hour(hour):
+    """The hour as Amharic writes it in running text: Ethiopian time, the
+    hours of the day counted from six in the morning and those of the
+    night from six in the evening, with the part of the day before it, as
+    the Ethiopian press prints it for any place, at home or abroad: "ከቀኑ
+    9 ሰዓት" for 15:00, "ከምሽቱ 2 ሰዓት" for 20:00, "ከሌሊቱ 10 ሰዓት" for
+    04:00.  The views' clocks keep the civil hours."""
+    count = (hour - 6) % 12 or 12
+    part = ("ከሌሊቱ" if hour < 6 else "ከጠዋቱ" if hour < 12 else "ከቀኑ" if hour < 18
+            else "ከምሽቱ")
+    return f"{part} {count} ሰዓት"
 
 
 def _hong_kong_hour(hour):

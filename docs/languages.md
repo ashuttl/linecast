@@ -30,7 +30,7 @@ The command line speaks it too: `linecast --help`, each command's `--help`, the 
 | `la` | Latin | `ca` | Catalan |
 | `hr` | Croatian | `lv` | Latvian |
 | `et` | Estonian | `ga` | Irish |
-| `ur` | Urdu (experimental) | | |
+| `ur` | Urdu (experimental) | `am` | Amharic (experimental) |
 
 A regional variant changes only the words that differ in its country, and Hong Kong Chinese also uses the Hong Kong Observatory's words for the weather. The terminal's locale chooses the variant, so `fr_CA` reads Canadian French and `pt_BR` reads Portuguese. Macau's `zh_MO` reads Hong Kong Chinese, Singapore's `zh_SG` reads simplified Chinese, and Norway's `nb_NO` and `nn_NO` both read Norwegian.
 
@@ -81,6 +81,14 @@ Irish (`ga`) is the standard written language, An Caighdeán Oifigiúil, rather 
 Urdu (`ur`) is experimental, with the same right-to-left layout as Persian, and no native speaker has read it yet. It is the Urdu of Pakistan's newspapers, and its weather words are the Pakistan Meteorological Department's as the papers carry its forecasts: مطلع صاف, جزوی ابر آلود, ابر آلود, بوندا باندی, بارش, برف باری, گرج چمک کے ساتھ بارش, دھند. Pakistan's and India's locales (`ur_PK`, `ur_IN`) both read it.
 
 As the Urdu press, BBC Urdu, and Urdu Wikipedia print them, numbers are in the digits 0 to 9, and dates are Gregorian with the months in Urdu (29 نومبر). The Islamic date is the moon's calendar by default, as every Urdu newspaper prints it beside the Gregorian one on its masthead, in the same form: 18 جمادی الثانی 1448ھ. A time in a sentence is written as the forecasts write it, with the part of the day before it, "شام 5 بجے", on the 12-hour clock, and on the 24-hour one when `linecast clock 24` or `--24h` asks for it ("17 بجے"). Compass points are words, شمال to شمال مغرب, as Urdu has no letters for them.
+
+## Amharic
+
+Amharic (`am`) is experimental: a native reader has not yet checked the translation, and published Amharic weather vocabulary is thin, so some words are descriptions rather than established terms. If something reads oddly, please open an [issue](https://github.com/ashuttl/linecast/issues). Any Amharic locale reads it, such as `am_ET`.
+
+The weather's words are those of the Ethiopian Meteorological Institute's Amharic reports and of BBC Amharic: ዝናብ, ካፊያ, ደመናማ, ጭጋግ, and በረዶ for snow. Dates are Gregorian, with the months as CLDR and BBC Amharic write them (ጃንዋሪ, ፌብሩዋሪ), and numbers use the digits 0 to 9 and a decimal point. The forecast's sentences tell the hour in Ethiopian time, as the Ethiopian press does for any place: the hours of the day count from six in the morning and those of the night from six in the evening, with the part of the day before the hour, so "ከቀኑ 9 ሰዓት" is three in the afternoon. The clocks in the views keep the 24-hour or 12-hour civil time. In Ethiopia the moon's month view opens the week on Sunday.
+
+Every Ethiopic syllable takes one cell in every terminal, but most fonts draw it from a proportional fallback such as Noto Sans Ethiopic, which makes some letters a little wider than a cell, so text looks tight and the widest letters may touch. A monospace font with Ethiopic letters, such as [Hibur Mono](https://github.com/typehabesha/HiburMono), fits each syllable to its cell; it is a suggestion, not a requirement.
 
 ## Latin
 

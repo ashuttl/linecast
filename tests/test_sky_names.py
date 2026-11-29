@@ -21,6 +21,8 @@ ACCEPTED = {
               "Septentriones for the Big Dipper from the classical authors).",
         "ur": "Urdu Wikipedia has no article on an asterism; its دب اکبر describes the "
               "Big Dipper's seven stars but gives them no name of their own.",
+        "am": "No Amharic source found names an asterism (am.wikipedia has no article on "
+              "the Big Dipper, Orion or the Pleiades).",
     },
     "constellations": {
         "id": "Indonesian astronomers write the Latin names (langitselatan.com), and "
@@ -38,6 +40,8 @@ ACCEPTED = {
               "Irish labels (an Béar Mór, An Reithe, an Cúpla) for the next bake to read.",
         "ur": "The catalogue was baked before Urdu was a display language; Urdu Wikipedia "
               "has the constellations (دب اکبر، جبار، اسد) for the next bake to read.",
+        "am": "The catalogue was baked before Amharic was a display language; am.wikipedia "
+              "has no article on Ursa Major, Orion or Crux, so a bake may find few labels.",
     },
     "stars": {
         "id": "Indonesian Wikipedia titles the stars by their IAU names or Bayer letters.",
@@ -55,6 +59,8 @@ ACCEPTED = {
         "ga": "The catalogue was baked before Irish was a display language (Wikidata has "
               "Sirius as it stands).",
         "ur": "The catalogue was baked before Urdu was a display language.",
+        "am": "The catalogue was baked before Amharic was a display language; am.wikipedia "
+              "has no article on Sirius or Polaris.",
     },
     "deep_sky": {
         "sw": "Swahili takes only sourced names, and none is sourced for a Messier object.",
@@ -69,6 +75,8 @@ ACCEPTED = {
         "ga": "The deep-sky objects were baked before Irish was a display language (Wikidata "
               "has Réaltra Andraiméide).",
         "ur": "The deep-sky objects were baked before Urdu was a display language.",
+        "am": "The deep-sky objects were baked before Amharic was a display language; "
+              "am.wikipedia names the Milky Way (ሚልኪ ዌይ) but no Messier object.",
     },
 }
 

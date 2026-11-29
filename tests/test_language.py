@@ -240,6 +240,14 @@ class ResolveLangTests(ConfigDirMixin):
             self.assertEqual(resolve_lang(None, {"LANG": value}), ("ur", "LANG"), value)
         self.assertEqual(resolve_lang(None, {"LINECAST_LANG": "ur-PK"}), ("ur", "LINECAST_LANG"))
 
+    def test_an_ethiopian_locale_reads_amharic(self):
+        # glibc's am_ET, and Amharic as LINECAST_LANG or a gettext list
+        for value in ("am_ET.UTF-8", "am_ET", "am"):
+            self.assertEqual(resolve_lang(None, {"LANG": value}), ("am", "LANG"), value)
+        self.assertEqual(resolve_lang(None, {"LINECAST_LANG": "am-ET"}), ("am", "LINECAST_LANG"))
+        self.assertEqual(resolve_lang(None, {"LANGUAGE": "am:en", "LANG": "de_DE.UTF-8"}),
+                         ("am", "LANGUAGE"))
+
     def test_chinese_locales_name_their_script(self):
         # Taiwan, Hong Kong, and Macau write the traditional characters,
         # Hong Kong and Macau with their own words; the mainland and

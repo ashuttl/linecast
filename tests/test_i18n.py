@@ -994,6 +994,103 @@ class TestUrduWeather:
         assert DAY_NAMES["ur"] == ["پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ", "اتوار"]
 
 
+class TestAmharicWeather:
+    def test_the_comparison_carries_its_verb(self):
+        runtime = SimpleNamespace(lang="am", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == "የነገው ከፍተኛ የሙቀት መጠን ከዛሬው በ4\u00a0ዲግሪ ከፍ ይላል"
+        assert same == "የነገው ከፍተኛ የሙቀት መጠን ከዛሬው ጋር ተቀራራቢ ይሆናል"
+
+    def test_the_hedge_follows_the_odds_and_one_verb_fits_every_kind(self):
+        # Every noun is headed by a masculine singular, so rain, showers
+        # and storms take the same verb
+        runtime = SimpleNamespace(lang="am", use_24h=True)
+        now = datetime(2026, 8, 24, 12, 10)
+
+        def hourly(code, chance):
+            return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                    "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                    "weather_code": [0, 0, 0, 0, 0, code]}
+        assert "ዝናብ ከቀኑ 11 ሰዓት አካባቢ ይጀምራል ተብሎ ይጠበቃል" in (
+            _precipitation_line(hourly(63, 70), now, runtime))
+        assert "ጊዜያዊ ዝናብ ከቀኑ 11 ሰዓት አካባቢ ይጀምራል ተብሎ ይጠበቃል" in (
+            _precipitation_line(hourly(81, 70), now, runtime))
+        assert "ከቀኑ 11 ሰዓት አካባቢ መብረቅ የቀላቀለ ዝናብ ሊኖር ይችላል" in (
+            _precipitation_line(hourly(95, 40), now, runtime))
+        assert "በረዶ ከቀኑ 11 ሰዓት አካባቢ ይጀምራል" in (
+            _precipitation_line(hourly(73, 90), now, runtime))
+
+    def test_the_hour_in_a_sentence_is_ethiopian_time(self):
+        # Counted from six, with the part of the day before it, as the
+        # press writes it, whatever the clock setting
+        from linecast._timefmt import fmt_hour_phrase
+        assert fmt_hour_phrase(15, True, "am") == "ከቀኑ 9 ሰዓት"
+        assert fmt_hour_phrase(15, False, "am") == "ከቀኑ 9 ሰዓት"
+        assert fmt_hour_phrase(0, True, "am") == "ከሌሊቱ 6 ሰዓት"
+        assert fmt_hour_phrase(4, True, "am") == "ከሌሊቱ 10 ሰዓት"
+        assert fmt_hour_phrase(6, True, "am") == "ከጠዋቱ 12 ሰዓት"
+        assert fmt_hour_phrase(7, True, "am") == "ከጠዋቱ 1 ሰዓት"
+        assert fmt_hour_phrase(12, True, "am") == "ከቀኑ 6 ሰዓት"
+        assert fmt_hour_phrase(18, True, "am") == "ከምሽቱ 12 ሰዓት"
+        assert fmt_hour_phrase(20, True, "am") == "ከምሽቱ 2 ሰዓት"
+
+    def test_days_stand_whole_in_the_prose(self):
+        from linecast.weather.narrative import _day_span, _time_phrase
+        runtime = SimpleNamespace(lang="am", use_24h=True)
+        now = datetime(2026, 8, 24, 12)     # a Monday
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        assert _day_span([wednesday, thursday], now, runtime) == "ረቡዕ እና ሐሙስ"
+        assert _day_span([thursday, friday, saturday], now, runtime) == "ከሐሙስ እስከ ቅዳሜ"
+        assert _day_span([tuesday, wednesday, thursday], now, runtime) == "ከነገ እስከ ሐሙስ"
+        # Tuesday in full, not CLDR's abbreviation ማክሰ
+        assert _time_phrase(datetime(2026, 9, 1, 15), now, runtime) == "ማክሰኞ"
+
+    def test_frost_reads_the_same_under_fahrenheit(self):
+        from linecast.weather.narrative import freeze_sentence
+        runtime = SimpleNamespace(lang="am", celsius=False, metric=False, use_24h=True)
+        temps = [40, 38, 36, 35, 34, 33, 32, 31, 29, 28, 30]
+        hourly = {"time": [f"2026-07-15T{(20 + k) % 24:02d}:00" if k < 4 else
+                           f"2026-07-16T{(k - 4):02d}:00" for k in range(len(temps))],
+                  "temperature_2m": temps}
+        assert freeze_sentence(hourly, {"temperature_2m": 41}, datetime(2026, 7, 15, 20, 10),
+                               runtime) == "ነገ ማለዳ ውርጭ ይኖራል፤ የሙቀት መጠኑ እስከ 28\u00a0ዲግሪ ይወርዳል"
+
+    def test_past_precipitation_takes_the_institutes_verb(self):
+        runtime = SimpleNamespace(lang="am", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "ባለፉት 24 ሰዓታት ውስጥ 4.0\u00a0ሚሜ ዝናብ ተመዝግቧል" in (
+            _past_precip_line(hourly, now, runtime))
+
+    def test_weekdays_use_the_cldr_abbreviations(self):
+        assert DAY_NAMES["am"] == ["ሰኞ", "ማክሰ", "ረቡዕ", "ሐሙስ", "ዓርብ", "ቅዳሜ", "እሑድ"]
+
+    def test_each_word_is_spelled_one_way(self):
+        # Amharic writes some sounds with more than one letter; the file
+        # keeps BBC Amharic's commonest spelling of each word, and never
+        # the other
+        import linecast.locales.am as am
+
+        def strings(value):
+            if isinstance(value, str):
+                yield value
+            elif isinstance(value, dict):
+                for v in value.values():
+                    yield from strings(v)
+            elif isinstance(value, (list, tuple)):
+                for v in value:
+                    yield from strings(v)
+        text = "\n".join(s for name in dir(am) if name.isupper()
+                         for s in strings(getattr(am, name)))
+        for other in ("ምስራቅ", "ጸሐይ", "ፀሀይ", "ጸሀይ", "አመት", "ሰአት", "ጥዋት", "ለሊት",
+                      "ነፋስ", "ባሕር", "ዕድል", "መልእክት", "ትእዛዝ", "ዕይታ", "ፆም", "ዓምድ"):
+            assert other not in text, other
+
+
 class TestMixedDays:
     def test_a_freezing_day_s_chance_is_named_in_words(self):
         """The hover names the kind as the past day's total does, not by
