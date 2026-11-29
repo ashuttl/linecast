@@ -1493,6 +1493,9 @@ CLI = {
     "search_failed": "Search failed: {error}",
     # No place given, and none could be found from the internet address.
     "location_unknown": "Could not determine location.",
+    # The forecast could not be fetched and none is saved from before:
+    # weather prints this and ends.
+    "weather_unavailable": "Could not fetch weather data.",
     # Under the places a --search lists: how to use one.  {prog} is the
     # command ("linecast weather"); LAT,LNG is a placeholder.  The
     # second line's "or:" is set under the first's "Usage:", so the

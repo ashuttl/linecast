@@ -687,7 +687,9 @@ def _main():
     historical = result.get("historical")
 
     if data is None:
-        print("Could not fetch weather data.", file=sys.stderr)
+        from linecast._commands import say
+        from linecast.cli_i18n import cs
+        say(cs("weather_unavailable", runtime.lang), runtime.lang, sys.stderr)
         sys.exit(1)
 
     if runtime.json_mode:
