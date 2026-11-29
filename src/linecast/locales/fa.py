@@ -636,7 +636,7 @@ MOON = {
     # The lunisolar date: "روز ۱۵ ماه ۸"; a leap month is ماه کبیسه
     "lunar_date": "روز {day} ماه {month}",
     "lunar_date_leap": "روز {day} ماه کبیسهٔ {month}",
-    "lunar_month_start": "م{month}",
+    "lunar_month_start": "ماه {month}",
     "thai_month": "ماه {month}",
     "thai_waxing": "{month} · افزاینده، روز {day}",
     "thai_waning": "{month} · کاهنده، روز {day}",
@@ -682,8 +682,8 @@ SOLAR_TERMS = {
 
 
 # fa.wikipedia's titles where it has them (سال نو چینی، جشن فانوس،
-# جشنواره قایق اژدها، جشن نیمه پاییز، چوسوک; سولال، ته\u200cبروم and دانو
-# from گاه\u200cشماری کره\u200cای); the rest transliterated.
+# جشنواره قایق اژدها، جشن نیمه پاییز، سال نو کره\u200cای، ته\u200cبروم،
+# چوسوک، عید تت; دانو from گاه\u200cشماری کره\u200cای); the rest transliterated.
 LUNAR_FESTIVALS = {
     "chinese_new_year": "سال نو چینی",
     "lantern_festival": "جشن فانوس",
@@ -693,11 +693,11 @@ LUNAR_FESTIVALS = {
     "double_ninth": "جشن چونگ\u200cیانگ",
     "tsukimi": "تسوکیمی",
     "jusanya": "جوسان\u200cیا",
-    "seollal": "سولال",
+    "seollal": "سال نو کره\u200cای",
     "daeboreum": "ته\u200cبروم",
     "dano": "دانو",
     "chuseok": "چوسوک",
-    "tet": "تت",
+    "tet": "عید تت",
     "tet_nguyen_tieu": "تت نگوین تیئو",
     "hung_kings": "روز پادشاهان هونگ",
     "tet_doan_ngo": "تت دوان نگو",
