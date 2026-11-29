@@ -71,14 +71,15 @@ def gregorian_month_day(dt, lang):
 
 def gregorian_date_label(dt, lang):
     """The Gregorian date with its year, for the hovers that set it beside
-    a Solar Hijri one: `Sep 23, 2026`, `23 سپتامبر 2026`, `2026年9月23日`."""
+    a Solar Hijri one: `Sep 23, 2026`, `Set 23, 2026`, `23 سپتامبر 2026`,
+    `2026年9月23日`."""
     md = gregorian_month_day(dt, lang)
     base = base_language(lang)
     if base in ("ja", "zh", "zh-Hant"):
         return f"{dt.year}年{md}"
     if base == "ko":
         return f"{dt.year}년 {md}"
-    if base == "en":
+    if base in ("en", "tl"):
         return f"{md}, {dt.year}"
     if base == "hu":
         return f"{dt.year}. {md}"

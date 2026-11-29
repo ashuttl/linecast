@@ -31,7 +31,7 @@ LANGUAGES = (
     ("he", "Hebrew"), ("ar", "Arabic"), ("sw", "Swahili"),
     ("zh", "Simplified Chinese"), ("zh-Hant", "Traditional Chinese"),
     ("ja", "Japanese"), ("ko", "Korean"),
-    ("th", "Thai"), ("vi", "Vietnamese"), ("id", "Indonesian"),
+    ("th", "Thai"), ("vi", "Vietnamese"), ("id", "Indonesian"), ("tl", "Filipino"),
     ("eo", "Esperanto"), ("la", "Latin"),
 )
 LANGUAGE_CODES = tuple(code for code, _name in LANGUAGES)

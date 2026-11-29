@@ -69,6 +69,8 @@ _HOUR_24 = {
     # Persian names the hour with its word, as IRIMO and the news do:
     # "حدود ساعت ۱۵", "از ساعت ۱۵"
     "fa": "ساعت\u00a0{h}",
+    # Filipino on the 24-hour clock, by choice: "bandang 15:00"
+    "tl": "{h}:00",
 }
 
 
@@ -95,7 +97,21 @@ def fmt_hour_phrase(hour, use_24h=False, lang="en"):
                   else "το μεσημέρι" if hour < 15 else "το απόγευμα" if hour < 19
                   else "το βράδυ")
         return f"{h12} {period}"
+    if base_language(lang) == "tl":
+        return _filipino_hour(hour)
     return f"{h12}{'am' if hour < 12 else 'pm'}"
+
+
+def _filipino_hour(hour):
+    """The hour as PAGASA and the Filipino press write it on the 12-hour
+    clock: "alas-3 ng hapon", and one o'clock "ala-1", with the part of
+    the day after it: madaling-araw before six, umaga to noon, tanghali
+    at noon, hapon to six, gabi after, hatinggabi at midnight."""
+    h12 = hour % 12 or 12
+    part = ("hatinggabi" if hour == 0 else "madaling-araw" if hour < 6
+            else "umaga" if hour < 12 else "tanghali" if hour == 12
+            else "hapon" if hour < 18 else "gabi")
+    return f"{'ala' if h12 == 1 else 'alas'}-{h12} ng {part}"
 
 
 _SW_HOURS = ("moja", "mbili", "tatu", "nne", "tano", "sita", "saba", "nane",

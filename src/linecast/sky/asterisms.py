@@ -39,7 +39,9 @@ ASTERISMS = [
                # (אסטרונומיה)", lead.
                "pt": "Grande Carro", "ar": "بنات نعش الكبرى", "he": "העגלה הגדולה",
                # ca: the article title.
-               "ca": "Carro Gros"}},
+               "ca": "Carro Gros",
+               # tl: the article title, tl.wikipedia "Malaking Pangsawsaw".
+               "tl": "Malaking Pangsawsaw"}},
     {"name": "Little Dipper",
      "stars": ["α UMi", "β UMi", "γ UMi", "δ UMi", "ε UMi", "ζ UMi", "η UMi"],
      "aliases": [],
@@ -192,7 +194,10 @@ ASTERISMS = [
                "th": "ดาวไถ", "ko": "오리온의 허리띠", "he": "חגורת אוריון",
                "is": "Fjósakonurnar",
                # ca: the article title.
-               "ca": "Cinturó d'Orió"}},
+               "ca": "Cinturó d'Orió",
+               # tl: tl.wikipedia "Balatik (asterismo)", whose lead gives
+               # "Sinturon ni Orion" as the Western name.
+               "tl": "Balatik"}},
     {"name": "Teapot",
      "stars": ["λ Sgr", "φ Sgr", "δ Sgr", "ε Sgr", "ζ Sgr", "σ Sgr", "τ Sgr", "γ Sgr"],
      "aliases": [],

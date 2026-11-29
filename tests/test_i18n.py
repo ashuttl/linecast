@@ -621,6 +621,85 @@ class TestCatalanWeather:
         assert DAY_NAMES["ca"] == ["dl.", "dt.", "dc.", "dj.", "dv.", "ds.", "dg."]
 
 
+class TestFilipinoWeather:
+    def test_the_comparison_joins_the_high_to_its_comparison_with_ay(self):
+        # The subject is PAGASA's "pinakamataas na temperatura"; "kapareho
+        # ng sa" is "the same as that of"
+        runtime = SimpleNamespace(lang="tl", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == ("Ang pinakamataas na temperatura bukas ay mas mataas nang 4° kaysa "
+                          "ngayong araw")
+        assert same == "Ang pinakamataas na temperatura bukas ay halos kapareho ng sa ngayong araw"
+
+    def test_what_falls_is_the_subject_and_nothing_agrees_with_it(self):
+        # "ang" before what starts, "ng" after magkaroon for what may fall,
+        # and the same verb for the plural showers as for the rain
+        runtime = SimpleNamespace(lang="tl", use_24h=False)
+        now = datetime(2026, 8, 24, 12, 10)
+
+        def hourly(code, chance):
+            return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                    "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                    "weather_code": [0, 0, 0, 0, 0, code]}
+        assert "Malamang na magsisimula ang ulan bandang alas-5 ng hapon" in (
+            _precipitation_line(hourly(63, 70), now, runtime))
+        assert "Malamang na magsisimula ang mga pag-ulan bandang alas-5 ng hapon" in (
+            _precipitation_line(hourly(81, 70), now, runtime))
+        assert "Posibleng magkaroon ng pagkidlat-pagkulog bandang alas-5 ng hapon" in (
+            _precipitation_line(hourly(95, 40), now, runtime))
+
+    def test_the_hour_is_the_twelve_hour_clock_with_its_part_of_the_day(self):
+        from linecast._timefmt import fmt_hour_phrase
+        assert fmt_hour_phrase(15, False, "tl") == "alas-3 ng hapon"
+        assert fmt_hour_phrase(9, False, "tl") == "alas-9 ng umaga"
+        assert fmt_hour_phrase(19, False, "tl") == "alas-7 ng gabi"
+        assert fmt_hour_phrase(3, False, "tl") == "alas-3 ng madaling-araw"
+        # One o'clock is "ala-1"; noon and midnight name themselves
+        assert fmt_hour_phrase(13, False, "tl") == "ala-1 ng hapon"
+        assert fmt_hour_phrase(1, False, "tl") == "ala-1 ng madaling-araw"
+        assert fmt_hour_phrase(12, False, "tl") == "alas-12 ng tanghali"
+        assert fmt_hour_phrase(0, False, "tl") == "alas-12 ng hatinggabi"
+        # The 24-hour clock where the reader chose it
+        assert fmt_hour_phrase(15, True, "tl") == "15:00"
+
+    def test_days_stand_whole_after_sa_and_mula(self):
+        from linecast.weather.narrative import _day_span, _time_phrase
+        runtime = SimpleNamespace(lang="tl", use_24h=False)
+        now = datetime(2026, 8, 24, 12)     # a Monday
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        assert _day_span([wednesday, thursday], now, runtime) == "sa Miyerkules at Huwebes"
+        assert (_day_span([thursday, friday, saturday], now, runtime)
+                == "mula Huwebes hanggang Sabado")
+        assert (_day_span([tuesday, wednesday, thursday], now, runtime)
+                == "mula bukas hanggang Huwebes")
+        # The weekday in full in the prose, not its abbreviation "Miy"
+        assert _time_phrase(datetime(2026, 8, 26, 15), now, runtime) == "sa Miyerkules"
+
+    def test_past_precipitation_takes_the_decimal_point(self):
+        runtime = SimpleNamespace(lang="tl", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "4.0\u00a0mm ng ulan ang bumagsak sa nakalipas na 24 oras" in (
+            _past_precip_line(hourly, now, runtime))
+
+    def test_weekdays_use_the_cldr_abbreviations(self):
+        assert DAY_NAMES["tl"] == ["Lun", "Mar", "Miy", "Huw", "Biy", "Sab", "Lin"]
+
+    def test_a_date_puts_the_month_first(self):
+        from linecast.moon.i18n import gregorian_date_label
+        assert gregorian_date_label(datetime(2026, 11, 29), "tl") == "Nob 29, 2026"
+
+    def test_wind_and_swell_take_the_eight_points_filipino_prints(self):
+        # DepEd's H, HS, S, TS, T, TK, K, HK; no source joins them into
+        # sixteen, so NNE is HS, not HHS
+        from linecast.tides.marine import _compass_direction
+        assert [_compass_direction(d, "tl") for d in (0, 30, 90, 225)] == ["H", "HS", "S", "TK"]
+
+
 class TestMixedDays:
     def test_a_freezing_day_s_chance_is_named_in_words(self):
         """The hover names the kind as the past day's total does, not by

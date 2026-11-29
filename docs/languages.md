@@ -28,14 +28,15 @@ The command line speaks it too: `linecast --help`, each command's `--help`, the 
 | `sk` | Slovak | `he` | Hebrew (experimental) |
 | `ar` | Arabic (experimental) | `cy` | Welsh |
 | `la` | Latin | `ca` | Catalan |
+| `tl` | Filipino | | |
 
-A regional variant changes only the words that differ in its country, and Hong Kong Chinese also uses the Hong Kong Observatory's words for the weather. The terminal's locale chooses the variant, so `fr_CA` reads Canadian French and `pt_BR` reads Portuguese. Macau's `zh_MO` reads Hong Kong Chinese, Singapore's `zh_SG` reads simplified Chinese, and Norway's `nb_NO` and `nn_NO` both read Norwegian.
+A regional variant changes only the words that differ in its country, and Hong Kong Chinese also uses the Hong Kong Observatory's words for the weather. The terminal's locale chooses the variant, so `fr_CA` reads Canadian French and `pt_BR` reads Portuguese. Macau's `zh_MO` reads Hong Kong Chinese, Singapore's `zh_SG` reads simplified Chinese, Norway's `nb_NO` and `nn_NO` both read Norwegian, and the Philippines' `fil_PH` and `tl_PH` both read Filipino.
 
 ## What follows the language
 
 - **Units.** With metric units, wind speeds are in meters per second in Japanese, Korean, Danish, Norwegian, Swedish, Icelandic, Finnish, Russian, Ukrainian, Czech, and Slovak, as those countries' forecasts give them, and in km/h elsewhere. `linecast wind` chooses km/h, m/s, mph, or knots (`kn`) in any language, and `--wind-units` chooses one for a single run.
 - **The moon's calendar.** In Chinese, Japanese, Korean, Vietnamese, and Thai, `moon` shows that language's traditional calendar; in Persian and Arabic, the Islamic; in Hebrew, the Hebrew calendar; and in Icelandic, the old Icelandic calendar. See [calendars.md](calendars.md).
-- **The sky.** In Chinese, `sky` draws the Chinese sky; in every other language, the IAU constellations. Star, constellation, and Messier object names come from Wikidata and d3-celestial where the language has them, and asterism names from the language's own Wikipedia. Indonesian keeps the Latin constellation names and the IAU star names, as Indonesian astronomers write them. Swahili names Crux, Scorpius, Leo, and Gemini; other stars and constellations keep their catalogue names. Welsh names 26 constellations in Welsh, among them Yr Arth Fawr, Llys Dôn, Y Ci Mawr, and the twelve of the zodiac, where Welsh Wikipedia, the Welsh dictionaries, or a Welsh-language star guide give them, and keeps the Latin for the rest. In Latin the IAU names are the language's own. Catalan names the asterisms, such as the Carro Gros and the Triangle d'estiu, and shows the constellations and stars by their Latin and IAU names.
+- **The sky.** In Chinese, `sky` draws the Chinese sky; in every other language, the IAU constellations. Star, constellation, and Messier object names come from Wikidata and d3-celestial where the language has them, and asterism names from the language's own Wikipedia. Indonesian keeps the Latin constellation names and the IAU star names, as Indonesian astronomers write them. Swahili names Crux, Scorpius, Leo, and Gemini; other stars and constellations keep their catalogue names. Welsh names 26 constellations in Welsh, among them Yr Arth Fawr, Llys Dôn, Y Ci Mawr, and the twelve of the zodiac, where Welsh Wikipedia, the Welsh dictionaries, or a Welsh-language star guide give them, and keeps the Latin for the rest. In Latin the IAU names are the language's own. Catalan names the asterisms, such as the Carro Gros and the Triangle d'estiu, and shows the constellations and stars by their Latin and IAU names. Filipino names the Malaking Pangsawsaw and the Balatik, as Tagalog Wikipedia does, and shows the rest by their Latin and IAU names.
 - **The hours.** In Swahili, `sunshine` reads the day in Swahili time. See [hours.md](hours.md).
 - **Place names on maps.** On the radar, the globe, and the terrain map, cities, seas, and lakes are named in the language where Natural Earth or Wikidata has a name for them, so London is ロンドン in Japanese, ลอนดอน in Thai, Lontoo in Finnish, and Llundain in Welsh. A place with no name in the language keeps its usual one, and so does a sea or lake whose only name in the language would not say it is water. The street map takes its names from the map tiles, which carry a name in the language where OpenStreetMap's mappers have given one. See [sources.md](sources.md).
 
@@ -56,6 +57,10 @@ Some text is not linecast's to translate, and some has no form in a language.
 ## Catalan
 
 Catalan (`ca`) is central Catalan, as written in Barcelona, and its weather words are those of the Servei Meteorològic de Catalunya: cel serè to cobert, plugim, ruixats, xàfecs. Every Catalan locale reads it, from Andorra and Roussillon to Alghero, and so does a Valencian one (`ca_ES@valencia`). Times in a sentence are written as the Institut d'Estudis Catalans sets them, "cap a les 15 h"; numbers take the decimal comma, and the percent sign is spaced, "40 %".
+
+## Filipino
+
+Filipino (`tl`) is the national language as the Komisyon sa Wikang Filipino writes it, under the name the Komisyon and Filipino software give it. `--lang fil`, `--lang tl`, and the locales `fil_PH` and `tl_PH` all choose it. Its weather words are PAGASA's: maaliwalas, bahagyang maulap, makulimlim, ambon, pag-ulan, pagkidlat-pagkulog, and damang init for the heat index. Times in a sentence are on the 12-hour clock with the part of the day, "bandang alas-3 ng hapon", unless you choose the 24-hour clock; dates put the month first, "Nob 29", and compass points are the letters Filipino schoolbooks use, H, S, T, and K for hilaga, silangan, timog, and kanluran.
 
 ## Latin
 

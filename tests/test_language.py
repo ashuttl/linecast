@@ -78,14 +78,17 @@ class LanguageCommandTests(ConfigDirMixin):
         self.assertIsNone(own_name("hi"))
 
     def test_the_list_lines_its_codes_up_by_cells(self):
-        # 日本語 is six cells in three characters; the codes under ja
-        # still start in the same column
+        # 日本語 is six cells in three characters; the codes in its column
+        # still start where ja does, wherever the column breaks
         from linecast.terminal.textwidth import visible_len
         rows = language._grid(LANGUAGE_CODES, 78)
         self.assertTrue(all(visible_len(row) <= 78 for row in rows))
+        top = LANGUAGE_CODES.index("ja") // len(rows) * len(rows)
+        mate = next(c for c in LANGUAGE_CODES[top:top + len(rows)] if c != "ja")
         ja = next(row for row in rows if " ja " in row)
-        ko = next(row for row in rows if " ko " in row)
-        self.assertEqual(visible_len(ja[:ja.index(" ja ")]), visible_len(ko[:ko.index(" ko ")]))
+        other = next(row for row in rows if f" {mate} " in row)
+        self.assertEqual(visible_len(ja[:ja.index(" ja ")]),
+                         visible_len(other[:other.index(f" {mate} ")]))
         # and every column's codes, down the column, whatever is beside
         # them (a right-to-left name, zh-Hant's long code)
         columns = {}
