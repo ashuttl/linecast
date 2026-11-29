@@ -357,7 +357,7 @@ MAPS = {
     "credit_terrain": "ภูมิประเทศ: {source}",
     "credit_lights": "แสงไฟ: {source}",
     "credit_clouds": "เมฆ: {source}",
-    "credit_lake_depths": "ความลึกทะเลสาบ: {source}",
+    "credit_lake_depths": "ความลึกน้ำ: {source}",
     "credit_directions": "เส้นทาง {source}",
     "unavailable": "ข้อมูลภูมิประเทศใช้งานไม่ได้ ({err})",
     "streets_unavailable": "ไทล์แผนที่ใช้งานไม่ได้ ({err})",
@@ -569,7 +569,7 @@ MOON = {
     # The era before the year, as Thai writes ฮ.ศ. and พ.ศ.
     "hijri_date": "{day} {month} {era} {year}",
     "hijri_era": "ฮ.ศ.",
-    "year_turn": "นาวรูซ {year}",
+    "year_turn": "โนว์รูซ {year}",
     "hebrew_date": "{day} {month} {year}",
     "rosh_chodesh": "โรชโฮเดช {month}",
 }
@@ -625,7 +625,7 @@ LUNAR_FESTIVALS = {
     "chuseok": "ชูซ็อก",
     "tet": "ตรุษญวน",
     "tet_nguyen_tieu": "Tết Nguyên Tiêu",
-    "hung_kings": "วันกษัตริย์หุ่ง",
+    "hung_kings": "วันรำลึกกษัตริย์หุ่ง",
     "tet_doan_ngo": "Tết Đoan Ngọ",
     "vu_lan": "Vu Lan",
     "tet_trung_thu": "เทศกาลไหว้พระจันทร์",
@@ -695,15 +695,16 @@ HIJRI_OBSERVANCES = {
 }
 
 
-# นาวรูซ as th.wikipedia's ปฏิทินอิหร่าน has it; the rest transliterated.
+# โนว์รูซ and แชฮอร์แชมเบซูรี are th.wikipedia's titles; the rest
+# transliterated.
 SOLAR_HIJRI_OBSERVANCES = {
-    "nowruz": "นาวรูซ",
+    "nowruz": "โนว์รูซ",
     "sizdah_bedar": "ซีซดะฮ์เบดาร์",
     "tirgan": "ตีร์กาน",
     "mehregan": "เมห์รกาน",
     "yalda": "คืนยัลดา",
     "sadeh": "ซาเดห์",
-    "chaharshanbe_suri": "ชาฮาร์ชัมเบะซูรี",
+    "chaharshanbe_suri": "แชฮอร์แชมเบซูรี",
 }
 
 
@@ -717,8 +718,9 @@ SKY = {
     "overhead": "กลางศีรษะ",
     "planets_none": "ไม่มีดาวเคราะห์บนท้องฟ้า",
     "star": "ดาวฤกษ์",
-    # แมกนิจูด, as NARIT writes it
-    "magnitude": "แมกนิจูด {mag}",
+    # NARIT writes แมกนิจูด (โชติมาตร), too long for the chip; star
+    # charts abbreviate it mag
+    "magnitude": "mag {mag}",
     "search_prompt": "ชื่อหรือหมายเลขแค็ตตาล็อก",
     "search_none": "ไม่พบชื่อนี้",
     "rises_at": "{name} ขึ้นเวลา {time} ทาง {dir}",
@@ -774,8 +776,8 @@ HEBREW_MONTHS = {
 }
 
 
-# The five th.wikipedia's ปฏิทินฮีบรู names (โรชฮาชานาห์, โยมคิปูร์,
-# ฮานุกกะห์, ปูริม, ปัสคา) as it writes them; the rest transliterated.
+# th.wikipedia's titles (โรชฮาชานาห์, โยมคิปูร์, ฮานุกกะห์, ปัสคา) and
+# the Thai Bible's ปูริม; the rest transliterated.
 HEBREW_HOLIDAYS = {
     "rosh_hashanah": "โรชฮาชานาห์",
     "yom_kippur": "โยมคิปูร์",
@@ -1155,9 +1157,9 @@ CLI = {
     "calendar_help_korean": "음력 — กฎเดียวกันที่ UTC+9",
     "calendar_help_vietnamese": "âm lịch — กฎเดียวกันที่ UTC+7",
     "calendar_help_thai": "จันทรคติไทย — การคำนวณแบบสุริยยาตร์ พร้อมวันพระและเทศกาล",
-    "calendar_help_hawaiian": "Kaulana Mahina — นับคืนจากจันทร์เสี้ยวแรกที่มองเห็นเหนือ Hawaiʻi",
-    "calendar_help_samoan": "American Samoa — นับคืนจากจันทร์เสี้ยวแรกที่มองเห็นเหนือ Pago Pago",
-    "calendar_help_chamorro": "Guam — นับคืนจากจันทร์เสี้ยวแรกที่มองเห็นเหนือ Hagåtña",
+    "calendar_help_hawaiian": "Kaulana Mahina — นับคืนจากจันทร์เสี้ยวแรกที่มองเห็นเหนือฮาวาย",
+    "calendar_help_samoan": "อเมริกันซามัว — นับคืนจากจันทร์เสี้ยวแรกที่มองเห็นเหนือปาโกปาโก",
+    "calendar_help_chamorro": "กวม — นับคืนจากจันทร์เสี้ยวแรกที่มองเห็นเหนือฮากัตญา",
     "calendar_help_refaluwasch": "CNMI — คืนเดียวกัน พร้อมชื่อภาษา CHamoru และ Refaluwasch คู่กัน",
     "calendar_help_islamic": ("Umm al-Qura — วันที่ฮิจเราะห์ตามกฎราชการของซาอุดีอาระเบีย "
                               "พร้อมรอมฎอน อีดทั้งสอง และวันสำคัญอื่น ๆ"),
@@ -1177,10 +1179,10 @@ CLI = {
     "calendar_set_hawaiian": ("ตั้งปฏิทินเป็น {choice} แล้ว: มุมมองดวงจันทร์บอกชื่อแต่ละคืน — "
                               "pō mahina, anahulu และคำแนะนำ — ในทุกภาษา"),
     "calendar_set_samoan": ("ตั้งปฏิทินเป็น {choice} แล้ว: มุมมองดวงจันทร์บอกชื่อแต่ละคืน "
-                            "ตามปฏิทินจันทรคติของ American Samoa — Masina Fou ถึง Masina Maunā — "
+                            "ตามปฏิทินจันทรคติของอเมริกันซามัว — Masina Fou ถึง Masina Maunā — "
                             "ในทุกภาษา"),
     "calendar_set_chamorro": ("ตั้งปฏิทินเป็น {choice} แล้ว: มุมมองดวงจันทร์บอกชื่อแต่ละคืน "
-                              "ตามปฏิทินจันทรคติของ Guam — Sinahen Håcha ถึง Sinahi — ในทุกภาษา"),
+                              "ตามปฏิทินจันทรคติของกวม — Sinahen Håcha ถึง Sinahi — ในทุกภาษา"),
     "calendar_set_refaluwasch": ("ตั้งปฏิทินเป็น {choice} แล้ว: มุมมองดวงจันทร์บอกชื่อแต่ละคืน "
                                  "ตามปฏิทินจันทรคติของ CNMI ชื่อภาษา CHamoru "
                                  "คู่กับชื่อภาษา Refaluwasch ในทุกภาษา"),
