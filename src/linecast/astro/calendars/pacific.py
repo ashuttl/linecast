@@ -182,8 +182,8 @@ def hawaiian_night(local_date):
 # Traditional Natural Resource Management" (WPRFMC, NOAA-funded) —
 # the same source the UH Climate Data Portal cites for its guidance.
 # The Council's own words, lightly compressed, never paraphrased into
-# new claims. Permission to carry this layer is asked but not yet
-# answered (issue #46, scope B); it ships nowhere until it is.
+# new claims. The Council gave permission to carry this layer in
+# September 2026 (issue #46, scope B).
 # ---------------------------------------------------------------------------
 
 COUNSEL_ATTRIBUTION = "Western Pacific Regional Fishery Management Council"
