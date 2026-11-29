@@ -395,7 +395,11 @@ OVERRIDES = {
         "he": {"Sirius": "סיריוס", "Wasat": ""},
         "ar": {"Sirius": "الشعرى اليمانية", "Vega": "النسر الواقع", "Aljanah": ""},
         # Wikidata's Welsh labels for these two are the French spellings.
-        "cy": {"Aldebaran": "", "Merope": ""},
+        # Sirius is Seren y Ci in Welsh Wikipedia's first sentence and in
+        # Geiriadur Prifysgol Cymru (as Wiktionary's entry cites it);
+        # Capella is "Capella neu yr Afr" in Welsh Wikipedia, citing
+        # Geiriadur yr Academi.
+        "cy": {"Aldebaran": "", "Merope": "", "Sirius": "Seren y Ci", "Capella": "Yr Afr"},
         "da": {
             "Diphda": "", "Marfak": "", "Pearce's Star": "",
         },
@@ -731,13 +735,37 @@ OVERRIDES = {
         # Welsh Wikipedia titles the constellations by their Latin names,
         # as Wikidata's labels have them, and gives a Welsh name beside
         # the Latin in the first sentence of these eleven articles ("Ursa
-        # Major neu'r Arth Fawr", "Cassiopeia (Cymraeg: Llys Dôn)"). The
-        # names of the zodiac it keeps for the astrological signs.
+        # Major neu'r Arth Fawr", "Cassiopeia (Cymraeg: Llys Dôn)").
         "cy": {
             "Aql": "Yr Eryr", "Aur": "Y Cerbydwr", "Cas": "Llys Dôn", "CrA": "Coron y De",
             "CrB": "Coron y Gogledd", "Cru": "Croes y De", "Cyg": "Yr Alarch",
             "Gem": "Yr Efeilliaid", "Hya": "Y Ddyfrsarff", "UMa": "Yr Arth Fawr",
             "UMi": "Yr Arth Fach",
+            # The zodiac. Welsh Wikipedia's "Sidydd" tabulates the twelve
+            # under the heading Cytser, with the dates the Sun spends in
+            # each constellation, and Wiktionary's Welsh entries give them
+            # as the zodiac constellations. Six are also named so in Welsh
+            # Wikipedia's prose about what lies in them: "Cytser y Tarw"
+            # (Aldebaran), "yng nghytser y Llew" (Regulus, Gliese 436 b),
+            # "y Fantol" (Gliese 581 c and d), "y Sgorpion" (PSR B1620-26c),
+            # "y Saethydd" (2M1207b), "Aquarius, y Dyfrwr" (Nifwl Sadwrn).
+            # The Taurus page of the Clwydian Range and Dee Valley AONB's
+            # Welsh dark-sky guide, "Wedi'i ysgrifennu yn y sêr" (2019),
+            # calls the constellation Y Tarw. Aquarius is Y Dyfrwr, as the
+            # prose has it, rather than Wiktionary's other Y Cariwr Dŵr.
+            "Ari": "Yr Hwrdd", "Tau": "Y Tarw", "Cnc": "Y Cranc", "Leo": "Y Llew",
+            "Vir": "Y Forwyn", "Lib": "Y Fantol", "Sco": "Y Sgorpion", "Sgr": "Y Saethydd",
+            "Cap": "Yr Afr", "Aqr": "Y Dyfrwr", "Psc": "Y Pysgod",
+            # "Seren y Ci ... y cytser Canis Major, y Ci Mawr" (Welsh
+            # Wikipedia, "Sirius"); "gytser y Ci Mawr (Canis Major)" (the
+            # Clwydian guide); and Welsh Wikipedia's "Baner Brasil", whose
+            # Cytser column names Canis Major and Canis Minor y Ci Mawr and
+            # y Ci Bach.
+            "CMa": "Y Ci Mawr", "CMi": "Y Ci Bach",
+            # Welsh Wikipedia's prose: "yng nghytser Ercwlff" (HD 149026 b),
+            # whose article on Hercules gives Ercwlff as the hero's Welsh
+            # name, and "yng nghytser y Forhwch" (WASP-2b).
+            "Her": "Ercwlff", "Del": "Y Forhwch",
         },
         # Czech Wikipedia titles the articles "Souhvězdí Velké medvědice",
         # in the genitive, and Wikidata carries the nominative names the

@@ -31,6 +31,16 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 The Swahili interface retains the IAU star names and Latin constellation names except for four names used by Tanzanian astronomer Noorali T. Jiwaji. **Msalaba wa Kusini** (Crux) and **Ng’e** (Scorpius) are documented in [Namna Ya Kuelewa Nyota Za Mbinguni](https://sites.google.com/site/astronomyintanzania/astronomiakwakiswahili). **Simba** (Leo) and **Mapacha** (Gemini) are among the constellations his [Burudani Ya Sayari Angani](https://sites.google.com/site/astronomyintanzania/burudaniyasayariangani) names, and Swahili Wikipedia titles Leo and Gemini the same way. The same article names Mwindaji and Bikira, which would be Orion and Virgo, but Swahili Wikipedia calls those two Jabari and Mashuke, so both keep their Latin names until a source settles them. These are names for the existing IAU figures, not a separate sky culture. The catalogue builder keeps the four names as sourced overrides; further names need an astronomical identification and a source before inclusion.
 
+# Welsh names
+
+Welsh Wikipedia titles the constellations by their Latin names, as Welsh astronomy mostly writes them, and Wikidata's Welsh labels follow it. The catalogue builder keeps 26 Welsh constellation names as sourced overrides, with the source of each beside it in the script.
+
+- Eleven are names that Welsh Wikipedia gives beside the Latin in the first sentence of the constellation's article, such as Yr Arth Fawr and Llys Dôn.
+- The twelve of the zodiac are tabulated as constellations in Welsh Wikipedia's article on the zodiac, and given as the zodiac constellations in Wiktionary's Welsh entries. Six of them also appear in Welsh Wikipedia's prose about objects in those constellations.
+- Y Ci Mawr, Y Ci Bach, Ercwlff, and Y Forhwch come from Welsh Wikipedia's prose and tables. Y Ci Mawr and Y Tarw also appear in the Clwydian Range and Dee Valley AONB's Welsh star guide, *Wedi'i ysgrifennu yn y sêr* (2019).
+
+Sirius is Seren y Ci, after Welsh Wikipedia and Geiriadur Prifysgol Cymru. Capella is Yr Afr, after Welsh Wikipedia, which cites Geiriadur yr Academi. Polaris is Seren y Gogledd. The other constellations and stars keep their Latin and IAU names.
+
 # Hebrew and Arabic names
 
 The experimental Hebrew and Arabic interfaces use Wikidata labels (CC0) for the IAU constellations and named stars, matched by English constellation names and Henry Draper identifiers. The catalogue builder filters translated Bayer designations and retains the IAU name where a usable local name is missing. Its overrides supply Sirius from [Q3409](https://www.wikidata.org/wiki/Q3409) and Arabic Vega from [Q3427](https://www.wikidata.org/wiki/Q3427), and exclude two mismatched star labels. These names still need native-speaker review. When rebuilding from a cached source directory, refresh `wikidata_stars.csv` and `wikidata_constellations.csv` to include the new languages.

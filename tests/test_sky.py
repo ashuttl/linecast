@@ -634,9 +634,11 @@ class TestCatalogue:
         assert sky.star_names("sk")[0] == ("Sírius", "α CMa")
         diphda = next(i for i, (n, _d) in sky.star_names().items() if n == "Diphda")
         assert sky.star_names("sk")[diphda] == ("Diphda", "β Cet")
-        # Welsh names the pole star and keeps the IAU names otherwise.
+        # Welsh names the pole star, the dog star and Capella, and keeps
+        # the IAU names otherwise.
         assert sky.star_names("cy")[polaris] == ("Seren y Gogledd", "α UMi")
-        assert sky.star_names("cy")[0] == ("Sirius", "α CMa")
+        assert sky.star_names("cy")[0] == ("Seren y Ci", "α CMa")
+        assert sky.star_names("cy")[diphda] == ("Diphda", "β Cet")
         # Persian names the stars as fa.wikipedia titles them, and writes
         # the zero-width non-joiner the query service drops.
         assert sky.star_names("fa")[0] == ("شباهنگ", "α CMa")
@@ -683,6 +685,12 @@ class TestCatalogue:
                 assert sky.record_name(ursa, code) != ursa["name"], code
         assert sky.record_name(ursa, "pl") == "Wielka Niedźwiedzica"
         assert sky.record_name(ursa, "cy") == "Yr Arth Fawr"
+        # Welsh names the zodiac and a few others in Welsh, and keeps the
+        # Latin where its sources do.
+        records = {r["id"]: r for r in sky.constellations()}
+        assert sky.record_name(records["Leo"], "cy") == "Y Llew"
+        assert sky.record_name(records["CMa"], "cy") == "Y Ci Mawr"
+        assert sky.record_name(records["Dra"], "cy") == "Draco"
         assert sky.record_name(ursa, "uk") == "Велика Ведмедиця"
         assert sky.record_name(ursa, "vi") == "Đại Hùng"
         assert sky.record_name(ursa, "eo") == "Granda Ursino"
