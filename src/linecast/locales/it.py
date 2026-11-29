@@ -598,20 +598,20 @@ SOLAR_TERMS = {
 }
 
 
-# The Italian Wikipedia's names where it has them (Capodanno cinese,
-# Festa delle lanterne, delle barche drago, di metà autunno, del doppio
-# nove); the Japanese, Korean and Vietnamese festivals Italian has no
-# name for keep their own.
+# The Italian Wikipedia's names where it has them (Capodanno cinese and
+# coreano, Festa delle lanterne, delle barche drago, di Qixi, di metà
+# autunno, del doppio nove); the Japanese, Korean and Vietnamese
+# festivals Italian has no name for keep their own.
 LUNAR_FESTIVALS = {
     "chinese_new_year": "Capodanno cinese",
     "lantern_festival": "Festa delle lanterne",
     "dragon_boat": "Festa delle barche drago",
-    "qixi": "Qixi",
+    "qixi": "Festa di Qixi",
     "mid_autumn": "Festa di metà autunno",
     "double_ninth": "Festa del doppio nove",
     "tsukimi": "Tsukimi",
     "jusanya": "Jūsan'ya",
-    "seollal": "Seollal",
+    "seollal": "Capodanno coreano",
     "daeboreum": "Daeboreum",
     "dano": "Dano",
     "chuseok": "Chuseok",
@@ -685,7 +685,7 @@ HIJRI_OBSERVANCES = {
     "ramadan": "Inizio del Ramadan",
     "qadr": "Laylat al-Qadr",
     "eid_fitr": "Id al-fitr",
-    "arafah": "Giorno di Arafat",
+    "arafah": "Giorno di Arafa",
     "eid_adha": "Id al-adha",
 }
 
@@ -915,7 +915,7 @@ CLI = {
     "sunshine_dst_help": ("nella vista annuale, mostra i cambi d’ora come gradini, ogni giorno "
                           "con il proprio scarto da UTC (predefinito: lo scarto di oggi per "
                           "tutto l’anno)"),
-    "sunshine_hours_help": ("{choices}\nScandisce il giorno secondo le ore di una tradizione. "
+    "sunshine_hours_help": ("{choices}\nScandisci il giorno secondo le ore di una tradizione. "
                             "Gli orari di preghiera secondo una convenzione o una scuola, come "
                             "islamic-mwl, sono elencati in 'linecast hours --help'. Predefinito: "
                             "quelle della tua lingua, se ce ne sono; 'linecast hours' ne salva "
@@ -924,7 +924,7 @@ CLI = {
     "moon_no_text_help": "nascondi il testo della vista disco (t alterna; calendario invariato)",
     "moon_month_help": ("apri la vista mensile: un calendario delle fasi del mese (v alterna le "
                         "viste)"),
-    "moon_calendar_help": ("{choices}\nAggiunge un calendario tradizionale e le sue feste, o "
+    "moon_calendar_help": ("{choices}\nAggiungi un calendario tradizionale e le sue feste, o "
                            "l’Old Farmer's Almanac. Predefinito: il calendario della tua lingua, "
                            "se esiste; 'linecast calendar' ne salva uno"),
     "moon_week_start_help": ("il giorno con cui si apre la settimana nella vista mensile. "
@@ -982,7 +982,7 @@ CLI = {
     "completion_unknown_shell": "linecast completion: shell sconosciuta '{shell}'",
     "completion_shells": "Valori possibili: {shells}",
 
-    "link_description": "Crea (o rimuove) i comandi brevi come collegamenti a linecast",
+    "link_description": "Crea (o rimuovi) i comandi brevi come collegamenti a linecast",
     "link_dir_help": "dove mettere i collegamenti (predefinito: accanto a linecast)",
     "link_remove_help": "rimuovi i collegamenti creati da questo comando",
     "link_in": "in {directory}:",
