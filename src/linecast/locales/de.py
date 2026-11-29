@@ -1082,7 +1082,7 @@ CLI = {
     "language_invalid": "'{value}' ist kein Sprachcode; möglich sind {codes}",
     "language_unspoken": "keine Sprache von linecast, also Englisch außer bei Anbietern, die sie haben",
     "language_default": "Standard",
-    "language_pick": "Zum Auswählen 'linecast language <code>' ausführen, mit einem von:",
+    "language_pick": "Mit 'linecast language <code>' eine davon auswählen:",
     "language_variants": "oder eine regionale Variante:",
     "language_run_auto": "Mit 'linecast language auto' der Sprache des Terminals folgen.",
     "language_set": "Sprache festgelegt: {code} ({name})",

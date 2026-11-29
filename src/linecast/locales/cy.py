@@ -1206,8 +1206,8 @@ CLI = {
                              "ddilyn iaith y derfynell"),
     "language_epilog": ("Ieithoedd: {codes}; yr amrywiadau rhanbarthol {variants}. Mae enw locale "
                         "yn gweithio hefyd (zh-TW yw zh-Hant, pt_BR yw pt), a chedwir cod dwy "
-                        "lythyren arall ar gyfer y darparwyr sy'n cyhoeddi ynddo (rhybuddion India, "
-                        "er enghraifft) tra bo'r gweddill yn Saesneg."),
+                        "lythyren arall ar gyfer y darparwyr sy'n cyhoeddi yn yr iaith "
+                        "honno (rhybuddion India, er enghraifft) tra bo'r gweddill yn Saesneg."),
     "language_invalid": "Nid yw '{value}' yn god iaith; dewiswch o blith {codes}",
     "language_unspoken": "nid yw'n un o ieithoedd linecast, felly Saesneg ac eithrio lle mae gan ddarparwr hi",
     "language_default": "rhagosodiad",
@@ -1453,7 +1453,7 @@ DOCTOR = {
     "theme_probed": "palet y derfynell (wedi'i holi)",
     "theme_not_tty": "palet sefydlog (heb holi: nid tty yw stdout)",
     "theme_no_answer": "palet sefydlog (ni atebodd y derfynell)",
-    "theme_tmux": "o fewn {name}; mae angen tmux 3.6 neu'n ddiweddarach i anfon palet y derfynell ymlaen",
+    "theme_tmux": "o fewn {name}; mae angen tmux 3.6 neu ddiweddarach i anfon palet y derfynell ymlaen",
     "icons_nerd": "nerd font (mae'r derfynell hon yn cynnwys y glyffau)",
     "icons_emoji": ("emoji (terfynell ryngweithiol; rhedwch 'linecast icons nerd' os yw eich ffont "
                     "yn Nerd Font)"),
