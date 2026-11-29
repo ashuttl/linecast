@@ -577,11 +577,12 @@ MOON = {
 # Romanian has no settled names.  ro.wikipedia's "Calendarul
 # chinezesc" and CRI's Romanian service both list the terms in pinyin
 # with a Romanian gloss, and most of these take the gloss from one or
-# the other.  Lumină pură, Apa ploii, Trezirea insectelor, Ninsoarea
-# mică and mare, and Frigul mic are plain renderings found in neither.
+# the other; 清明 is Qingming, as both call it.  Apa ploii, Trezirea
+# insectelor, Ninsoarea mică and mare, and Frigul mic are linecast's own
+# glosses, with no published Romanian source.
 SOLAR_TERMS = {
     "spring_equinox": "Echinocțiul de primăvară",
-    "clear_and_bright": "Lumină pură",
+    "clear_and_bright": "Qingming",
     "grain_rain": "Ploile cerealelor",
     "start_of_summer": "Începutul verii",
     "grain_buds": "Debutul coacerii grânelor",
