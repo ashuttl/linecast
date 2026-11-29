@@ -364,7 +364,9 @@ MAPS = {
     "offline": "engar flísar",
     "mode_terrain": "landslag",
     "mode_street": "götukort",
-    "sun_over": "sólin yfir {place}",
+    # "yfir" would want the place in the dative (yfir Ísafirði); after the
+    # colon it stands as it comes
+    "sun_over": "sólin í hvirfilpunkti: {place}",
     "search_prompt": "leita að stöðum",
     "search_dest_prompt": "leita að áfangastað",
     "search_origin_prompt": "leita að upphafsstað",

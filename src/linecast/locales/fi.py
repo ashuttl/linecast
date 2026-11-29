@@ -400,7 +400,9 @@ MAPS = {
     "offline": "ei ruutuja",
     "mode_terrain": "maasto",
     "mode_street": "katukartta",
-    "sun_over": "aurinko kohteen {place} yläpuolella",
+    # The place stands free after the colon, so a sea's name needs no
+    # case: "aurinko zeniitissä: Tyynimeri"
+    "sun_over": "aurinko zeniitissä: {place}",
     "search_prompt": "hae paikkoja",
     "search_dest_prompt": "hae määränpäätä",
     "search_origin_prompt": "hae lähtöpaikkaa",
