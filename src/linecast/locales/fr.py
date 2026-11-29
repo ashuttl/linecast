@@ -598,27 +598,27 @@ MOON = {
 }
 
 
-# The French renderings of the China Daily's French edition (24 Feb 2017,
-# on the terms' UNESCO listing) and the French Wikipedia's "Période
-# solaire", taking from each the form French writing about the terms
-# uses most: Petite et Grande chaleur, Descente du givre, Petit et Grand
-# froid, Grande neige.
+# The names of the Paris Observatory's annual Chinese calendar (IMCCE,
+# P. Rocher), which the other French sources mostly share, in the
+# singular of its list where its table has plurals; Pure clarté for 清明
+# from Martzloff's article in the Grand Ricci.  Éveil des insectes is
+# China Daily's (2017) and People's Daily's; IMCCE has Réveil.
 SOLAR_TERMS = {
     "spring_equinox": "Équinoxe de printemps",
-    "clear_and_bright": "Clarté lumineuse",
-    "grain_rain": "Pluie céréalière",
+    "clear_and_bright": "Pure clarté",
+    "grain_rain": "Pluie des grains",
     "start_of_summer": "Début de l’été",
-    "grain_buds": "Moindre plénitude",
+    "grain_buds": "Petite abondance",
     "grain_in_ear": "Grains en épis",
     "summer_solstice": "Solstice d’été",
     "minor_heat": "Petite chaleur",
     "major_heat": "Grande chaleur",
     "start_of_autumn": "Début de l’automne",
-    "end_of_heat": "Fin de la canicule",
+    "end_of_heat": "Fin des chaleurs",
     "white_dew": "Rosée blanche",
     "autumn_equinox": "Équinoxe d’automne",
     "cold_dew": "Rosée froide",
-    "frosts_descent": "Descente du givre",
+    "frosts_descent": "Arrivée du givre",
     "start_of_winter": "Début de l’hiver",
     "minor_snow": "Petite neige",
     "major_snow": "Grande neige",
