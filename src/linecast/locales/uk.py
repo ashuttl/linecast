@@ -686,7 +686,7 @@ LUNAR_FESTIVALS = {
 }
 
 
-# Ukrainian Wikipedia's Лойкратхонг and Сонкран; the rest in the same
+# Ukrainian Wikipedia's Лойкратхонг and Сонгкран; the rest in the same
 # Thai forms
 THAI_FESTIVALS = {
     "makha": "Макха Буча",
@@ -695,7 +695,7 @@ THAI_FESTIVALS = {
     "khao_phansa": "Кхао Пханса",
     "ok_phansa": "Ок Пханса",
     "loy_krathong": "Лойкратхонг",
-    "songkran": "Сонкран",
+    "songkran": "Сонгкран",
 }
 
 
@@ -845,7 +845,7 @@ HEBREW_HOLIDAYS = {
     "purim": "Пурим",
     "pesach": "Песах",
     "shavuot": "Шавуот",
-    "tisha_bav": "Тиша бе-Ав",
+    "tisha_bav": "Тиша бе-ав",
 }
 
 
@@ -934,7 +934,7 @@ CLI = {
     "json_help": "машиночитне виведення в JSON (передбачає --print)",
     "search_help": "знайти місце й вийти",
 
-    "zoom_invalid": "очікувалося число градусів більше 0, отримано {value}",
+    "zoom_invalid": "очікувалося число градусів більше за 0, отримано {value}",
     "dimension_invalid": "очікувалася додатна кількість комірок або відсоток (0 < % <= 100)",
     "wind_units_invalid": "очікувалося {choices}, отримано {value}",
     "flags_together": "{first} не можна поєднувати з {second}",
@@ -1054,7 +1054,7 @@ CLI = {
     "link_none_removed": "нічого вилучати",
     "link_not_ours": "{name}: не посилання на linecast, залишено як є",
     "link_no_binary": ("linecast link потребує встановленого виконуваного файлу linecast; "
-                       "запустіть `linecast link`, а не через python -m."),
+                       "запускайте його як `linecast link`, а не через python -m."),
     "link_not_a_directory": "{directory} — не каталог.",
     "link_cannot_write": ("Не вдається записати в {directory}: {reason}. --dir поміщає посилання "
                           "у ваш власний каталог із PATH, наприклад ~/.local/bin."),
@@ -1368,13 +1368,20 @@ DOCTOR = {
     # The count follows a colon, so no plural forms are needed
     "cache_exists": "існує; файлів: {count}, {size}",
     "more_than": "понад {count}",
+    # As Ukrainian file managers write sizes
+    "unit_b": "Б",
+    "unit_kb": "кБ",
+    "unit_mb": "МБ",
+    "unit_gb": "ГБ",
     "cache_writable": "доступний для запису",
     "cache_not_writable": "НЕДОСТУПНИЙ для запису ({reason})",
     "map_tiles_size": "з них {size} (межа {cap}, чиститься під час запуску maps)",
-    "cache_legacy": ("старе розташування; ~/Library/Caches/linecast набуде чинності, щойно цей "
+    "cache_legacy": ("старе розташування; ~/Library/Caches/linecast замінить його, щойно цей "
                      "каталог буде вилучено"),
     "size_unknown": "невідомий (не термінал)",
     "unset": "не задано",
+    # The location row's value: місце задано
+    "set": "задано",
     "not_tty": "stdout — не tty",
     "theme_classic": "фіксована палітра (--classic-colors)",
     "theme_probed": "палітра термінала (отримана запитом)",
