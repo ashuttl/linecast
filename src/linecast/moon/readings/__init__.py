@@ -38,14 +38,15 @@ class Ctx(NamedTuple):
     lng: float
     runtime: object
     lang: str
-    native: bool          # the calendar reads in the language's own script
+    native: bool          # the calendar is the one the language lives on
     israel: bool          # the place keeps the Hebrew holidays as Israel does
 
 
 def context(now_local, lat, lng, runtime, cal=None, israel=False):
-    """The Ctx for reading calendar *cal* at *now_local*. A calendar shown
-    in its own language keeps its own script; any other language gets
-    the customary English names."""
+    """The Ctx for reading calendar *cal* at *now_local*. Every calendar
+    reads in the UI language, by the tables; one shown in its own
+    language (native) also shows what only its own readers' printed
+    calendars do, such as the Chinese grid's name for every day."""
     lang = lang_of(runtime)
     return Ctx(now_local, now_local.date(), now_local.astimezone(timezone.utc),
                lat, lng, runtime, lang,

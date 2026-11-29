@@ -700,17 +700,88 @@ MOON = {
     "summer_solstice": "Summer solstice",
     "autumn_equinox": "Autumn equinox",
     "winter_solstice": "Winter solstice",
+    # The lunar date of the Chinese, Japanese, Korean, and Vietnamese
+    # calendars, beside the phase and in the month grid's hover chip;
+    # {month} and {day} are numbers: "month 8 day 15".  A leap month is
+    # the extra month some years take, numbered as the month before it:
+    # "leap month 6 day 5".  Chinese and Vietnamese write the date with
+    # day names of their own (农历八月十五, rằm tháng 8 âm lịch), which
+    # the code builds, so their files leave these out.
+    "lunar_date": "month {month} day {day}",
+    "lunar_date_leap": "leap month {month} day {day}",
+    # The same calendars' first day of a month, in its cell of the month
+    # grid, where a few letters fit: "m8", "8月"
+    "lunar_month_start": "m{month}",
 }
 
 
-SOLAR_TERMS = ["Spring Equinox", "Clear and Bright", "Grain Rain",
-               "Start of Summer", "Grain Buds", "Grain in Ear",
-               "Summer Solstice", "Minor Heat", "Major Heat",
-               "Start of Autumn", "End of Heat", "White Dew",
-               "Autumn Equinox", "Cold Dew", "Frost's Descent",
-               "Start of Winter", "Minor Snow", "Major Snow",
-               "Winter Solstice", "Minor Cold", "Major Cold",
-               "Start of Spring", "Rain Water", "Awakening of Insects"]
+# The twenty-four solar terms, which divide the year by the Sun's
+# place: the term in progress and the next one, in the moon panel of
+# the Chinese, Japanese, Korean, and Vietnamese calendars, in order
+# from the March equinox.  These are the customary English renderings;
+# the Chinese name is beside each, and most languages that write about
+# the terms have their own.
+SOLAR_TERMS = {
+    "spring_equinox": "Spring Equinox",        # 春分
+    "clear_and_bright": "Clear and Bright",    # 清明
+    "grain_rain": "Grain Rain",                # 谷雨
+    "start_of_summer": "Start of Summer",      # 立夏
+    "grain_buds": "Grain Buds",                # 小满
+    "grain_in_ear": "Grain in Ear",            # 芒种
+    "summer_solstice": "Summer Solstice",      # 夏至
+    "minor_heat": "Minor Heat",                # 小暑
+    "major_heat": "Major Heat",                # 大暑
+    "start_of_autumn": "Start of Autumn",      # 立秋
+    "end_of_heat": "End of Heat",              # 处暑
+    "white_dew": "White Dew",                  # 白露
+    "autumn_equinox": "Autumn Equinox",        # 秋分
+    "cold_dew": "Cold Dew",                    # 寒露
+    "frosts_descent": "Frost's Descent",       # 霜降
+    "start_of_winter": "Start of Winter",      # 立冬
+    "minor_snow": "Minor Snow",                # 小雪
+    "major_snow": "Major Snow",                # 大雪
+    "winter_solstice": "Winter Solstice",      # 冬至
+    "minor_cold": "Minor Cold",                # 小寒
+    "major_cold": "Major Cold",                # 大寒
+    "start_of_spring": "Start of Spring",      # 立春
+    "rain_water": "Rain Water",                # 雨水
+    "awakening_of_insects": "Awakening of Insects",  # 惊蛰
+}
+
+
+# The festivals of the Chinese, Japanese, Korean, and Vietnamese
+# calendars, kept on lunar dates: the panel counts down to the next,
+# and the month grid names each in its day's cell.  Each country's
+# festival is its own entry under the name it has there, so China's
+# 中秋节 and Vietnam's Tết Trung Thu are two, though they fall on the
+# same night.  The name at home and the lunar date are beside each.
+LUNAR_FESTIVALS = {
+    # China
+    "chinese_new_year": "Chinese New Year",    # 春节, 1/1
+    "lantern_festival": "Lantern Festival",    # 元宵节, 1/15
+    "dragon_boat": "Dragon Boat Festival",     # 端午节, 5/5
+    "qixi": "Qixi",                            # 七夕, 7/7
+    "mid_autumn": "Mid-Autumn Festival",       # 中秋节, 8/15
+    "double_ninth": "Double Ninth",            # 重阳节, 9/9
+    # Japan: the two moon-viewing nights, all that stayed on the old
+    # calendar when Japan moved its festivals to Gregorian dates in 1873
+    "tsukimi": "Tsukimi",                      # 十五夜, 8/15
+    "jusanya": "Jūsan'ya",                     # 十三夜, 9/13
+    # Korea
+    "seollal": "Seollal",                      # 설날, 1/1
+    "daeboreum": "Daeboreum",                  # 정월대보름, 1/15
+    "dano": "Dano",                            # 단오, 5/5
+    "chuseok": "Chuseok",                      # 추석, 8/15
+    # Vietnam: the public holidays and the days every household keeps
+    "tet": "Tết",                              # Tết Nguyên Đán, 1/1
+    "tet_nguyen_tieu": "Tết Nguyên Tiêu",      # Rằm tháng Giêng, 1/15
+    "hung_kings": "Hùng Kings' Day",           # Giỗ Tổ Hùng Vương, 3/10
+    "tet_doan_ngo": "Tết Đoan Ngọ",            # Tết Đoan Ngọ, 5/5
+    "vu_lan": "Vu Lan",                        # Lễ Vu Lan, 7/15
+    "tet_trung_thu": "Mid-Autumn Festival",    # Tết Trung Thu, 8/15
+    # The Kitchen Gods' departure a week before Tết
+    "kitchen_gods": "Kitchen Gods' Day",       # Ông Táo về trời, 12/23
+}
 
 
 HIJRI_MONTHS = ("Muharram", "Safar", "Rabiʻ al-Awwal", "Rabiʻ al-Thani",

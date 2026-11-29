@@ -92,59 +92,51 @@ def _day_abbrev(dt, runtime):
 
 # ---------------------------------------------------------------------------
 # The lunisolar calendar's names (see astro/calendars/lunisolar.py for the calendar
-# itself). Each calendar reads in its own script for its own language;
-# every other UI language gets the customary English renderings, the
-# same fallback the string tables use.
+# itself). Each reads in the UI language by the tables, in the language's
+# own words where it has them and in the customary English where it does
+# not. Chinese and Vietnamese write the date in code below, since their
+# day names (初一, mùng 1, rằm) are words, not numbers in a template.
 # ---------------------------------------------------------------------------
 
 # Solar terms in longitude order, index 0 at the March equinox — the
 # indexing current_term() and next_term() use. The terms are common to
 # all four calendars; only the writing differs.
 SOLAR_TERMS_I18N = LocaleTable("SOLAR_TERMS")
+_TERM_KEYS = (
+    "spring_equinox", "clear_and_bright", "grain_rain",
+    "start_of_summer", "grain_buds", "grain_in_ear",
+    "summer_solstice", "minor_heat", "major_heat",
+    "start_of_autumn", "end_of_heat", "white_dew",
+    "autumn_equinox", "cold_dew", "frosts_descent",
+    "start_of_winter", "minor_snow", "major_snow",
+    "winter_solstice", "minor_cold", "major_cold",
+    "start_of_spring", "rain_water", "awakening_of_insects",
+)
 
-# Festivals dated by the lunar calendar, (month, day) → {lang: name}, per
-# calendar: the name in the calendar's own language (Chinese in both its
-# scripts) and the customary English one. Japan moved its festivals to
+# Festivals dated by the lunar calendar, (month, day) → their key in the
+# LUNAR_FESTIVALS table, per calendar. Japan moved its festivals to
 # Gregorian dates in 1873; the two moon-viewing nights are what remains
 # on the old calendar. Vietnam's are the public holidays and the days
 # every household keeps: the Hùng Kings' day is a holiday by law, and the
 # Kitchen Gods' departure a week before Tết opens the new year's rites.
-_FESTIVALS = {
-    "chinese": {
-        (1, 1): {"zh": "春节", "zh-Hant": "春節", "zh-HK": "農曆新年", "en": "Chinese New Year"},
-        (1, 15): {"zh": "元宵节", "zh-Hant": "元宵節", "en": "Lantern Festival"},
-        (5, 5): {"zh": "端午节", "zh-Hant": "端午節", "en": "Dragon Boat Festival"},
-        (7, 7): {"zh": "七夕", "zh-Hant": "七夕", "en": "Qixi"},
-        (8, 15): {"zh": "中秋节", "zh-Hant": "中秋節", "en": "Mid-Autumn Festival"},
-        (9, 9): {"zh": "重阳节", "zh-Hant": "重陽節", "en": "Double Ninth"},
-    },
-    "japanese": {
-        (8, 15): {"ja": "十五夜", "en": "Tsukimi"},
-        (9, 13): {"ja": "十三夜", "en": "Jūsan'ya"},
-    },
-    "korean": {
-        (1, 1): {"ko": "설날", "en": "Seollal"},
-        (1, 15): {"ko": "정월대보름", "en": "Daeboreum"},
-        (5, 5): {"ko": "단오", "en": "Dano"},
-        (8, 15): {"ko": "추석", "en": "Chuseok"},
-    },
-    "vietnamese": {
-        (1, 1): {"vi": "Tết Nguyên Đán", "en": "Tết"},
-        (1, 15): {"vi": "Rằm tháng Giêng", "en": "Tết Nguyên Tiêu"},
-        (3, 10): {"vi": "Giỗ Tổ Hùng Vương", "en": "Hùng Kings' Day"},
-        (5, 5): {"vi": "Tết Đoan Ngọ", "en": "Tết Đoan Ngọ"},
-        (7, 15): {"vi": "Lễ Vu Lan", "en": "Vu Lan"},
-        (8, 15): {"vi": "Tết Trung Thu", "en": "Mid-Autumn Festival"},
-        (12, 23): {"vi": "Ông Táo về trời", "en": "Kitchen Gods' Day"},
-    },
+LUNAR_FESTIVALS = LocaleTable("LUNAR_FESTIVALS")
+_FESTIVAL_DAYS = {
+    "chinese": {(1, 1): "chinese_new_year", (1, 15): "lantern_festival",
+                (5, 5): "dragon_boat", (7, 7): "qixi", (8, 15): "mid_autumn",
+                (9, 9): "double_ninth"},
+    "japanese": {(8, 15): "tsukimi", (9, 13): "jusanya"},
+    "korean": {(1, 1): "seollal", (1, 15): "daeboreum", (5, 5): "dano",
+               (8, 15): "chuseok"},
+    "vietnamese": {(1, 1): "tet", (1, 15): "tet_nguyen_tieu", (3, 10): "hung_kings",
+                   (5, 5): "tet_doan_ngo", (7, 15): "vu_lan", (8, 15): "tet_trung_thu",
+                   (12, 23): "kitchen_gods"},
 }
 
 
 def festival_table(calendar, lang):
-    """(month, day) → name for a calendar's festivals, in *lang* where
-    that is the calendar's own language, else the customary English."""
-    return {md: names.get(lang) or names.get(base_language(lang), names["en"])
-            for md, names in _FESTIVALS[calendar].items()}
+    """(month, day) → name for a calendar's festivals, in *lang*."""
+    return {md: lookup(LUNAR_FESTIVALS, key, lang)
+            for md, key in _FESTIVAL_DAYS[calendar].items()}
 
 # Chinese months and days have names, not numbers: the eleventh and
 # twelfth months are 冬月 and 腊月, the first ten days take 初, the
@@ -190,7 +182,8 @@ def vi_month_label(month, leap, short=False):
 
 
 def lunar_date_label(month, day, leap, lang):
-    """The lunar date as its own calendar writes it, English otherwise."""
+    """The lunar date as *lang* writes it: rằm tháng 8 âm lịch,
+    农历八月十五, 旧暦8月15日, month 8 day 15."""
     if lang == "vi":
         if day <= 10:
             day_name = f"mùng {day}"
@@ -203,19 +196,22 @@ def lunar_date_label(month, day, leap, lang):
         return f"农历{zh_month_label(month, leap, lang)}{_zh_day_name(day)}"
     if base_language(lang) == "zh-Hant":
         return f"農曆{zh_month_label(month, leap, lang)}{_zh_day_name(day)}"
-    if lang == "ja":
-        leap_mark = "閏" if leap else ""
-        return f"旧暦{leap_mark}{month}月{day}日"
-    if lang == "ko":
-        leap_mark = "윤" if leap else ""
-        return f"음력 {leap_mark}{month}월 {day}일"
-    leap_mark = "leap " if leap else ""
-    return f"{leap_mark}month {month} day {day}"
+    return lookup(_MOON_STRINGS, "lunar_date_leap" if leap else "lunar_date", lang,
+                  month=month, day=day)
+
+
+def lunar_month_start_label(month, leap, lang):
+    """A lunar month's first day in its grid cell: 八月, thg 8, 8月, m8."""
+    if lang == "zh" or base_language(lang) == "zh-Hant":
+        return zh_month_label(month, leap, lang)
+    if lang == "vi":
+        return vi_month_label(month, leap, short=True)
+    return lookup(_MOON_STRINGS, "lunar_month_start", lang, month=month)
 
 
 def term_label(index, lang):
     """The name of solar term *index* (0 = March equinox)."""
-    return table_for(SOLAR_TERMS_I18N, lang)[index]
+    return lookup(SOLAR_TERMS_I18N, _TERM_KEYS[index], lang)
 
 
 # Japan names the nights, not just the phases: after the full moon the

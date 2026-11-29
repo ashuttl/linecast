@@ -486,10 +486,43 @@ MOON = {
 }
 
 
-SOLAR_TERMS = ["Xuân phân", "Thanh minh", "Cốc vũ", "Lập hạ", "Tiểu mãn", "Mang chủng",
-               "Hạ chí", "Tiểu thử", "Đại thử", "Lập thu", "Xử thử", "Bạch lộ",
-               "Thu phân", "Hàn lộ", "Sương giáng", "Lập đông", "Tiểu tuyết", "Đại tuyết",
-               "Đông chí", "Tiểu hàn", "Đại hàn", "Lập xuân", "Vũ thủy", "Kinh trập"]
+SOLAR_TERMS = {
+    "spring_equinox": "Xuân phân",
+    "clear_and_bright": "Thanh minh",
+    "grain_rain": "Cốc vũ",
+    "start_of_summer": "Lập hạ",
+    "grain_buds": "Tiểu mãn",
+    "grain_in_ear": "Mang chủng",
+    "summer_solstice": "Hạ chí",
+    "minor_heat": "Tiểu thử",
+    "major_heat": "Đại thử",
+    "start_of_autumn": "Lập thu",
+    "end_of_heat": "Xử thử",
+    "white_dew": "Bạch lộ",
+    "autumn_equinox": "Thu phân",
+    "cold_dew": "Hàn lộ",
+    "frosts_descent": "Sương giáng",
+    "start_of_winter": "Lập đông",
+    "minor_snow": "Tiểu tuyết",
+    "major_snow": "Đại tuyết",
+    "winter_solstice": "Đông chí",
+    "minor_cold": "Tiểu hàn",
+    "major_cold": "Đại hàn",
+    "start_of_spring": "Lập xuân",
+    "rain_water": "Vũ thủy",
+    "awakening_of_insects": "Kinh trập",
+}
+
+
+LUNAR_FESTIVALS = {
+    "tet": "Tết Nguyên Đán",
+    "tet_nguyen_tieu": "Rằm tháng Giêng",
+    "hung_kings": "Giỗ Tổ Hùng Vương",
+    "tet_doan_ngo": "Tết Đoan Ngọ",
+    "vu_lan": "Lễ Vu Lan",
+    "tet_trung_thu": "Tết Trung Thu",
+    "kitchen_gods": "Ông Táo về trời",
+}
 
 
 SKY = {

@@ -526,13 +526,46 @@ MOON = {
     "summer_solstice": "하지",
     "autumn_equinox": "추분",
     "winter_solstice": "동지",
+    "lunar_date": "음력 {month}월 {day}일",
+    "lunar_date_leap": "음력 윤{month}월 {day}일",
+    "lunar_month_start": "{month}월",
 }
 
 
-SOLAR_TERMS = ["춘분", "청명", "곡우", "입하", "소만", "망종",
-               "하지", "소서", "대서", "입추", "처서", "백로",
-               "추분", "한로", "상강", "입동", "소설", "대설",
-               "동지", "소한", "대한", "입춘", "우수", "경칩"]
+SOLAR_TERMS = {
+    "spring_equinox": "춘분",
+    "clear_and_bright": "청명",
+    "grain_rain": "곡우",
+    "start_of_summer": "입하",
+    "grain_buds": "소만",
+    "grain_in_ear": "망종",
+    "summer_solstice": "하지",
+    "minor_heat": "소서",
+    "major_heat": "대서",
+    "start_of_autumn": "입추",
+    "end_of_heat": "처서",
+    "white_dew": "백로",
+    "autumn_equinox": "추분",
+    "cold_dew": "한로",
+    "frosts_descent": "상강",
+    "start_of_winter": "입동",
+    "minor_snow": "소설",
+    "major_snow": "대설",
+    "winter_solstice": "동지",
+    "minor_cold": "소한",
+    "major_cold": "대한",
+    "start_of_spring": "입춘",
+    "rain_water": "우수",
+    "awakening_of_insects": "경칩",
+}
+
+
+LUNAR_FESTIVALS = {
+    "seollal": "설날",
+    "daeboreum": "정월대보름",
+    "dano": "단오",
+    "chuseok": "추석",
+}
 
 
 SKY = {

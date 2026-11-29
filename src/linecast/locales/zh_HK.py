@@ -99,6 +99,11 @@ SUNSHINE = {
 }
 
 
+LUNAR_FESTIVALS = {
+    "chinese_new_year": "農曆新年",
+}
+
+
 SKY_CULTURES = {
     "tongan": "湯加",
 }

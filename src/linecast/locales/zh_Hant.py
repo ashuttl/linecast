@@ -483,10 +483,42 @@ MOON = {
 }
 
 
-SOLAR_TERMS = ["春分", "清明", "穀雨", "立夏", "小滿", "芒種",
-               "夏至", "小暑", "大暑", "立秋", "處暑", "白露",
-               "秋分", "寒露", "霜降", "立冬", "小雪", "大雪",
-               "冬至", "小寒", "大寒", "立春", "雨水", "驚蟄"]
+SOLAR_TERMS = {
+    "spring_equinox": "春分",
+    "clear_and_bright": "清明",
+    "grain_rain": "穀雨",
+    "start_of_summer": "立夏",
+    "grain_buds": "小滿",
+    "grain_in_ear": "芒種",
+    "summer_solstice": "夏至",
+    "minor_heat": "小暑",
+    "major_heat": "大暑",
+    "start_of_autumn": "立秋",
+    "end_of_heat": "處暑",
+    "white_dew": "白露",
+    "autumn_equinox": "秋分",
+    "cold_dew": "寒露",
+    "frosts_descent": "霜降",
+    "start_of_winter": "立冬",
+    "minor_snow": "小雪",
+    "major_snow": "大雪",
+    "winter_solstice": "冬至",
+    "minor_cold": "小寒",
+    "major_cold": "大寒",
+    "start_of_spring": "立春",
+    "rain_water": "雨水",
+    "awakening_of_insects": "驚蟄",
+}
+
+
+LUNAR_FESTIVALS = {
+    "chinese_new_year": "春節",
+    "lantern_festival": "元宵節",
+    "dragon_boat": "端午節",
+    "qixi": "七夕",
+    "mid_autumn": "中秋節",
+    "double_ninth": "重陽節",
+}
 
 
 SKY = {
