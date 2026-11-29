@@ -735,7 +735,8 @@ HIJRI_MONTHS = {
 
 
 # Czech Wikipedia's titles: Muslimský Nový rok, Ašúra, Mawlid, Laylat
-# al-Qadr, Svátek přerušení půstu, Svátek oběti
+# al-Qadr, Svátek přerušení půstu, Svátek oběti; Arafát as its article
+# spells the hill, in the genitive
 HIJRI_OBSERVANCES = {
     "new_year": "Muslimský Nový rok",
     "ashura": "Ašúra",
@@ -743,7 +744,7 @@ HIJRI_OBSERVANCES = {
     "ramadan": "Začátek ramadánu",
     "qadr": "Laylat al-Qadr",
     "eid_fitr": "Svátek přerušení půstu",
-    "arafah": "Den Arafat",
+    "arafah": "Den Arafátu",
     "eid_adha": "Svátek oběti",
 }
 
@@ -868,7 +869,7 @@ CLI = {
     "blurb_moon": "Měsíc, jak dnes vypadá, jeho východ, západ a kalendář fází",
     "blurb_sky": "Hvězdy, planety a Mléčná dráha nad vámi, jak je uvidíte",
     "blurb_tides": "Graf slapů z nejbližší stanice, jinde z globálního modelu",
-    "blurb_radar": "Meteorologický radar nad mapou, poslední hodina a příští",
+    "blurb_radar": "Meteorologický radar nad mapou, minulá hodina a příští",
     "blurb_maps": "Mapy ulic, stínovaný reliéf a trasy",
     "blurb_link": "Vytvoří krátké příkazy weather, moon, … vedle linecast",
     "blurb_doctor": "Soubory, schopnosti terminálu a dostupnost poskytovatelů",
@@ -1076,7 +1077,9 @@ CLI = {
     "radar_unknown_source": "Neznámý zdroj radaru. Zdroje: librewxr, rainviewer, iem.",
     "sky_not_a_direction": "není to směr: {text}",
     "sky_not_found": "na obloze není nic jménem {name}",
-    "sky_not_found_near": "na obloze není nic jménem {name}; nemysleli jste {near}?",
+    # {near} quoted, as did_you_mean has it, so it need not take the
+    # accusative
+    "sky_not_found_near": "na obloze není nic jménem {name}; nemysleli jste '{near}'?",
     "tides_no_station_matching": ("Žádné stanice neodpovídají „{query}“. Nejbližší stanice vypíše "
                                   "`linecast tides --nearby`."),
     "tides_location_unknown": "Polohu pro hledání slapové stanice se nepodařilo zjistit.",
@@ -1294,7 +1297,7 @@ CLI = {
                            "tzeit"),
     "hours_set_halachic_mga": ("Hodiny nastaveny na {choice}: sunshine počítá den podle zmanim "
                                "Magen Avraham: dvanáct hodin od alot po tzeit, dvaasedmdesát minut "
-                               "před východem a po západu Slunce"),
+                               "před východem a po západu slunce"),
     "hours_set_roman": ("Hodiny nastaveny na {choice}: sunshine počítá den podle dvanácti horae "
                         "dne a čtyř vigiliae noci"),
     "hours_set_japanese": ("Hodiny nastaveny na {choice}: sunshine počítá den podle šesti koku dne "
