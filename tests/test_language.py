@@ -248,6 +248,11 @@ class ResolveLangTests(ConfigDirMixin):
         self.assertEqual(resolve_lang(None, {"LANGUAGE": "am:en", "LANG": "de_DE.UTF-8"}),
                          ("am", "LANGUAGE"))
 
+    def test_every_lithuanian_locale_reads_lithuanian(self):
+        for value in ("lt_LT.UTF-8", "lt_LT", "lt"):
+            self.assertEqual(resolve_lang(None, {"LANG": value}), ("lt", "LANG"), value)
+        self.assertEqual(resolve_lang(None, {"LINECAST_LANG": "lt-LT"}), ("lt", "LINECAST_LANG"))
+
     def test_chinese_locales_name_their_script(self):
         # Taiwan, Hong Kong, and Macau write the traditional characters,
         # Hong Kong and Macau with their own words; the mainland and
@@ -327,6 +332,7 @@ class ResolveLangTests(ConfigDirMixin):
                             ("ca:es:en", "ca"), ("bs:hr:en", "hr"),
                             ("ca:es:en", "ca"), ("et:fi:en", "et"),
                             ("ca:es:en", "ca"), ("ga_IE:en_IE", "ga"),
+                            ("ca:es:en", "ca"), ("lt:ru:en", "lt"),
                             ("kk:ru", "ru"), ("en_GB:de", "en"), ("sk:cs", "sk")):
             with self.subTest(value=value):
                 self.assertEqual(resolve_lang(None, {"LANGUAGE": value, "LANG": "de_DE.UTF-8"}),

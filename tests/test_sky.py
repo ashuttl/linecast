@@ -684,7 +684,7 @@ class TestCatalogue:
             # The languages after Latin came after the catalogue was baked
             # (test_sky_names).
             if code not in ("en", "id", "sw", "la", "ca", "hr", "lv", "et", "ga", "ur",
-                            "am"):
+                            "am", "lt"):
                 assert sky.record_name(ursa, code) != ursa["name"], code
         assert sky.record_name(ursa, "pl") == "Wielka Niedźwiedzica"
         assert sky.record_name(ursa, "cy") == "Yr Arth Fawr"

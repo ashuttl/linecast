@@ -104,7 +104,9 @@ ASTERISMS = [
                "et": "Suvekolmnurk",
                # ga: ga.wikipedia "An Lir" and "An tIolar", "Thriantán an
                # tSamhraidh".
-               "ga": "Triantán an tSamhraidh"}},
+               "ga": "Triantán an tSamhraidh",
+               # lt: lt.wikipedia "Asterizmas (astronomija)".
+               "lt": "Vasaros trikampis"}},
     {"name": "Winter Triangle",
      "stars": ["α CMa", "α CMi", "α Ori"],
      "aliases": [],
@@ -129,7 +131,9 @@ ASTERISMS = [
                "lv": "Ziemas trijstūris",
                # ga: ga.wikipedia "An Madra Mór" and "An Bodach", "Thriantán
                # an Gheimhridh".
-               "ga": "Triantán an Gheimhridh"}},
+               "ga": "Triantán an Gheimhridh",
+               # lt: lt.wikipedia "Asterizmas (astronomija)".
+               "lt": "Žiemos trikampis"}},
     {"name": "Winter Hexagon",
      "stars": ["α CMa", "α CMi", "β Gem", "α Aur", "α Tau", "β Ori"],
      "aliases": ["Winter Circle"],
@@ -176,7 +180,9 @@ ASTERISMS = [
                # lv: lv.wikipedia "Asterisms", its list.
                "lv": "Pavasara trijstūris",
                # ga: ga.wikipedia "An tAoire", "Thriantán an Earraigh".
-               "ga": "Triantán an Earraigh"}},
+               "ga": "Triantán an Earraigh",
+               # lt: lt.wikipedia "Asterizmas (astronomija)".
+               "lt": "Pavasario trikampis"}},
     {"name": "Great Square of Pegasus",
      "stars": ["α Peg", "β Peg", "γ Peg", "α And"],
      "aliases": ["Great Square", "Square of Pegasus"],
@@ -261,7 +267,10 @@ ASTERISMS = [
                # ga: Ó Dónaill's dictionary, s.v. slat and rí ("Slat an Rí,
                # Belt of Orion"); ga.wikipedia "An Bodach" lists it among
                # the asterism's Irish names.
-               "ga": "Slat an Rí"}},
+               "ga": "Slat an Rí",
+               # lt: lt.wikipedia "Orionas (žvaigždynas)" and "Asterizmas
+               # (astronomija)".
+               "lt": "Oriono juosta"}},
     {"name": "Teapot",
      "stars": ["λ Sgr", "φ Sgr", "δ Sgr", "ε Sgr", "ζ Sgr", "σ Sgr", "τ Sgr", "γ Sgr"],
      "aliases": [],

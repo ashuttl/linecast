@@ -92,6 +92,8 @@ def gregorian_date_label(dt, lang):
     if base == "et":
         # Estonian writes the date in figures, "23.9.2026"
         return f"{md}.{dt.year}"
+    if base == "lt":
+        return f"{dt.year} m. {md}"
     return f"{md} {dt.year}"
 
 

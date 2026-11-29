@@ -54,6 +54,11 @@ SETTINGS = {
     # "arabic", "welsh", "irish". Arabic and Welsh also use
     # zero, two, and other; Hebrew uses two and other; Irish uses two, few
     # for 3 to 6, many for 7 to 10, and other for the rest. A language that needs
+    # Ukrainian), "polish", "czech", "romanian", "icelandic", "lithuanian",
+    # "hebrew", "arabic", "welsh". Arabic and Welsh also use
+    # zero, two, and other; Hebrew uses two and other; Lithuanian uses
+    # other for 0 and 10 to 20, whose noun takes the genitive plural, and
+    # many for a fraction. A language that needs
     # a rule of its own can ask for one.  Default "one_many": 1 is one,
     # everything else many.
     "plural": "one_many",

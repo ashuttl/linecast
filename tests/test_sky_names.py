@@ -42,6 +42,9 @@ ACCEPTED = {
               "has the constellations (دب اکبر، جبار، اسد) for the next bake to read.",
         "am": "The catalogue was baked before Amharic was a display language; am.wikipedia "
               "has no article on Ursa Major, Orion or Crux, so a bake may find few labels.",
+        "lt": "The catalogue was baked before Lithuanian was a display language; Lithuanian "
+              "Wikipedia names the constellations (Didieji Grįžulo Ratai, Orionas, Gulbė) for "
+              "the next bake to read.",
     },
     "stars": {
         "id": "Indonesian Wikipedia titles the stars by their IAU names or Bayer letters.",
@@ -61,6 +64,8 @@ ACCEPTED = {
         "ur": "The catalogue was baked before Urdu was a display language.",
         "am": "The catalogue was baked before Amharic was a display language; am.wikipedia "
               "has no article on Sirius or Polaris.",
+        "lt": "The catalogue was baked before Lithuanian was a display language (Lithuanian "
+              "Wikipedia has Sirijus, Denebas, Altayras).",
     },
     "deep_sky": {
         "sw": "Swahili takes only sourced names, and none is sourced for a Messier object.",
@@ -77,6 +82,8 @@ ACCEPTED = {
         "ur": "The deep-sky objects were baked before Urdu was a display language.",
         "am": "The deep-sky objects were baked before Amharic was a display language; "
               "am.wikipedia names the Milky Way (ሚልኪ ዌይ) but no Messier object.",
+        "lt": "The deep-sky objects were baked before Lithuanian was a display language "
+              "(Lithuanian Wikipedia has Sietynas, Andromedos ūkas).",
     },
 }
 

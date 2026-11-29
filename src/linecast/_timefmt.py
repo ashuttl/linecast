@@ -73,6 +73,10 @@ _HOUR_24 = {
     "es": "{h}:00", "pt": "{h}h",
     # Vietnamese writes the hour without a leading zero: "kho\u1ea3ng 9h".
     "vi": "{h}h",
+    # Lithuanian abbreviates the hour's word, as LHMT writes it: "apie 15
+    # val.".  Its templates set the time before the verb, so a sentence
+    # never ends on the abbreviation's full stop.
+    "lt": "{h} val.",
     # Hungarian says the hour with its word, as HungaroMet writes it, and
     # the word takes the endings a sentence needs: "16 óra körül"
     "hu": "{h}\u00a0óra",
