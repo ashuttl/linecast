@@ -272,9 +272,9 @@ class ResolveLangTests(ConfigDirMixin):
                          ("pt", "LANGUAGE"))
 
     def test_a_language_list_reads_down_to_a_language_linecast_speaks(self):
-        # As gettext reads it: a Catalan desktop that falls back to
+        # As gettext reads it: a Basque desktop that falls back to
         # Spanish gets Spanish, a Kazakh one Russian
-        for value, code in (("ca:es:en", "es"), ("ca_ES.UTF-8:es_ES", "es-ES"),
+        for value, code in (("eu:es:en", "es"), ("eu_ES.UTF-8:es_ES", "es-ES"),
                             ("kk:ru", "ru"), ("en_GB:de", "en"), ("sk:cs", "sk")):
             with self.subTest(value=value):
                 self.assertEqual(resolve_lang(None, {"LANGUAGE": value, "LANG": "de_DE.UTF-8"}),
