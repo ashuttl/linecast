@@ -1757,3 +1757,133 @@ CLI = {
                     "names in every language"),
     "culture_auto": "Culture set to auto (chinese with --lang zh; the IAU sky otherwise)",
 }
+
+
+# `linecast doctor`, the report to paste into a bug report.  Its titles,
+# its row labels and the phrases that explain a value are translated;
+# the values themselves (versions, paths, variables and their values,
+# the settings and where each came from, "auto: US", "metric
+# (LINECAST_UNITS)") and the providers section stay as they are, and
+# `doctor --json` is English throughout.  The labels are padded to the
+# longest, so keep them short; a phrase may be as long as it needs.
+DOCTOR = {
+    # The section titles; the first section's is linecast's name.
+    "paths": "paths",
+    "terminal": "terminal",
+    "preferences": "preferences",
+    "environment": "environment",
+    "providers": "providers",
+    # The row labels.  The preferences' rows are the settings, one a
+    # row, by what each sets (units, wind speeds, the clock, the week's
+    # first day, the calendar dates are written in, the digits).
+    "version": "version",
+    "platform": "platform",
+    "install": "install",
+    "settings": "settings",
+    "cache": "cache",
+    "map_tiles": "map tiles",
+    "color": "color",
+    "size": "size",
+    "icons": "icons",
+    # A row showing one glyph of each icon set, and the row under it the
+    # cells each takes.
+    "glyph_check": "glyph check",
+    "glyph_width": "glyph width",
+    "theme": "theme",
+    "right_to_left": "right to left",
+    # A row showing a word of Persian and of Hebrew, to see whether the
+    # font has the letters.
+    "script_check": "script check",
+    "units": "units",
+    "wind": "wind",
+    "clock": "clock",
+    "week": "week",
+    "dates": "dates",
+    "digits": "digits",
+    "location": "location",
+    "language": "language",
+    "calendar": "calendar",
+    "culture": "culture",
+    "hours": "hours",
+    # A copy of linecast run from get.sh without installing it; `pip
+    # install linecast` is a command.
+    "install_temporary": "temporary (get.sh); `pip install linecast` to keep it",
+    # After the settings file's path, in brackets: the settings it holds
+    # ({keys}, their names, as code), one a run cannot read ({name}
+    # (ignored)), or none.
+    "settings_exists": "exists; {keys}",
+    "settings_ignored": "{name} (ignored)",
+    "settings_no_keys": "no keys",
+    # After a path, in brackets: the file or directory is not there yet.
+    "not_created": "not created yet",
+    # After the cache directory's path, in brackets: how many files and
+    # how many bytes it holds ({size}: "3.1 MB"), and whether linecast
+    # can write in it; {reason} is the system's, in English.  The count
+    # takes the plural forms your language has (cache_exists_one,
+    # _few, _many), {count} the number written out ("1,204", or
+    # more_than's).
+    "cache_exists": "exists; {count} files, {size}",
+    "more_than": "more than {count}",
+    "cache_writable": "writable",
+    "cache_not_writable": "NOT writable ({reason})",
+    # The map tiles' share of the cache, {size} of {cap} at most, which
+    # is trimmed back when `linecast maps` starts.
+    "map_tiles_size": "{size} of that (cap {cap}, swept when maps starts)",
+    # On a Mac, a cache left in the old place: the new place,
+    # ~/Library/Caches/linecast, takes over once it is removed.
+    "cache_legacy": "the older location; ~/Library/Caches/linecast takes over once this one is removed",
+    "size_unknown": "unknown (not a terminal)",
+    # In brackets, for a variable that is not set.
+    "unset": "unset",
+    # In brackets after the color mode: output is going to a pipe or a
+    # file, not a terminal.
+    "not_tty": "stdout is not a tty",
+    # Which colors the views draw in: the terminal's own palette, read
+    # by asking the terminal (a probe), or a fixed palette, and why.
+    # --classic-colors is a flag.
+    "theme_classic": "fixed palette (--classic-colors)",
+    "theme_probed": "terminal palette (probed)",
+    "theme_not_tty": "fixed palette (not probed: stdout is not a tty)",
+    "theme_no_answer": "fixed palette (the terminal did not answer the probe)",
+    # After one of those, inside tmux; {name} is "tmux" or "tmux 3.5a".
+    "theme_tmux": "inside {name}; terminal palette forwarding requires tmux 3.6 or newer",
+    # Which icons the views use, chosen from the terminal; nerd, emoji
+    # and plain are the icon sets' names, and the commands are code.
+    "icons_nerd": "nerd font (this terminal bundles the glyphs)",
+    "icons_emoji": "emoji (interactive terminal; run 'linecast icons nerd' if your font is a Nerd Font)",
+    "icons_plain_not_tty": "plain (stdout is not a tty)",
+    "icons_plain_console": "plain (this console is not known to draw emoji; 'linecast icons' picks a set)",
+    # After the glyph widths, in brackets: measured by asking the
+    # terminal, or assumed.
+    "glyphs_measured": "this terminal's own answers",
+    "glyphs_assumed": "assumed; the terminal did not answer the probe",
+    # Who puts right-to-left text in order on screen: linecast, or the
+    # terminal ({terminal}, its name: Konsole, Terminal.app), and what
+    # to do if it reads backwards.  LINECAST_BIDI=... are settings to
+    # type; the set -g line is a tmux command.  A sentence after the
+    # first follows it after a semicolon.
+    "bidi_off": "not ordered (LINECAST_BIDI=off)",
+    "bidi_terminal_set": ("the terminal (LINECAST_BIDI=terminal) orders each piece and joins "
+                          "the letters, where linecast lays it out"),
+    "bidi_terminal_known": ("{terminal} orders each piece and joins the letters, where linecast "
+                            "lays it out"),
+    "bidi_misplaces": ("{terminal} draws what follows right-to-left text too far right, which "
+                       "linecast cannot correct: for Persian, Arabic, or Hebrew, use another "
+                       "terminal"),
+    "bidi_reads_backwards": ("if Persian, Arabic, or Hebrew reads backwards, the terminal's own "
+                             "bidi rendering is off: set LINECAST_BIDI=linecast"),
+    "bidi_linecast": ("linecast orders and joins the letters, and asks the terminal to draw "
+                      "them as sent"),
+    "bidi_tmux": ("inside tmux the request reaches the outer terminal only with 'set -g "
+                  "allow-passthrough on'"),
+    # Tides take their own units where they differ: "tides imperial
+    # (TIDES_UNITS)", {units} and {source} as code.
+    "tides_units": "tides {units} ({source})",
+    # The location row when no place is saved: found from the internet
+    # address.
+    "location_auto": "auto (IP geolocation)",
+    # Under environment when no variable linecast reads is set.
+    "nothing_set": "nothing set",
+    # Under providers with --offline, which skips asking them.
+    "providers_skipped": "skipped (--offline)",
+}

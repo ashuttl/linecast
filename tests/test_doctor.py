@@ -220,7 +220,7 @@ class TestTerminalTheme:
         monkeypatch.setattr(theme, "theme_legacy_mode", False)
         monkeypatch.setattr(term, "terminal_name", None)
 
-        def glyph_widths():
+        def glyph_widths(lang="en"):
             # XTVERSION is answered during the width probe, after the
             # colour probe. The report must use this newly learned name.
             monkeypatch.setattr(term, "terminal_name", name)

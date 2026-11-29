@@ -11,6 +11,12 @@ environment variable (secrets and locations shown as "(set)", URLs
 without their userinfo or query), and one line per provider host saying
 whether it answered.  --offline skips the probes;
 --json prints the same information as one object with stable keys.
+
+The human page is in the command line's language: its titles, labels
+and the phrases that explain a value come from the DOCTOR table.  The
+values themselves -- versions, paths, variables, settings and where
+each came from -- and the providers section stay as they are, and so
+does everything --json prints.
 """
 
 import json
@@ -22,6 +28,7 @@ from pathlib import Path
 
 from linecast._parsers import doctor_parser
 from linecast._log import exits_on_user_error, set_debug
+from linecast.cli_i18n import DOCTOR, counted, ds
 
 PROBE_TIMEOUT = 4        # seconds per host; every probe runs at once
 _PROBE_GRACE = 1         # seconds past that before a probe is given up on
@@ -341,7 +348,7 @@ def _collect_paths():
     }
 
 
-def _collect_terminal():
+def _collect_terminal(lang="en"):
     import shutil
     from linecast.terminal import color as _color
     from linecast.terminal import term as _term
@@ -349,40 +356,37 @@ def _collect_terminal():
     from linecast._runtime import RuntimeConfig, resolve_icons
     env = os.environ
     _theme.ensure_theme_loaded()  # no OSC probe unless stdout is a tty
-    glyph_widths = _collect_glyph_widths()  # also asks XTVERSION for the terminal's name
+    glyph_widths = _collect_glyph_widths(lang)  # also asks XTVERSION for the terminal's name
     theme_env = env.get("LINECAST_THEME", "").strip()
     tty = _is_tty(sys.stdout)
     if theme_env:
         theme = f"{theme_env} (LINECAST_THEME)"
     elif _theme.theme_legacy_mode:
-        theme = "fixed palette (--classic-colors)"
+        theme = ds("theme_classic", lang)
     elif _theme.theme_available:
-        theme = "terminal palette (probed)"
+        theme = ds("theme_probed", lang)
     elif not tty:
-        theme = "fixed palette (not probed: stdout is not a tty)"
+        theme = ds("theme_not_tty", lang)
     else:
-        theme = "fixed palette (the terminal did not answer the probe)"
+        theme = ds("theme_no_answer", lang)
     if env.get("TMUX") and tty and not _theme.theme_available and not _theme.theme_legacy_mode:
         name = _term.terminal_name or "tmux"
         if not name.startswith("tmux "):
             name = "tmux"
-        theme += (f"; inside {name}; terminal palette forwarding requires "
-                  "tmux 3.6 or newer")
+        theme += "; " + ds("theme_tmux", lang, name=name)
     size = shutil.get_terminal_size(fallback=(0, 0))
     runtime = RuntimeConfig.defaults()
     icon_set, icon_source = resolve_icons(None, env)
     if icon_source != "auto":
         icons = f"{icon_set} ({icon_source})"
     elif icon_set == "nerd":
-        icons = "nerd font (this terminal bundles the glyphs)"
+        icons = ds("icons_nerd", lang)
     elif icon_set == "emoji":
-        icons = ("emoji (interactive terminal; run 'linecast icons nerd' "
-                 "if your font is a Nerd Font)")
+        icons = ds("icons_emoji", lang)
     elif not tty:
-        icons = "plain (stdout is not a tty)"
+        icons = ds("icons_plain_not_tty", lang)
     else:
-        icons = ("plain (this console is not known to draw emoji; "
-                 "'linecast icons' picks a set)")
+        icons = ds("icons_plain_console", lang)
     return {
         "term": env.get("TERM", ""),
         "colorterm": env.get("COLORTERM", ""),
@@ -394,43 +398,41 @@ def _collect_terminal():
         "theme": theme,
         "lang": runtime.lang,
         "glyph_widths": glyph_widths,
-        "bidi": _collect_bidi(env),
+        "bidi": _collect_bidi(env, lang),
     }
 
 
-def _collect_bidi(env):
+def _collect_bidi(env, lang="en"):
     """Who puts right-to-left text in order, and what to change if it
     reads backwards in this terminal."""
     from linecast.terminal import bidi as _bidi
     mode = _bidi.bidi_mode(env)
     if mode == "off":
-        return "not ordered (LINECAST_BIDI=off)"
+        return ds("bidi_off", lang)
     if mode == "terminal":
         known = None if env.get("LINECAST_BIDI") else _bidi.orders_text_itself(env)
-        who = known or "the terminal (LINECAST_BIDI=terminal)"
-        text = f"{who} orders each piece and joins the letters, where linecast lays it out"
+        if known is None:
+            text = ds("bidi_terminal_set", lang)
+        else:
+            text = ds("bidi_terminal_known", lang, terminal=known)
         if known in _bidi.MISPLACES_TEXT:
-            return (text + f"; {known} draws what follows right-to-left text too far "
-                    "right, which linecast cannot correct: for Persian, Arabic, or "
-                    "Hebrew, use another terminal")
-        return (text + "; if Persian, Arabic, or Hebrew reads backwards, the "
-                "terminal's own bidi rendering is off: set LINECAST_BIDI=linecast")
-    text = "linecast orders and joins the letters, and asks the terminal to draw them as sent"
+            return text + "; " + ds("bidi_misplaces", lang, terminal=known)
+        return text + "; " + ds("bidi_reads_backwards", lang)
+    text = ds("bidi_linecast", lang)
     if env.get("TMUX"):
-        text += ("; inside tmux the request reaches the outer terminal only with "
-                 "'set -g allow-passthrough on'")
+        text += "; " + ds("bidi_tmux", lang)
     return text
 
 
-def _collect_glyph_widths():
+def _collect_glyph_widths(lang="en"):
     """How wide the terminal draws the glyphs linecast lays its rows out from."""
     from linecast.terminal.textwidth import (calibrate_from_terminal, measured_widths,
                                      probe_glyphs, visible_len)
     calibrate_from_terminal()
     cells = "  ".join(f"{text} {visible_len(text)}" for _name, text in probe_glyphs())
     if measured_widths():
-        return f"{cells}  (this terminal's own answers)"
-    return f"{cells}  (assumed; the terminal did not answer the probe)"
+        return f"{cells}  ({ds('glyphs_measured', lang)})"
+    return f"{cells}  ({ds('glyphs_assumed', lang)})"
 
 
 def _is_tty(stream):
@@ -440,7 +442,7 @@ def _is_tty(stream):
         return False
 
 
-def _collect_preferences():
+def _collect_preferences(lang="en"):
     from linecast._config import SETTING, saved_location
     from linecast._location import own_country
     from linecast._runtime import resolve_clock, resolve_units, resolve_week_start
@@ -467,7 +469,7 @@ def _collect_preferences():
     elif loc is not None:
         location, location_source = "(set)", "config"
     else:
-        location, location_source = "auto (IP geolocation)", "auto"
+        location, location_source = ds("location_auto", lang), "auto"
     from linecast._runtime import resolve_lang, resolve_wind_units
     language, language_source = resolve_lang(None, env)
     wind, wind_source = resolve_wind_units(None, env, weather == "metric", language)
@@ -541,8 +543,9 @@ def _collect_environment():
     return shown
 
 
-def collect(offline=False):
-    """The whole report as one dict; the keys are the JSON contract."""
+def collect(offline=False, lang="en"):
+    """The whole report as one dict; the keys are the JSON contract.
+    The phrases that explain a value are in *lang*, English for --json."""
     from linecast import __version__
     report = {
         "linecast": {
@@ -553,8 +556,8 @@ def collect(offline=False):
             "temporary_install": bool(os.environ.get("LINECAST_TEMP")),
         },
         "paths": _collect_paths(),
-        "terminal": _collect_terminal(),
-        "preferences": _collect_preferences(),
+        "terminal": _collect_terminal(lang),
+        "preferences": _collect_preferences(lang),
         "environment": _collect_environment(),
         "providers": None if offline else probe_all(providers()),
         "tidecheck_budget": _tidecheck_budget(),
@@ -566,112 +569,119 @@ def collect(offline=False):
 # Rendering
 # ---------------------------------------------------------------------------
 def _section(title, rows):
-    width = max((len(label) for label, _ in rows), default=0)
+    from linecast.terminal.textwidth import pad, visible_len
+    width = max((visible_len(label) for label, _ in rows), default=0)
     lines = [title]
     for label, value in rows:
-        lines.append(f"  {label:<{width}}  {value}")
+        lines.append(f"  {pad(label, width)}  {value}")
     return lines
 
 
-def render(report):
-    """The report as aligned plain text."""
+def render(report, lang="en"):
+    """The report as aligned plain text, its titles, labels and phrases
+    in *lang*."""
+    def say(key, /, **kwargs):
+        return ds(key, lang, **kwargs)
+
     lc = report["linecast"]
     paths = report["paths"]
     term = report["terminal"]
     prefs = report["preferences"]
     rows = [
-        ("version", lc["version"]),
+        (say("version"), lc["version"]),
         ("python", lc["python"]),
-        ("platform", f"{lc['platform']} {lc['machine']}"),
+        (say("platform"), f"{lc['platform']} {lc['machine']}"),
     ]
     if lc["temporary_install"]:
-        rows.append(("install", "temporary (get.sh); `pip install linecast` to keep it"))
+        rows.append((say("install"), say("install_temporary")))
     out = _section("linecast", rows)
 
     if paths["settings_exists"]:
         keys = ", ".join([*paths["settings_keys"],
-                          *(f"{key} (ignored)" for key in paths["settings_ignored"])])
-        keys = keys or "no keys"
-        settings = f"{paths['settings_file']}  (exists; {keys})"
+                          *(say("settings_ignored", name=key)
+                            for key in paths["settings_ignored"])])
+        keys = keys or say("settings_no_keys")
+        settings = f"{paths['settings_file']}  ({say('settings_exists', keys=keys)})"
     else:
-        settings = f"{paths['settings_file']}  (not created yet)"
+        settings = f"{paths['settings_file']}  ({say('not_created')})"
     if paths["cache_exists"]:
         count = f"{paths['cache_files']:,}"
         if not paths["cache_count_complete"]:
-            count = "more than " + count
-        state = f"exists; {count} files, {_human(paths['cache_bytes'])}"
+            count = say("more_than", count=count)
+        state = counted(DOCTOR, "cache_exists", lang, paths["cache_files"],
+                        count=count, size=_human(paths["cache_bytes"]))
     else:
-        state = "not created yet"
+        state = say("not_created")
     if paths["cache_writable"]:
-        state += "; writable"
+        state += "; " + say("cache_writable")
     else:
-        state += f"; NOT writable ({paths['cache_writable_reason']})"
+        state += "; " + say("cache_not_writable", reason=paths["cache_writable_reason"])
     cache = f"{paths['cache_dir']}  ({state})"
-    rows = [("settings", settings), ("cache", cache)]
+    rows = [(say("settings"), settings), (say("cache"), cache)]
     if paths["cache_exists"] and paths["maps_cache_bytes"]:
-        rows.append(("map tiles",
-                     f"{_human(paths['maps_cache_bytes'])} of that "
-                     f"(cap {_human(paths['maps_cache_limit'])}, swept "
-                     "when maps starts)"))
+        rows.append((say("map_tiles"),
+                     say("map_tiles_size", size=_human(paths["maps_cache_bytes"]),
+                         cap=_human(paths["maps_cache_limit"]))))
     if paths["cache_legacy_location"]:
-        rows.append(("", "the older location; ~/Library/Caches/linecast "
-                         "takes over once this one is removed"))
-    out += [""] + _section("paths", rows)
+        rows.append(("", say("cache_legacy")))
+    out += [""] + _section(say("paths"), rows)
 
     size = (f"{term['columns']}x{term['lines']}" if term["columns"]
-            else "unknown (not a terminal)")
+            else say("size_unknown"))
+    unset = f"({say('unset')})"
     rows = [
-        ("TERM", term["term"] or "(unset)"),
-        ("COLORTERM", term["colorterm"] or "(unset)"),
-        ("color", term["color_mode"]
-         + ("" if term["stdout_tty"] else " (stdout is not a tty)")),
-        ("size", size),
-        ("icons", term["icons"]),
+        ("TERM", term["term"] or unset),
+        ("COLORTERM", term["colorterm"] or unset),
+        (say("color"), term["color_mode"]
+         + ("" if term["stdout_tty"] else f" ({say('not_tty')})")),
+        (say("size"), size),
+        (say("icons"), term["icons"]),
         # one glyph from each set; whichever renders as a box is missing
-        ("glyph check", "nerd \U000F0599  emoji ☀️  plain ☀"),
+        (say("glyph_check"), "nerd \U000F0599  emoji ☀️  plain ☀"),
         # the columns each of those takes, which is what rows are laid
         # out from: a glyph drawn wider than this wraps the row it is on
-        ("glyph width", term.get("glyph_widths", "")),
-        ("theme", term["theme"]),
-        ("right to left", term.get("bidi", "")),
+        (say("glyph_width"), term.get("glyph_widths", "")),
+        (say("theme"), term["theme"]),
+        (say("right_to_left"), term.get("bidi", "")),
         # joined letters read from the right; boxes mean the font has no
         # Arabic or Hebrew, and a monospace one such as Vazir Code does
-        ("script check", "سلام · שלום"),
+        (say("script_check"), "سلام · שלום"),
     ]
-    out += [""] + _section("terminal", rows)
+    out += [""] + _section(say("terminal"), rows)
 
     units = f"{prefs['units']} ({prefs['units_source']})"
     if (prefs["tides_units"], prefs["tides_units_source"]) != (
             prefs["units"], prefs["units_source"]):
-        units += f"; tides {prefs['tides_units']} ({prefs['tides_units_source']})"
+        units += "; " + say("tides_units", units=prefs["tides_units"],
+                            source=prefs["tides_units_source"])
     rows = [
-        ("units", units),
-        ("wind", f"{prefs['wind']} ({prefs['wind_source']})"),
-        ("clock", f"{prefs['clock']} ({prefs['clock_source']})"),
-        ("week", f"{prefs['week']} ({prefs['week_source']})"),
-        ("dates", f"{prefs['dates']} ({prefs['dates_source']})"),
-        ("digits", f"{prefs['digits']} ({prefs['digits_source']})"),
-        ("location", prefs["location"]
+        (say("units"), units),
+        (say("wind"), f"{prefs['wind']} ({prefs['wind_source']})"),
+        (say("clock"), f"{prefs['clock']} ({prefs['clock_source']})"),
+        (say("week"), f"{prefs['week']} ({prefs['week_source']})"),
+        (say("dates"), f"{prefs['dates']} ({prefs['dates_source']})"),
+        (say("digits"), f"{prefs['digits']} ({prefs['digits_source']})"),
+        (say("location"), prefs["location"]
          + ("" if prefs["location_source"] == "auto"
             else f" ({prefs['location_source']})")),
-        ("language", f"{prefs['language']} ({prefs['language_source']})"),
-        ("calendar", f"{prefs['calendar']} ({prefs['calendar_source']})"),
-        ("culture", f"{prefs['culture']} ({prefs['culture_source']})"),
-        ("hours", f"{prefs['hours']} ({prefs['hours_source']})"),
+        (say("language"), f"{prefs['language']} ({prefs['language_source']})"),
+        (say("calendar"), f"{prefs['calendar']} ({prefs['calendar_source']})"),
+        (say("culture"), f"{prefs['culture']} ({prefs['culture_source']})"),
+        (say("hours"), f"{prefs['hours']} ({prefs['hours_source']})"),
     ]
-    out += [""] + _section("preferences", rows)
+    out += [""] + _section(say("preferences"), rows)
 
     env = report["environment"]
-    out += ["", "environment"]
+    out += ["", say("environment")]
     if env:
         out += [f"  {name}={value}" for name, value in env.items()]
     else:
-        out.append("  (nothing set)")
+        out.append(f"  ({say('nothing_set')})")
 
     hosts = report["providers"]
-    out += ["", "providers"]
+    out += ["", say("providers")]
     if hosts is None:
-        out.append("  skipped (--offline)")
+        out.append(f"  {say('providers_skipped')}")
     else:
         width = max(len(h["name"]) for h in hosts)
         hwidth = max(len(h["host"] or "") for h in hosts)
@@ -687,12 +697,13 @@ def main():
     args = doctor_parser().parse_args()
     if args.debug:
         set_debug(True)
-    report = collect(offline=args.offline)
     if args.json_mode:
-        print(json.dumps(report, ensure_ascii=False, indent=2))
+        print(json.dumps(collect(offline=args.offline), ensure_ascii=False, indent=2))
     else:
+        from linecast._runtime import cli_lang
         from linecast.terminal.bidi import for_stream
-        print(for_stream(render(report)))
+        lang = cli_lang()
+        print(for_stream(render(collect(offline=args.offline, lang=lang), lang)))
 
 
 if __name__ == "__main__":

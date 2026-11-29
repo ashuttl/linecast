@@ -805,6 +805,8 @@ class TestTablesComplete:
     # rather than from an hour, and Hungarian's showers and storms, which
     # form rather than begin.
     VARIANTS = {"linecast.sunshine.i18n": ("_dawn", "_dusk"),
+                # a count's plural forms, cli_i18n.counted
+                "linecast.cli_i18n": ("_zero", "_one", "_two", "_few", "_many", "_other"),
                 "linecast.weather.i18n": ("_one", "_ma", "_vi", "_pl", "_by", "_few", "_many",
                                            "_diff", "_diff_one", "_diff_few", "_then",
                                            "_heavier", "_with", "_noon", "_prose", "_span",

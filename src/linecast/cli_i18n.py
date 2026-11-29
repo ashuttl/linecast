@@ -15,7 +15,7 @@ language a run speaks is _runtime.cli_lang's to say.
 
 import sys
 
-from linecast._i18n import LocaleTable, fallbacks, lookup
+from linecast._i18n import LocaleTable, fallbacks, has_text, lookup, plural_category
 
 CLI = LocaleTable("CLI")
 DOCTOR = LocaleTable("DOCTOR")
@@ -67,14 +67,25 @@ def take_lang(args):
     return rest, found
 
 
-def cs(key, lang, **kwargs):
+def cs(key, lang, /, **kwargs):
     """The CLI table's text for *key* in *lang*."""
     return lookup(CLI, key, lang, **kwargs)
 
 
-def ds(key, lang, **kwargs):
+def ds(key, lang, /, **kwargs):
     """The DOCTOR table's text for *key* in *lang*."""
     return lookup(DOCTOR, key, lang, **kwargs)
+
+
+def counted(table, key, lang, n, /, **kwargs):
+    """*table*'s text for *key* with a count in it, *n*: the language's
+    own form for the count where it has one (key_one, key_few,
+    key_many; key_zero, key_two and key_other where its plural rule
+    has them), else *key* itself, which is what English has."""
+    variant = f"{key}_{plural_category(lang, n)}"
+    if has_text(table, variant, lang):
+        key = variant
+    return lookup(table, key, lang, **kwargs)
 
 
 def own(key, lang):

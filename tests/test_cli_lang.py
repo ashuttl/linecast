@@ -10,7 +10,7 @@ import pytest
 
 from linecast import __main__ as cli
 from linecast import _config, _runtime
-from linecast.cli_i18n import CLI, flag_lang, take_lang
+from linecast.cli_i18n import CLI, DOCTOR, flag_lang, take_lang
 
 
 def run(*argv):
@@ -134,6 +134,19 @@ class TestPrinted:
             assert out == "風速の単位: kn\n"
         finally:
             del CLI["ja"]
+
+    def test_doctors_page_speaks_it_and_its_json_does_not(self):
+        DOCTOR["ja"] = {"preferences": "設定", "units": "単位", "nothing_set": "なし",
+                        "location_auto": "自動（IP による位置）"}
+        try:
+            out, _err, _code = run("doctor", "--offline", "--lang", "ja")
+            assert "\n設定\n" in out
+            assert "  単位      metric (auto)" in out
+            assert "自動（IP による位置）" in out
+            out, _err, _code = run("doctor", "--offline", "--json", "--lang", "ja")
+            assert '"location": "auto (IP geolocation)"' in out
+        finally:
+            del DOCTOR["ja"]
 
     def test_without_its_own_words_a_language_reads_english(self):
         out, _err, _code = run("--lang", "sw", "--help")
