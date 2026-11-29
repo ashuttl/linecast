@@ -28,6 +28,24 @@ FULL_MONTHS = ["январь", "февраль", "март", "апрель", "м
                "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"]
 
 
+# As Russian Wikipedia's "Иранский календарь" writes them, lower-case
+# like the other months
+SOLAR_HIJRI_MONTHS = {
+    "farvardin": "фарвардин",
+    "ordibehesht": "ордибехешт",
+    "khordad": "хордад",
+    "tir": "тир",
+    "mordad": "мордад",
+    "shahrivar": "шахривар",
+    "mehr": "мехр",
+    "aban": "абан",
+    "azar": "азар",
+    "dey": "дей",
+    "bahman": "бахман",
+    "esfand": "эсфанд",
+}
+
+
 MOON_PHASES = ["Новолуние", "Растущий серп", "Первая четверть", "Растущая Луна",
                "Полнолуние", "Убывающая Луна", "Последняя четверть", "Убывающий серп"]
 
@@ -113,6 +131,7 @@ WEATHER = {
     "forecast_stale": "Этот прогноз устарел ({day}); новее получить не удалось.",
     "forecast_stale_at": "Этот прогноз устарел ({day}); новее не удалось получить в {time}.",
     "forecast_fetching": "Получение более свежего прогноза…",
+    "loading": "Загрузка",
     "alerts_unavailable": "Не удалось проверить предупреждения.",
     "alerts_stale": "Предупреждения по состоянию на {when}; более новые получить не удалось.",
     "retry_run": "Запустите ещё раз, чтобы повторить.",
@@ -190,6 +209,7 @@ WEATHER = {
     "Snow": "Снег",
     "Rain": "Дождь",
     "Mix": "Смесь",
+    "alert_unnamed": "Без названия",
     "q_to_close": "q — закрыть",
     "o_to_open": "o — открыть в браузере",
     "scroll": "прокрутка",
@@ -362,6 +382,7 @@ RADAR = {
     "echo_pct": "{pct}% эхо",
     "cloud_pct": "{pct}% облаков",
     "radar_unavailable": "радар недоступен ({err})",
+    "credit_model": "Модель осадков {source} (здесь нет радара)",
     "no_frames": "нет кадров радара",
 }
 
@@ -372,6 +393,11 @@ MAPS = {
     "unit_ft": "фт",
     "hint": "wasd · v вид · / поиск · ? справка",
     "hint_route": "D маршрут · n очистить",
+    "credit_terrain": "Рельеф: {source}",
+    "credit_lights": "Огни: {source}",
+    "credit_clouds": "Облака: {source}",
+    "credit_lake_depths": "Глубины озёр: {source}",
+    "credit_directions": "Маршруты: {source}",
     "unavailable": "рельеф недоступен ({err})",
     "streets_unavailable": "тайлы улиц недоступны ({err})",
     "offline": "нет тайлов",
@@ -447,6 +473,9 @@ TIDES = {
     "waves": "Волны",
     "swell": "Зыбь",
     "tide_model": "Модель приливов Open-Meteo",
+    "model_point": "Модель приливов",
+    "station_id": "Станция {id}",
+    "loading": "Загрузка",
     "no_tides": "Нет прогноза приливов для {name}.",
     "load_failed": "Не удалось загрузить приливы для {name}. Попробуйте ещё раз.",
     "high": "Прилив",
@@ -504,7 +533,50 @@ SUNSHINE = {
 
 
 HOURS = {"night": "ночь", "in_time": "через {dur}", "koku": "1 коку", "fast": "пост",
-         "midnight": "полночь", "iftar": "ифтар"}
+         "midnight": "полночь", "iftar": "ифтар",
+         # As Russian Jewish calendars head the Friday column
+         "candles": "свечи", "candle_lighting": "зажигание свечей"}
+
+
+# The koku glossed by their bells: the time of day as an adjective
+# before the count of strokes, so "пять утра" is not read as 5 a.m.
+EDO_HOURS = {
+    "ake_mutsu": "рассветные шесть",
+    "ake_mutsu_full": "рассветные шесть, час Кролика",
+    "asa_itsutsu": "утренние пять",
+    "asa_itsutsu_full": "утренние пять, час Дракона",
+    "asa_yotsu": "утренние четыре",
+    "asa_yotsu_full": "утренние четыре, час Змеи",
+    "hiru_kokonotsu": "полуденные девять",
+    "hiru_kokonotsu_full": "полуденные девять, час Лошади",
+    "hiru_yatsu": "дневные восемь",
+    "hiru_yatsu_full": "дневные восемь, час Козы",
+    "yuu_nanatsu": "вечерние семь",
+    "yuu_nanatsu_full": "вечерние семь, час Обезьяны",
+    "kure_mutsu": "закатные шесть",
+    "kure_mutsu_full": "закатные шесть, час Петуха",
+    "yoru_itsutsu": "ночные пять",
+    "yoru_itsutsu_full": "ночные пять, час Собаки",
+    "yoru_yotsu": "ночные четыре",
+    "yoru_yotsu_full": "ночные четыре, час Свиньи",
+    "yoru_kokonotsu": "полуночные девять",
+    "yoru_kokonotsu_full": "полуночные девять, час Крысы",
+    "yoru_yatsu": "ночные восемь",
+    "yoru_yatsu_full": "ночные восемь, час Быка",
+    "akatsuki_nanatsu": "предрассветные семь",
+    "akatsuki_nanatsu_full": "предрассветные семь, час Тигра",
+}
+
+
+# As Russian-language prayer timetables (the muftiates') print them
+PRAYERS = {
+    "imsak": "Имсак",
+    "fajr": "Фаджр",
+    "dhuhr": "Зухр",
+    "asr": "Аср",
+    "maghrib": "Магриб",
+    "isha": "Иша",
+}
 
 
 MOON = {
@@ -536,6 +608,168 @@ MOON = {
     "summer_solstice": "Летнее солнцестояние",
     "autumn_equinox": "Осеннее равноденствие",
     "winter_solstice": "Зимнее солнцестояние",
+    # Numbered labels, the number after the noun ("глава 8"), so no
+    # ordinal ending is needed; the extra month is "високосный", as
+    # Russian Wikipedia's "Китайский календарь" calls it
+    "lunar_date": "месяц {month}, день {day}",
+    "lunar_date_leap": "високосный месяц {month}, день {day}",
+    "lunar_month_start": "м{month}",
+    "thai_month": "месяц {month}",
+    "thai_waxing": "{month} · день {day} растущей Луны",
+    "thai_waning": "{month} · день {day} убывающей Луны",
+    # ZODIAC holds the animals in the genitive: Год Лошади
+    "animal_year": "Год {animal}",
+    # วันพระ, the uposatha day, in the usual Russian transliteration of Thai
+    "wan_phra": "Ван Пхра",
+    "wan_phra_today": "Сегодня Ван Пхра",
+    # The month stays in the nominative, as the code-built Solar Hijri
+    # date ("1 мехр 1405") has it, since the same name heads the month
+    # grid and the panel's coming month; г. х. is год хиджры
+    "hijri_date": "{day} {month} {year} {era}",
+    "hijri_era": "г. х.",
+    "year_turn": "Навруз {year}",
+    "hebrew_date": "{day} {month} {year}",
+    # In apposition, the month stays in the nominative: Рош Ходеш элул
+    "rosh_chodesh": "Рош Ходеш {month}",
+}
+
+
+# Russian Wikipedia's "Китайский календарь" table, but for 惊蛰, where
+# the popular "Пробуждение насекомых" is preferred to its "Пора
+# пробуждения личинок"
+SOLAR_TERMS = {
+    "spring_equinox": "Весеннее равноденствие",
+    "clear_and_bright": "Ясно и светло",
+    "grain_rain": "Хлебные дожди",
+    "start_of_summer": "Начало лета",
+    "grain_buds": "Малое изобилие",
+    "grain_in_ear": "Колошение хлебов",
+    "summer_solstice": "Летнее солнцестояние",
+    "minor_heat": "Малая жара",
+    "major_heat": "Большая жара",
+    "start_of_autumn": "Начало осени",
+    "end_of_heat": "Прекращение жары",
+    "white_dew": "Белые росы",
+    "autumn_equinox": "Осеннее равноденствие",
+    "cold_dew": "Холодные росы",
+    "frosts_descent": "Выпадение инея",
+    "start_of_winter": "Начало зимы",
+    "minor_snow": "Малые снега",
+    "major_snow": "Большие снега",
+    "winter_solstice": "Зимнее солнцестояние",
+    "minor_cold": "Малые холода",
+    "major_cold": "Большие холода",
+    "start_of_spring": "Начало весны",
+    "rain_water": "Дождевая вода",
+    "awakening_of_insects": "Пробуждение насекомых",
+}
+
+
+# Russian Wikipedia's titles where it has one; the Korean names in the
+# Kontsevich transliteration, the Vietnamese and Japanese in the usual
+# Russian systems for them
+LUNAR_FESTIVALS = {
+    "chinese_new_year": "Китайский Новый год",
+    "lantern_festival": "Праздник фонарей",
+    "dragon_boat": "Праздник драконьих лодок",
+    "qixi": "Цисицзе",
+    "mid_autumn": "Праздник середины осени",
+    "double_ninth": "Праздник двойной девятки",
+    "tsukimi": "Цукими",
+    "jusanya": "Дзюсанъя",
+    "seollal": "Соллаль",
+    "daeboreum": "Тэборым",
+    "dano": "Тано",
+    "chuseok": "Чхусок",
+    "tet": "Тет",
+    "tet_nguyen_tieu": "Тет Нгуен Тиеу",
+    "hung_kings": "День королей Хунгов",
+    "tet_doan_ngo": "Тет Доан Нго",
+    "vu_lan": "Ву Лан",
+    "tet_trung_thu": "Праздник середины осени",
+    # Ông Táo về trời: the hearth gods go up to heaven, as Russian
+    # writing on Vietnam and China calls it, "проводы бога очага"
+    "kitchen_gods": "Проводы богов очага",
+}
+
+
+# As Russian Wikipedia writes them (Макха Буча, Лойкратхонг, Сонгкран),
+# the rest in the same Thai forms
+THAI_FESTIVALS = {
+    "makha": "Макха Буча",
+    "visakha": "Висакха Буча",
+    "asalha": "Асанха Буча",
+    "khao_phansa": "Кхао Пханса",
+    "ok_phansa": "Ок Пханса",
+    "loy_krathong": "Лойкратхонг",
+    "songkran": "Сонгкран",
+}
+
+
+PACIFIC_COUNSEL = {
+    "source": "Источник: {site}",
+}
+
+
+# In the genitive, for animal_year: Год Лошади
+ZODIAC = {
+    "rat": "Крысы",
+    "ox": "Быка",
+    "tiger": "Тигра",
+    "rabbit": "Кролика",
+    "dragon": "Дракона",
+    "snake": "Змеи",
+    "horse": "Лошади",
+    "goat": "Козы",
+    "monkey": "Обезьяны",
+    "rooster": "Петуха",
+    "dog": "Собаки",
+    "pig": "Свиньи",
+}
+
+
+# Russian Wikipedia's "Исламский календарь", lower-case like the other
+# months
+HIJRI_MONTHS = {
+    "muharram": "мухаррам",
+    "safar": "сафар",
+    "rabi_al_awwal": "раби аль-авваль",
+    "rabi_al_thani": "раби аль-ахир",
+    "jumada_al_ula": "джумада аль-уля",
+    "jumada_al_thani": "джумада аль-ахира",
+    "rajab": "раджаб",
+    "shaban": "шабан",
+    "ramadan": "рамадан",
+    "shawwal": "шавваль",
+    "dhu_al_qadah": "зу-ль-када",
+    "dhu_al_hijjah": "зу-ль-хиджа",
+}
+
+
+# Russian Wikipedia's titles
+HIJRI_OBSERVANCES = {
+    "new_year": "Мусульманский Новый год",
+    "ashura": "Ашура",
+    "mawlid": "Мавлид",
+    "ramadan": "Начало Рамадана",
+    "qadr": "Ночь аль-Кадр",
+    "eid_fitr": "Ураза-байрам",
+    "arafah": "День Арафат",
+    "eid_adha": "Курбан-байрам",
+}
+
+
+# Russian Wikipedia's titles (Навруз, Тирган, Мехреган, Ялда,
+# Чахаршанбе-Сури); Сиздах-бедар as its "День природы в Иране" names
+# the day, and Саде as Russian writing on Iran does
+SOLAR_HIJRI_OBSERVANCES = {
+    "nowruz": "Навруз",
+    "sizdah_bedar": "Сиздах-бедар",
+    "tirgan": "Тирган",
+    "mehregan": "Мехреган",
+    "yalda": "Ночь Ялда",
+    "sadeh": "Саде",
+    "chaharshanbe_suri": "Чахаршанбе-Сури",
 }
 
 
@@ -549,6 +783,8 @@ SKY = {
     "overhead": "в зените",
     "planets_none": "планет над горизонтом нет",
     "star": "звезда",
+    # блеск, the word Russian star charts use for an object's magnitude
+    "magnitude": "блеск {mag}",
     "search_prompt": "название или номер в каталоге",
     "search_none": "ничего с таким названием",
     "rises_at": "{name} восходит в {time} на {dir}",
@@ -581,4 +817,603 @@ SKY_CULTURES = {
     "tukano": "Тукано",
     "snt": "западная (Sky & Telescope)",
     "rey": "западная (H.A.Rey)",
+}
+
+
+# Russian Wikipedia's "Еврейский календарь", lower-case like the other
+# months
+HEBREW_MONTHS = {
+    "nisan": "нисан",
+    "iyar": "ияр",
+    "sivan": "сиван",
+    "tammuz": "таммуз",
+    "av": "ав",
+    "elul": "элул",
+    "tishrei": "тишрей",
+    "cheshvan": "хешван",
+    "kislev": "кислев",
+    "tevet": "тевет",
+    "shevat": "шват",
+    "adar": "адар",
+    "adar_2": "адар II",
+    "adar_1": "адар I",
+}
+
+
+# Russian Wikipedia's titles
+HEBREW_HOLIDAYS = {
+    "rosh_hashanah": "Рош ха-Шана",
+    "yom_kippur": "Йом-кипур",
+    "sukkot": "Суккот",
+    "shemini_atzeret": "Шмини Ацерет",
+    "simchat_torah": "Симхат Тора",
+    "shemini_atzeret_simchat_torah": "Шмини Ацерет / Симхат Тора",
+    "hanukkah": "Ханука",
+    "tu_bishvat": "Ту би-Шват",
+    "purim": "Пурим",
+    "pesach": "Песах",
+    "shavuot": "Шавуот",
+    "tisha_bav": "Девятое ава",
+}
+
+
+# The command line.  "Вид Луны" and "карта неба" stand for the moon and
+# sky views, so the Moon itself never "shows" anything; a slotted value
+# follows a colon or a dash, or stands in quotes, so nothing has to
+# decline it.
+CLI = {
+    "or_two": "{first} или {last}",
+    "or_more": "{rest} или {last}",
+
+    "usage_description": ("linecast {version} — погода, солнечный свет, Луна, небо, приливы, "
+                          "радар и карты в терминале"),
+    "section_commands": "команды",
+    "section_settings": "настройки (без значения — показать, со значением — сохранить)",
+    "section_housekeeping": "служебные",
+    "usage_epilog": ("На один запуск флаг заменяет настройку: --location \"Казань\" или "
+                     "41.88,-87.63, --lang fr, --imperial, --24h. Любая команда с --help "
+                     "покажет свои параметры."),
+    "moon_tonight": "{icon} {name}, освещено {percent}",
+    "blurb_weather": "Погода сейчас, ход температуры, прогноз, предупреждения",
+    "blurb_sunshine": "Путь солнца по небу, от рассвета до заката или за год",
+    "blurb_moon": "Сегодняшняя Луна, её восход и заход, календарь на месяц",
+    "blurb_sky": "Звёзды, планеты и Млечный Путь над вами, как их видно",
+    "blurb_tides": "Приливы на ближайшей станции, а где её нет — по модели",
+    "blurb_radar": "Метеорадар на карте: последний час и следующий",
+    "blurb_maps": "Карты улиц, рельеф с отмывкой и маршруты",
+    "blurb_link": "Короткие команды weather, moon, … рядом с linecast",
+    "blurb_doctor": "Где файлы, что умеет терминал, какие источники отвечают",
+    "blurb_completion": "Скрипт автодополнения для bash, zsh, fish или nushell",
+    "blurb_location": "Постоянное место вместо определённого по IP-адресу",
+    "blurb_units": "{choices}",
+    "blurb_wind": "{choices}: единицы скорости ветра, независимо от прочих",
+    "blurb_clock": "12-часовой или 24-часовой формат",
+    "blurb_week": "{choices}: первый день недели в календаре Луны",
+    "blurb_dates": "{choices}, для записи дат (в персидском по умолчанию solar-hijri)",
+    "blurb_digits": ("latin (0-9) или native, для записи чисел (в персидском по умолчанию "
+                     "native, ۰-۹)"),
+    "blurb_icons": "{choices}",
+    "blurb_calendar": "{choices}: традиционный календарь на панели Луны",
+    "blurb_culture": ("chinese, hawaiian, norse, maori, boorong и ещё семнадцать или none: "
+                      "чьи созвездия рисует карта неба"),
+    "blurb_hours": ("halachic, halachic-mga, roman, japanese, islamic, swahili или none: "
+                    "система часов, по которой sunshine делит день"),
+
+    "argparse_usage": "использование: ",
+    "argparse_options": "параметры",
+    "argparse_positionals": "позиционные аргументы",
+    "argparse_error": "{prog}: ошибка: {message}",
+
+    "help_flag": "показать эту справку и выйти",
+    "version_flag": "показать номер версии программы и выйти",
+    "debug_flag": "выводить диагностику в stderr",
+
+    "view_epilog": "В интерактивном режиме нажмите ?, чтобы увидеть клавиши; Esc закрывает справку.",
+    "group_units_clock_language": "единицы, формат времени и язык",
+    "group_units_language": "единицы и язык",
+    "group_clock_language": "формат времени и язык",
+    "group_language": "язык",
+    "group_icons_colors": "значки и цвета",
+    "group_output": "вывод",
+    "group_other": "прочее",
+
+    "location_help": "место: 'lat,lng' или название",
+    "celsius_help": "температура по Цельсию, независимо от прочих единиц",
+    "fahrenheit_help": "температура по Фаренгейту, независимо от прочих единиц",
+    "kn_knots": "kn (узлы)",
+    "wind_units_help": ("{choices}\nСкорость ветра в этих единицах, независимо от прочих. "
+                        "По умолчанию: mph при имперских единицах; при метрических — m/s в "
+                        "языках, чьи прогнозы дают её так, иначе km/h; 'linecast wind' "
+                        "сохраняет выбор"),
+    "clock_24_help": "24-часовой формат времени",
+    "clock_12_help": "12-часовой формат времени",
+    "lang_help": ("{codes}; или региональный вариант: {variants}\nЯзык, на котором говорит "
+                  "linecast. По умолчанию: язык терминала; 'linecast language' сохраняет выбор"),
+    "icons_help": ("глифы Nerd Font, стандартные эмодзи или простой Unicode. По умолчанию: "
+                   "то, что может показать терминал; 'linecast icons' сохраняет выбор"),
+    "classic_colors_help": "фиксированная палитра вместо подобранной под цвета терминала",
+    "print_help": "вывести один раз вместо интерактивного режима",
+    "width_help": ("ширина вывода в ячейках или в процентах от терминала, например 80 или 50% "
+                   "(подразумевает --print)"),
+    "height_help": ("высота вывода в ячейках или в процентах от терминала, например 24 или 50% "
+                    "(подразумевает --print)"),
+    "oneline_help": "одна строка, для строки состояния или приглашения оболочки",
+    "prose_help": "вывести прогноз текстом; вместе с --oneline — после однострочной сводки",
+    "json_help": "машиночитаемый вывод в JSON (подразумевает --print)",
+    "search_help": "найти место и выйти",
+
+    "zoom_invalid": "ожидалось число градусов больше 0, получено {value}",
+    "dimension_invalid": "ожидалось положительное число ячеек или процент (0 < % <= 100)",
+    "wind_units_invalid": "ожидалось {choices}, получено {value}",
+    "flags_together": "{first} нельзя сочетать с {second}",
+    "size_flags_together": "--width и --height задают размер вида; с {flags} их использовать нельзя",
+    "view_flag_refused_today": ("{flag} не поддерживает {mode} ({flag} открывает вид; {mode} "
+                                "описывает сегодняшний день)"),
+    "view_flag_refused_now": ("{flag} не поддерживает {mode} ({flag} открывает вид; {mode} "
+                              "описывает текущий момент)"),
+
+    "weather_metric_help": ("метрические единицы: градусы Цельсия, км/ч (м/с в языках, где так "
+                            "принято), мм"),
+    "weather_imperial_help": "имперские единицы: градусы Фаренгейта, мили в час, дюймы",
+    "weather_temp_range_help": ("шкала графика температуры: типичный год в этом месте (climate), "
+                                "только этот прогноз (forecast) или от -40 до 50 °C (world). "
+                                "По умолчанию: auto, то есть climate, если окно достаточно "
+                                "высокое"),
+    "weather_no_shading_help": "без затенения дня и ночи за почасовым графиком",
+    "weather_year_help": ("открыть вид года: максимумы, минимумы и осадки на фоне последних "
+                          "десяти лет (v переключает прогноз / месяц / год)"),
+    "weather_month_help": ("открыть почасовую температуру этого месяца (стрелки листают месяцы; "
+                           "m переключает температуру / отклонение)"),
+    "weather_month_departure_help": ("открыть отклонения этого месяца от почасового среднего "
+                                     "за десять лет"),
+
+    "tides_metric_help": "высоты в метрах",
+    "tides_imperial_help": "высоты в футах",
+    "tides_location_help": ("искать ближайшую станцию к 'lat,lng' или к месту по названию, "
+                            "а не к вашему местоположению"),
+    "tides_station_help": "код или название станции (любой источник)",
+    "tides_search_help": "найти станцию и выйти; без запроса — то же, что --nearby",
+    "tides_nearby_help": "показать ближайшие станции приливов и выйти",
+    "tides_month_help": ("открыть вид месяца: по строке приливов на каждый день (v переключает "
+                         "виды)"),
+    "tides_year_help": ("открыть вид года: прогноз суточного размаха и измеренные крайние "
+                        "значения, где они есть; нужен источник с прогнозами на весь год"),
+    "tides_makeup_help": ("открыть вид состава: причины прилива за месяц, год и долгий цикл "
+                          "Луны; нужен источник с прогнозами на весь год"),
+
+    "sunshine_no_text_help": "скрыть пояснительный текст, оставив место и часы (t переключает)",
+    "sunshine_year_help": ("открыть вид года: каждый день года — столбец дневного и ночного неба "
+                           "(v переключает виды)"),
+    "sunshine_dst_help": ("в виде года показывать переводы часов ступенями, каждый день в своём "
+                          "смещении от UTC (по умолчанию: сегодняшнее смещение весь год)"),
+    "sunshine_hours_help": ("{choices}\nДелит день на часы одной из традиций. Время намазов "
+                            "по определённой методике или мазхабу, например islamic-mwl, "
+                            "перечислено в 'linecast hours --help'. По умолчанию: система "
+                            "вашего языка, если она есть; 'linecast hours' сохраняет выбор"),
+
+    "moon_no_text_help": "скрыть текст вида с диском (t переключает; календарь не меняется)",
+    "moon_month_help": "открыть календарь: фазы Луны за месяц (v переключает виды)",
+    "moon_calendar_help": ("{choices}\nДобавляет традиционный календарь и его праздники или "
+                           "Old Farmer's Almanac. По умолчанию: календарь вашего языка, если "
+                           "он есть; 'linecast calendar' сохраняет выбор"),
+    "moon_week_start_help": ("день, с которого начинается неделя в календаре. По умолчанию: "
+                             "как в календарях вашей страны; 'linecast week' сохраняет выбор"),
+
+    "sky_facing_help": ("куда смотреть: сторона света (N, NE, E, …) или азимут в градусах "
+                        "(по умолчанию: на Луну, если она над горизонтом, иначе на яркую "
+                        "планету, иначе на юг)"),
+    "sky_at_help": ("открыть на объекте по названию или номеру в каталоге (Вега, Юпитер, "
+                    "Орион, M31) так, чтобы он был в кадре"),
+    "sky_fov_help": ("сколько градусов неба по ширине экрана, от 6 до 236 (по умолчанию 110; "
+                     "масштаб на ходу — + и -)"),
+    "sky_culture_help": ("{choices}\nРисует созвездия и названия звёзд другой традиции вместо "
+                         "созвездий МАС; t перебирает их на ходу. По умолчанию: небо вашего "
+                         "языка, если оно есть; 'linecast culture' сохраняет выбор"),
+
+    "radar_metric_help": ("метрические единицы: градусы Цельсия, км/ч (м/с в языках, где так "
+                          "принято), километры"),
+    "radar_imperial_help": "имперские единицы: градусы Фаренгейта, мили в час, мили",
+    "radar_zoom_help": "сколько градусов широты видно сверху донизу (по умолчанию 6)",
+    "radar_theme_help": ("{choices}\nЦветовая шкала для дождя и снега; t выбирает её на ходу. "
+                         "По умолчанию: terminal — шкала из собственной палитры терминала"),
+    "radar_layer_help": ("{choices}\nЧто показывает карта: дождь и снег по данным радара или "
+                         "ежечасную спутниковую мозаику облаков; S переключает их на ходу. "
+                         "По умолчанию: radar"),
+    "radar_layers_help": ("{choices}\nПоверх карты: температура оттенком и ветер стрелками; c и W "
+                          "включают их на ходу. По умолчанию: ни то, ни другое"),
+    "radar_source_help": ("librewxr, rainviewer или iem (NEXRAD, только США): один источник "
+                          "кадров вместо выбранного для места, чтобы сравнить, что показывает "
+                          "каждый"),
+
+    "maps_metric_help": "метрические единицы: километры и метры",
+    "maps_imperial_help": "имперские единицы: мили и футы",
+    "maps_no_text_help": "скрыть верхнюю и нижнюю строки (t переключает; l управляет подписями)",
+    "maps_zoom_help": ("сколько градусов широты видно сверху донизу (по умолчанию 0.05 в виде "
+                       "улиц, 4 в рельефе)"),
+    "maps_view_help": ("карта улиц (street), рельеф (terrain) или now: глобус с рельефом, "
+                       "дневным светом и облаками, который медленно вращается, а текст и "
+                       "подписи скрыты (t, l, r переключают). По умолчанию: street"),
+    "maps_to_help": "маршрут до места или 'lat,lng' от точки отправления",
+    "maps_from_help": "маршрут от места или 'lat,lng' (по умолчанию: ваше местоположение)",
+    "maps_profile_help": "{choices}: как двигаться по маршруту (по умолчанию car)",
+
+    "completion_description": ("Вывести скрипт автодополнения для оболочки: все команды, флаги "
+                               "и короткие имена"),
+    "completion_epilog": ("Bash и zsh: source <(linecast completion bash). Fish: linecast "
+                          "completion fish | source. Nushell: сохраните скрипт в "
+                          "~/.config/nushell/completions и подключите его через `use` в "
+                          "config.nu; он охватывает короткие имена, которые `linecast link` "
+                          "успел создать к этому времени."),
+    "completion_shell_help": "bash, zsh, fish или nu (nushell)",
+    "completion_unknown_shell": "linecast completion: неизвестная оболочка '{shell}'",
+    "completion_shells": "Ожидалась одна из: {shells}",
+
+    "link_description": "Создать (или удалить) короткие команды как ссылки на linecast",
+    "link_dir_help": "куда поместить ссылки (по умолчанию: рядом с linecast)",
+    "link_remove_help": "удалить ссылки, созданные этой командой",
+    "link_in": "в {directory}:",
+    "link_linked": "{name}: ссылка на linecast",
+    "link_copied": "{name}: копия linecast",
+    "link_kept": "ссылки уже есть: {names}",
+    "link_refused": ("{name}: здесь установлено что-то другое, оставлено как есть (вместо "
+                     "этого: alias {name}='linecast {name}')"),
+    "link_not_on_path": "{directory} нет в вашем PATH.",
+    "link_removed": "удалено: {names}",
+    "link_none_removed": "удалять нечего",
+    "link_not_ours": "{name}: не ссылка на linecast, оставлено как есть",
+    "link_no_binary": ("linecast link нужен установленный исполняемый файл linecast; запустите "
+                       "`linecast link`, а не через python -m."),
+    "link_not_a_directory": "{directory} — не каталог.",
+    "link_cannot_write": ("Не удаётся записать в {directory}: {reason}. --dir помещает ссылки в "
+                          "ваш собственный каталог из PATH, например ~/.local/bin."),
+
+    "unknown_command": "linecast: неизвестная команда '{command}'",
+    "did_you_mean": "Возможно, вы имели в виду '{command}'?",
+    "run_help": "Подробнее: 'linecast --help'.",
+    "place_not_found": "По запросу «{query}» мест не найдено.",
+    "place_off_planet": ("«{query}» — не на этой планете: широта лежит в пределах от -90 до 90, "
+                         "а долгота — от -180 до 180."),
+    "search_failed": "Поиск не удался: {error}",
+    "location_unknown": "Не удалось определить местоположение.",
+    "weather_unavailable": "Не удалось получить данные о погоде.",
+    "search_usage_flag": "Использование: {prog} --location LAT,LNG",
+    "search_usage_or": "          или: linecast location set LAT,LNG",
+    "search_usage": "Использование: linecast location set LAT,LNG",
+    "maps_invalid_profile": "maps: недопустимый профиль '{profile}' — выберите {choices}",
+    "maps_geocoder_unreachable": "maps: не удалось связаться с геокодером для {flag}",
+    "radar_unknown_theme": "Неизвестная тема радара «{theme}». Темы: {themes}.",
+    "radar_unknown_layers": "Неизвестный слой радара в «{layers}». Слои: temp, wind.",
+    "radar_unknown_layer": "Неизвестный слой радара. Слои: radar, satellite.",
+    "radar_unknown_source": "Неизвестный источник радара. Источники: librewxr, rainviewer, iem.",
+    "sky_not_a_direction": "не направление: {text}",
+    "sky_not_found": "на небе нет ничего с названием {name}",
+    "sky_not_found_near": "на небе нет ничего с названием {name}; может быть, {near}?",
+    "tides_no_station_matching": ("По запросу «{query}» станций нет. `linecast tides --nearby` "
+                                  "покажет ближайшие станции."),
+    "tides_location_unknown": "Не удалось определить местоположение для поиска станции приливов.",
+    "tides_no_station": ("В пределах 100 морских миль нет станции приливов, а глобальная модель "
+                         "приливов здесь не действует (вдали от моря?)."),
+    "tides_no_station_try": ("`linecast tides --nearby` покажет ближайшие станции; или "
+                             "выполните `linecast tides --station <id or name>`."),
+    "tides_tidecheck_hint": ("Чтобы охватить больше станций, задайте LINECAST_TIDECHECK_KEY "
+                             "(бесплатно на tidecheck.com)."),
+    "tides_view_unavailable": ("{station}: {flag} недоступен — у этого источника нет прогнозов "
+                               "на весь год; попробуйте --month"),
+    "tides_nearest": "Ближайшие станции приливов:",
+    "tides_more_stations": "... и ещё {n}",
+    "tides_station_hint": "Открыть станцию: `linecast tides --station <id or name>`.",
+    "unit_km": "км",
+    # The count follows a colon, so no plural forms are needed
+    "tidecheck_used": ("TideCheck: использовано бесплатных запросов за сегодня (UTC): {used} "
+                       "из {limit}"),
+    "tidecheck_spent": ("TideCheck: все бесплатные запросы за сегодня (UTC) израсходованы "
+                        "({limit}); до сброса — только сохранённые результаты"),
+    "tidecheck_sent": "TideCheck: отправлено запросов за сегодня (UTC): {used}",
+
+    "doctor_description": ("Показать, где linecast хранит файлы, что он видит в терминале и "
+                           "какие источники отвечают"),
+    "doctor_offline_help": "не опрашивать источники",
+    "doctor_json_help": "тот же отчёт одним объектом JSON, для сообщений об ошибках",
+
+    "setting_fixed": "закреплено",
+    "setting_overridden": "Сохранённая настройка ({saved}) переопределена: {source}.",
+    "setting_run_to_fix": "Выполните {commands}, чтобы закрепить значение.",
+    "setting_run_to_fix_one": "Выполните {commands}, чтобы закрепить один из вариантов.",
+    "setting_run_auto_default": "Выполните '{command}', чтобы вернуться к значению по умолчанию.",
+    "setting_run_auto_again": "Выполните '{command}', чтобы снова определять это по языку.",
+    "setting_run_auto_instead": "Выполните '{command}', чтобы вместо этого определять это по языку.",
+    "setting_help_show": "показать текущую настройку {name} (по умолчанию)",
+    "setting_help_auto_language": "сбросить сохранённую настройку и определять её по языку",
+    "config_unsaved": "Не удалось сохранить настройки в {path}: {reason}",
+    "config_unreadable": ("файл не удаётся прочитать ({error}); исправьте или удалите его и "
+                          "попробуйте снова"),
+    "config_not_object": ("в файле нет объекта JSON; исправьте или удалите его и попробуйте "
+                          "снова"),
+
+    "location_description": "Показать или задать постоянное место вместо определения по IP",
+    "location_help_set": "сохранить постоянное место",
+    "location_help_place": "название места или 'lat,lng'",
+    "location_help_auto": "сбросить постоянное место и определять его по IP",
+    "location_help_search": "показать места по запросу",
+    "location_help_query": "часть названия места",
+    "location_auto_tag": "auto (по IP-адресу)",
+    "location_run_auto": "Выполните 'linecast location auto', чтобы вернуться к определению по IP.",
+    "location_set": "Место задано: {label} ({latlng})",
+    "location_auto": "Место задано: auto (по IP-адресу)",
+
+    "language_description": "Показать или задать язык, на котором говорит linecast",
+    "language_help_action": ("показать текущий язык (по умолчанию), сохранить код языка или auto, "
+                             "чтобы использовать язык терминала"),
+    "language_epilog": ("Языки: {codes}; региональные варианты: {variants}. Подходит и название "
+                        "локали (zh-TW — это zh-Hant, pt_BR — pt), а другой двухбуквенный код "
+                        "сохраняется для источников, которые публикуют на этом языке (например, "
+                        "предупреждения Индии), тогда как всё остальное остаётся на английском."),
+    "language_invalid": "'{value}' — не код языка; выберите из: {codes}",
+    "language_unspoken": ("на этом языке linecast не говорит: английский, кроме того, что "
+                          "источник публикует на нём"),
+    "language_default": "по умолчанию",
+    "language_pick": "Выполните 'linecast language <code>', чтобы выбрать один из языков:",
+    "language_variants": "или региональный вариант:",
+    "language_run_auto": "Выполните 'linecast language auto', чтобы использовать язык терминала.",
+    "language_set": "Язык задан: {code} ({name})",
+    "language_auto_locale": "Язык задан: auto ({code} {name}, из {source})",
+    "language_auto_english": "Язык задан: auto (английский)",
+
+    "units_description": "Показать или задать единицы измерения",
+    "units_help_metric": "градусы Цельсия, км/ч (в некоторых языках м/с), мм и метры везде",
+    "units_help_imperial": "градусы Фаренгейта, мили в час, дюймы и футы везде",
+    "units_help_auto": "сбросить сохранённые единицы и использовать единицы вашей страны",
+    "units_auto_unknown": "auto: страна неизвестна, поэтому metric",
+    "units_set_metric": "Единицы заданы: metric (°C, км/ч или м/с, мм, метры)",
+    "units_set_imperial": "Единицы заданы: imperial (°F, мили в час, дюймы, футы)",
+    "units_auto": "Единицы заданы: auto (metric; imperial в США)",
+
+    "wind_description": "Показать или задать единицы скорости ветра в weather и radar",
+    "wind_help_kmh": "километры в час, независимо от прочих единиц",
+    "wind_help_ms": "метры в секунду, независимо от прочих единиц",
+    "wind_help_mph": "мили в час, независимо от прочих единиц",
+    "wind_help_kn": "узлы, независимо от прочих единиц",
+    "wind_help_auto": "сбросить сохранённые единицы ветра и определять их по единицам и языку",
+    "wind_auto_tag": "auto: единицы {units}, {code}",
+    "wind_set": "Единицы скорости ветра заданы: {unit}",
+    "wind_auto": "Единицы скорости ветра заданы: auto (по единицам и языку)",
+
+    "clock_description": "Показать или задать формат времени (12- или 24-часовой)",
+    "clock_help_12": "12-часовой формат везде",
+    "clock_help_24": "24-часовой формат везде",
+    "clock_help_auto": "сбросить сохранённый формат и использовать формат вашей страны",
+    "clock_value": "{n}-часовой",
+    "clock_auto_unknown": "auto: страна неизвестна, поэтому 24-часовой",
+    "clock_set": "Формат времени задан: {n}-часовой",
+    "clock_auto": "Формат времени задан: auto (по стране)",
+
+    "week_description": "Показать или задать первый день недели в календаре Луны",
+    "week_help_monday": "неделя везде начинается с понедельника",
+    "week_help_sunday": "неделя везде начинается с воскресенья",
+    "week_help_saturday": "неделя везде начинается с субботы",
+    "week_help_auto": "сбросить сохранённый день и использовать первый день недели вашей страны",
+    "week_auto_unknown": "auto: страна неизвестна, поэтому monday",
+    "week_set": "Первый день недели задан: {week}",
+    "week_auto": "Первый день недели задан: auto (по стране)",
+
+    "dates_description": "Показать или задать календарь, в котором записываются даты",
+    "dates_help_gregorian": "григорианские даты на любом языке",
+    "dates_help_solar_hijri": ("даты по солнечной хиджре, гражданскому календарю Ирана, на "
+                               "любом языке"),
+    "dates_auto_tag": "auto: solar-hijri с --lang fa, иначе gregorian",
+    "dates_set": "Календарь дат задан: {choice}, на любом языке",
+    "dates_auto": "Календарь дат задан: auto (solar-hijri с --lang fa, иначе gregorian)",
+
+    "digits_description": "Показать или задать цифры, которыми записываются числа",
+    "digits_help_latin": "0-9 на любом языке",
+    "digits_help_native": ("собственные цифры языка (в персидском ۰-۹); языков без своих цифр "
+                           "это не касается"),
+    "digits_auto_tag": "auto: собственные цифры языка, где они есть, иначе 0-9",
+    "digits_set_latin": "Цифры заданы: 0-9 на любом языке",
+    "digits_set_native": "Цифры заданы: собственные для каждого языка, где они есть",
+    "digits_auto": "Цифры заданы: auto (собственные цифры языка, где они есть, иначе 0-9)",
+
+    "icons_description": "Показать или задать набор значков",
+    "icons_help_nerd": "глифы Nerd Font везде (ваш шрифт должен быть Nerd Font)",
+    "icons_help_emoji": "стандартные эмодзи везде",
+    "icons_help_plain": "простой Unicode везде",
+    "icons_help_auto": "сбросить сохранённые значки и определять их по терминалу",
+    "icons_detected": "Определено по терминалу; при выводе в конвейер всегда plain.",
+    "icons_set_nerd": "Значки заданы: nerd (глифы Nerd Font)",
+    "icons_set_emoji": "Значки заданы: emoji (стандартные эмодзи)",
+    "icons_set_plain": "Значки заданы: plain (простой Unicode)",
+    "icons_auto": "Значки заданы: auto (по терминалу)",
+
+    "calendar_description": "Показать или задать традиционный календарь на панели Луны",
+    "calendar_help_chinese": "农历 — месяцы от новолуний по UTC+8",
+    "calendar_help_japanese": "旧暦 — те же правила по UTC+9",
+    "calendar_help_korean": "음력 — те же правила по UTC+9",
+    "calendar_help_vietnamese": "âm lịch — те же правила по UTC+7",
+    "calendar_help_thai": "จันทรคติไทย — арифметика Suriyayart, с วันพระ и праздниками",
+    "calendar_help_hawaiian": ("Kaulana Mahina — ночи от первого видимого серпа над Гавайскими "
+                               "островами"),
+    "calendar_help_samoan": ("Американское Самоа — ночи от первого видимого серпа над "
+                             "Паго-Паго"),
+    "calendar_help_chamorro": "Гуам — ночи от первого видимого серпа над Хагатной",
+    "calendar_help_refaluwasch": ("Северные Марианские Острова — те же ночи, с названиями на "
+                                  "чаморро и каролинском вместе"),
+    "calendar_help_islamic": ("Умм аль-Кура — дата по хиджре по гражданскому правилу Саудовской "
+                              "Аравии, с Рамаданом, Ураза-байрамом, Курбан-байрамом и другими "
+                              "памятными днями"),
+    "calendar_help_hebrew": ("Еврейский — дата по постоянному календарю, с Рош ха-Шана, Песахом "
+                             "и другими праздниками"),
+    "calendar_help_icelandic": ("Misseristal — недели лета и зимы старого исландского календаря, "
+                                "его месяцы от Harpa до Einmánuður, а также дни и луны, у которых "
+                                "есть имена"),
+    "calendar_help_almanac": "Old Farmer's Almanac — садоводство по Луне и солунарные периоды",
+    "calendar_help_none": "без строк календаря, независимо от языка",
+    "calendar_help_auto": "сбросить сохранённый календарь и выбирать его по языку",
+    "calendar_natural": ("chinese с --lang zh, japanese с ja, korean с ko, vietnamese с vi, "
+                         "thai с th, islamic с fa или ar, hebrew с he, icelandic с is; иначе "
+                         "none"),
+    "calendar_set_none": "Календарь выключен; на панели Луны остаются только строки фазы",
+    "calendar_set_lunisolar": ("Календарь задан: {choice} — на панели Луны лунная дата, "
+                               "солнечный сезон и ближайший праздник, на любом языке"),
+    "calendar_set_hawaiian": ("Календарь задан: {choice} — панель Луны называет каждую ночь "
+                              "(pō mahina, её anahulu и совет к ней), на любом языке"),
+    "calendar_set_samoan": ("Календарь задан: {choice} — панель Луны называет каждую ночь по "
+                            "лунному календарю Американского Самоа, от Masina Fou до Masina "
+                            "Maunā, на любом языке"),
+    "calendar_set_chamorro": ("Календарь задан: {choice} — панель Луны называет каждую ночь по "
+                              "лунному календарю Гуама, от Sinahen Håcha до Sinahi, на любом "
+                              "языке"),
+    "calendar_set_refaluwasch": ("Календарь задан: {choice} — панель Луны называет каждую ночь "
+                                 "по лунному календарю Северных Марианских Островов: название "
+                                 "на чаморро и рядом на каролинском, на любом языке"),
+    "calendar_set_islamic": ("Календарь задан: {choice} — на панели Луны дата по хиджре по "
+                             "календарю Умм аль-Кура, следующий месяц и ближайший памятный день, "
+                             "на любом языке"),
+    "calendar_set_hebrew": ("Календарь задан: {choice} — на панели Луны дата по еврейскому "
+                            "календарю, следующий месяц и ближайший праздник, на любом языке"),
+    "calendar_set_icelandic": ("Календарь задан: {choice} — на панели Луны неделя лета или "
+                               "зимы, месяц, а также дни и луны с именами по старому "
+                               "исландскому календарю, на любом языке"),
+    "calendar_set_thai": ("Календарь задан: {choice} — на панели Луны лунная дата, ближайший "
+                          "วันพระ и ближайший праздник, на любом языке"),
+    "calendar_set_almanac": ("Календарь задан: {choice} — на панели Луны садоводческое правило "
+                             "Old Farmer's Almanac и солунарные периоды дня, на любом языке"),
+    "calendar_auto": ("Календарь задан: auto (chinese с --lang zh, japanese с ja, korean с ko, "
+                      "vietnamese с vi, thai с th, islamic с fa или ar, hebrew с he, icelandic "
+                      "с is; иначе none)"),
+
+    "hours_description": "Показать или задать систему часов, по которой sunshine делит день",
+    "hours_help_halachic": ("зманим по Гра: от восхода до заката двенадцать часов, с отметками "
+                            "дня"),
+    "hours_help_halachic_mga": ("зманим по Маген Авраам: от алот до цеит, по семьдесят две "
+                                "минуты с каждой стороны"),
+    "hours_help_roman": "двенадцать часов (horae) днём, четыре стражи (vigiliae) ночью",
+    "hours_help_japanese": "不定時法 — шесть коку дня и шесть ночи, по колоколам Эдо",
+    "hours_help_islamic": ("время намазов, от фаджра до иши, по методике страны, и пост в "
+                           "Рамадан"),
+    "hours_help_islamic_hanafi": "то же, с асром по ханафитскому мазхабу",
+    "hours_help_islamic_shafii": "то же, с асром по шафиитскому мазхабу",
+    "hours_help_method": "методика {name}",
+    "hours_help_swahili": ("время суахили: saa 1 asubuhi в семь утра, saa 1 usiku в семь "
+                           "вечера"),
+    "hours_help_none": "без системы часов, независимо от языка",
+    "hours_help_auto": "сбросить сохранённую систему часов и выбирать её по языку",
+    "hours_natural": "swahili с --lang sw, иначе none",
+    "hours_run_to_choose": "Выполните {commands}, чтобы делить день по одной из них.",
+    "hours_run_auto": "Выполните '{command}', чтобы сбросить настройку.",
+    "hours_set_none": "Система часов выключена; sunshine показывает гражданское время",
+    "hours_set_halachic": ("Система часов задана: {choice} — sunshine делит день по зманим Гра: "
+                           "двенадцать часов от восхода до заката и отметки дня от алот до цеит"),
+    "hours_set_halachic_mga": ("Система часов задана: {choice} — sunshine делит день по зманим "
+                               "Маген Авраам: двенадцать часов от алот до цеит, по семьдесят две "
+                               "минуты до восхода и после заката"),
+    "hours_set_roman": ("Система часов задана: {choice} — sunshine делит день на двенадцать "
+                        "часов (horae) дня и четыре стражи (vigiliae) ночи"),
+    "hours_set_japanese": ("Система часов задана: {choice} — sunshine делит день на шесть коку "
+                           "дня и шесть ночи, от 明六つ до 暮六つ, как их отбивали колокола Эдо"),
+    "hours_set_islamic": ("Система часов задана: {choice} — sunshine показывает время намазов, "
+                          "от фаджра до иши, по методике страны, и пост в Рамадан"),
+    "hours_set_swahili": ("Система часов задана: {choice} — sunshine показывает время суахили: "
+                          "двенадцать часов с шести утра и двенадцать с шести вечера, saa 1 "
+                          "asubuhi в семь"),
+    "hours_set_islamic_hanafi": ("Система часов задана: {choice} — sunshine показывает время "
+                                 "намазов с более поздним асром ханафитского мазхаба"),
+    "hours_set_islamic_shafii": ("Система часов задана: {choice} — sunshine показывает время "
+                                 "намазов с асром шафиитского мазхаба, независимо от страны"),
+    "hours_set_method": ("Система часов задана: {choice} — sunshine показывает время намазов по "
+                         "методике {name}, независимо от страны"),
+    "hours_auto": "Система часов задана: auto (swahili с --lang sw, иначе none)",
+
+    "culture_description": ("Показать или задать традицию неба для sky: чьи созвездия и названия "
+                            "звёзд рисует карта неба"),
+    "culture_help_none": "небо МАС, независимо от языка",
+    "culture_help_auto": "сбросить сохранённую традицию и выбирать её по языку",
+    "culture_natural": "chinese с --lang zh; иначе небо МАС",
+    "culture_run_to_fix": ("Выполните 'linecast culture NAME', чтобы закрепить одну из них; "
+                           "'linecast culture --help' их перечисляет."),
+    "culture_set_none": "Традиция выключена; на карте неба остаются созвездия и названия МАС",
+    "culture_set": ("Традиция задана: {choice} — карта неба рисует созвездия и названия звёзд "
+                    "традиции «{title}» на любом языке"),
+    "culture_auto": "Традиция задана: auto (chinese с --lang zh; иначе небо МАС)",
+}
+
+
+DOCTOR = {
+    "paths": "пути",
+    "terminal": "терминал",
+    "preferences": "настройки",
+    "environment": "окружение",
+    "providers": "источники",
+    "version": "версия",
+    "platform": "платформа",
+    "install": "установка",
+    "settings": "файл настроек",
+    "cache": "кэш",
+    "map_tiles": "тайлы карт",
+    "color": "цвет",
+    "size": "размер",
+    "icons": "значки",
+    "glyph_check": "проверка глифов",
+    "glyph_width": "ширина глифов",
+    "theme": "тема",
+    "right_to_left": "справа налево",
+    "script_check": "письменности",
+    "units": "единицы",
+    "wind": "ветер",
+    "clock": "формат времени",
+    "week": "неделя",
+    "dates": "даты",
+    "digits": "цифры",
+    "location": "место",
+    "language": "язык",
+    "calendar": "календарь",
+    "culture": "традиция неба",
+    "hours": "система часов",
+    "install_temporary": "временная (get.sh); `pip install linecast`, чтобы оставить",
+    "settings_exists": "существует; {keys}",
+    "settings_ignored": "{name} (не учитывается)",
+    "settings_no_keys": "ключей нет",
+    "not_created": "ещё не создан",
+    # The count follows a colon, so no plural forms are needed
+    "cache_exists": "существует; файлов: {count}, {size}",
+    "more_than": "более {count}",
+    "cache_writable": "доступен для записи",
+    "cache_not_writable": "НЕ доступен для записи ({reason})",
+    "map_tiles_size": "из них {size} (предел {cap}, чистится при запуске maps)",
+    "cache_legacy": ("старое расположение; ~/Library/Caches/linecast вступит в силу, когда этот "
+                     "каталог будет удалён"),
+    "size_unknown": "неизвестен (не терминал)",
+    "unset": "не задана",
+    "not_tty": "stdout — не tty",
+    "theme_classic": "фиксированная палитра (--classic-colors)",
+    "theme_probed": "палитра терминала (получена запросом)",
+    "theme_not_tty": "фиксированная палитра (без запроса: stdout — не tty)",
+    "theme_no_answer": "фиксированная палитра (терминал не ответил на запрос)",
+    "theme_tmux": "внутри {name}; передача палитры терминала требует tmux 3.6 или новее",
+    "icons_nerd": "nerd font (в этом терминале глифы встроены)",
+    "icons_emoji": ("emoji (интерактивный терминал; выполните 'linecast icons nerd', если ваш "
+                    "шрифт — Nerd Font)"),
+    "icons_plain_not_tty": "plain (stdout — не tty)",
+    "icons_plain_console": ("plain (неизвестно, умеет ли эта консоль рисовать эмодзи; "
+                            "'linecast icons' выбирает набор)"),
+    "glyphs_measured": "ответы самого терминала",
+    "glyphs_assumed": "предполагается; терминал не ответил на запрос",
+    "bidi_off": "не упорядочивается (LINECAST_BIDI=off)",
+    "bidi_terminal_set": ("терминал (LINECAST_BIDI=terminal) упорядочивает каждый фрагмент и "
+                          "соединяет буквы там, где их расставляет linecast"),
+    "bidi_terminal_known": ("{terminal} упорядочивает каждый фрагмент и соединяет буквы там, где "
+                            "их расставляет linecast"),
+    "bidi_misplaces": ("{terminal} рисует то, что идёт после текста справа налево, слишком "
+                       "далеко вправо, и linecast не может это исправить; для персидского, "
+                       "арабского или иврита используйте другой терминал"),
+    "bidi_reads_backwards": ("если персидский, арабский или иврит читается задом наперёд, "
+                             "собственная отрисовка bidi в терминале выключена; задайте "
+                             "LINECAST_BIDI=linecast"),
+    "bidi_linecast": ("linecast упорядочивает и соединяет буквы и просит терминал рисовать их "
+                      "как есть"),
+    "bidi_tmux": ("внутри tmux запрос доходит до внешнего терминала только с 'set -g "
+                  "allow-passthrough on'"),
+    "tides_units": "приливы: {units} ({source})",
+    "location_auto": "auto (по IP-адресу)",
+    "nothing_set": "ничего не задано",
+    "providers_skipped": "пропущено (--offline)",
 }
