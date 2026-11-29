@@ -28,6 +28,7 @@ from linecast.tides.common import Unreachable, month_after, sweep_legacy_cache
 from linecast.tides.i18n import ts
 from linecast.tides import palette as _palette
 from linecast.terminal.color import RESET, fg
+from linecast.terminal.textwidth import fit
 from linecast.weather.location_menu import LocationMenu
 from linecast.weather.locations_i18n import ls
 from linecast.tides.providers import (
@@ -385,7 +386,7 @@ class TidesApp(LocationMenu, _live.LiveApp):
         key = self._long_key()
         data = self._long.get(key)
         text, dim = fg(*_palette.TEXT_RGB), fg(*_palette.DIM_RGB)
-        source = f"{dim}{self.provider.footer_label(self.runtime)}{RESET}"
+        source = f"{dim}{fit(self.provider.footer_label(self.runtime), cols)}{RESET}"
         if self.view == "month":
             from linecast.tides.month import render_month
             first = key[2]

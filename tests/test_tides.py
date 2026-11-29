@@ -78,6 +78,25 @@ class RenderTests(unittest.TestCase):
                                hilo=[], provider=HKO)
         self.assertIn("Hong Kong Observatory", out)
 
+    def test_a_source_too_long_for_the_footer_is_cut_to_fit(self):
+        from linecast.terminal.textwidth import visible_len
+        now_local = datetime(2026, 3, 5, 12, 0, 0)
+        preds = [(now_local + timedelta(hours=h), float(h % 12))
+                 for h in range(-6, 30)]
+        with patch.object(tides, "_station_now", return_value=now_local), \
+             patch.object(tides, "get_terminal_size", return_value=(24, 24)):
+            out = tides.render("CCH", "Cheung Chau", predictions=preds,
+                               hilo=[], provider=HKO)
+        foot = re.sub(r"\x1b\[[0-9;]*m", "", out).splitlines()[-1]
+        self.assertEqual(foot.rstrip(), "Hong Kong Observatory")
+        with patch.object(tides, "_station_now", return_value=now_local), \
+             patch.object(tides, "get_terminal_size", return_value=(16, 24)):
+            out = tides.render("CCH", "Cheung Chau", predictions=preds,
+                               hilo=[], provider=HKO)
+        foot = re.sub(r"\x1b\[[0-9;]*m", "", out).splitlines()[-1]
+        self.assertEqual(foot, "Hong Kong Obser…")
+        self.assertEqual(visible_len(foot), 16)
+
     def test_render_reads_now_in_the_data_zone_when_metadata_has_none(self):
         # CHS and TideCheck answer aware datetimes whatever the metadata
         # says, and a cached row keeps its offset; a station whose

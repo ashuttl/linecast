@@ -575,7 +575,7 @@ def render(station_id, station_name, station_meta=None, runtime=None,
     elif marine_str:
         lines.append(f"{dim}{marine_str}{RESET}")
     else:
-        lines.append(f"{dim}{source}{RESET}")
+        lines.append(f"{dim}{fit(source, foot_width)}{RESET}")
     if fullscreen:
         lines[-1] = _help.footer(lines[-1], cols, lang_of(runtime),
                                  controls=(("v", "hint_view"),))
