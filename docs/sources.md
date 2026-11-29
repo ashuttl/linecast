@@ -165,7 +165,8 @@ Fetched:
 
 Bundled:
 
-- **Natural Earth.** The basemap: land and lakes at 1:10m, borders at 1:50m, and populated places above 40,000 or a capital, with their names in each language Natural Earth has, simplified to about a kilometer.
+- **Natural Earth**, version 5.2.0-pre (the natural-earth-vector repository at commit ca96624a, June 2022). The basemap: land and lakes at 1:10m, borders at 1:50m, populated places above 40,000 or a capital, and the named seas, bays, and lakes, simplified to about a kilometer. The places are named in each of the 25 languages Natural Earth has, and the waters in each of them that linecast speaks.
+- **[Wikidata](https://www.wikidata.org/)** (CC0). The Thai names of the same places and waters, which Natural Earth does not have: the Thai label, as fetched on 28 November 2026, of the Wikidata item Natural Earth links each one to. A trailing parenthesis or country that tells two articles apart is left off, and so is the word for the kind of division, so เทศบาลนครเชียงใหม่, the city municipality, is เชียงใหม่. A place or water with no Thai label keeps its usual name. Romanian, Danish, Norwegian, Finnish, Czech, Slovak, Icelandic, Welsh, Swahili, and Esperanto have no names of their own here yet.
 
 The `dusk` palette was measured from LibreWXR's dark-sky tiles, and `marangai` follows MetService New Zealand's radar, matched by eye.
 
