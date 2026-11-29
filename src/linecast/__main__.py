@@ -61,11 +61,18 @@ HIDDEN = {
 STANDALONE = VIEW_NAMES
 
 
-def _run(cmd, args):
+# The commands whose parsers read --lang themselves; the rest have it
+# taken off their command line here (_lang_off), into the runtime.
+OWN_LANG = (*VIEW_NAMES, *HIDDEN)
+
+
+def _run(cmd, args, lang=None):
     # Shift argv so the subcommand sees itself as argv[0], keeping the
-    # original where `linecast link` can find the binary.
+    # original where `linecast link` can find the binary.  *lang* is the
+    # --lang taken off a command line whose command has no --lang.
     from linecast import _runtime
     _runtime.INVOKED_AS = sys.argv[0]
+    _runtime.LANG_FLAG = lang
     sys.argv = [f"linecast {cmd}"] + list(args)
     if cmd in VIEW_NAMES:
         # once a day, the cached files no view will read again
@@ -129,11 +136,19 @@ def _main():
 
     args = sys.argv[1:]
 
+    # A --lang before the command's name is the run's, whatever the
+    # command: `linecast --lang ja weather`, `linecast --lang ja`.
+    lead = None
+    name, eq, value = args[0].partition("=") if args else ("", "", "")
+    if name in ("--lang", "--lan") and (eq or len(args) > 1):
+        lead, args = (value, args[1:]) if eq else (args[1], args[2:])
+
     # The version comes from importlib.metadata, which costs more than
     # the rest of this dispatch put together, so only the branches that
     # print it look it up.
     if not args or args[0] in ("-h", "--help"):
         from linecast import __version__
+        _set_lang(_lang_off(args)[1] or lead)
         print(help_text(__version__))
         sky = sky_now()
         if sky:
@@ -147,7 +162,8 @@ def _main():
         sys.exit(0)
 
     if args[0] == "completion":
-        completion_args = args[1:]
+        completion_args, flag = _lang_off(args[1:])
+        _set_lang(flag or lead)
         if not completion_args or completion_args[0] in ("-h", "--help"):
             print(completion_help())
             sys.exit(0)
@@ -162,6 +178,7 @@ def _main():
     cmd = args[0]
     if cmd not in COMMANDS and cmd not in HIDDEN:
         import difflib
+        _set_lang(lead)
         print(f"linecast: unknown command '{cmd}'", file=sys.stderr)
         near = difflib.get_close_matches(cmd, list(COMMANDS), n=1)
         if near:
@@ -169,7 +186,26 @@ def _main():
         print("Run 'linecast --help' for usage.", file=sys.stderr)
         sys.exit(1)
 
-    _run(cmd, args[1:])
+    if cmd in OWN_LANG:
+        _run(cmd, (["--lang", lead] if lead else []) + args[1:])
+    else:
+        rest, flag = _lang_off(args[1:])
+        _run(cmd, rest, lang=flag or lead)
+
+
+def _lang_off(args):
+    """(*args* without any --lang and its value, the language the last
+    one named or None).  A command line with no --lang costs a scan."""
+    if not any(arg.startswith("--lan") for arg in args):
+        return args, None
+    from linecast.cli_i18n import take_lang
+    return take_lang(args)
+
+
+def _set_lang(lang):
+    """The run's --lang, for a branch that runs no command."""
+    from linecast import _runtime
+    _runtime.LANG_FLAG = lang
 
 
 if __name__ == "__main__":

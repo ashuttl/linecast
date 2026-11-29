@@ -72,6 +72,10 @@ _UNSET = object()  # "look the country up yourself" default for the resolvers
 # argv[0] as the process started, before dispatch renames it to
 # "linecast <command>"; `linecast link` needs the binary's own path.
 INVOKED_AS = None
+# The --lang dispatch took off the command line of a command whose
+# parser has none (a settings command, doctor, link, completion), or
+# that came before the command's name: the run's flag all the same.
+LANG_FLAG = None
 
 
 def default_units(country):
@@ -242,12 +246,14 @@ def resolve_lang(namespace=None, environ=None):
     the name of the locale variable that decided it (one of LOCALE_VARS),
     or "default".  Precedence: --lang, LINECAST_LANG, the `language` key
     in config.json (`linecast language fr`), the terminal's locale, then
-    English.  A value that does not name a language is ignored.
+    English.  A value that does not name a language is ignored.  With
+    no *namespace*, the --lang dispatch took off the line (LANG_FLAG) is
+    the flag; a namespace is the whole command line, its --lang or none.
     """
     env = _environ(environ)
     var = SETTING["language"].env
     candidates = (
-        (getattr(namespace, "lang", None) if namespace is not None else None, "flag"),
+        (getattr(namespace, "lang", None) if namespace is not None else LANG_FLAG, "flag"),
         (env.get(var, ""), var),
     )
     # The flag and the variable are read as a locale is, "de_DE.UTF-8"

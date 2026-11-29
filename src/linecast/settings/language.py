@@ -11,6 +11,7 @@ LC_MESSAGES, LANG) > English.
 
 import argparse
 import os
+from types import SimpleNamespace
 
 from linecast._i18n import (
     LANGUAGES, LANGUAGE_NAMES, VARIANT_NAMES, VARIANTS, canonical_language, is_language_code,
@@ -56,7 +57,8 @@ def _cmd_set(lang):
 
 def _cmd_auto():
     forget("language")
-    lang, source = resolve_lang(None, os.environ)
+    # what auto follows from now on: the terminal, not this run's --lang
+    lang, source = resolve_lang(SimpleNamespace(lang=None), os.environ)
     if source in LOCALE_VARS:
         print(f"Language set to auto ({lang} {_describe(lang)}, from {source})")
     else:
