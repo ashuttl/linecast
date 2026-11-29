@@ -558,7 +558,7 @@ MOON = {
     "hijri_era": "AH",
     "year_turn": "Noroez {year}",
     "hebrew_date": "{day} {month} {year}",
-    "rosh_chodesh": "Rosj Chodesj {month}",
+    "rosh_chodesh": "Rosj chodesj {month}",
 }
 
 
@@ -766,10 +766,10 @@ HEBREW_HOLIDAYS = {
     "yom_kippur": "Jom Kipoer",
     "sukkot": "Soekot",
     "shemini_atzeret": "Sjemini Atseret",
-    "simchat_torah": "Simchat Thorah",
-    "shemini_atzeret_simchat_torah": "Sjemini Atseret / Simchat Thorah",
+    "simchat_torah": "Simchat Thora",
+    "shemini_atzeret_simchat_torah": "Sjemini Atseret / Simchat Thora",
     "hanukkah": "Chanoeka",
-    "tu_bishvat": "Toe Bisjwat",
+    "tu_bishvat": "Toe Biesjwat",
     "purim": "Poerim",
     "pesach": "Pesach",
     "shavuot": "Sjavoeot",
@@ -798,10 +798,10 @@ CLI = {
     "blurb_sunshine": "De zonneboog, van schemering tot schemering, of het hele jaar",
     "blurb_moon": "De maan vannacht, op- en ondergang en een maandkalender",
     "blurb_sky": "Sterren, planeten en de Melkweg boven je, zoals je ze zou zien",
-    "blurb_tides": "Getijden van het naaste station, of anders een wereldwijd model",
-    "blurb_radar": "Weerradar op een kaart, het afgelopen en het komende uur",
+    "blurb_tides": "Getijden van het dichtstbijzijnde station, of anders een wereldwijd model",
+    "blurb_radar": "Weerradar op een kaart, het afgelopen en komende uur",
     "blurb_maps": "Stratenkaarten, terrein met reliëfschaduw en routes",
-    "blurb_link": "weather, moon, … als korte opdrachten naast linecast aanmaken",
+    "blurb_link": "weather, moon, … als korte opdrachten naast linecast",
     "blurb_doctor": "Waar bestanden staan, wat de terminal kan, welke diensten antwoorden",
     "blurb_completion": "Aanvulscript voor bash, zsh, fish of nushell",
     "blurb_location": "Een vaste locatie, in plaats van wat je IP-adres doet vermoeden",
@@ -906,7 +906,7 @@ CLI = {
     "sunshine_dst_help": ("in de jaarweergave klokwijzigingen als trappen tonen, elke dag met "
                           "zijn eigen UTC-verschil (standaard: het verschil van vandaag, het hele "
                           "jaar)"),
-    "sunshine_hours_help": ("{choices}\nDeelt de dag in volgens de uren van een traditie. De "
+    "sunshine_hours_help": ("{choices}\nDe dag indelen volgens de uren van een traditie. De "
                             "gebedstijden volgens een bepaalde conventie of school, zoals "
                             "islamic-mwl, staan in 'linecast hours --help'. Standaard: die van je "
                             "taal, als die er een heeft; 'linecast hours' slaat er een op"),
@@ -914,8 +914,8 @@ CLI = {
     "moon_no_text_help": "de tekst van de schijfweergave verbergen (t schakelt; kalender ongewijzigd)",
     "moon_month_help": ("openen in de maandweergave: een kalender van de maanfasen van de maand "
                         "(v wisselt tussen de weergaven)"),
-    "moon_calendar_help": ("{choices}\nVoegt een traditionele kalender en zijn feesten toe, of de "
-                           "Old Farmer's Almanac. Standaard: de eigen kalender van je taal, als "
+    "moon_calendar_help": ("{choices}\nEen traditionele kalender met zijn feesten of de Old "
+                           "Farmer's Almanac toevoegen. Standaard: de eigen kalender van je taal, als "
                            "die er een heeft; 'linecast calendar' slaat er een op"),
     "moon_week_start_help": ("de dag waarop de week in de maandweergave begint. Standaard: wat de "
                              "kalenders in je land gebruiken; 'linecast week' slaat er een op"),
@@ -927,8 +927,8 @@ CLI = {
                     "M31), ingezoomd zodat het in beeld komt"),
     "sky_fov_help": ("hoeveel graden hemel het scherm breed is, 6 tot 236 (standaard 110; live "
                      "zoomen met + en -)"),
-    "sky_culture_help": ("{choices}\nTekent de sterrenbeelden en sterrennamen van een andere "
-                         "traditie in plaats van die van de IAU; t bladert er live door. "
+    "sky_culture_help": ("{choices}\nDe sterrenbeelden en sterrennamen van een andere traditie "
+                         "tekenen in plaats van die van de IAU; t bladert er live door. "
                          "Standaard: de eigen hemel van je taal, als die er een heeft; 'linecast "
                          "culture' slaat er een op"),
 
