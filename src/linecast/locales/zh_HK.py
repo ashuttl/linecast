@@ -129,6 +129,8 @@ CLI = {
     "units_help_metric": "所有地方都用攝氏、km/h（部分語言為 m/s）、mm 和米",
     "units_set_metric": "單位已設為 metric（攝氏、km/h 或 m/s、mm、米）",
     "wind_help_ms": "米每秒，不受其他單位影響",
+    # Hagåtña as Hong Kong writes it, 阿加尼亞, where Taiwan has 亞加納
+    "calendar_help_chamorro": "關島 — 從阿加尼亞上空首次可見眉月時起數夜",
     "calendar_help_islamic": ("烏姆古拉曆 — 依沙特阿拉伯官方規則推算的伊斯蘭曆日期，"
                               "含齋戒月、開齋節、宰牲節及其他節日"),
     "hours_help_swahili": "斯瓦希里時間：saa 1 asubuhi 為早上七點，saa 1 usiku 為晚上七點",
