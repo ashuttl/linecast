@@ -760,7 +760,7 @@ EDO_HOURS = {
 # "fajr_after_imsak", the morning prayer's name when the table lists
 # Imsak apart from it.
 PRAYERS = {
-    # Ten minutes before dawn, when the fast begins in Ramadan
+    # Shortly before Fajr, when the fast begins, listed in Ramadan
     "imsak": "Imsak",
     # Dawn
     "fajr": "Fajr",

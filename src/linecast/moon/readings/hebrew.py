@@ -3,8 +3,9 @@
 The Hebrew day begins at the same sunset as the Hijri day, and turns
 with the reader's own (readings.evening). The holidays follow the
 place shown: in Israel one day of Yom Tov, elsewhere two (ctx.israel).
-The panel uses Hebrew names in Hebrew and transliteration elsewhere;
-the --json block carries the date in Hebrew letters too.
+The panel uses Hebrew names in Hebrew, and elsewhere the language's own
+or the transliteration; the --json block keeps the transliteration in
+every language and carries the date in Hebrew letters too.
 """
 
 from linecast.astro.calendars.hebrew import (

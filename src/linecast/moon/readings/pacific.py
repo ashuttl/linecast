@@ -5,8 +5,8 @@ crescent (astro/calendars/pacific.py), in their own language for every
 reader, since the names have no English renderings. They have no
 months by number, solar terms, or festivals. The Kaulana Mahina adds
 the anahulu, the ten-night span a night falls in, and the fishing
-counsel for it; the CNMI calendar prints the Refaluwasch name beside
-the CHamoru one where it has one.
+counsel for it, which reads in the UI language; the CNMI calendar
+prints the Refaluwasch name beside the CHamoru one where it has one.
 """
 
 from linecast.astro.calendars.pacific import (
