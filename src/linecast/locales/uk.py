@@ -641,33 +641,36 @@ MOON = {
 }
 
 
-# Ukrainian Wikipedia has no list of the terms; these are the
-# conventional renderings, as the Russian sinological list has them
-# (Хлібні дощі, Малий достаток, Колосіння хлібів, Випадання інею)
+# The names in 24 сезони колеса року (Ґао Чвеньсян and Шао Мінь, tr.
+# М. Нікулін; Kyiv: Сафран, 2020), the one Ukrainian set in print,
+# translated from the English edition.  Where the book loses the Chinese
+# sense the name is ours: Пробудження комах for 惊蛰, where the book's
+# Пробудження життя drops the insects.  The equinoxes and solstices as
+# MOON names them, as the book does.
 SOLAR_TERMS = {
     "spring_equinox": "Весняне рівнодення",
-    "clear_and_bright": "Ясно і світло",
-    "grain_rain": "Хлібні дощі",
+    "clear_and_bright": "Дні чистого світла",
+    "grain_rain": "Зерновий дощ",
     "start_of_summer": "Початок літа",
-    "grain_buds": "Малий достаток",
-    "grain_in_ear": "Колосіння хлібів",
+    "grain_buds": "Наливання зерна",
+    "grain_in_ear": "Визрівання зерна",
     "summer_solstice": "Літнє сонцестояння",
-    "minor_heat": "Мала спека",
-    "major_heat": "Велика спека",
+    "minor_heat": "Легка спека",
+    "major_heat": "Сильна спека",
     "start_of_autumn": "Початок осені",
-    "end_of_heat": "Кінець спеки",
-    "white_dew": "Білі роси",
+    "end_of_heat": "Спадання спеки",
+    "white_dew": "Біла роса",
     "autumn_equinox": "Осіннє рівнодення",
-    "cold_dew": "Холодні роси",
-    "frosts_descent": "Випадання інею",
+    "cold_dew": "Холодна роса",
+    "frosts_descent": "Заморозки",
     "start_of_winter": "Початок зими",
-    "minor_snow": "Малі сніги",
-    "major_snow": "Великі сніги",
+    "minor_snow": "Слабкий снігопад",
+    "major_snow": "Сильний снігопад",
     "winter_solstice": "Зимове сонцестояння",
-    "minor_cold": "Малі холоди",
-    "major_cold": "Великі холоди",
+    "minor_cold": "Легкі холоди",
+    "major_cold": "Сильні холоди",
     "start_of_spring": "Початок весни",
-    "rain_water": "Дощова вода",
+    "rain_water": "Весняний дощ",
     "awakening_of_insects": "Пробудження комах",
 }
 
