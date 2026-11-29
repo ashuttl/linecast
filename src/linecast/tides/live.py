@@ -30,7 +30,9 @@ from linecast.tides import palette as _palette
 from linecast.terminal.color import RESET, fg
 from linecast.weather.location_menu import LocationMenu
 from linecast.weather.locations_i18n import ls
-from linecast.tides.providers import NOAA, PROVIDERS, TIDECHECK, provider_for_id
+from linecast.tides.providers import (
+    NOAA, PROVIDERS, TIDECHECK, provider_for_id, unnamed_station,
+)
 from linecast.tides.stations import (
     _AHEAD_S, _Ahead, _fetch_station, _find_matching_stations, _search_stations,
     _station_details, _station_for_location, _station_now,
@@ -566,7 +568,7 @@ def main():
                 best = matches[0]
                 provider = PROVIDERS[best["source"]]
                 station_id = best["id"]
-                station_name = best["name"] or f"Station {station_id[:8]}"
+                station_name = best["name"] or unnamed_station(station_id[:8])
             # A named station says nothing about where the user is; the
             # units default still follows their own location, as it does
             # in the branch below.

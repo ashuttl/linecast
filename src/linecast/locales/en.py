@@ -540,6 +540,15 @@ TIDES = {
     "waves": "Waves",
     "swell": "Swell",
     "tide_model": "Open-Meteo tide model",
+    # Where the station's name goes in the header and the one-line
+    # summary, for a point the global tide model serves when no place
+    # name could be found for it. tide_model, in the footer, names the
+    # source; this names the point, so it does not repeat Open-Meteo.
+    "model_point": "Tide model",
+    # A station's stand-in name in the header and the one-line summary,
+    # until its source names it, or when the source gives no name:
+    # "Station 8418150". {id} is the source's own code for the station.
+    "station_id": "Station {id}",
     # A wave's period, after its height: "Waves 0.4m @ 3s"
     "period": " @ {s}s",
     # The live view's location menu: a place without tides, or a failed load.

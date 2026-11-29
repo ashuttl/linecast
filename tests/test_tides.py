@@ -456,6 +456,18 @@ class ProviderRegistryTests(unittest.TestCase):
         tromso = _tides_kartverket.make_station_id(69.64611, 18.95479)
         self.assertEqual(KARTVERKET.name_for_id(tromso), "Tromsø")
 
+    def test_a_stand_in_name_is_in_the_display_language(self):
+        from linecast._runtime import set_current
+        from linecast.tides.i18n import _TIDES_STRINGS
+        _TIDES_STRINGS["xx"] = {"station_id": "Estación {id}", "model_point": "Modelo"}
+        self.addCleanup(_TIDES_STRINGS.__delitem__, "xx")
+        set_current(TidesRuntime(live=False, icons="nerd", lang="xx", metric=True, oneline=False))
+        self.addCleanup(set_current, None)
+        with patch.object(_tides_noaa, "fetch_all_stations_noaa", return_value=[]):
+            self.assertEqual(NOAA.name_for_id("9999999"), "Estación 9999999")
+        self.assertEqual(CHS.name_for_id("5cebf1df3d0f4a073c4bbd1e"), "Estación 5cebf1df")
+        self.assertEqual(OPENMETEO.name_for_id("om:1,2"), "Modelo")
+
     def test_footer_label_translates_a_description_not_a_name(self):
         def runtime(lang):
             return TidesRuntime(live=False, icons="nerd", lang=lang, metric=True, oneline=False)
