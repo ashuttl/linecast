@@ -227,8 +227,10 @@ WEATHER = {
     "high_only_up_to": "Aabot lang sa {temp} ang temperatura {time}",
     "highs_warmer": "Mas iinit {day}",
     "highs_cooler": "Mas lalamig {day}",
-    "highs_much_warmer": "Iinit nang husto {day}",
-    "highs_much_cooler": "Lalamig nang husto {day}",
+    # A sharp change is the temperature's, rising or falling a lot, so that
+    # Fairbanks warming from −25° is not "iinit nang husto", turning hot
+    "highs_much_warmer": "Tataas nang malaki ang temperatura {day}",
+    "highs_much_cooler": "Bababa nang malaki ang temperatura {day}",
     "highs_then_cooler": "{change}, at pagkatapos ay muling lalamig {then}",
     "highs_then_warmer": "{change}, at pagkatapos ay muling iinit {then}",
     # Precipitation line.  Nothing agrees with what falls: the noun takes
@@ -288,7 +290,7 @@ WEATHER = {
     # The small hours ahead, and the evening ahead, as "mamaya" says them
     # from any hour of the day before
     "overnight": "mamayang madaling-araw",
-    "early_tomorrow_morning": "maaga bukas ng umaga",
+    "early_tomorrow_morning": "nang maaga bukas ng umaga",
     "tomorrow_morning": "bukas ng umaga",
     "tomorrow_afternoon": "bukas ng hapon",
     "tomorrow_evening": "bukas ng gabi",
@@ -324,7 +326,7 @@ WEATHER = {
     "rain_run_heaviest_with": "{sentence}, pinakamalakas {day}, na may {with}",
     "gusts_to": "Aabot sa {speed} ang bugso ng hangin {time}",
     "with_gusts": "{sentence}, na may bugso ng hangin na aabot sa {speed}",
-    "freeze_tonight": "Magyeyelo {time}, at bababa hanggang {temp}",
+    "freeze_tonight": "Magyeyelo {time}, at bababa ang temperatura hanggang {temp}",
     # PAGASA's heat index is "damang init" in the Filipino press; the
     # cold is the felt temperature, "damang temperatura"
     "feels_ahead_hot": "Aabot sa {temp} ang damang init {time}",
@@ -514,7 +516,8 @@ TIDES = {
     "waves": "Alon",
     "swell": "Swell",
     "tide_model": "Modelo ng taog at kati ng Open-Meteo",
-    "model_point": "Modelo ng taog",
+    # Taog alone is the high water, as "high" below says it
+    "model_point": "Modelo ng taog at kati",
     "station_id": "Istasyon {id}",
     "loading": "Naglo-load",
     "no_tides": "Walang prediksiyon ng taog at kati para sa {name}.",
@@ -611,7 +614,8 @@ MOON = {
     "illuminated": "{pct}% naiilawan",
     "age": "araw {age} ng {total}",
     "lunar_age": "edad ng Buwan {age} araw",
-    "up_now": "Nakikita ngayon",
+    # Above the horizon, as HELP's "kapag nasa langit", seen or not
+    "up_now": "Nasa langit ngayon",
     # Abot-tanaw, tl.wikipedia's horizon
     "above_horizon": "{alt}° sa itaas ng abot-tanaw",
     "below_horizon": "Nasa ilalim ng abot-tanaw",
@@ -623,8 +627,10 @@ MOON = {
     "year_day": "Araw {n} ng {total}",
     "week_of_summer": "linggo {n} ng tag-init",
     "week_of_winter": "linggo {n} ng taglamig",
-    "light_of_moon": "lumalaking buwan",
-    "dark_of_moon": "lumiliit na buwan",
+    # The Almanac's own light and dark of the moon, set beside the phase:
+    # "lumalaking buwan" would print a gibbous phase's name twice
+    "light_of_moon": "liwanag ng buwan",
+    "dark_of_moon": "dilim ng buwan",
     "good_for": "Mabuti para sa {things}",
     "hold_off": "Ipagpaliban ang {things}",
     "light_good": ("pagtatanim ng mga pananim na tumutubo sa ibabaw ng lupa, paghugpong, "
@@ -804,7 +810,8 @@ SOLAR_HIJRI_OBSERVANCES = {
 }
 
 
-# The planets are tl.wikipedia's titles
+# The planets are tl.wikipedia's titles, apart from Venus and Jupiter,
+# which the press writes so where tl.wikipedia has Benus and Hupiter
 SKY = {
     "sun": "Araw", "moon": "Buwan",
     "mercury": "Merkuryo", "venus": "Venus", "mars": "Marte",
@@ -874,7 +881,8 @@ HEBREW_MONTHS = {
 
 # tl.wikipedia's, from its navigation box of the Jewish holidays: "Araw ng
 # Pagbabayad-sala" is the title its "Yom Kipur" leads to, and "Pesaḥ" its
-# article on the Jewish festival ("Paskuwa" is the Christian one)
+# article on the Jewish festival ("Paskuwa" is the Christian one);
+# "Ikasiyam ng Av" is its title for Tisha B'Av
 HEBREW_HOLIDAYS = {
     "rosh_hashanah": "Rosh haShana",
     "yom_kippur": "Araw ng Pagbabayad-sala",
@@ -887,7 +895,7 @@ HEBREW_HOLIDAYS = {
     "purim": "Purim",
     "pesach": "Pesaḥ",
     "shavuot": "Shavu’ot",
-    "tisha_bav": "Ika-9 ng Av",
+    "tisha_bav": "Ikasiyam ng Av",
 }
 
 
@@ -899,8 +907,8 @@ CLI = {
     "usage_description": ("linecast {version} — panahon, sikat ng araw, ang Buwan, ang langit, "
                           "taog at kati, radar, at mapa para sa terminal"),
     "section_commands": "mga utos",
-    "section_settings": ("mga setting (patakbuhin nang mag-isa para ipakita, bigyan ng halaga "
-                         "para itakda)"),
+    # One line at 80 columns, its colon included
+    "section_settings": "mga setting (patakbuhin nang mag-isa para ipakita, may halaga para itakda)",
     "section_housekeeping": "pagpapanatili",
     # Cebu stands in for Québec
     "usage_epilog": ("Para sa isang takbo, puwedeng humalili ang isang flag sa isang setting: "
@@ -1309,7 +1317,7 @@ CLI = {
     "calendar_help_hebrew": ("Ebreo — ang petsa ayon sa nakapirming kalendaryo, kasama ang Rosh "
                              "haShana, Pesaḥ, at ang iba pang pista"),
     "calendar_help_icelandic": ("Misseristal — ang mga linggo ng tag-init at taglamig ng lumang "
-                                "kalendaryong Icelandic, ang mga buwan nito mula Harpa hanggang "
+                                "kalendaryong Islandes, ang mga buwan nito mula Harpa hanggang "
                                 "Einmánuður, at ang mga may-pangalang araw at buwan nito"),
     "calendar_help_almanac": ("Old Farmer's Almanac — paghahalaman ayon sa Buwan at mga solunar "
                               "na panahon"),
@@ -1341,7 +1349,7 @@ CLI = {
                             "Ebreo, ang darating na buwan, at ang susunod na pista sa bawat wika"),
     "calendar_set_icelandic": ("Itinakda ang kalendaryo sa {choice}: ipinapakita ng moon ang "
                                "linggo ng tag-init o taglamig, ang buwan, at ang mga "
-                               "may-pangalang araw at buwan ng lumang kalendaryong Icelandic sa "
+                               "may-pangalang araw at buwan ng lumang kalendaryong Islandes sa "
                                "bawat wika"),
     "calendar_set_thai": ("Itinakda ang kalendaryo sa {choice}: ipinapakita ng moon ang petsang "
                           "lunar nito, ang darating na วันพระ, at ang susunod na pista sa bawat "
@@ -1436,7 +1444,7 @@ DOCTOR = {
     "glyph_check": "suri ng glyph",
     "glyph_width": "lapad ng glyph",
     "theme": "tema",
-    "right_to_left": "kanan pakaliwa",
+    "right_to_left": "kanan-pakaliwa",
     "script_check": "suri ng titik",
     "units": "yunit",
     "wind": "hangin",
