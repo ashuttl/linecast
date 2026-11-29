@@ -335,7 +335,7 @@ class TestIslamicCalendarBlock:
                            runtime=_runtime(lang="id"))
         block = payload["calendar"]
         assert block["label"] == "24 Ramadan 1447 H"
-        assert block["next_observance"]["name"] == "Lailatulqadar"
+        assert block["next_observance"]["name"] == "Lailatulkadar"
 
 
 class TestHebrewCalendarBlock:

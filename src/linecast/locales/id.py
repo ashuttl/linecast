@@ -342,7 +342,7 @@ MAPS = {
     "credit_terrain": "Medan: {source}",
     "credit_lights": "Lampu: {source}",
     "credit_clouds": "Awan: {source}",
-    "credit_lake_depths": "Kedalaman danau: {source}",
+    "credit_lake_depths": "Kedalaman: {source}",
     "credit_directions": "Rute {source}",
     "unavailable": "medan tidak tersedia ({err})",
     "streets_unavailable": "ubin tidak tersedia ({err})",
@@ -683,7 +683,7 @@ HIJRI_OBSERVANCES = {
     "ashura": "Asyura",
     "mawlid": "Maulid Nabi",
     "ramadan": "Awal Ramadan",
-    "qadr": "Lailatulqadar",
+    "qadr": "Lailatulkadar",
     "eid_fitr": "Idulfitri",
     "arafah": "Hari Arafah",
     "eid_adha": "Iduladha",
@@ -804,12 +804,12 @@ CLI = {
     "blurb_moon": "Bulan seperti tampak malam ini, terbit dan terbenamnya, dan kalender bulanan",
     "blurb_sky": "Bintang, planet, dan Bima Sakti di atas Anda, seperti yang Anda lihat",
     "blurb_tides": "Grafik pasang surut dari stasiun terdekat, atau model global jika tidak ada",
-    "blurb_radar": "Radar cuaca di atas peta, satu jam terakhir dan satu jam ke depan",
+    "blurb_radar": "Radar cuaca di peta, sejam terakhir dan sejam ke depan",
     "blurb_maps": "Peta jalan, relief medan berbayang, dan rute",
-    "blurb_link": "Buat weather, moon, … sebagai perintah pendek di samping linecast",
+    "blurb_link": "Perintah pendek weather, moon, … di samping linecast",
     "blurb_doctor": "Letak berkas, kemampuan terminal, dan penyedia yang merespons",
-    "blurb_completion": "Skrip pelengkapan shell untuk bash, zsh, fish, atau nushell",
-    "blurb_location": "Tempat tetap, alih-alih tempat yang ditebak dari alamat IP Anda",
+    "blurb_completion": "Skrip pelengkapan untuk bash, zsh, fish, atau nushell",
+    "blurb_location": "Tempat tetap, alih-alih tebakan dari alamat IP Anda",
     "blurb_units": "{choices}",
     "blurb_wind": "{choices}: satuan kecepatan angin, apa pun satuan lainnya",
     "blurb_clock": "12 jam atau 24 jam",
@@ -1160,7 +1160,7 @@ CLI = {
     "calendar_help_thai": "จันทรคติไทย — aritmetika Suriyayart, dengan วันพระ dan hari raya",
     "calendar_help_hawaiian": ("Kaulana Mahina — malam dihitung dari bulan sabit pertama yang "
                                "terlihat di atas Hawaiʻi"),
-    "calendar_help_samoan": ("American Samoa — malam dihitung dari bulan sabit pertama yang "
+    "calendar_help_samoan": ("Samoa Amerika — malam dihitung dari bulan sabit pertama yang "
                              "terlihat di atas Pago Pago"),
     "calendar_help_chamorro": ("Guam — malam dihitung dari bulan sabit pertama yang terlihat di "
                                "atas Hagåtña"),
@@ -1171,7 +1171,7 @@ CLI = {
                              "Pesach, dan hari raya lainnya"),
     "calendar_help_icelandic": ("Misseristal — minggu-minggu musim panas dan musim dingin kalender "
                                 "Islandia lama, bulan-bulannya dari Harpa hingga Einmánuður, serta "
-                                "hari dan bulan purnamanya yang bernama"),
+                                "hari dan bulan kamariahnya yang bernama"),
     "calendar_help_almanac": "Old Farmer's Almanac — berkebun menurut bulan dan periode solunar",
     "calendar_help_none": "tanpa baris kalender, apa pun bahasanya",
     "calendar_help_auto": "hapus kalender tersimpan dan ikuti bahasa",
@@ -1185,7 +1185,7 @@ CLI = {
     "calendar_set_hawaiian": ("Kalender diatur ke {choice}: tampilan bulan menamai setiap malam — "
                               "pō mahina, anahulu-nya, dan nasihatnya — dalam setiap bahasa"),
     "calendar_set_samoan": ("Kalender diatur ke {choice}: tampilan bulan menamai setiap malam "
-                            "menurut kalender bulan American Samoa — Masina Fou hingga Masina "
+                            "menurut kalender bulan Samoa Amerika — Masina Fou hingga Masina "
                             "Maunā — dalam setiap bahasa"),
     "calendar_set_chamorro": ("Kalender diatur ke {choice}: tampilan bulan menamai setiap malam "
                               "menurut kalender bulan Guam — Sinahen Håcha hingga Sinahi — dalam "
@@ -1201,7 +1201,7 @@ CLI = {
                             "bahasa"),
     "calendar_set_icelandic": ("Kalender diatur ke {choice}: tampilan bulan menampilkan minggu "
                                "musim panas atau musim dingin, bulannya, serta hari dan bulan "
-                               "purnama yang bernama dari kalender Islandia lama dalam setiap "
+                               "kamariah yang bernama dari kalender Islandia lama dalam setiap "
                                "bahasa"),
     "calendar_set_thai": ("Kalender diatur ke {choice}: tampilan bulan menampilkan tanggal "
                           "lunarnya, วันพระ berikutnya, dan hari raya berikutnya dalam setiap "
