@@ -93,10 +93,12 @@ def _day_abbrev(dt, runtime):
 # ---------------------------------------------------------------------------
 # The Moon's age numbered as the computus numbers the days of the Moon,
 # luna I to luna XXX, as Bede's tables and the Roman Martyrology do. The
-# count here runs from the astronomical new moon; the computus's runs
-# from its tabular one, about a day later, so this one is about a day
-# ahead of the Martyrology's, whose luna XIV, the Paschal full moon, is
-# luna XV here. A language that counts so carries the "luna" key
+# computus counts from its tabular new moon, which falls about a day
+# after the conjunction, near the evening the crescent first shows; so
+# the count here begins a day after the astronomical new moon, and the
+# day of the conjunction is the old Moon's last, luna XXX. The full
+# moon then falls on luna XIV or XV, as the Paschal one does in the
+# tables. A language that counts so carries the "luna" key
 # (Latin's "luna {n}"); English and the rest have none, and show the
 # age in days alone.
 # ---------------------------------------------------------------------------
@@ -118,13 +120,15 @@ def to_roman(n):
 
 
 def luna_day(age):
-    """The day of the Moon *age* days after the new moon, counted from
-    one: the first twenty-four hours from the new moon are luna I, and
-    the Moon is in luna XVII from sixteen days on. The days are the
-    age's own, not the calendar's, so the label agrees with the age in
-    days printed beside it whatever the hour of the new moon; a lunation
-    runs 29.3 to 29.8 days, so its last hours are luna XXX."""
-    return min(30, max(1, int(age) + 1))
+    """The day of the Moon *age* days after the new moon, as the
+    computus counts it: the whole days the Moon has, so luna I begins a
+    day after the new moon and the Moon is in luna XVII from seventeen
+    days on. The first twenty-four hours from the new moon are still
+    the old Moon's, luna XXX. The days are the age's own, not the
+    calendar's, so the label agrees with the age in days printed beside
+    it whatever the hour of the new moon; a lunation runs 29.3 to 29.8
+    days, so luna XXIX is its last before the new moon."""
+    return min(29, int(age)) if age >= 1 else 30
 
 
 def has_luna(runtime):

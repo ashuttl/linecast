@@ -49,31 +49,35 @@ class TestRomanNumerals:
 
 
 class TestTheCount:
-    def test_the_first_day_runs_from_the_new_moon(self):
-        assert luna_day(0.0) == 1
-        assert luna_day(0.99) == 1
-        assert luna_day(1.0) == 2
-        assert luna_day(16.3) == 17
+    def test_the_first_day_begins_a_day_after_the_new_moon(self):
+        # The day of the conjunction is the old Moon's last
+        assert luna_day(0.0) == 30
+        assert luna_day(0.99) == 30
+        assert luna_day(1.0) == 1
+        assert luna_day(16.3) == 16
 
-    def test_the_last_hours_of_a_lunation_are_luna_xxx(self):
-        assert luna_day(29.0) == 30
-        assert luna_day(29.8) == 30
-        # A search a hair long never runs past the thirtieth
-        assert luna_day(30.2) == 30
+    def test_the_last_days_of_a_lunation(self):
+        assert luna_day(28.9) == 28
+        assert luna_day(29.0) == 29
+        assert luna_day(29.8) == 29
+        # A search a hair long never runs past the twenty-ninth
+        assert luna_day(30.2) == 29
 
     def test_an_evening_new_moon(self):
-        # The new moon at 21:25 ends luna XXX that evening, and luna I
-        # lasts until 21:25 the next day, not until midnight.
-        assert _oneline("2026-03-18 20:00").endswith("· luna XXX")
-        assert _oneline("2026-03-18 23:00").endswith("· luna I")
-        assert _oneline("2026-03-19 21:00").endswith("· luna I")
-        assert _oneline("2026-03-19 22:00").endswith("· luna II")
+        # The new moon at 21:25 begins luna XXX, the old Moon's last
+        # day, and luna I begins at 21:25 the next day, not at midnight.
+        assert _oneline("2026-03-18 20:00").endswith("· luna XXIX")
+        assert _oneline("2026-03-18 23:00").endswith("· luna XXX")
+        assert _oneline("2026-03-19 21:00").endswith("· luna XXX")
+        assert _oneline("2026-03-19 22:00").endswith("· luna I")
 
-    def test_the_full_moon_and_the_last_day(self):
+    def test_the_paschal_full_moon_is_luna_xiv(self):
+        # 2 April 2026 in the Martyrology; the full moon is at 22:15 on
+        # the 1st in Portland.
         full = _oneline("2026-04-01 22:15")
-        assert "Luna plena" in full and full.endswith("· luna XV")
-        assert _oneline("2026-04-17 07:00").endswith("· luna XXX")
-        assert _oneline("2026-04-17 08:30").endswith("· luna I")
+        assert "Luna plena" in full and full.endswith("· luna XIV")
+        assert _oneline("2026-04-17 07:00").endswith("· luna XXIX")
+        assert _oneline("2026-04-17 08:30").endswith("· luna XXX")
 
 
 class TestWhereItShows:
@@ -92,9 +96,9 @@ class TestWhereItShows:
             return _strip(render(now, *PORTLAND, _runtime("la"), calendar_name=calendar))
 
     def test_the_panel_numbers_the_age_it_gives(self):
-        assert "Luna XV · dies 14.0 ex 29.4" in self._panel("2026-04-01 22:15")
-        assert "Luna XV · dies 14.0 ex 29.4" in self._panel("2026-04-01 22:15", "hebrew")
+        assert "Luna XIV · dies 14.0 ex 29.4" in self._panel("2026-04-01 22:15")
+        assert "Luna XIV · dies 14.0 ex 29.4" in self._panel("2026-04-01 22:15", "hebrew")
 
     def test_a_calendar_that_names_its_nights_says_which_night_instead(self):
         panel = self._panel("2026-04-01 22:15", "hawaiian")
-        assert "Aetas Lunae 14.0 d" in panel and "Luna XV" not in panel
+        assert "Aetas Lunae 14.0 d" in panel and "Luna XIV" not in panel
