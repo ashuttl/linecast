@@ -59,6 +59,9 @@ _HOUR_24 = {
     # Croatian too, as Hrvatski pravopis allows the symbol after the hour:
     # "oko 15 h", "do 1 h".
     "hr": "{h}\u00a0h",
+    # Latvian names the hour with its abbreviation, as a forecast or a
+    # timetable writes it: "ap plkst. 15", "līdz plkst. 21".
+    "lv": "plkst.\u00a0{h}",
     # Spanish and Portuguese drop the leading zero in running text: "hacia
     # las 9:00", "por volta das 9h".  One o'clock takes the singular
     # article ("hacia la 1:00", "por volta da 1h"), by the "_one" forms of

@@ -28,6 +28,8 @@ ACCEPTED = {
               "Catalan labels (Ossa Major, Orió, Cigne) for the next bake to read.",
         "hr": "The catalogue was baked before Croatian was a display language; Wikidata has "
               "Croatian labels (Veliki medvjed, Labud, Škorpion) for the next bake to read.",
+        "lv": "The catalogue was baked before Latvian was a display language; Wikidata has "
+              "Latvian labels (Lielais Lācis, Orions, Gulbis) for the next bake to read.",
     },
     "stars": {
         "id": "Indonesian Wikipedia titles the stars by their IAU names or Bayer letters.",
@@ -38,6 +40,8 @@ ACCEPTED = {
               "Sírius).",
         "hr": "The catalogue was baked before Croatian was a display language; Wikidata's "
               "Croatian labels are mostly the IAU names (Sirius, Betelgeuse).",
+        "lv": "The catalogue was baked before Latvian was a display language (Wikidata has "
+              "Sīriuss).",
     },
     "deep_sky": {
         "sw": "Swahili takes only sourced names, and none is sourced for a Messier object.",
@@ -45,6 +49,8 @@ ACCEPTED = {
               "has Gran galàxia d'Andròmeda).",
         "hr": "The deep-sky objects were baked before Croatian was a display language "
               "(Wikidata's label for M31 is Messier 31, which the bake would not take as a name).",
+        "lv": "The deep-sky objects were baked before Latvian was a display language (Wikidata "
+              "has Andromedas galaktika).",
     },
 }
 
