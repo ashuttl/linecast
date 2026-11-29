@@ -24,6 +24,7 @@ HELP = {
 WEATHER = {
                "forecast_stale": "Esta previsión es del {day}; no se pudo obtener una más reciente.",
                "forecast_stale_at": "Esta previsión es del {day}; no se pudo obtener una más reciente a las {time}.",
+               "forecast_stale_at_one": "Esta previsión es del {day}; no se pudo obtener una más reciente a la {time}.",
                "forecast_fetching": "Obteniendo una previsión más reciente…",
                "retry_key": "Pulse r para reintentar.",
                "hist_near_avg": "cerca de la media",
