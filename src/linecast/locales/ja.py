@@ -837,7 +837,7 @@ CLI = {
     "blurb_digits": "latin（0-9）または native：数字の書き方（ペルシア語では native、۰-۹ が既定）",
     "blurb_icons": "{choices}",
     "blurb_calendar": "{choices}：月の表示に添える伝統的な暦",
-    "blurb_culture": ("chinese, hawaiian, norse, maori, boorong ほか17種, または none："
+    "blurb_culture": ("chinese, hawaiian, norse, maori, boorong ほか17種、または none："
                       "sky で描く星座の文化"),
     "blurb_hours": ("halachic, halachic-mga, roman, japanese, islamic, swahili, または none："
                     "sunshine で使う時刻法"),
@@ -865,7 +865,7 @@ CLI = {
     "location_help": "場所（'lat,lng' または地名）",
     "celsius_help": "ほかの単位に関係なく気温を摂氏で表示",
     "fahrenheit_help": "ほかの単位に関係なく気温を華氏で表示",
-    "kn_knots": "kn (ノット)",
+    "kn_knots": "kn（ノット）",
     "wind_units_help": ("{choices}\nほかの単位に関係なく、風速をこの単位で表示。既定：ヤード・ポンド法"
                         "では mph、メートル法では予報が m/s を使う言語で m/s、それ以外は km/h。"
                         "'linecast wind' で保存"),
@@ -1326,7 +1326,7 @@ DOCTOR = {
     "glyphs_measured": "このターミナル自身の応答",
     "glyphs_assumed": "推定。ターミナルが問い合わせに応答しなかった",
     "bidi_off": "並べ替えなし (LINECAST_BIDI=off)",
-    "bidi_terminal_set": ("linecastが配置した位置で、ターミナル（LINECAST_BIDI=terminal）が"
+    "bidi_terminal_set": ("linecastが配置した位置で、ターミナル (LINECAST_BIDI=terminal) が"
                           "各部分を並べ替えて文字をつなげる"),
     "bidi_terminal_known": "linecastが配置した位置で、{terminal} が各部分を並べ替えて文字をつなげる",
     "bidi_misplaces": ("{terminal} は右から左に書く文字に続く部分を右にずらして描き、linecast "
