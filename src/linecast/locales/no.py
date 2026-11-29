@@ -557,18 +557,21 @@ MOON = {
 }
 
 
-# no.wikipedia, "Den kinesiske kalender", where its renderings say what
-# the Chinese says; corrected where they do not: Hvit dugg and Kald dugg
-# (it has "tø", thaw), Frosten faller (it has "Fallende moden frukt"),
-# Liten snø and Liten kulde (it has "Midlere"); the equinoxes and solstices
-# as MOON names them
+# no.wikipedia, "Den kinesiske kalender", whose list is translated from
+# de.wikipedia's; corrected where it misreads the German: Hvit dugg and
+# Kald dugg (it has "tø", thaw, for Tau), Frosten faller (it has
+# "Fallende moden frukt", for Reif), Korn i aks, our own gloss (it has
+# "Grøde med korn", for Körner mit Grannen), Liten snø and Liten kulde
+# (it has "Midlere", for mäßig).  Klar og lys as no.wikipedia's Qingming
+# article and LC Chinese School (Oslo) write it.  The equinoxes and
+# solstices as MOON names them.
 SOLAR_TERMS = {
     "spring_equinox": "Vårjevndøgn",
-    "clear_and_bright": "Klart lys",
+    "clear_and_bright": "Klar og lys",
     "grain_rain": "Kornregn",
     "start_of_summer": "Sommerstart",
     "grain_buds": "Liten fylde",
-    "grain_in_ear": "Grøde med korn",
+    "grain_in_ear": "Korn i aks",
     "summer_solstice": "Sommersolverv",
     "minor_heat": "Liten hete",
     "major_heat": "Stor hete",
