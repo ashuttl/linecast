@@ -425,6 +425,13 @@ class TestVendoredDataLookups:
         # Kommune"), whose word for the kind of division comes off
         assert nearest_city(60.8, 11.07, "da")[0] == "Hamar"
 
+    def test_latin_names_before_latin_is_a_language(self):
+        # whether or not "la" is in LANGUAGES yet, the lookup takes any key
+        # the data carries
+        assert nearest_city(51.5, -0.12, "la")[0] == "Londinium"
+        assert nearest_city(40.71, -74.0, "la")[0] == "Novum Eboracum"
+        assert marine_region(35.0, -40.0, "la") == "Oceanus Atlanticus"
+
     def test_land_is_not_water(self):
         assert marine_region(42.36, -71.06) is None  # Boston
 

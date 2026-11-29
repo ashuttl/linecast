@@ -44,13 +44,16 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "src", "linecast",
 # The languages linecast speaks that Natural Earth has no name column for,
 # and the Wikidata label languages behind each, in order, as
 # scripts/build_sky_catalogue.py asks for them: Norwegian is filed as
-# Bokmål.
+# Bokmål.  Latin is not yet a language linecast speaks; its names are
+# carried for when it is.  It takes what Vicipaedia titles the place
+# first (CITY_TITLES): Latin as the living working language Vicipaedia
+# writes, modern places included, not an ancient name its usage has left.
 CITY_WIKIDATA = {
     "th": ("th",), "ro": ("ro",), "da": ("da",), "no": ("nb",), "fi": ("fi",),
     "cs": ("cs",), "sk": ("sk",), "is": ("is",), "cy": ("cy",), "sw": ("sw",),
-    "eo": ("eo",),
+    "eo": ("eo",), "la": ("la",),
 }
-CITY_TITLES = ()
+CITY_TITLES = ("la",)
 
 # Natural Earth's own name columns on the water layers, by its suffixes.
 # English is left out: the default name is already the English one, and
@@ -221,13 +224,19 @@ DIVISIONS = {
     "no": ((), (" kommune",)),
     "cy": (("Bwrdeistref ", "Ardal ", "Sir "), ()),
     "sw": (("Wilaya ya ", "Tarafa ya ", "Jimbo ya ", "Jimbo la ", "Mkoa wa "), ()),
+    "la": (("Municipium ",), ()),
 }
+
+# A Latin title that is a state's style rather than the place's name, with
+# the name in the genitive ("Principatus Monoeci"), is not used, so the
+# label (Monoecus) is.
+STATE_STYLES = {"la": ("Principatus ", "Regnum ", "Res publica ")}
 
 # The script each language's names are written in; a label with a letter
 # from another is not the language's name for the place ("panama city fl"
 # in Thai, a Greek omicron in an Esperanto "Tripolο").
 SCRIPTS = {"th": "THAI", **{lang: "LATIN" for lang in (
-    "ro", "da", "no", "fi", "cs", "sk", "is", "cy", "sw", "eo")}}
+    "ro", "da", "no", "fi", "cs", "sk", "is", "cy", "sw", "eo", "la")}}
 
 
 def place_label(label, lang, default):
@@ -241,6 +250,8 @@ def place_label(label, lang, default):
     text = re.sub(r"\s*\(.*?\)\s*$", "", label).strip()
     if "," in text and "," not in default:
         text = text.split(",")[0].strip()
+    if text.startswith(STATE_STYLES.get(lang, ())):
+        return None
     script = SCRIPTS.get(lang)
     if script and any(ch.isalpha() and not unicodedata.name(ch, "").startswith(script)
                       for ch in text):
@@ -259,14 +270,19 @@ def place_label(label, lang, default):
     return text
 
 
-def wikidata_names(qid, default, labels, ne_id=None):
+def wikidata_names(qid, default, labels, titles, ne_id=None):
     """{lang: name} from Wikidata's labels for the item, only where the
-    name differs from the default one; none for a feature MISJOINED."""
-    found = {} if ne_id in MISJOINED else labels.get(qid or "", {})
+    name differs from the default one; none for a feature MISJOINED.  A
+    language in CITY_TITLES takes its Wikipedia's title first."""
+    if ne_id in MISJOINED:
+        return {}
+    found, wikis = labels.get(qid or "", {}), titles.get(qid or "", {})
     out = {}
     for lang, codes in CITY_WIKIDATA.items():
-        label = next((found[code] for code in codes if found.get(code)), "")
-        text = place_label(label, lang, default)
+        candidates = [found[code] for code in codes if found.get(code)][:1]
+        if lang in CITY_TITLES and wikis.get(WIKIS[lang]):
+            candidates.insert(0, wikis[WIKIS[lang]])
+        text = next((t for t in (place_label(c, lang, default) for c in candidates) if t), None)
         if text and text != default:
             out[lang] = text
     return out
@@ -493,6 +509,8 @@ WATER_WORDS = {
     "sw": ("word", "bahari bwawa ghuba maziwa mfereji mlango mto ziwa"),
     "eo": ("word", "baseno fjordo golfeto golfo kanalo lago lagoj laguno "
                    "markolo maro maroj oceano rifo rivero"),
+    "la": ("word", "aestuarium canalis fauces flumen fluvius freta fretum "
+                   "lacus maria mare oceanus palus sinus stagnum"),
 }
 WATER_WORDS["zht"] = WATER_WORDS["zh"]
 # Hebrew's sea is a two-letter word, matched whole.
@@ -514,7 +532,7 @@ NAME_WATER_WORDS = {
     "zaliv",
 }
 LATIN_SCRIPT = {"cs", "cy", "da", "de", "eo", "es", "fi", "fr", "hu", "id", "is", "it",
-                "nl", "no", "pl", "pt", "ro", "sk", "sv", "sw", "tr", "vi"}
+                "la", "nl", "no", "pl", "pt", "ro", "sk", "sv", "sw", "tr", "vi"}
 
 
 def _fold(text):
@@ -576,7 +594,7 @@ def water_names(props, default, labels, titles):
         ne = (props.get(f"name_{lang}") or "").strip() if lang in NE_WATER_LANGS else ""
         wd = next((found[code] for code in codes if found.get(code)), "")
         title = wikis.get(WIKIS[lang])
-        candidates = [ne, wd, title]
+        candidates = [title, wd] if lang in CITY_TITLES else [ne, wd, title]
         if lang == "zh" and ne:
             simplified = next((found[c] for c in ("zh-hans", "zh-cn") if found.get(c)), "")
             traditional = {(props.get("name_zht") or "").strip(), found.get("zh-hant", "")}
@@ -647,7 +665,7 @@ def place_kept(ft):
     return int(pr.get("POP_MAX") or 0) >= 40000 or capital
 
 
-def build_cities(features, labels):
+def build_cities(features, labels, titles):
     """Extract [lon, lat, pop, name, translations?] entries from NE places.
 
     Uses the *full* ne_10m_populated_places set (not the _simple variant),
@@ -689,7 +707,8 @@ def build_cities(features, labels):
         if tr.get("zht") == tr.get("zh"):
             tr.pop("zht", None)
         # then Wikidata's, for the languages Natural Earth has no column for
-        tr.update(wikidata_names(pr.get("WIKIDATAID"), name, labels, pr.get("NE_ID")))
+        tr.update(wikidata_names(pr.get("WIKIDATAID"), name, labels, titles,
+                                 pr.get("NE_ID")))
         entry = [round(lon, 3), round(lat, 3), pop, name]
         if tr:
             entry.append(tr)
@@ -733,7 +752,7 @@ def main():
                   if f["properties"].get("wikidataid") and f["properties"].get("name")}
     labels = wikidata_labels(city_qids, water_qids)
     titles = wikipedia_titles(city_qids, water_qids)
-    cities = build_cities(places, labels)
+    cities = build_cities(places, labels, titles)
 
     # named water bodies (gulfs, bays, seas, oceans) for the header's
     # "where am I" readout — naming only, never drawn.  Named inland lakes
