@@ -398,6 +398,15 @@ class TestVendoredDataLookups:
         # English keeps the hemisphere Natural Earth's name_en drops
         assert marine_region(-30.0, -120.0, "en") == "South Pacific Ocean"
 
+    def test_water_name_says_it_is_water(self):
+        # Natural Earth's Russian "Мэн" is the state's name; no source
+        # gives the gulf a Russian name that says it is a gulf
+        assert marine_region(43.3, -68.4, "ru") == "Gulf of Maine"
+        # its lake layer drops "lac"; Wikidata's label keeps it
+        assert marine_region(47.6, -87.5, "fr") == "lac Supérieur"
+        # simplified Chinese, where Natural Earth's zh is traditional
+        assert marine_region(42.0, 50.5, "zh") == "里海"
+
     def test_thai_cities_named_from_wikidata(self):
         # Natural Earth has no Thai column; the names are Wikidata's labels
         assert nearest_city(13.75, 100.5, "th")[0] == "กรุงเทพมหานคร"

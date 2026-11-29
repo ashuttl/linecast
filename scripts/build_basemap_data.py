@@ -15,12 +15,14 @@ ca96624a (2 June 2022, version 5.2.0-pre), which is still master:
     https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/<name>.geojson
 
 Natural Earth names its places and waters in 25 languages.  For the
-languages linecast speaks that it has no column for (WIKIDATA_LANG), the
+languages linecast speaks that it has no column for (CITY_WIKIDATA), the
 names are Wikidata's labels (CC0) for the item each feature's wikidataid
-points to.  They are asked for a thousand at a time and kept in NE_DIR as
-wikidata_labels.csv, so a rerun is offline; delete the file to ask again.
-The same seven files and the same wikidata_labels.csv rebuild the file
-byte for byte.
+points to, and a water's name in any language may come from its label or
+from the title of its article in that language's Wikipedia (water_names).
+The labels and titles are asked for a thousand items at a time and kept
+in NE_DIR as wikidata_labels.csv and wikipedia_titles.csv, so a rerun is
+offline; delete them to ask again.  The same seven files and the same two
+CSV files rebuild the file byte for byte.
 """
 
 import csv
@@ -31,6 +33,7 @@ import math
 import os
 import re
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
 
@@ -39,25 +42,38 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "src", "linecast",
                    "data", "basemap.json.gz")
 
 # The languages linecast speaks that Natural Earth has no name column for,
-# and the Wikidata label language behind each, as
-# scripts/build_sky_catalogue.py asks for them.  Thai alone for now, the
-# one of them not written in the Latin alphabet.  The other ten (ro, da,
-# no as "nb", fi, cs, sk, is, cy, sw, eo) would add about 68 KB to the
-# file between them.
-WIKIDATA_LANG = {"th": "th"}
-WIKIDATA = "https://query.wikidata.org/sparql"
-WIKIDATA_CACHE = "wikidata_labels.csv"
-USER_AGENT = "basemap-label-bake/1.0 (Python urllib)"
+# and the Wikidata label languages behind each, in order, as
+# scripts/build_sky_catalogue.py asks for them: Norwegian is filed as
+# Bokmål.
+CITY_WIKIDATA = {"th": ("th",)}
+CITY_TITLES = ()
 
 # Natural Earth's own name columns on the water layers, by its suffixes.
 # English is left out: the default name is already the English one, and
 # name_en drops the hemisphere ("Pacific Ocean" for both halves).  So are
 # Bengali, Hindi, and Urdu, which the cities carry but linecast does not
-# speak; they would add 23 KB.
+# speak.
 NE_WATER_LANGS = (
     "ar", "de", "el", "es", "fa", "fr", "he", "hu", "id", "it", "ja", "ko",
     "nl", "pl", "pt", "ru", "sv", "tr", "uk", "vi", "zh", "zht",
 )
+
+# Every language a water is named in, and the Wikidata label languages
+# behind each: the simplified and traditional Chinese scripts by their
+# own codes before the plain one.
+WATER_WIKIDATA = {
+    **{lang: (lang,) for lang in NE_WATER_LANGS},
+    "zh": ("zh-hans", "zh-cn", "zh"), "zht": ("zh-hant", "zh-tw", "zh-hk"),
+    **CITY_WIKIDATA,
+}
+
+# The Wikipedia each language's titles are read from.
+WIKIS = {lang: {"zht": "zh"}.get(lang, lang) for lang in WATER_WIKIDATA}
+
+WIKIDATA = "https://query.wikidata.org/sparql"
+WIKIDATA_CACHE = "wikidata_labels.csv"
+TITLES_CACHE = "wikipedia_titles.csv"
+USER_AGENT = "basemap-label-bake/1.0 (Python urllib)"
 
 # whole world (lon_min, lat_min, lon_max, lat_max)
 REGION = (-180.0, -90.0, 180.0, 90.0)
@@ -96,44 +112,91 @@ def _ask_wikidata(query):
     return list(csv.DictReader(io.StringIO(text)))
 
 
-def wikidata_labels(qids):
-    """{qid: {wikidata lang: label}} for the items, from NE_DIR's
-    wikidata_labels.csv when it is there, else asked of the query
-    service a thousand items at a time and kept there.  The English
-    label comes too, so the kept answer shows which item each place was
-    joined to.  An item merged into another since answers with the other's
-    labels under the id that was asked for; a deleted one does not answer."""
-    path = os.path.join(NE_DIR, WIKIDATA_CACHE)
+def _ask_items(ids, select, body, in_order=False):
+    """Rows of `select` for `body`, a pattern about ?at, asked of the items
+    a thousand at a time; an item merged into another since answers with
+    the other's rows under the id that was asked for.  `in_order` has the
+    service join in the order written, items first, which a pattern
+    reaching through the Wikipedia articles needs to finish in time."""
+    hint = 'hint:Query hint:optimizer "None" . ' if in_order else ""
+    rows = []
+    for i in range(0, len(ids), 1000):
+        if i:
+            time.sleep(5)
+        values = " ".join(f"wd:{qid}" for qid in ids[i:i + 1000])
+        rows += _ask_wikidata(f"SELECT {select} WHERE {{ {hint}VALUES ?item {{ {values} }} "
+                              + body.replace("?at", "?item") + " }")
+    found = {row["item"] for row in rows}
+    merged = [q for q in ids if f"http://www.wikidata.org/entity/{q}" not in found]
+    if merged:
+        time.sleep(5)
+        values = " ".join(f"wd:{qid}" for qid in merged)
+        rows += _ask_wikidata(f"SELECT {select} WHERE {{ {hint}VALUES ?item {{ {values} }} "
+                              "?item owl:sameAs ?at . " + body + " }")
+    return rows
+
+
+def _cached(name, columns, ask):
+    """{qid: {column 1: column 2}} from NE_DIR/name, written by `ask` the
+    first time."""
+    path = os.path.join(NE_DIR, name)
     if not os.path.exists(path):
-        langs = ", ".join(f'"{code}"' for code in sorted({*WIKIDATA_LANG.values(), "en"}))
-        tail = ("rdfs:label ?l . BIND(LANG(?l) AS ?lang) "
-                "FILTER(?lang IN (" + langs + ")) }")
-        wanted = sorted(qids, key=lambda q: int(q[1:]))
-        print(f"asking Wikidata for {len(wanted)} items")
-        rows = []
-        for i in range(0, len(wanted), 1000):
-            if i:
-                time.sleep(5)
-            values = " ".join(f"wd:{qid}" for qid in wanted[i:i + 1000])
-            rows += _ask_wikidata("SELECT ?item ?lang ?l WHERE { VALUES ?item { "
-                                  + values + " } ?item " + tail)
-        found = {row["item"] for row in rows}
-        merged = [q for q in wanted if f"http://www.wikidata.org/entity/{q}" not in found]
-        if merged:
-            values = " ".join(f"wd:{qid}" for qid in merged)
-            rows += _ask_wikidata("SELECT ?item ?lang ?l WHERE { VALUES ?item { "
-                                  + values + " } ?item owl:sameAs ?to . ?to " + tail)
+        rows = ask()
         with open(path, "w", encoding="utf-8", newline="") as fh:
-            out = csv.DictWriter(fh, ("item", "lang", "l"), lineterminator="\n")
+            out = csv.DictWriter(fh, ("item", *columns), lineterminator="\n")
             out.writeheader()
             out.writerows(sorted(
-                rows, key=lambda r: (int(r["item"].rsplit("Q", 1)[-1]), r["lang"])))
-    labels = {}
+                rows, key=lambda r: (int(r["item"].rsplit("Q", 1)[-1]), r[columns[0]])))
+    found = {}
     with open(path, encoding="utf-8", newline="") as fh:
         for row in csv.DictReader(fh):
             qid = row["item"].rsplit("/", 1)[-1]
-            labels.setdefault(qid, {})[row["lang"]] = row["l"]
-    return labels
+            found.setdefault(qid, {})[row[columns[0]]] = row[columns[1]]
+    return found
+
+
+def _by_number(qids):
+    return sorted(qids, key=lambda q: int(q[1:]))
+
+
+def wikidata_labels(city_qids, water_qids):
+    """{qid: {wikidata lang: label}}: the cities' labels in the languages
+    their names come from Wikidata in, and the waters' in every language,
+    with English for both, so the kept answer shows which item each
+    feature was joined to."""
+    def ask(qids, codes):
+        langs = ", ".join(f'"{code}"' for code in sorted({*codes, "en"}))
+        return _ask_items(_by_number(qids), "?item ?lang ?l",
+                          "?at rdfs:label ?l . BIND(LANG(?l) AS ?lang) "
+                          f"FILTER(?lang IN ({langs}))")
+
+    def ask_all():
+        print(f"asking Wikidata for the labels of {len(city_qids | water_qids)} items")
+        city = {code for codes in CITY_WIKIDATA.values() for code in codes}
+        water = {code for codes in WATER_WIKIDATA.values() for code in codes}
+        return ask(city_qids - water_qids, city) + ask(water_qids, city | water)
+    return _cached(WIKIDATA_CACHE, ("lang", "l"), ask_all)
+
+
+def wikipedia_titles(city_qids, water_qids):
+    """{qid: {wiki: title}}: what each language's Wikipedia titles the
+    waters' articles, and what Vicipaedia titles every place's."""
+    def ask(qids, wikis):
+        if not wikis:
+            return []
+        sites = " ".join(f"<https://{wiki}.wikipedia.org/>" for wiki in sorted(wikis))
+        return [{"item": r["item"], "wiki": r["site"].split("//")[1].split(".")[0],
+                 "title": r["title"]}
+                for r in _ask_items(_by_number(qids), "?item ?site ?title",
+                                    "?article schema:about ?at . ?article schema:isPartOf "
+                                    f"?site . VALUES ?site {{ {sites} }} "
+                                    "?article schema:name ?title .", in_order=True)]
+
+    def ask_all():
+        print(f"asking Wikidata for the Wikipedia titles of {len(city_qids | water_qids)} items")
+        return (ask(city_qids - water_qids, set(CITY_TITLES))
+                + ask(water_qids, set(WIKIS.values()) | set(CITY_TITLES)))
+    return _cached(TITLES_CACHE, ("wiki", "title"), ask_all)
 
 
 # Words Thai Wikipedia puts before a place's name to say what kind of
@@ -173,8 +236,9 @@ def wikidata_names(qid, default, labels, ne_id=None):
     ne_id, have the last word."""
     found = labels.get(qid or "", {})
     out = {}
-    for lang, wd_lang in WIKIDATA_LANG.items():
-        text = place_label(found.get(wd_lang, ""), lang, default)
+    for lang, codes in CITY_WIKIDATA.items():
+        label = next((found[code] for code in codes if found.get(code)), "")
+        text = place_label(label, lang, default)
         text = OVERRIDES.get(lang, {}).get(ne_id, text)
         if text and text != default:
             out[lang] = text
@@ -303,24 +367,179 @@ def _polys(features, eps, min_ring=6):
     return out
 
 
-def water_names(props, default, labels):
-    """{lang: name} for a water body: Natural Earth's name_<lang> columns,
-    then Wikidata's labels for the languages it has no column for, only
-    where the name differs from the default one.  The traditional
-    Chinese ``zht`` is dropped where it equals ``zh``, as for the cities."""
+# What a water's name in a language must say for it to be used: that it
+# is water.  Natural Earth's lake layer drops the word for lake in most
+# languages ("Supérieur", "Michigan"), and its other columns, Wikidata's
+# labels, and Wikipedia's titles drop the word for gulf or sea in some
+# (Russian "Мэн" for the Gulf of Maine, "Бали" for the Bali Sea), which
+# leaves the name of a state, an island, or a region.  A name says it is
+# water when it carries one of the language's words for a kind of water,
+# matched as a word ("word"), at the end of a word for the compounding
+# languages ("tail"), at the end or the start of the name for the scripts
+# that write the word there ("end", "start"), or anywhere ("part").
+WATER_WORDS = {
+    "ar": ("part", "إنليت بحر بحيرة حوض خزان خليج خور ساوند شط قناة ليك محيط "
+                   "مرجان مصب مضائق مضيق نهر"),
+    "de": ("tail", "bai becken bodden bucht durchfahrt enge fjord fluss förde "
+                   "golf haff kanal lagune meer ozean passage riff see "
+                   "strasse straße strom sund talsperre"),
+    "el": ("part", "διαυλ διωρυγ θαλασσ κολπ λιμν ορμος πορθμ ποταμ στεν "
+                   "ταμιευτηρ υφαλ φιορδ ωκεαν"),
+    "es": ("word", "albufera arrecife bahía barrera boca bocas caleta canal "
+                   "cuenca embalse ensenada estrecho estuario fiordo golfo "
+                   "lago lagos laguna lagunas mar mares océano pasaje paso "
+                   "represa río seno"),
+    "fa": ("part", "آبراه آبسنگ اقیانوس تنگه خلیج خور دریا رود لیک مخزن "
+                   "مرجانی مرداب کانال"),
+    "fr": ("word", "anse baie barrière bassin bras canal chenal crique "
+                   "détroit estuaire fjord fleuve golfe lac lacs lagon lagune "
+                   "mer océan passage pertuis rivière récif réservoir"),
+    "he": ("part", "אגם אוקיינוס לגונה מאגר מיצר מפרץ מפרצ מצר נהר ערוץ פיורד "
+                   "שונית תעלה תעלת"),
+    "hu": ("tail", "csatorna fjord folyó lagúna medence szoros tava tenger "
+                   "tengerek tározó tó zátony átjáró óceán öble öböl"),
+    "id": ("word", "danau fjord fyord kanal karang laguna laut lautan "
+                   "perairan samudera samudra selat sungai tasik teluk "
+                   "terusan waduk"),
+    "it": ("word", "bacino baia barriera bocche canale estuario fiordo fiume "
+                   "golfo insenatura laghi lago laguna lagune mar mare oceano "
+                   "passaggio seno serbatoio stretto"),
+    "ja": ("end", "インレット サウンド チャンネル フィヨルド ベイ リーフ "
+                  "入り江 入江 内海 峡 川 水道 江 池 河 沼 洋 海 海盆 湖 湾 "
+                  "潟 瀬 瀬戸 灘 礁 航路 運河"),
+    "ko": ("end", "강 걸프 내해 레이크 레저보어 리프 만 베이 베이슨 사운드 "
+                  "석호 수로 스트레이트 씨 양 엔트란스 운하 인렛 저수지 채널 "
+                  "초 패시지 피오르 피오르드 항로 해 해분 해역 해협 협만 호 "
+                  "호수"),
+    "nl": ("tail", "baai bekken bocht doorgang fjord golf haf inham kanaal "
+                   "kreek lagune meer oceaan poort rif rivier sont straat wad "
+                   "zee"),
+    "pl": ("word", "basen bełt cieśnina cieśniny estuarium fiord fiordy "
+                   "jeziora jezioro kanał laguna morza morze ocean przejście "
+                   "przesmyk rafa rzeka sund wejście wrota zalew zatoka "
+                   "zatoki zbiornik"),
+    "pt": ("word", "angra açude bacia barreira baía canal enseada estreito "
+                   "estuário fiorde golfo lago lagoa lagos laguna mar mares "
+                   "oceano passagem recife represa reservatório rio"),
+    "ru": ("word", "бассейн бей бухта водохранилище ворота гол губа залив "
+                   "заливы инлет канал куль кёль лагуна лиман море моря нур "
+                   "нуур озера озеро озёра океан пролив проливы протока "
+                   "проход река риф саунд устье фиорд фьорд цо эстуарий"),
+    "sv": ("tail", "bassäng bassängen bukt bukten damm dammen fjord fjorden "
+                   "flod floden golf golfen hav havet kanal kanalen lagun "
+                   "lagunen passage reservoar reservoaren rev revet sjö sjön "
+                   "sund sundet vik viken älv älven"),
+    "tr": ("word", "baraj barajı boğaz boğazı deniz denizi fiyordu fiyort "
+                   "geçidi geçit göl gölü haliç havza havzası kanal kanalı "
+                   "koy koyu körfez körfezi lagün lagünü nehir nehri okyanus "
+                   "okyanusu resif resifi rezervuar rezervuarı ırmak ırmağı"),
+    "uk": ("word", "басейн бей бухта водосховище ворота гол губа естуарій "
+                   "затока канал куль лагуна лиман море моря нуур озера озеро "
+                   "океан пролив протока прохід риф ріка річка саунд фьорд "
+                   "фіорд інлет"),
+    "vi": ("word", "biển bồn dương eo hồ kênh phá rạn sông vũng vịnh vụng đầm"),
+    "zh": ("end", "小港 峡 峽 水库 水庫 水道 江 河 泻湖 洋 海 海道 湖 湾 潟湖 "
+                  "澳 灣 盆 礁 航道 运河 運河 錯 错"),
+    "th": ("start", "คลอง ช่องทาง ช่องแคบ ทะเล ทะเลสาบ ทางผ่าน ปากแม่น้ำ "
+                    "ฟยอร์ด มหาสมุทร ลากูน อ่างเก็บน้ำ อ่าว แนวปะการัง แม่น้ำ "
+                    "แอ่ง"),
+}
+WATER_WORDS["zht"] = WATER_WORDS["zh"]
+# Hebrew's sea is a two-letter word, matched whole.
+HEBREW_SEA = {"ים", "הים", "ימת"}
+# A name in a Latin-script language may keep an English generic or the
+# local one of the default name ("Long Island Sound" in German, "Lough
+# Neagh", "Hulun Nuur"), and says it is water as well.
+NAME_WATER_WORDS = {
+    "bahía", "baia", "baie", "basin", "bay", "baía", "bight", "boca",
+    "bögeni", "channel", "co", "cove", "danau", "embalse", "ensenada",
+    "entrance", "estrecho", "estuary", "firth", "fjord", "fjorden", "gol",
+    "golfe", "golfo", "guba", "gulf", "göl", "haff", "harbor", "harbour",
+    "hu", "inlet", "jaure", "järvi", "ko", "kol", "kul", "köl", "lac", "lago",
+    "lagoa", "lagoon", "laguna", "lake", "lakes", "laut", "loch", "lough",
+    "meer", "nur", "nuur", "ocean", "ozero", "passage", "passages", "proliv",
+    "reef", "represa", "reservoir", "rio", "river", "réservoir", "río", "sea",
+    "see", "selat", "seno", "sjön", "sjø", "sound", "strait", "straits",
+    "sund", "sundet", "teluk", "tonle", "tonlé", "tso", "vann", "vatn",
+    "zaliv",
+}
+LATIN_SCRIPT = {"de", "es", "fr", "hu", "id", "it", "nl", "pl", "pt", "sv", "tr", "vi"}
+
+
+def _fold(text):
+    text = unicodedata.normalize("NFD", text.lower())
+    return "".join(c for c in text if not unicodedata.combining(c))
+
+
+def says_water(name, lang):
+    """Whether `name` carries one of `lang`'s words for a kind of water."""
+    mode, words = WATER_WORDS[lang]
+    words = words.split()
+    tokens = [t for t in re.split(r"[\s\-‐'’.,]+", name.lower()) if t]
+    if lang in LATIN_SCRIPT and any(t in NAME_WATER_WORDS for t in tokens):
+        return True
+    if mode == "word":
+        return any(t in words for t in tokens)
+    if mode == "tail":
+        return any(t.endswith(w) for t in tokens for w in words)
+    if mode == "end":
+        return name.endswith(tuple(words))
+    if mode == "start":
+        return name.startswith(tuple(words))
+    if lang == "he" and HEBREW_SEA & set(name.split()):
+        return True
+    text = _fold(name) if lang == "el" else name
+    return any(w in text for w in words)
+
+
+def water_name(lang, candidates, title, default):
+    """The first of `candidates` that is sound, or None.  A name is sound
+    when it says it is water, or when it is exactly the title, with no
+    parenthesis, of the water's article in the language's Wikipedia,
+    which makes the name alone the water's there ("Босфор", but not
+    "Мэн", whose article is "Мэн (залив)").  A trailing parenthesis is
+    taken off a candidate first, so a label that needs it to say it is
+    water is not used at all; and a name with a comma the default lacks
+    is a qualified or inverted form ("Ronne, bahía") and is not used."""
+    bare = title.strip() if title and "(" not in title else None
+    for name in candidates:
+        name = re.sub(r"\s*\(.*?\)\s*$", "", name or "").strip()
+        if not name or ("," in name and "," not in default):
+            continue
+        if name == bare or says_water(name, lang):
+            return name
+    return None
+
+
+def water_names(props, default, labels, titles):
+    """{lang: name} for a water body, only where the name differs from the
+    default one.  The candidates are Natural Earth's name_<lang> column,
+    then Wikidata's label, then the Wikipedia title (`water_name`).  For
+    simplified Chinese, Wikidata's zh-hans label comes first where Natural
+    Earth's zh is its traditional name and the simplified label differs;
+    the traditional ``zht`` is dropped where it equals ``zh``."""
+    qid = props.get("wikidataid") or ""
+    found, wikis = labels.get(qid, {}), titles.get(qid, {})
     out = {}
-    for lang in NE_WATER_LANGS:
-        text = (props.get(f"name_{lang}") or "").strip()
-        if text and text != default:
-            out[lang] = text
+    for lang, codes in WATER_WIKIDATA.items():
+        ne = (props.get(f"name_{lang}") or "").strip() if lang in NE_WATER_LANGS else ""
+        wd = next((found[code] for code in codes if found.get(code)), "")
+        title = wikis.get(WIKIS[lang])
+        candidates = [ne, wd, title]
+        if lang == "zh" and ne:
+            simplified = next((found[c] for c in ("zh-hans", "zh-cn") if found.get(c)), "")
+            traditional = {(props.get("name_zht") or "").strip(), found.get("zh-hant", "")}
+            if simplified and ne in traditional and simplified != ne:
+                candidates.insert(0, simplified)
+        name = water_name(lang, candidates, title, default)
+        if name and name != default:
+            out[lang] = name
     if out.get("zht") == out.get("zh"):
         out.pop("zht", None)
-    out.update(wikidata_names(props.get("wikidataid"), default, labels,
-                              props.get("ne_id")))
     return out
 
 
-def _marine(features, eps, labels):
+def _marine(features, eps, labels, titles):
     """[name, area_deg2, rings, names?] per named water body, smallest-first.
 
     Only used at runtime for point-in-polygon naming ("which water body is
@@ -342,7 +561,7 @@ def _marine(features, eps, labels):
             name = (ft["properties"].get("name_en") or name.title()).strip()
         if not name:
             continue
-        names = water_names(ft["properties"], name, labels)
+        names = water_names(ft["properties"], name, labels, titles)
         g = ft["geometry"]
         polys = ([g["coordinates"]] if g["type"] == "Polygon"
                  else g["coordinates"] if g["type"] == "MultiPolygon" else [])
@@ -457,10 +676,12 @@ def main():
     places = [f for f in _load("ne_10m_populated_places.geojson") if place_kept(f)]
     seas = _load("ne_10m_geography_marine_polys.geojson")
     named_lakes = _load("ne_50m_lakes.geojson")
-    labels = wikidata_labels(
-        {f["properties"]["WIKIDATAID"] for f in places if f["properties"].get("WIKIDATAID")}
-        | {f["properties"]["wikidataid"] for f in seas + named_lakes
-           if f["properties"].get("wikidataid") and f["properties"].get("name")})
+    city_qids = {f["properties"]["WIKIDATAID"] for f in places
+                 if f["properties"].get("WIKIDATAID")}
+    water_qids = {f["properties"]["wikidataid"] for f in seas + named_lakes
+                  if f["properties"].get("wikidataid") and f["properties"].get("name")}
+    labels = wikidata_labels(city_qids, water_qids)
+    titles = wikipedia_titles(city_qids, water_qids)
     cities = build_cities(places, labels)
 
     # named water bodies (gulfs, bays, seas, oceans) for the header's
@@ -468,8 +689,8 @@ def main():
     # join the list so the readout treats them as seas too ("Lake Superior");
     # unnamed lakes are dropped by tides.marine.  Re-sort so smallest-area-first
     # (most specific name) holds across the merged set.
-    marine = (_marine(seas, eps=EPS_MARINE, labels=labels)
-              + _marine(named_lakes, eps=EPS_MARINE, labels=labels))
+    marine = (_marine(seas, eps=EPS_MARINE, labels=labels, titles=titles)
+              + _marine(named_lakes, eps=EPS_MARINE, labels=labels, titles=titles))
     marine.sort(key=lambda m: m[1])
 
     data = {"region": list(REGION), "land": land, "lakes": lakes,
