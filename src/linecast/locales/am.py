@@ -1154,7 +1154,7 @@ CLI = {
     "unit_km": "ኪሜ",
     "unit_mi": "ማይል",
     "tidecheck_used": "TideCheck: ዛሬ (UTC) ከ{limit} ነፃ ጥያቄዎች {used} ጥቅም ላይ ውሏል",
-    "tidecheck_spent": ("TideCheck: ዛሬ (UTC) ሁሉም {limit} ነፃ ጥያቄዎች ተጠቅመዋል፤ እስኪታደስ ድረስ "
+    "tidecheck_spent": ("TideCheck: ዛሬ (UTC) ሁሉም {limit} ነፃ ጥያቄዎች ጥቅም ላይ ውለዋል፤ እስኪታደስ ድረስ "
                         "የተቀመጡ ውጤቶች ብቻ"),
     "tidecheck_sent": "TideCheck: ዛሬ (UTC) {used} ጥያቄ ተልኳል",
 
