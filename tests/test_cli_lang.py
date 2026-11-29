@@ -315,3 +315,32 @@ class TestTypedInRightToLeft:
     def test_left_to_right_languages_are_left_alone(self):
         for mode in ("linecast", "terminal"):
             assert LRM not in drawn("--lang fa (فارسی), --prose", "en", mode)
+            assert RLM not in drawn("latin (0-9) or native, for writing numbers (native, ۰-۹)",
+                                    "en", mode)
+
+
+RLM = "‏"
+
+
+class TestPersianDigitsAfterLatin:
+    """Persian digits are European numbers to the algorithm, which a
+    Latin word before them would take into its own left-to-right run
+    (W7); a right-to-left mark keeps them in the right-to-left text."""
+
+    def test_a_digit_after_a_latin_word_stays_on_its_left(self):
+        text = "latin (0-9) یا native، برای نوشتن عددها (پیش‌فرض فارسی: native، ۰ تا ۹)"
+        out = drawn(text)
+        assert "۰ ،native" in out and "native، ۰" not in out
+        assert "latin (0-9)" in out                          # typed digits untouched
+        assert f"native، {RLM}۰ تا ۹" in drawn(text, mode="terminal")
+
+    def test_a_range_takes_one_mark_and_stays_one_number(self):
+        for text, lang in (("(native، ۰-۹، هو الافتراضي في الفارسية)", "ar"),
+                           ("(native, ۰-۹, הוא ברירת המחדל בפרסית)", "he")):
+            assert "۰-۹ ," in drawn(text, lang).replace("،", ",")
+            marked = drawn(text, lang, "terminal")
+            assert f"{RLM}۰-۹" in marked and marked.count(RLM) == 1
+
+    def test_digits_after_right_to_left_text_are_left_alone(self):
+        for text in ("در فارسی، ۰ تا ۹", "یا 41.88,-87.63 و ۰-۹", "--24h  ساعت ۲۴"):
+            assert RLM not in drawn(text, mode="terminal")

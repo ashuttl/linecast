@@ -523,7 +523,9 @@ def printed(text, lang="en", stream=None, environ=None):
     this pass does the ordering.  The digits are left as they are typed,
     whatever the language: such text is full of flags and values to
     type, --24h and 41.88,-87.63.  In a right-to-left `lang`, what a
-    person types keeps the order it is typed in (_typed_marked).  To a
+    person types keeps the order it is typed in (_typed_marked), and
+    Persian digits after a Latin word stay out of its run
+    (_native_digits_marked).  To a
     pipe it goes in logical order.  Text with no right-to-left letter
     comes back as it is.  The view's own settings are put back
     afterwards."""
@@ -545,7 +547,8 @@ def printed(text, lang="en", stream=None, environ=None):
     _reorder, _visual = mode != "off", mode == "linecast"
     try:
         if _ui_rtl and _reorder:
-            text = "\n".join(_typed_marked(line) for line in text.split("\n"))
+            text = "\n".join(_native_digits_marked(_typed_marked(line))
+                             for line in text.split("\n"))
         out = display(text)
         from linecast.terminal.live import bidi_modes
         explicit, implicit = bidi_modes()
@@ -592,6 +595,45 @@ def _typed_marked(line):
     if not _RTL_OR_CONTROL.search(line):
         return line
     return _TYPED.sub(lambda m: f"{_LRM}{m.group()}{_LRM}", line)
+
+
+# Persian digits written right after a Latin word, in printed text.
+_RLM = "‏"
+_NATIVE_DIGITS = re.compile("[۰-۹]+")
+_RTL_LETTER = re.compile(f"[{_RTL_LETTERS}]")
+
+
+def _native_digits_marked(line):
+    """`line`, when it holds right-to-left text, with a right-to-left
+    mark before each run of Persian digits that follows Latin text.
+
+    The extended Arabic-Indic digits are European numbers to the
+    algorithm, and a European number whose nearest strong neighbour
+    before it is a Latin letter reads left to right with it (UAX #9,
+    W7): in "native، ۰ تا ۹" the ۰ joined native and was drawn on its
+    right.  The mark is the strong neighbour instead, so the digits
+    stand in the right-to-left text as they do after a Persian word.
+    Escapes count as nothing; a left-to-right mark _typed_marked set
+    counts as the Latin it closes.  The Arabic-Indic digits (٠-٩) are
+    Arabic numbers, which no Latin letter takes, so they need none."""
+    if not _NATIVE_DIGITS.search(line) or not _RTL_LETTER.search(line):
+        return line
+    from linecast.terminal.uba import bidi_class
+    plain = _ESCAPE.sub(lambda m: " " * len(m.group()), line)
+    cuts = []
+    for m in _NATIVE_DIGITS.finditer(plain):
+        # back to the nearest strong character; a mark already set
+        # before an earlier run is one, so "۰-۹" takes a single mark
+        # and stays one number
+        floor = cuts[-1] if cuts else 0
+        k = m.start() - 1
+        while k >= floor and bidi_class(plain[k]) not in ("L", "R", "AL"):
+            k -= 1
+        if k >= floor and bidi_class(plain[k]) == "L":
+            cuts.append(m.start())
+    for at in reversed(cuts):
+        line = line[:at] + _RLM + line[at:]
+    return line
 
 
 def _localise(ch):
