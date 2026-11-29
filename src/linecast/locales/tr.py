@@ -626,9 +626,10 @@ MOON = {
 # Turkish has no settled set.  CRI Türkçe gives the pinyin with a gloss
 # written for each article; the one full Turkish list, The Epoch Times
 # Türkçe's, is machine-translated from English and is not a source.
-# These are plain Turkish glosses of the Chinese; Parlak ve berrak and
-# Bahar yağmurları are found only in that machine translation.  The
-# equinoxes and solstices as MOON names them.
+# These are linecast's own glosses of the Chinese, with no published
+# Turkish source; Parlak ve berrak and Bahar yağmurları are found only
+# in that machine translation.  The equinoxes and solstices as MOON
+# names them.
 SOLAR_TERMS = {
     "spring_equinox": "İlkbahar ekinoksu",          # 春分
     "clear_and_bright": "Parlak ve berrak",         # 清明

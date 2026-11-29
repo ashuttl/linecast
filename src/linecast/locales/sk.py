@@ -708,10 +708,10 @@ MOON = {
 
 
 # No Slovak source names the terms: sk.wikipedia has no list and CRI
-# has no Slovak service.  These are glosses of the Chinese, many the
-# same as the Czech set's; nalievanie zrna and klasenie (小满, 芒种) are
-# the agronomists' words, and the equinoxes and solstices are as MOON
-# names them.
+# has no Slovak service.  These are linecast's own glosses of the
+# Chinese, with no published Slovak source; many are the same as the
+# Czech set's, and nalievanie zrna and klasenie (小满, 芒种) are the
+# agronomists' words.  The equinoxes and solstices as MOON names them.
 SOLAR_TERMS = {
     "spring_equinox": "Jarná rovnodennosť",
     "clear_and_bright": "Čistý jas",

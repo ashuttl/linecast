@@ -558,9 +558,10 @@ MOON = {
 }
 
 
-# sv.wikipedia's articles on each term (Lichun, Jingzhe, …) give these as
-# the literal sense of the Chinese; Kall dagg where it has "kallt dagg";
-# the equinoxes and solstices as MOON names them
+# sv.wikipedia's table in Kinesiska kalendern, whose names its articles
+# on each term (Lichun, Jingzhe, …) give as the literal sense of the
+# Chinese; Kall dagg as the table has it, where the Hanlu article has
+# "kallt dagg".  The equinoxes and solstices as MOON names them.
 SOLAR_TERMS = {
     "spring_equinox": "Vårdagjämning",
     "clear_and_bright": "Rent ljus",
