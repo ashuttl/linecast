@@ -29,7 +29,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 # Swahili names
 
-The Swahili interface retains the IAU star names and Latin constellation names except for two names documented by Tanzanian astronomer Noorali T. Jiwaji in [Namna Ya Kuelewa Nyota Za Mbinguni](https://sites.google.com/site/astronomyintanzania/astronomiakwakiswahili): **Msalaba wa Kusini** (Crux) and **Ng’e** (Scorpius). These are names for the existing IAU figures, not a separate sky culture. The catalogue builder keeps the two names as sourced overrides; further names need an astronomical identification and a source before inclusion.
+The Swahili interface retains the IAU star names and Latin constellation names except for four names used by Tanzanian astronomer Noorali T. Jiwaji. **Msalaba wa Kusini** (Crux) and **Ng’e** (Scorpius) are documented in [Namna Ya Kuelewa Nyota Za Mbinguni](https://sites.google.com/site/astronomyintanzania/astronomiakwakiswahili). **Simba** (Leo) and **Mapacha** (Gemini) are among the constellations his [Burudani Ya Sayari Angani](https://sites.google.com/site/astronomyintanzania/burudaniyasayariangani) names, and Swahili Wikipedia titles Leo and Gemini the same way. The same article names Mwindaji and Bikira, which would be Orion and Virgo, but Swahili Wikipedia calls those two Jabari and Mashuke, so both keep their Latin names until a source settles them. These are names for the existing IAU figures, not a separate sky culture. The catalogue builder keeps the four names as sourced overrides; further names need an astronomical identification and a source before inclusion.
 
 # Hebrew and Arabic names
 

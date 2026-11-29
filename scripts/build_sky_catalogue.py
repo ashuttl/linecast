@@ -383,6 +383,9 @@ def bake_names(stars, genitives, src):
 # a star entry keyed by designation ("ζ Cen") names one star where the
 # data gives two the same IAU name. An empty string keeps the IAU's or
 # the Latin name. Each language was reviewed against its Wikipedia.
+# Where Wikidata's label changed after the September 2026 bake to
+# another spelling of a name already shown, the name as baked is kept
+# here until a reader of the language says otherwise.
 OVERRIDES = {
     "stars": {
         # Wikidata Q3409 and Q3427 carry these on the system's item,
@@ -551,6 +554,10 @@ OVERRIDES = {
             "Shedar": "Шедар", "Sirius": "Сіріус", "Suhail": "Сухайль",
             "Sulafat": "Сулафат", "Talitha": "Таліта", "Toliman": "Толіман",
             "Zubenelgenubi": "Зубенельгенубі",
+            # As baked in September 2026; Wikidata now reads Поллукс,
+            # Бекрукс, Беллатрікс, Дубхе and Каус Австраліс.
+            "Pollux": "Полукс", "Mimosa": "Мімоза", "Bellatrix": "Беллатрикс",
+            "Dubhe": "Дубге", "Kaus Australis": "Каус Аустраліс",
         },
         # Vietnamese charts print the Latin names; these few have
         # Sino-Vietnamese names in everyday use, as Vietnamese
@@ -712,9 +719,15 @@ OVERRIDES = {
     "constellations": {
         # Noorali T. Jiwaji, "Namna Ya Kuelewa Nyota Za Mbinguni":
         # https://sites.google.com/site/astronomyintanzania/astronomiakwakiswahili
-        # Only these attested Swahili names are included; the rest keep
-        # their Latin names. This is a display language, not a sky culture.
-        "sw": {"Cru": "Msalaba wa Kusini", "Sco": "Ng'e"},
+        # Only attested Swahili names are included; the rest keep their
+        # Latin names. This is a display language, not a sky culture.
+        # Simba and Mapacha: Jiwaji, "Burudani Ya Sayari Angani", names
+        # the constellations Simba, Nge, Mwindaji, Mapacha and Bikira
+        # (https://sites.google.com/site/astronomyintanzania/burudaniyasayariangani),
+        # and Swahili Wikipedia titles Leo and Gemini "Simba (kundinyota)"
+        # and "Mapacha (kundinyota)". It titles Orion and Virgo Jabari and
+        # Mashuke, so Mwindaji and Bikira wait for a source that settles it.
+        "sw": {"Cru": "Msalaba wa Kusini", "Sco": "Ng'e", "Leo": "Simba", "Gem": "Mapacha"},
         # Welsh Wikipedia titles the constellations by their Latin names,
         # as Wikidata's labels have them, and gives a Welsh name beside
         # the Latin in the first sentence of these eleven articles ("Ursa
@@ -747,6 +760,9 @@ OVERRIDES = {
             "Com": "Bereniké Haja", "Eri": "Eridánusz", "Her": "Herkules",
             "Hya": "Északi Vízikígyó", "Ind": "Indián", "Peg": "Pegazus",
             "Per": "Perszeusz",
+            # As baked in September 2026; Wikidata now reads Tábla-hegy,
+            # Főnixmadár and Hajófar.
+            "Men": "Táblahegy", "Phe": "Főnix", "Pup": "Hajófara",
         },
         "de": {
             "CMa": "Großer Hund", "CMi": "Kleiner Hund", "Car": "Kiel des Schiffs",
@@ -807,6 +823,8 @@ OVERRIDES = {
         # "Ofiucus"; Wikidata keeps the Latin for both.
         "ro": {
             "Aql": "Vulturul", "Oph": "Ofiucus",
+            # As baked in September 2026; Wikidata now reads Părul-Berenicei.
+            "Com": "Părul Berenicei",
         },
         "pt": {
             "And": "", "Ant": "Máquina Pneumática", "Aps": "Ave-do-Paraíso", "Aql": "Águia",
