@@ -28,6 +28,7 @@ The command line speaks it too: `linecast --help`, each command's `--help`, the 
 | `sk` | Slovak | `he` | Hebrew (experimental) |
 | `ar` | Arabic (experimental) | `cy` | Welsh |
 | `la` | Latin | `ca` | Catalan |
+| `am` | Amharic (experimental) | | |
 
 A regional variant changes only the words that differ in its country, and Hong Kong Chinese also uses the Hong Kong Observatory's words for the weather. The terminal's locale chooses the variant, so `fr_CA` reads Canadian French and `pt_BR` reads Portuguese. Macau's `zh_MO` reads Hong Kong Chinese, Singapore's `zh_SG` reads simplified Chinese, and Norway's `nb_NO` and `nn_NO` both read Norwegian.
 
@@ -56,6 +57,14 @@ Some text is not linecast's to translate, and some has no form in a language.
 ## Catalan
 
 Catalan (`ca`) is central Catalan, as written in Barcelona, and its weather words are those of the Servei Meteorològic de Catalunya: cel serè to cobert, plugim, ruixats, xàfecs. Every Catalan locale reads it, from Andorra and Roussillon to Alghero, and so does a Valencian one (`ca_ES@valencia`). Times in a sentence are written as the Institut d'Estudis Catalans sets them, "cap a les 15 h"; numbers take the decimal comma, and the percent sign is spaced, "40 %".
+
+## Amharic
+
+Amharic (`am`) is experimental: a native reader has not yet checked the translation, and published Amharic weather vocabulary is thin, so some words are descriptions rather than established terms. If something reads oddly, please open an [issue](https://github.com/ashuttl/linecast/issues). Any Amharic locale reads it, such as `am_ET`.
+
+The weather's words are those of the Ethiopian Meteorological Institute's Amharic reports and of BBC Amharic: ዝናብ, ካፊያ, ደመናማ, ጭጋግ, and በረዶ for snow. Dates are Gregorian, with the months as CLDR and BBC Amharic write them (ጃንዋሪ, ፌብሩዋሪ), and numbers use the digits 0 to 9 and a decimal point. The forecast's sentences tell the hour in Ethiopian time, as the Ethiopian press does for any place: the hours of the day count from six in the morning and those of the night from six in the evening, with the part of the day before the hour, so "ከቀኑ 9 ሰዓት" is three in the afternoon. The clocks in the views keep the 24-hour or 12-hour civil time. In Ethiopia the moon's month view opens the week on Sunday.
+
+Every Ethiopic syllable takes one cell in every terminal, but most fonts draw it from a proportional fallback such as Noto Sans Ethiopic, which makes some letters a little wider than a cell, so text looks tight and the widest letters may touch. A monospace font with Ethiopic letters, such as [Hibur Mono](https://github.com/typehabesha/HiburMono), fits each syllable to its cell; it is a suggestion, not a requirement.
 
 ## Latin
 

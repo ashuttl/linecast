@@ -15,9 +15,9 @@ from collections.abc import MutableMapping
 # keep both READMEs in step. English first, with Welsh beside it, then
 # loose regional clusters:
 # Romance, German/Dutch, Nordic, Central European, East Slavic, Greek,
-# Turkish, Persian, Hebrew, Arabic, Swahili, East Asian, Southeast Asian, and
-# Esperanto and Latin, the two that belong to no country, last. Keep both
-# Chinese scripts together.
+# Turkish, Persian, Hebrew, Arabic, Swahili and Amharic, East Asian,
+# Southeast Asian, and Esperanto and Latin, the two that belong to no
+# country, last. Keep both Chinese scripts together.
 LANGUAGES = (
     ("en", "English"), ("cy", "Welsh"),
     ("fr", "French"), ("es", "Spanish"), ("ca", "Catalan"), ("pt", "Portuguese"),
@@ -28,7 +28,7 @@ LANGUAGES = (
     ("cs", "Czech"), ("sk", "Slovak"), ("pl", "Polish"), ("hu", "Hungarian"),
     ("ru", "Russian"), ("uk", "Ukrainian"),
     ("el", "Greek"), ("tr", "Turkish"), ("fa", "Persian"),
-    ("he", "Hebrew"), ("ar", "Arabic"), ("sw", "Swahili"),
+    ("he", "Hebrew"), ("ar", "Arabic"), ("sw", "Swahili"), ("am", "Amharic"),
     ("zh", "Simplified Chinese"), ("zh-Hant", "Traditional Chinese"),
     ("ja", "Japanese"), ("ko", "Korean"),
     ("th", "Thai"), ("vi", "Vietnamese"), ("id", "Indonesian"),
