@@ -207,6 +207,13 @@ class ResolveLangTests(ConfigDirMixin):
             self.assertEqual(resolve_lang(None, {"LANG": value}), ("ca", "LANG"), value)
         self.assertEqual(resolve_lang(None, {"LINECAST_LANG": "ca-ES"}), ("ca", "LINECAST_LANG"))
 
+    def test_croatian_locales_read_croatian(self):
+        # Croatia's and Bosnia and Herzegovina's Croatian locales read the
+        # one Croatian file
+        for value in ("hr_HR.UTF-8", "hr_BA.UTF-8", "hr"):
+            self.assertEqual(resolve_lang(None, {"LANG": value}), ("hr", "LANG"), value)
+        self.assertEqual(resolve_lang(None, {"LINECAST_LANG": "hr-HR"}), ("hr", "LINECAST_LANG"))
+
     def test_chinese_locales_name_their_script(self):
         # Taiwan, Hong Kong, and Macau write the traditional characters,
         # Hong Kong and Macau with their own words; the mainland and
@@ -283,7 +290,7 @@ class ResolveLangTests(ConfigDirMixin):
         # As gettext reads it: a Basque desktop that falls back to
         # Spanish gets Spanish, a Kazakh one Russian
         for value, code in (("eu:es:en", "es"), ("eu_ES.UTF-8:es_ES", "es-ES"),
-                            ("ca:es:en", "ca"),
+                            ("ca:es:en", "ca"), ("bs:hr:en", "hr"),
                             ("kk:ru", "ru"), ("en_GB:de", "en"), ("sk:cs", "sk")):
             with self.subTest(value=value):
                 self.assertEqual(resolve_lang(None, {"LANGUAGE": value, "LANG": "de_DE.UTF-8"}),

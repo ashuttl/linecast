@@ -39,7 +39,10 @@ ASTERISMS = [
                # (אסטרונומיה)", lead.
                "pt": "Grande Carro", "ar": "بنات نعش الكبرى", "he": "העגלה הגדולה",
                # ca: the article title.
-               "ca": "Carro Gros"}},
+               "ca": "Carro Gros",
+               # hr: hr.wikipedia "Veliki medvjed", lead, the name in
+               # Croatian folk astronomy.
+               "hr": "Velika kola"}},
     {"name": "Little Dipper",
      "stars": ["α UMi", "β UMi", "γ UMi", "δ UMi", "ε UMi", "ζ UMi", "η UMi"],
      "aliases": [],
@@ -57,7 +60,9 @@ ASTERISMS = [
                "he": "העגלה הקטנה", "ar": "بنات نعش الصغرى", "fi": "Pieni Otava",
                "nl": "Kleine Steelpan", "ja": "小北斗七星", "id": "Biduk Kecil",
                # ca: ca.wikipedia "Constel·lació de l'Ossa Menor", lead.
-               "ca": "Carro Petit"}},
+               "ca": "Carro Petit",
+               # hr: hr.wikipedia "Mali medvjed", lead.
+               "hr": "Mala kola"}},
     {"name": "Summer Triangle",
      "stars": ["α Lyr", "α Cyg", "α Aql"],
      "aliases": [],
@@ -76,7 +81,9 @@ ASTERISMS = [
                "he": "משולש הקיץ", "ar": "مثلث الصيف", "th": "สามเหลี่ยมฤดูร้อน",
                "cy": "Triongl yr Haf", "id": "Segitiga Musim Panas",
                # ca: the article title.
-               "ca": "Triangle d'estiu"}},
+               "ca": "Triangle d'estiu",
+               # hr: the article title.
+               "hr": "Ljetni trokut"}},
     {"name": "Winter Triangle",
      "stars": ["α CMa", "α CMi", "α Ori"],
      "aliases": [],
@@ -94,7 +101,9 @@ ASTERISMS = [
                "ar": "مثلث الشتاء", "th": "สามเหลี่ยมฤดูหนาว", "cy": "Triongl y Gaeaf",
                "id": "Segitiga Musim Dingin",
                # ca: the article title.
-               "ca": "Triangle Hivernal"}},
+               "ca": "Triangle Hivernal",
+               # hr: the article title.
+               "hr": "Zimski trokut"}},
     {"name": "Winter Hexagon",
      "stars": ["α CMa", "α CMi", "β Gem", "α Aur", "α Tau", "β Ori"],
      "aliases": ["Winter Circle"],
@@ -112,7 +121,9 @@ ASTERISMS = [
                "no": "Vintersekskanten", "sv": "Vintersexhörningen",
                "pt": "Hexágono do Inverno", "da": "Vintersekskanten",
                # ca: the article title.
-               "ca": "Hexàgon hivernal"}},
+               "ca": "Hexàgon hivernal",
+               # hr: the article title.
+               "hr": "Zimski šesterokut"}},
     {"name": "Spring Triangle",
      "stars": ["α Boo", "α Vir", "α Leo"],
      "aliases": [],
@@ -130,7 +141,9 @@ ASTERISMS = [
                "he": "משולש האביב", "ar": "مثلث الربيع", "cy": "Triongl y Gwanwyn",
                "sv": "Vårtriangeln", "pt": "Triângulo da Primavera",
                # ca: the article title.
-               "ca": "Triangle de Primavera"}},
+               "ca": "Triangle de Primavera",
+               # hr: the article title.
+               "hr": "Proljetni trokut"}},
     {"name": "Great Square of Pegasus",
      "stars": ["α Peg", "β Peg", "γ Peg", "α And"],
      "aliases": ["Great Square", "Square of Pegasus"],
@@ -171,7 +184,9 @@ ASTERISMS = [
                "is": "Norðurkrossinn", "id": "Salib Utara", "ko": "북십자성",
                "th": "กางเขนเหนือ", "pt": "Cruz do Norte",
                # ca: the article title.
-               "ca": "Creu del Nord"}},
+               "ca": "Creu del Nord",
+               # hr: the article title.
+               "hr": "Sjeverni križ"}},
     {"name": "Orion's Belt",
      "stars": ["δ Ori", "ε Ori", "ζ Ori"],
      "aliases": ["Belt of Orion", "Three Kings", "Three Sisters", "Tres Marías",
@@ -192,7 +207,10 @@ ASTERISMS = [
                "th": "ดาวไถ", "ko": "오리온의 허리띠", "he": "חגורת אוריון",
                "is": "Fjósakonurnar",
                # ca: the article title.
-               "ca": "Cinturó d'Orió"}},
+               "ca": "Cinturó d'Orió",
+               # hr: the article title (its lead adds the folk Kosci, the
+               # mowers).
+               "hr": "Orionov pojas"}},
     {"name": "Teapot",
      "stars": ["λ Sgr", "φ Sgr", "δ Sgr", "ε Sgr", "ζ Sgr", "σ Sgr", "τ Sgr", "γ Sgr"],
      "aliases": [],
