@@ -55,6 +55,21 @@ FULL_MONTHS = [
     "ديسمبر",
 ]
 
+SOLAR_HIJRI_MONTHS = {
+    "farvardin": "فروردين",
+    "ordibehesht": "أرديبهشت",
+    "khordad": "خرداد",
+    "tir": "تير",
+    "mordad": "مرداد",
+    "shahrivar": "شهريور",
+    "mehr": "مهر",
+    "aban": "آبان",
+    "azar": "آذر",
+    "dey": "دي",
+    "bahman": "بهمن",
+    "esfand": "إسفند",
+}
+
 MOON_PHASES = [
     "المحاق",
     "الهلال المتزايد",
@@ -145,6 +160,7 @@ WEATHER = {
     "month_rows": "يومان في كل صف في النوافذ القصيرة؛ مرّر المؤشر لقراءة كليهما.",
     "month_missing": "تبقى الساعات المفقودة فارغة؛ ويُحسب متوسط الساعات المكررة.",
     "month_extremes": "العمود الأيسر: أدنى وأعلى قراءة ساعية في كل صف.",
+    "loading": "جار التحميل",
     "day_of_month": "{d}",
     "today": "اليوم",
     "today_short": "اليوم",
@@ -300,6 +316,7 @@ WEATHER = {
     "Snow": "ثلوج",
     "Rain": "أمطار",
     "Mix": "مختلط",
+    "alert_unnamed": "غير معروف",
     "q_to_close": "q إغلاق",
     "o_to_open": "o فتح في المتصفح",
     "scroll": "تمرير",
@@ -337,6 +354,7 @@ RADAR = {
     "cloud_pct": "غيوم {pct}٪",
     "radar_unavailable": "الرادار غير متاح ({err})",
     "no_frames": "لا توجد إطارات رادار متاحة",
+    "credit_model": "نموذج الهطول من {source} (لا رادار هنا)",
 }
 
 MAPS = {
@@ -346,6 +364,11 @@ MAPS = {
     "unit_mi": "ميل",
     "hint": "wasd · v عرض · / بحث · ? مساعدة",
     "hint_route": "D اتجاهات · n مسح",
+    "credit_terrain": "التضاريس: {source}",
+    "credit_lights": "الأضواء: {source}",
+    "credit_clouds": "الغيوم: {source}",
+    "credit_lake_depths": "عمق البحيرات: {source}",
+    "credit_directions": "الاتجاهات: {source}",
     "unavailable": "التضاريس غير متاحة ({err})",
     "streets_unavailable": "بلاطات الشوارع غير متاحة ({err})",
     "offline": "لا توجد بلاطات",
@@ -418,6 +441,9 @@ TIDES = {
     "waves": "الأمواج",
     "swell": "الموج الطويل",
     "tide_model": "نموذج المد والجزر من Open-Meteo",
+    "model_point": "نموذج مدّي",
+    "station_id": "محطة {id}",
+    "loading": "جار التحميل",
     "period": " (دورة {s} ث)",
     "no_tides": "لا توجد توقعات مد وجزر لـ{name}.",
     "load_failed": "تعذر تحميل المد والجزر لـ{name}. يرجى المحاولة مجددا.",
@@ -478,6 +504,44 @@ HOURS = {
     "fast": "صيام",
     "midnight": "منتصف الليل",
     "iftar": "إفطار",
+    "candles": "الشموع",
+    "candle_lighting": "إشعال الشموع",
+}
+
+EDO_HOURS = {
+    "ake_mutsu": "ست الفجر",
+    "ake_mutsu_full": "ست الفجر، ساعة الأرنب",
+    "asa_itsutsu": "خمس الصباح",
+    "asa_itsutsu_full": "خمس الصباح، ساعة التنين",
+    "asa_yotsu": "أربع الصباح",
+    "asa_yotsu_full": "أربع الصباح، ساعة الأفعى",
+    "hiru_kokonotsu": "تسع الظهر",
+    "hiru_kokonotsu_full": "تسع الظهر، ساعة الحصان",
+    "hiru_yatsu": "ثماني النهار",
+    "hiru_yatsu_full": "ثماني النهار، ساعة الماعز",
+    "yuu_nanatsu": "سبع المساء",
+    "yuu_nanatsu_full": "سبع المساء، ساعة القرد",
+    "kure_mutsu": "ست الغسق",
+    "kure_mutsu_full": "ست الغسق، ساعة الديك",
+    "yoru_itsutsu": "خمس الليل",
+    "yoru_itsutsu_full": "خمس الليل، ساعة الكلب",
+    "yoru_yotsu": "أربع الليل",
+    "yoru_yotsu_full": "أربع الليل، ساعة الخنزير",
+    "yoru_kokonotsu": "تسع منتصف الليل",
+    "yoru_kokonotsu_full": "تسع منتصف الليل، ساعة الجرذ",
+    "yoru_yatsu": "ثماني الليل",
+    "yoru_yatsu_full": "ثماني الليل، ساعة الثور",
+    "akatsuki_nanatsu": "سبع السحر",
+    "akatsuki_nanatsu_full": "سبع السحر، ساعة النمر",
+}
+
+PRAYERS = {
+    "imsak": "الإمساك",
+    "fajr": "الفجر",
+    "dhuhr": "الظهر",
+    "asr": "العصر",
+    "maghrib": "المغرب",
+    "isha": "العشاء",
 }
 
 MOON = {
@@ -513,8 +577,98 @@ MOON = {
     "summer_solstice": "الانقلاب الصيفي",
     "autumn_equinox": "الاعتدال الخريفي",
     "winter_solstice": "الانقلاب الشتوي",
+    "lunar_date": "الشهر {month} اليوم {day}",
+    "lunar_date_leap": "الشهر الكبيس {month} اليوم {day}",
+    "lunar_month_start": "ش{month}",
+    "thai_month": "الشهر {month}",
+    "thai_waxing": "{month} · تزايد {day}",
+    "thai_waning": "{month} · تناقص {day}",
+    "animal_year": "سنة {animal}",
+    "wan_phra": "وان فرا",
+    "wan_phra_today": "وان فرا اليوم",
     "hijri_date": "{day} {month} {year} {era}",
     "hijri_era": "هـ",
+    "year_turn": "نوروز {year}",
+    "hebrew_date": "{day} {month} {year}",
+    "rosh_chodesh": "رأس شهر {month}",
+}
+
+SOLAR_TERMS = {
+    "spring_equinox": "الاعتدال الربيعي",
+    "clear_and_bright": "الصفاء والإشراق",
+    "grain_rain": "مطر الحبوب",
+    "start_of_summer": "بداية الصيف",
+    "grain_buds": "امتلاء الحبوب",
+    "grain_in_ear": "الحبوب في السنابل",
+    "summer_solstice": "الانقلاب الصيفي",
+    "minor_heat": "الحر الأصغر",
+    "major_heat": "الحر الأكبر",
+    "start_of_autumn": "بداية الخريف",
+    "end_of_heat": "نهاية الحر",
+    "white_dew": "الندى الأبيض",
+    "autumn_equinox": "الاعتدال الخريفي",
+    "cold_dew": "الندى البارد",
+    "frosts_descent": "نزول الصقيع",
+    "start_of_winter": "بداية الشتاء",
+    "minor_snow": "الثلج الأصغر",
+    "major_snow": "الثلج الأكبر",
+    "winter_solstice": "الانقلاب الشتوي",
+    "minor_cold": "البرد الأصغر",
+    "major_cold": "البرد الأكبر",
+    "start_of_spring": "بداية الربيع",
+    "rain_water": "ماء المطر",
+    "awakening_of_insects": "استيقاظ الحشرات",
+}
+
+LUNAR_FESTIVALS = {
+    "chinese_new_year": "رأس السنة الصينية",
+    "lantern_festival": "مهرجان الفانوس",
+    "dragon_boat": "مهرجان قوارب التنين",
+    "qixi": "تشيشي",
+    "mid_autumn": "مهرجان منتصف الخريف",
+    "double_ninth": "التاسع المزدوج",
+    "tsukimi": "تسوكيمي",
+    "jusanya": "جوسانيا",
+    "seollal": "رأس السنة الكورية",
+    "daeboreum": "دايبوروم",
+    "dano": "دانو",
+    "chuseok": "تشوسوك",
+    "tet": "رأس السنة الفيتنامية",
+    "tet_nguyen_tieu": "تيت نغوين تيو",
+    "hung_kings": "يوم ملوك هونغ",
+    "tet_doan_ngo": "تيت دوان نغو",
+    "vu_lan": "فو لان",
+    "tet_trung_thu": "مهرجان منتصف الخريف",
+    "kitchen_gods": "يوم آلهة المطبخ",
+}
+
+THAI_FESTIVALS = {
+    "makha": "ماغا بوجا",
+    "visakha": "فيساك",
+    "asalha": "أسالها بوجا",
+    "khao_phansa": "كاو فانسا",
+    "ok_phansa": "أوك فانسا",
+    "loy_krathong": "لوي كراثونغ",
+    "songkran": "سونغكران",
+}
+
+PACIFIC_COUNSEL = {
+    "source": "المصدر: {site}",
+}
+
+ZODIAC = {
+    "rat": "الجرذ",
+    "ox": "الثور",
+    "tiger": "النمر",
+    "rabbit": "الأرنب",
+    "dragon": "التنين",
+    "snake": "الأفعى",
+    "horse": "الحصان",
+    "goat": "الماعز",
+    "monkey": "القرد",
+    "rooster": "الديك",
+    "dog": "الكلب",
+    "pig": "الخنزير",
 }
 
 SKY = {
@@ -532,6 +686,7 @@ SKY = {
     "overhead": "في سمت الرأس",
     "planets_none": "لا كواكب فوق الأفق",
     "star": "نجم",
+    "magnitude": "قدر {mag}",
     "search_prompt": "اسم أو رقم فهرس",
     "search_none": "لا يوجد جرم بهذا الاسم",
     "rises_at": "يشرق {name} في {time} من {dir}",
@@ -659,3 +814,588 @@ HIJRI_OBSERVANCES = {
 }
 
 HIJRI_SIGHTING_NOTE = "بحسب تقويم أم القرى؛ قد تختلف الرؤية المحلية بيوم"
+
+SOLAR_HIJRI_OBSERVANCES = {
+    "nowruz": "نوروز",
+    "sizdah_bedar": "سيزده بدر",
+    "tirgan": "عيد تيرجان",
+    "mehregan": "عيد المهرجان",
+    "yalda": "ليلة يلدا",
+    "sadeh": "عيد سده",
+    "chaharshanbe_suri": "الأربعاء الأحمر",
+}
+
+HEBREW_MONTHS = {
+    "nisan": "نيسان",
+    "iyar": "أيار",
+    "sivan": "سيوان",
+    "tammuz": "تموز",
+    "av": "آب",
+    "elul": "أيلول",
+    "tishrei": "تشري",
+    "cheshvan": "حشوان",
+    "kislev": "كسلو",
+    "tevet": "طيبيت",
+    "shevat": "شباط",
+    "adar": "آذار",
+    "adar_2": "آذار الثاني",
+    "adar_1": "آذار الأول",
+}
+
+HEBREW_HOLIDAYS = {
+    "rosh_hashanah": "رأس السنة العبرية",
+    "yom_kippur": "يوم الغفران",
+    "sukkot": "عيد العرش",
+    "shemini_atzeret": "شميني عتسيرت",
+    "simchat_torah": "فرحة التوراة",
+    "shemini_atzeret_simchat_torah": "شميني عتسيرت / فرحة التوراة",
+    "hanukkah": "حانوكا",
+    "tu_bishvat": "عيد الشجرة اليهودي",
+    "purim": "عيد المساخر",
+    "pesach": "عيد الفصح اليهودي",
+    "shavuot": "عيد الأسابيع",
+    "tisha_bav": "ذكرى خراب الهيكل",
+}
+
+CLI = {
+    "or_two": "{first} أو {last}",
+    "or_more": "{rest} أو {last}",
+
+    # linecast --help
+    "usage_description": ("linecast {version} — الطقس وضوء الشمس والقمر والسماء والمد والجزر "
+                          "والرادار والخرائط في الطرفية"),
+    "section_commands": "الأوامر",
+    "section_settings": "الإعدادات (شغّل الأمر وحده للعرض، أو مع قيمة للضبط)",
+    "section_housekeeping": "الصيانة",
+    "usage_epilog": ("لتشغيل واحد، يحل خيار محل إعداد: --location \"القاهرة\" أو 41.88,-87.63، "
+                     "--lang fr، --imperial، --24h. شغّل أي أمر مع --help لعرض خياراته."),
+    "moon_tonight": "{icon} {name}، إضاءة {percent}",
+    "blurb_weather": "الأحوال الآن، ومنحنى حرارة اليوم، والتوقعات، والتنبيهات",
+    "blurb_sunshine": "قوس الشمس عبر السماء من الفجر إلى الغسق، أو السنة كلها",
+    "blurb_moon": "القمر كما يبدو الليلة، وشروقه وغروبه، وتقويم للشهر",
+    "blurb_sky": "النجوم والكواكب ودرب التبانة فوقك، كما تراها",
+    "blurb_tides": "مخطط المد والجزر من أقرب محطة، أو نموذج عالمي حيث لا محطة",
+    "blurb_radar": "رادار الطقس فوق خريطة، للساعة الماضية والساعة القادمة",
+    "blurb_maps": "خرائط الشوارع، والتضاريس المظللة، والمسارات",
+    "blurb_link": "إنشاء أوامر قصيرة بجانب linecast: weather، moon، …",
+    "blurb_doctor": "أين تُحفظ الملفات، وما تدعمه الطرفية، وأي المزودين يستجيب",
+    "blurb_completion": "نص إكمال الأوامر للصدفة: bash أو zsh أو fish أو nushell",
+    "blurb_location": "مكان ثابت، بدلا من المكان الذي يوحي به عنوان IP",
+    "blurb_units": "{choices}",
+    "blurb_wind": "{choices}: وحدة سرعة الرياح، أيا كانت الوحدات الأخرى",
+    "blurb_clock": "نظام 12 ساعة أو 24 ساعة",
+    "blurb_week": "{choices}: اليوم الذي يبدأ به الأسبوع في عرض الشهر للقمر",
+    "blurb_dates": "{choices}، لكتابة التواريخ (solar-hijri هو الافتراضي في الفارسية)",
+    "blurb_digits": ("latin (0-9) أو native، لكتابة الأرقام (native، ۰-۹، هو الافتراضي في "
+                     "الفارسية)"),
+    "blurb_icons": "{choices}",
+    "blurb_calendar": "{choices}: التقويم التقليدي الذي يتبعه القمر",
+    "blurb_culture": ("chinese، hawaiian، norse، maori، boorong وسبعة عشر غيرها، أو none: "
+                      "كوكبات أي ثقافة ترسمها السماء"),
+    "blurb_hours": ("halachic، halachic-mga، roman، japanese، islamic، swahili، أو none: "
+                    "الساعات التي يُقرأ بها اليوم في sunshine"),
+
+    # argparse
+    "argparse_usage": "الاستخدام: ",
+    "argparse_options": "الخيارات",
+    "argparse_positionals": "الوسائط الموضعية",
+    "argparse_error": "{prog}: خطأ: {message}",
+    "help_flag": "عرض رسالة المساعدة هذه والخروج",
+    "version_flag": "عرض رقم إصدار البرنامج والخروج",
+    "debug_flag": "عرض معلومات التشخيص على stderr",
+
+    # A view's --help
+    "view_epilog": "في العرض الحي، اضغط ? لعرض عناصر التحكم؛ ويغلق Esc المساعدة.",
+    "group_units_clock_language": "الوحدات والساعة واللغة",
+    "group_units_language": "الوحدات واللغة",
+    "group_clock_language": "الساعة واللغة",
+    "group_language": "اللغة",
+    "group_icons_colors": "الأيقونات والألوان",
+    "group_output": "المخرجات",
+    "group_other": "أخرى",
+    "location_help": "الموقع بصيغة 'lat,lng' أو اسم مكان",
+    "celsius_help": "درجات الحرارة بالمئوية، أيا كانت الوحدات الأخرى",
+    "fahrenheit_help": "درجات الحرارة بالفهرنهايت، أيا كانت الوحدات الأخرى",
+    "kn_knots": "kn (عقدة)",
+    "wind_units_help": ("{choices}\nسرعة الرياح بهذه الوحدة، أيا كانت الوحدات الأخرى. الافتراضي: "
+                        "mph مع الوحدات الإمبراطورية؛ ومع المترية، m/s في اللغات التي تستخدمها "
+                        "توقعاتها، وإلا km/h؛ ويحفظ 'linecast wind' وحدة منها"),
+    "clock_24_help": "نظام 24 ساعة",
+    "clock_12_help": "نظام 12 ساعة",
+    "lang_help": ("{codes}؛ أو صيغة إقليمية: {variants}\nاللغة التي يستخدمها linecast. الافتراضي: "
+                  "لغة الطرفية؛ ويحفظ 'linecast language' لغة منها"),
+    "icons_help": ("رموز Nerd Font، أو الرموز التعبيرية القياسية، أو رموز Unicode البسيطة. "
+                   "الافتراضي: ما تستطيع الطرفية عرضه؛ ويحفظ 'linecast icons' واحدا منها"),
+    "classic_colors_help": "لوحة ألوان ثابتة، بدلا من لوحة مطابقة لألوان الطرفية",
+    "print_help": "الطباعة مرة واحدة، بدلا من العرض الحي",
+    "width_help": "عرض الإخراج بالخلايا أو بنسبة من الطرفية، مثل 80 أو 50% (يستلزم --print)",
+    "height_help": "ارتفاع الإخراج بالخلايا أو بنسبة من الطرفية، مثل 24 أو 50% (يستلزم --print)",
+    "oneline_help": "سطر واحد، لشريط الحالة أو موجه الأوامر",
+    "prose_help": "طباعة التوقعات نثرا؛ وتأتي بعد --oneline إذا جُمع بينهما",
+    "json_help": "مخرجات JSON قابلة للقراءة آليا (يستلزم --print)",
+    "search_help": "البحث عن موقع والخروج",
+
+    # Errors in the flags
+    "zoom_invalid": "المتوقع درجات أكبر من 0، لكن أُدخل {value}",
+    "dimension_invalid": "المتوقع عدد خلايا موجب أو نسبة مئوية (0 < % <= 100)",
+    "wind_units_invalid": "المتوقع {choices}، لكن أُدخل {value}",
+    "flags_together": "لا يمكن استخدام {first} مع {second}",
+    "size_flags_together": "يحدد --width و--height حجم العرض؛ ولا يمكن استخدامهما مع {flags}",
+    "view_flag_refused_today": "{flag} ليس له مخرجات {mode} ({flag} عرض، و{mode} يصف اليوم)",
+    "view_flag_refused_now": "{flag} ليس له مخرجات {mode} ({flag} عرض، و{mode} يصف اللحظة الحالية)",
+
+    # weather --help
+    "weather_metric_help": "الوحدات المترية: درجة مئوية، كم/س (م/ث في اللغات التي تستخدمها)، مم",
+    "weather_imperial_help": "الوحدات الإمبراطورية: فهرنهايت، ميل/س، بوصة",
+    "weather_temp_range_help": ("مقياس مخطط الحرارة: سنة نموذجية هنا (climate)، أو هذه التوقعات "
+                                "وحدها (forecast)، أو من -40 إلى 50°م (world). الافتراضي: auto، أي "
+                                "climate حين تكون النافذة طويلة بما يكفي"),
+    "weather_no_shading_help": "بلا تظليل النهار والليل خلف المخطط الساعي",
+    "weather_year_help": ("الفتح على عرض السنة: العظمى والصغرى والهطول مقارنة بالسنوات العشر "
+                          "الماضية (v يتنقل بين التوقعات / الشهر / السنة)"),
+    "weather_month_help": ("الفتح على درجات الحرارة الساعية لهذا الشهر (الأسهم تتصفح الأشهر؛ m "
+                           "يبدّل بين الحرارة / الانحراف)"),
+    "weather_month_departure_help": "الفتح على انحرافات هذا الشهر عن المتوسط الساعي للسنوات العشر",
+
+    # tides --help
+    "tides_metric_help": "الارتفاعات بالأمتار",
+    "tides_imperial_help": "الارتفاعات بالأقدام",
+    "tides_location_help": "البحث عن أقرب محطة إلى 'lat,lng' أو اسم مكان بدلا من موقعك",
+    "tides_station_help": "معرّف المحطة أو اسمها (أي مزود)",
+    "tides_search_help": "البحث عن محطة والخروج؛ ودون استعلام، مثل --nearby",
+    "tides_nearby_help": "عرض أقرب محطات المد والجزر والخروج",
+    "tides_month_help": "الفتح على عرض الشهر: صف لمد وجزر كل يوم (v يتنقل بين العروض)",
+    "tides_year_help": ("الفتح على عرض السنة: المدى اليومي المتوقع والقيم القصوى المقاسة، حيث "
+                        "تتوفر؛ يتطلب مصدرا بتوقعات على مدار السنة"),
+    "tides_makeup_help": ("الفتح على ما يحرك المد والجزر: عوامله خلال الشهر والسنة ودورة القمر "
+                          "الطويلة؛ يتطلب مصدرا بتوقعات على مدار السنة"),
+
+    # sunshine --help
+    "sunshine_no_text_help": "إخفاء النص المساعد، مع إبقاء الموقع والساعة (t للتبديل)",
+    "sunshine_year_help": ("الفتح على عرض السنة: كل يوم من السنة عمود من سماء النهار والليل (v "
+                           "يبدّل بين العروض)"),
+    "sunshine_dst_help": ("في عرض السنة، إظهار تغييرات الساعة كدرجات، وكل يوم بفرق توقيته عن UTC "
+                          "(الافتراضي: فرق توقيت اليوم طوال السنة)"),
+    "sunshine_hours_help": ("{choices}\nقراءة اليوم بساعات أحد التقاليد. أوقات الصلاة حسب طريقة أو "
+                            "مذهب مسمى، مثل islamic-mwl، مدرجة في 'linecast hours --help'. الافتراضي: "
+                            "ساعات لغتك إن وجدت؛ ويحفظ 'linecast hours' واحدا منها"),
+
+    # moon --help
+    "moon_no_text_help": "إخفاء نص عرض القرص (t للتبديل؛ التقويم لا يتغير)",
+    "moon_month_help": "الفتح على عرض الشهر: تقويم لأطوار القمر في الشهر (v يبدّل بين العروض)",
+    "moon_calendar_help": ("{choices}\nيضيف تقويما تقليديا وأعياده، أو تقويم Old Farmer's Almanac. "
+                           "الافتراضي: تقويم لغتك إن وجد؛ ويحفظ 'linecast calendar' واحدا منها"),
+    "moon_week_start_help": ("اليوم الذي يبدأ به أسبوع عرض الشهر. الافتراضي: ما تستخدمه تقاويم "
+                             "بلدك؛ ويحفظ 'linecast week' واحدا منها"),
+
+    # sky --help
+    "sky_facing_help": ("اتجاه النظر: نقطة بوصلة (N، NE، E، …) أو زاوية بالدرجات (الافتراضي: القمر "
+                        "إن كان فوق الأفق، وإلا كوكب لامع، وإلا الجنوب)"),
+    "sky_at_help": ("الفتح على جرم سماوي باسمه أو رقم فهرسه (Vega، Jupiter، Orion، M31)، مكبَّرا "
+                    "ليملأ الإطار"),
+    "sky_fov_help": ("كم درجة من السماء تعرضها الشاشة عرضا، من 6 إلى 236 (الافتراضي 110؛ للتكبير "
+                     "والتصغير مباشرة + و-)"),
+    "sky_culture_help": ("{choices}\nيرسم كوكبات تقليد آخر وأسماء نجومه بدلا من كوكبات الاتحاد "
+                         "الفلكي الدولي؛ ويتنقل t بينها مباشرة. الافتراضي: سماء لغتك إن وجدت؛ "
+                         "ويحفظ 'linecast culture' واحدة منها"),
+
+    # radar --help
+    "radar_metric_help": "الوحدات المترية: درجة مئوية، كم/س (م/ث في اللغات التي تستخدمها)، كيلومترات",
+    "radar_imperial_help": "الوحدات الإمبراطورية: فهرنهايت، ميل/س، أميال",
+    "radar_zoom_help": "درجات خط العرض الظاهرة من الأعلى إلى الأسفل (الافتراضي 6)",
+    "radar_theme_help": ("{choices}\nمقياس الألوان الذي يُرسم به المطر والثلج؛ ويختار t واحدا مباشرة. "
+                         "الافتراضي: terminal، مقياس مصنوع من لوحة ألوان الطرفية نفسها"),
+    "radar_layer_help": ("{choices}\nما تعرضه الخريطة: المطر والثلج من الرادار، أو فسيفساء الأقمار "
+                         "الصناعية الساعية للغيوم؛ ويبدّل S بينهما مباشرة. الافتراضي: radar"),
+    "radar_layers_help": ("{choices}\nيضاف إليها: الحرارة كصبغة لونية والرياح كأسهم؛ ويبدّلهما c "
+                          "وW مباشرة. الافتراضي: لا شيء منهما"),
+    "radar_source_help": ("librewxr أو rainviewer أو iem (NEXRAD، الولايات المتحدة فقط): مصدر واحد "
+                          "للإطارات، بدلا من المصدر المختار للمكان، لمقارنة ما يعرضه كل منها"),
+
+    # maps --help
+    "maps_metric_help": "الوحدات المترية: كيلومترات وأمتار",
+    "maps_imperial_help": "الوحدات الإمبراطورية: أميال وأقدام",
+    "maps_no_text_help": "إخفاء الترويسة والتذييل (t للتبديل؛ l يتحكم في التسميات)",
+    "maps_zoom_help": ("درجات خط العرض الظاهرة من الأعلى إلى الأسفل (الافتراضي 0.05 في عرض "
+                       "الشوارع، و4 في التضاريس)"),
+    "maps_view_help": ("خريطة شوارع (street)، أو تضاريس بارزة (terrain)، أو now: كرة التضاريس مع "
+                       "ضوء النهار والغيوم، تدور ببطء مع إخفاء النص والتسميات (t وl وr للتبديل). "
+                       "الافتراضي: street"),
+    "maps_to_help": "المسار إلى مكان أو 'lat,lng' من نقطة الانطلاق",
+    "maps_from_help": "المسار من مكان أو 'lat,lng' (الافتراضي: موقعك)",
+    "maps_profile_help": "{choices}: وسيلة التنقل على المسار (الافتراضي car)",
+
+    # linecast completion --help
+    "completion_description": "طباعة نص إكمال للصدفة، يشمل كل أمر وخيار والأسماء القصيرة",
+    "completion_epilog": ("في Bash وzsh: source <(linecast completion bash). في Fish: linecast "
+                          "completion fish | source. في Nushell: احفظ النص تحت "
+                          "~/.config/nushell/completions ثم استخدمه بالأمر `use` من config.nu؛ "
+                          "وهو يشمل الأسماء القصيرة التي أنشأها `linecast link` حتى ذلك الحين."),
+    "completion_shell_help": "bash أو zsh أو fish أو nu (nushell)",
+    "completion_unknown_shell": "linecast completion: صدفة غير معروفة '{shell}'",
+    "completion_shells": "المتوقع واحدة من: {shells}",
+
+    # linecast link
+    "link_description": "إنشاء الأوامر القصيرة (أو إزالتها) كروابط إلى linecast",
+    "link_dir_help": "مكان وضع الروابط (الافتراضي: بجانب linecast)",
+    "link_remove_help": "إزالة الروابط التي أنشأها هذا الأمر",
+    "link_in": "في {directory}:",
+    "link_linked": "{name}: رابط إلى linecast",
+    "link_copied": "{name}: نسخة من linecast",
+    "link_kept": "مرتبطة مسبقا: {names}",
+    "link_refused": ("{name}: يوجد شيء آخر مثبت هنا، فتُرك كما هو (استخدم بدلا منه alias "
+                     "{name}='linecast {name}')"),
+    "link_not_on_path": "المجلد {directory} ليس ضمن PATH لديك.",
+    "link_removed": "أزيلت: {names}",
+    "link_none_removed": "لا شيء لإزالته",
+    "link_not_ours": "{name}: ليس رابطا إلى linecast، فتُرك كما هو",
+    "link_no_binary": ("يحتاج linecast link إلى ملف linecast التنفيذي المثبت؛ شغّله بالأمر "
+                       "`linecast link`، لا عبر python -m."),
+    "link_not_a_directory": "{directory} ليس مجلدا.",
+    "link_cannot_write": ("تتعذر الكتابة في {directory}: {reason}. يضع --dir الروابط في مجلد خاص "
+                          "بك ضمن PATH، مثل ~/.local/bin."),
+
+    # Errors before a view opens
+    "unknown_command": "linecast: أمر غير معروف '{command}'",
+    "did_you_mean": "هل تقصد '{command}'؟",
+    "run_help": "شغّل 'linecast --help' لمعرفة طريقة الاستخدام.",
+    "place_not_found": "لا توجد مواقع تطابق \"{query}\".",
+    "place_off_planet": ("\"{query}\" ليس على كوكب الأرض: يمتد خط العرض من -90 إلى 90، وخط الطول "
+                         "من -180 إلى 180."),
+    "search_failed": "فشل البحث: {error}",
+    "location_unknown": "تعذر تحديد الموقع.",
+    "weather_unavailable": "تعذر جلب بيانات الطقس.",
+    "search_usage_flag": "الاستخدام: {prog} --location LAT,LNG",
+    "search_usage_or": "       أو: linecast location set LAT,LNG",
+    "search_usage": "الاستخدام: linecast location set LAT,LNG",
+    "maps_invalid_profile": "maps: وسيلة تنقل غير صالحة '{profile}' — اختر {choices}",
+    "maps_geocoder_unreachable": "maps: تعذر الوصول إلى خدمة ترميز جغرافي للخيار {flag}",
+    "radar_unknown_theme": "سمة رادار غير معروفة \"{theme}\". السمات: {themes}.",
+    "radar_unknown_layers": "طبقة رادار غير معروفة في \"{layers}\". الطبقات: temp، wind.",
+    "radar_unknown_layer": "طبقة رادار غير معروفة. الطبقات: radar، satellite.",
+    "radar_unknown_source": "مصدر رادار غير معروف. المصادر: librewxr، rainviewer، iem.",
+    "sky_not_a_direction": "ليس اتجاها: {text}",
+    "sky_not_found": "لا يوجد في السماء جرم باسم {name}",
+    "sky_not_found_near": "لا يوجد في السماء جرم باسم {name}؛ هل تقصد {near}؟",
+    "tides_no_station_matching": ("لا توجد محطات تطابق \"{query}\". جرّب `linecast tides --nearby` "
+                                  "لعرض أقرب المحطات."),
+    "tides_location_unknown": "تعذر تحديد الموقع للبحث عن محطة مد وجزر.",
+    "tides_no_station": ("لا توجد محطة مد وجزر في نطاق 100 ميل بحري، ولا يغطي النموذج العالمي "
+                         "للمد والجزر هذا المكان (منطقة داخلية؟)."),
+    "tides_no_station_try": ("جرّب `linecast tides --nearby` لعرض أقرب المحطات، أو `linecast tides "
+                             "--station <id or name>`."),
+    "tides_tidecheck_hint": "لتغطية أوسع بالمحطات، اضبط LINECAST_TIDECHECK_KEY (مجانا من tidecheck.com).",
+    "tides_view_unavailable": ("{flag} غير متاح للمحطة {station}: لا توجد لدى هذا المصدر توقعات "
+                               "على مدار السنة؛ جرّب --month"),
+    "tides_nearest": "أقرب محطات المد والجزر:",
+    "tides_more_stations": "... و{n} محطة أخرى",
+    "tides_more_stations_one": "... ومحطة أخرى",
+    "tides_more_stations_two": "... ومحطتان أخريان",
+    "tides_more_stations_few": "... و{n} محطات أخرى",
+    "tides_station_hint": "استخدم `linecast tides --station <id or name>` لعرض إحداها.",
+    "unit_km": "كم",
+    "unit_mi": "ميل",
+    "tidecheck_used": "TideCheck: الطلبات المجانية المستخدمة اليوم: {used} من {limit} (UTC)",
+    "tidecheck_spent": ("TideCheck: استُنفدت الطلبات المجانية الـ{limit} اليوم (UTC)؛ لا نتائج إلا "
+                        "المخزنة مؤقتا حتى يُعاد ضبط العداد"),
+    "tidecheck_sent": "TideCheck: الطلبات المرسلة اليوم: {used} (UTC)",
+
+    # doctor --help
+    "doctor_description": "عرض أين يحفظ linecast ملفاته، وما يراه من الطرفية، وأي المزودين يستجيب",
+    "doctor_offline_help": "تخطي فحص المزودين",
+    "doctor_json_help": "التقرير نفسه في كائن JSON واحد، لتقارير الأخطاء",
+
+    # The settings commands
+    "setting_fixed": "مثبّت",
+    "setting_overridden": "يتجاوز {source} الإعداد المحفوظ ({saved}).",
+    "setting_run_to_fix": "شغّل {commands} لتثبيته.",
+    "setting_run_to_fix_one": "شغّل {commands} لتثبيت أحدها.",
+    "setting_run_auto_default": "شغّل '{command}' للعودة إلى الافتراضي.",
+    "setting_run_auto_again": "شغّل '{command}' لاتباع اللغة مجددا.",
+    "setting_run_auto_instead": "شغّل '{command}' لاتباع اللغة بدلا من ذلك.",
+    "setting_help_show": "عرض إعداد {name} الحالي (الافتراضي)",
+    "setting_help_auto_language": "مسح الإعداد المحفوظ واتباع اللغة",
+    "config_unsaved": "تعذر حفظ الإعدادات في {path}: {reason}",
+    "config_unreadable": "تعذرت قراءته ({error})؛ أصلحه أو احذفه، ثم حاول مجددا",
+    "config_not_object": "لا يحتوي على كائن JSON؛ أصلحه أو احذفه، ثم حاول مجددا",
+
+    # linecast location
+    "location_description": "عرض موقع ثابت يتجاوز تحديد الموقع عبر IP أو ضبطه",
+    "location_help_set": "حفظ موقع ثابت",
+    "location_help_place": "اسم مكان أو 'lat,lng'",
+    "location_help_auto": "مسح الموقع الثابت واستخدام تحديد الموقع عبر IP",
+    "location_help_search": "عرض الأماكن المطابقة لاستعلام",
+    "location_help_query": "جزء من اسم مكان",
+    "location_auto_tag": "auto (تحديد الموقع عبر IP)",
+    "location_run_auto": "شغّل 'linecast location auto' للعودة إلى تحديد الموقع عبر IP.",
+    "location_set": "تم ضبط الموقع على {label} ({latlng})",
+    "location_auto": "تم ضبط الموقع على auto (تحديد الموقع عبر IP)",
+
+    # linecast language
+    "language_description": "عرض اللغة التي يستخدمها linecast أو ضبطها",
+    "language_help_action": ("عرض اللغة الحالية (الافتراضي)، أو حفظ رمز لغة، أو auto لاتباع لغة "
+                             "الطرفية"),
+    "language_epilog": ("اللغات: {codes}؛ والصيغ الإقليمية: {variants}. ويصلح اسم الإعداد المحلي "
+                        "أيضا (zh-TW هو zh-Hant، وpt_BR هو pt)، ويُحتفظ بأي رمز آخر من حرفين "
+                        "للمزودين الذين ينشرون به (تنبيهات الهند مثلا) بينما يبقى الباقي "
+                        "بالإنجليزية."),
+    "language_invalid": "'{value}' ليس رمز لغة؛ اختر من {codes}",
+    "language_unspoken": "ليست لغة يستخدمها linecast، فالإنجليزية إلا حيث يوفرها مزود",
+    "language_default": "افتراضي",
+    "language_pick": "شغّل 'linecast language <code>' لاختيار واحدة من:",
+    "language_variants": "أو صيغة إقليمية:",
+    "language_run_auto": "شغّل 'linecast language auto' لاتباع لغة الطرفية.",
+    "language_set": "تم ضبط اللغة على {code} ({name})",
+    "language_auto_locale": "تم ضبط اللغة على auto ({code} {name}، من {source})",
+    "language_auto_english": "تم ضبط اللغة على auto (الإنجليزية)",
+
+    # linecast units
+    "units_description": "عرض وحدات القياس المفضلة أو ضبطها",
+    "units_help_metric": "درجة مئوية، كم/س (م/ث في بعض اللغات)، مم، وأمتار في كل مكان",
+    "units_help_imperial": "فهرنهايت، ميل/س، بوصات، وأقدام في كل مكان",
+    "units_help_auto": "مسح الوحدات المحفوظة واستخدام وحدات بلدك",
+    "units_auto_unknown": "auto: البلد غير معروف، لذا metric",
+    "units_set_metric": "تم ضبط الوحدات على metric (درجة مئوية، كم/س أو م/ث، مم، أمتار)",
+    "units_set_imperial": "تم ضبط الوحدات على imperial (فهرنهايت، ميل/س، بوصات، أقدام)",
+    "units_auto": "تم ضبط الوحدات على auto (المترية؛ والإمبراطورية في الولايات المتحدة)",
+
+    # linecast wind
+    "wind_description": "عرض وحدة سرعة الرياح في الطقس والرادار أو ضبطها",
+    "wind_help_kmh": "كيلومتر في الساعة، أيا كانت الوحدات الأخرى",
+    "wind_help_ms": "متر في الثانية، أيا كانت الوحدات الأخرى",
+    "wind_help_mph": "ميل في الساعة، أيا كانت الوحدات الأخرى",
+    "wind_help_kn": "عقدة، أيا كانت الوحدات الأخرى",
+    "wind_help_auto": "مسح وحدة الرياح المحفوظة واتباع الوحدات واللغة",
+    "wind_auto_tag": "auto: وحدات {units}، {code}",
+    "wind_set": "تم ضبط سرعة الرياح على {unit}",
+    "wind_auto": "تم ضبط سرعة الرياح على auto (تتبع الوحدات واللغة)",
+
+    # linecast clock
+    "clock_description": "عرض نمط الساعة المفضل أو ضبطه (12 ساعة أو 24 ساعة)",
+    "clock_help_12": "نظام 12 ساعة في كل مكان",
+    "clock_help_24": "نظام 24 ساعة في كل مكان",
+    "clock_help_auto": "مسح الساعة المحفوظة واستخدام نظام بلدك",
+    "clock_value": "نظام {n} ساعة",
+    "clock_auto_unknown": "auto: البلد غير معروف، لذا نظام 24 ساعة",
+    "clock_set": "تم ضبط الساعة على نظام {n} ساعة",
+    "clock_auto": "تم ضبط الساعة على auto (تتبع البلد)",
+
+    # linecast week
+    "week_description": "عرض اليوم الذي يبدأ به الأسبوع في عرض الشهر للقمر أو ضبطه",
+    "week_help_monday": "بدء الأسبوع يوم الاثنين في كل مكان",
+    "week_help_sunday": "بدء الأسبوع يوم الأحد في كل مكان",
+    "week_help_saturday": "بدء الأسبوع يوم السبت في كل مكان",
+    "week_help_auto": "مسح الأسبوع المحفوظ واستخدام ما يتبعه بلدك",
+    "week_auto_unknown": "auto: البلد غير معروف، لذا monday",
+    "week_set": "تم ضبط بداية الأسبوع على {week}",
+    "week_auto": "تم ضبط الأسبوع على auto (يتبع البلد)",
+
+    # linecast dates
+    "dates_description": "عرض التقويم الذي تُكتب به التواريخ أو ضبطه",
+    "dates_help_gregorian": "تواريخ ميلادية في كل اللغات",
+    "dates_help_solar_hijri": "تواريخ هجرية شمسية، التقويم المدني في إيران، في كل اللغات",
+    "dates_auto_tag": "auto: solar-hijri مع --lang fa، وgregorian في غير ذلك",
+    "dates_set": "تم ضبط التواريخ على تقويم {choice} في كل اللغات",
+    "dates_auto": "تم ضبط التواريخ على auto (solar-hijri مع --lang fa، وgregorian في غير ذلك)",
+
+    # linecast digits
+    "digits_description": "عرض الأرقام التي تُكتب بها الأعداد أو ضبطها",
+    "digits_help_latin": "0-9 في كل اللغات",
+    "digits_help_native": ("أرقام اللغة نفسها (الأرقام الفارسية ۰-۹ في الفارسية)؛ ولا تتأثر اللغات "
+                           "التي ليست لها أرقام خاصة"),
+    "digits_auto_tag": "auto: أرقام اللغة نفسها حيث توجد، وإلا 0-9",
+    "digits_set_latin": "تم ضبط الأرقام على 0-9 في كل اللغات",
+    "digits_set_native": "تم ضبط الأرقام على أرقام كل لغة، حيث توجد",
+    "digits_auto": "تم ضبط الأرقام على auto (أرقام اللغة نفسها حيث توجد، وإلا 0-9)",
+
+    # linecast icons
+    "icons_description": "عرض مجموعة الأيقونات المفضلة أو ضبطها",
+    "icons_help_nerd": "رموز Nerd Font في كل مكان (يجب أن يكون خطك من Nerd Font)",
+    "icons_help_emoji": "رموز تعبيرية قياسية في كل مكان",
+    "icons_help_plain": "رموز Unicode بسيطة في كل مكان",
+    "icons_help_auto": "مسح الأيقونات المحفوظة والكشف عنها من الطرفية",
+    "icons_detected": "مكتشفة من الطرفية؛ والمخرجات الموجهة عبر أنبوب بسيطة دائما.",
+    "icons_set_nerd": "تم ضبط الأيقونات على nerd (رموز Nerd Font)",
+    "icons_set_emoji": "تم ضبط الأيقونات على emoji (رموز تعبيرية قياسية)",
+    "icons_set_plain": "تم ضبط الأيقونات على plain (رموز Unicode بسيطة)",
+    "icons_auto": "تم ضبط الأيقونات على auto (تُكتشف من الطرفية)",
+
+    # linecast calendar
+    "calendar_description": "عرض التقويم التقليدي الذي يتبعه القمر أو ضبطه",
+    "calendar_help_chinese": "农历 — أشهر تبدأ من المحاق بتوقيت UTC+8",
+    "calendar_help_japanese": "旧暦 — القواعد نفسها بتوقيت UTC+9",
+    "calendar_help_korean": "음력 — القواعد نفسها بتوقيت UTC+9",
+    "calendar_help_vietnamese": "âm lịch — القواعد نفسها بتوقيت UTC+7",
+    "calendar_help_thai": "จันทรคติไทย — حساب Suriyayart، مع วันพระ والأعياد",
+    "calendar_help_hawaiian": "Kaulana Mahina — ليالٍ تُعد من أول هلال مرئي فوق هاواي",
+    "calendar_help_samoan": "ساموا الأمريكية — ليالٍ تُعد من أول هلال مرئي فوق باغو باغو",
+    "calendar_help_chamorro": "غوام — ليالٍ تُعد من أول هلال مرئي فوق هاغاتنا",
+    "calendar_help_refaluwasch": "CNMI — الليالي نفسها، بأسمائها في CHamoru وRefaluwasch معا",
+    "calendar_help_islamic": ("أم القرى — التاريخ الهجري وفق القاعدة المدنية في السعودية، مع "
+                              "رمضان والعيدين وسائر المناسبات"),
+    "calendar_help_hebrew": ("العبري — التاريخ وفق التقويم الثابت، مع رأس السنة العبرية وعيد الفصح "
+                             "اليهودي وسائر الأعياد"),
+    "calendar_help_icelandic": ("Misseristal — أسابيع الصيف والشتاء في التقويم الآيسلندي القديم، "
+                                "وأشهره من Harpa إلى Einmánuður، وأيامه وأقماره المسماة"),
+    "calendar_help_almanac": "Old Farmer's Almanac — الزراعة بحسب القمر وفترات السولونار",
+    "calendar_help_none": "بلا أسطر تقويم، أيا كانت اللغة",
+    "calendar_help_auto": "مسح التقويم المحفوظ واتباع اللغة",
+    "calendar_natural": ("chinese مع --lang zh، وjapanese مع ja، وkorean مع ko، وvietnamese مع vi، "
+                         "وthai مع th، وislamic مع fa أو ar، وhebrew مع he، وicelandic مع is؛ "
+                         "وnone في غير ذلك"),
+    "calendar_set_none": "تم إيقاف التقويم؛ تبقى في لوحة القمر أسطر الطور فقط",
+    "calendar_set_lunisolar": ("تم ضبط التقويم على {choice}: يعرض القمر تاريخه القمري، والفصل "
+                               "الشمسي، والعيد التالي في كل اللغات"),
+    "calendar_set_hawaiian": ("تم ضبط التقويم على {choice}: يسمّي القمر كل ليلة — pō mahina، "
+                              "وanahulu الخاص بها، ونصيحتها — في كل اللغات"),
+    "calendar_set_samoan": ("تم ضبط التقويم على {choice}: يسمّي القمر كل ليلة بحسب التقويم القمري "
+                            "لساموا الأمريكية — من Masina Fou إلى Masina Maunā — في كل اللغات"),
+    "calendar_set_chamorro": ("تم ضبط التقويم على {choice}: يسمّي القمر كل ليلة بحسب التقويم القمري "
+                              "لغوام — من Sinahen Håcha إلى Sinahi — في كل اللغات"),
+    "calendar_set_refaluwasch": ("تم ضبط التقويم على {choice}: يسمّي القمر كل ليلة بحسب التقويم "
+                                 "القمري لجزر ماريانا الشمالية، بالاسم في CHamoru وبجانبه الاسم في "
+                                 "Refaluwasch، في كل اللغات"),
+    "calendar_set_islamic": ("تم ضبط التقويم على {choice}: يعرض القمر التاريخ الهجري وفق تقويم أم "
+                             "القرى، والشهر القادم، والمناسبة التالية في كل اللغات"),
+    "calendar_set_hebrew": ("تم ضبط التقويم على {choice}: يعرض القمر التاريخ العبري، والشهر القادم، "
+                            "والعيد التالي في كل اللغات"),
+    "calendar_set_icelandic": ("تم ضبط التقويم على {choice}: يعرض القمر أسبوع الصيف أو الشتاء، "
+                               "والشهر، والأيام والأقمار المسماة في التقويم الآيسلندي القديم في كل "
+                               "اللغات"),
+    "calendar_set_thai": ("تم ضبط التقويم على {choice}: يعرض القمر تاريخه القمري، وأقرب วันพระ، "
+                          "والعيد التالي في كل اللغات"),
+    "calendar_set_almanac": ("تم ضبط التقويم على {choice}: يعرض القمر قاعدة البستنة من Old Farmer's "
+                             "Almanac وفترات السولونار لليوم في كل اللغات"),
+    "calendar_auto": ("تم ضبط التقويم على auto (chinese مع --lang zh، وjapanese مع ja، وkorean مع "
+                      "ko، وvietnamese مع vi، وthai مع th، وislamic مع fa أو ar، وhebrew مع he، "
+                      "وicelandic مع is؛ وnone في غير ذلك)"),
+
+    # linecast hours
+    "hours_description": "عرض نظام الساعات الذي يقرأ به sunshine اليوم أو ضبطه",
+    "hours_help_halachic": ("الأوقات الشرعية (zmanim) حسب Gr\"a: من الشروق إلى الغروب مقسومة إلى "
+                            "اثنتي عشرة ساعة، مع علامات اليوم"),
+    "hours_help_halachic_mga": ("الأوقات الشرعية (zmanim) حسب Magen Avraham: من alot إلى tzeit، "
+                                "اثنتان وسبعون دقيقة على كل جانب"),
+    "hours_help_roman": "اثنتا عشرة ساعة (horae) نهارا، وأربع نوبات حراسة (vigiliae) ليلا",
+    "hours_help_japanese": "不定時法 — ست كوكو نهارا وست ليلا، بحسب أجراس عصر إيدو",
+    "hours_help_islamic": "أوقات الصلاة، من الفجر إلى العشاء، وفق طريقة البلد، والصيام في رمضان",
+    "hours_help_islamic_hanafi": "الشيء نفسه، مع العصر وفق المذهب الحنفي",
+    "hours_help_islamic_shafii": "الشيء نفسه، مع العصر وفق المذهب الشافعي",
+    "hours_help_method": "طريقة {name}",
+    "hours_help_swahili": "التوقيت السواحيلي: saa 1 asubuhi في السابعة صباحا، وsaa 1 usiku في السابعة مساء",
+    "hours_help_none": "بلا ساعات، أيا كانت اللغة",
+    "hours_help_auto": "مسح الساعات المحفوظة واتباع اللغة",
+    "hours_natural": "swahili مع --lang sw، وإلا none",
+    "hours_run_to_choose": "شغّل {commands} لقراءة اليوم بأحدها.",
+    "hours_run_auto": "شغّل '{command}' لمسح الإعداد.",
+    "hours_set_none": "تم إيقاف الساعات؛ يبقى sunshine على الساعة المدنية",
+    "hours_set_halachic": ("تم ضبط الساعات على {choice}: يقرأ sunshine اليوم بالأوقات الشرعية "
+                           "(zmanim) حسب Gr\"a: اثنتا عشرة ساعة من الشروق إلى الغروب، وعلامات "
+                           "اليوم من alot إلى tzeit"),
+    "hours_set_halachic_mga": ("تم ضبط الساعات على {choice}: يقرأ sunshine اليوم بالأوقات الشرعية "
+                               "(zmanim) حسب Magen Avraham: اثنتا عشرة ساعة من alot إلى tzeit، "
+                               "اثنتان وسبعون دقيقة على جانبي الشمس"),
+    "hours_set_roman": ("تم ضبط الساعات على {choice}: يقرأ sunshine اليوم بساعات النهار الاثنتي "
+                        "عشرة (horae) ونوبات الليل الأربع (vigiliae)"),
+    "hours_set_japanese": ("تم ضبط الساعات على {choice}: يقرأ sunshine اليوم بالكوكو الست للنهار "
+                           "والست لليل، من 明六つ إلى 暮六つ، كما كانت تدقها أجراس إيدو"),
+    "hours_set_islamic": ("تم ضبط الساعات على {choice}: يقرأ sunshine اليوم بأوقات الصلاة، من الفجر "
+                          "إلى العشاء، وفق طريقة البلد، والصيام في رمضان"),
+    "hours_set_swahili": ("تم ضبط الساعات على {choice}: يقرأ sunshine اليوم بالتوقيت السواحيلي: "
+                          "اثنتا عشرة ساعة من السادسة صباحا واثنتا عشرة من السادسة مساء، وsaa 1 "
+                          "asubuhi في السابعة"),
+    "hours_set_islamic_hanafi": ("تم ضبط الساعات على {choice}: يقرأ sunshine اليوم بأوقات الصلاة "
+                                 "مع العصر المتأخر في المذهب الحنفي"),
+    "hours_set_islamic_shafii": ("تم ضبط الساعات على {choice}: يقرأ sunshine اليوم بأوقات الصلاة "
+                                 "مع العصر في المذهب الشافعي، أيا كان البلد"),
+    "hours_set_method": ("تم ضبط الساعات على {choice}: يقرأ sunshine اليوم بأوقات الصلاة وفق "
+                         "طريقة {name}، أيا كان البلد"),
+    "hours_auto": "تم ضبط الساعات على auto (swahili مع --lang sw، وإلا none)",
+
+    # linecast culture
+    "culture_description": ("عرض ثقافة السماء التي يرسمها الأمر sky أو ضبطها: أي تقليد تتبعه "
+                            "الكوكبات وأسماء النجوم"),
+    "culture_help_none": "سماء الاتحاد الفلكي الدولي، أيا كانت اللغة",
+    "culture_help_auto": "مسح الثقافة المحفوظة واتباع اللغة",
+    "culture_natural": "chinese مع --lang zh؛ وسماء الاتحاد الفلكي الدولي في غير ذلك",
+    "culture_run_to_fix": "شغّل 'linecast culture NAME' لتثبيت واحدة؛ ويعرضها 'linecast culture --help'.",
+    "culture_set_none": "تم إيقاف الثقافة؛ تبقى في السماء كوكبات الاتحاد الفلكي الدولي وأسماؤه",
+    "culture_set": ("تم ضبط الثقافة على {choice}: ترسم السماء في كل اللغات كوكبات هذا التقليد "
+                    "وأسماء نجومه: {title}"),
+    "culture_auto": "تم ضبط الثقافة على auto (chinese مع --lang zh؛ وسماء الاتحاد الفلكي الدولي في غير ذلك)",
+}
+
+DOCTOR = {
+    "paths": "المسارات",
+    "terminal": "الطرفية",
+    "preferences": "التفضيلات",
+    "environment": "البيئة",
+    "providers": "المزودون",
+    "version": "الإصدار",
+    "platform": "المنصة",
+    "install": "التثبيت",
+    "settings": "الإعدادات",
+    "cache": "التخزين المؤقت",
+    "map_tiles": "بلاطات الخرائط",
+    "color": "الألوان",
+    "size": "الحجم",
+    "icons": "الأيقونات",
+    "glyph_check": "فحص الرموز",
+    "glyph_width": "عرض الرموز",
+    "theme": "السمة",
+    "right_to_left": "اتجاه النص",
+    "script_check": "فحص الكتابة",
+    "units": "الوحدات",
+    "wind": "الرياح",
+    "clock": "الساعة",
+    "week": "الأسبوع",
+    "dates": "التواريخ",
+    "digits": "الأرقام",
+    "location": "الموقع",
+    "language": "اللغة",
+    "calendar": "التقويم",
+    "culture": "ثقافة السماء",
+    "hours": "الساعات",
+    "install_temporary": "مؤقت (get.sh)؛ `pip install linecast` للإبقاء عليه",
+    "settings_exists": "موجود؛ {keys}",
+    "settings_ignored": "{name} (متجاهل)",
+    "settings_no_keys": "بلا مفاتيح",
+    "not_created": "لم يُنشأ بعد",
+    "cache_exists": "موجود؛ عدد الملفات: {count}، {size}",
+    "more_than": "أكثر من {count}",
+    "cache_writable": "قابل للكتابة",
+    "cache_not_writable": "غير قابل للكتابة ({reason})",
+    "map_tiles_size": "{size} منها (الحد {cap}، تُنظف عند بدء maps)",
+    "cache_legacy": "الموقع القديم؛ يحل ~/Library/Caches/linecast محله بعد إزالة هذا",
+    "size_unknown": "غير معروف (ليست طرفية)",
+    "unset": "غير مضبوط",
+    "not_tty": "stdout ليس tty",
+    "theme_classic": "لوحة ثابتة (--classic-colors)",
+    "theme_probed": "لوحة الطرفية (بالاستعلام)",
+    "theme_not_tty": "لوحة ثابتة (بلا استعلام: stdout ليس tty)",
+    "theme_no_answer": "لوحة ثابتة (لم تجب الطرفية عن الاستعلام)",
+    "theme_tmux": "داخل {name}؛ يتطلب تمرير لوحة الطرفية tmux 3.6 أو أحدث",
+    "icons_nerd": "nerd font (هذه الطرفية تتضمن الرموز)",
+    "icons_emoji": "emoji (طرفية تفاعلية؛ شغّل 'linecast icons nerd' إن كان خطك من Nerd Font)",
+    "icons_plain_not_tty": "plain (stdout ليس tty)",
+    "icons_plain_console": ("plain (لا يُعرف أن هذه الطرفية ترسم الرموز التعبيرية؛ ويختار "
+                            "'linecast icons' مجموعة)"),
+    "glyphs_measured": "إجابات هذه الطرفية نفسها",
+    "glyphs_assumed": "مفترض؛ لم تجب الطرفية عن الاستعلام",
+    "bidi_off": "بلا ترتيب (LINECAST_BIDI=off)",
+    "bidi_terminal_set": ("الطرفية (LINECAST_BIDI=terminal) ترتب كل جزء وتصل الحروف، فيما يتولى "
+                          "linecast التخطيط"),
+    "bidi_terminal_known": "{terminal} يرتب كل جزء ويصل الحروف، فيما يتولى linecast التخطيط",
+    "bidi_misplaces": ("{terminal} يرسم ما يلي النص المكتوب من اليمين إلى اليسار أبعد مما ينبغي "
+                       "جهة اليمين، ولا يستطيع linecast تصحيح ذلك: استخدم طرفية أخرى للفارسية أو "
+                       "العربية أو العبرية"),
+    "bidi_reads_backwards": ("إذا ظهرت الفارسية أو العربية أو العبرية معكوسة، فعرض الطرفية ثنائي "
+                             "الاتجاه معطل: اضبط LINECAST_BIDI=linecast"),
+    "bidi_linecast": "يرتب linecast الحروف ويصلها، ويطلب من الطرفية رسمها كما أُرسلت",
+    "bidi_tmux": ("داخل tmux لا يصل الطلب إلى الطرفية الخارجية إلا مع 'set -g allow-passthrough "
+                  "on'"),
+    "tides_units": "المد والجزر {units} ({source})",
+    "location_auto": "auto (تحديد الموقع عبر IP)",
+    "nothing_set": "لا شيء مضبوط",
+    "providers_skipped": "تم التخطي (--offline)",
+}
