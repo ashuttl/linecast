@@ -120,7 +120,7 @@ HELP = {
     "figures": "fíoracha / ainmneacha na réaltbhuíonta",
     "cultures": "cultúir spéire",
     "play_time": "seinn an t-am: uair / lá / seachtain sa soicind",
-    "compass": "féach N, NE, E, SE, S, SW, W, NW",
+    "compass": "féach T, OT, O, OD, D, ID, I, IT",
     "zenith": "féach díreach suas",
     "moon": "féach ar an nGealach nuair atá sí in airde",
     "frames": "fráma ar fhráma, agus sos",
@@ -162,8 +162,9 @@ WEATHER = {
     "month_partial": "Níl cuid den stair in aghaidh na huaire ar fáil.",
     "month_average": ("Meán: an uair chéanna, dátaí laistigh de sheacht lá, deich mbliana."),
     "month_rows": "Bíonn dhá lá ar ró amháin i dteirminéal íseal; léann an pointeoir an dá cheann.",
-    "month_missing": ("Fágtar uaireanta ar iarraidh bán; déantar meán d'uaireanta an chloig a "
-                      "thagann faoi dhó."),
+    # "Uaireanta" alone reads first as "sometimes"
+    "month_missing": ("Fágtar bán aon uair an chloig atá ar iarraidh; déantar meán d'uaireanta "
+                      "an chloig a thagann faoi dhó."),
     "month_extremes": "An colún ar dheis: an léamh is ísle agus is airde in aghaidh na huaire i ngach ró.",
     "today": "Inniu",
     "today_short": "Inn",
@@ -310,10 +311,12 @@ WEATHER = {
     "this_afternoon": "san iarnóin",
     "this_evening": "tráthnóna",
     "tonight": "anocht",
-    # "By" a part of the day: "faoi", which lenites, or "faoi dheireadh"
-    # of it.  Snow that stops in the small hours is down by the morning.
-    "this_morning_by": "faoi dheireadh na maidine",
-    "this_afternoon_by": "faoi dheireadh na hiarnóna",
+    # "By" a part of the day is "faoi", which lenites: a deadline at the
+    # part's start, as tomorrow's are, not "faoi dheireadh" of it, which
+    # would be noon.  Snow that stops in the small hours is down by the
+    # morning.
+    "this_morning_by": "faoi mhaidin",
+    "this_afternoon_by": "faoin iarnóin",
     "this_evening_by": "faoi thráthnóna",
     "tonight_by": "faoi mheán oíche",
     "tomorrow_morning_by": "faoi mhaidin amárach",
@@ -453,9 +456,10 @@ RADAR = {
     # "12 km SW de Ghaillimh" would lenite the place's name; the place
     # comes first, and the distance after a colon
     "near": "{name}: {dist} {unit} {dir}",
-    # No Irish source abbreviates the points; the international letters,
-    # as Irish maps and the Irish GNOME catalogue's coordinates write them
-    "compass": "N NE E SE S SW W NW",
+    # téarma.ie's abbreviations (Airde an Chompáis): T thuaidh, O thoir,
+    # D theas, I thiar; OT thoir thuaidh, OD, ID, IT.  sky --facing takes
+    # these as well as the English letters.
+    "compass": "T OT O OD D ID I IT",
     "forecast": "réamhaisnéis",
     "echo_pct": "{pct}% macalla",
     "cloud_pct": "{pct}% scamall",
@@ -660,7 +664,7 @@ MOON = {
     "begins_at_sunset": "tosaíonn ag luí na gréine",
     "in_time": "i gceann {dur}",
     "year_day": "Lá {n} as {total}",
-    "week_of_summer": "seachtain {n} den samhradh",
+    "week_of_summer": "seachtain {n} den tsamhradh",
     "week_of_winter": "seachtain {n} den gheimhreadh",
     "light_of_moon": "solas na gealaí",
     "dark_of_moon": "dorchadas na gealaí",
@@ -684,11 +688,12 @@ MOON = {
     "lunar_date": "mí {month} lá {day}",
     "lunar_date_leap": "mí bhreise {month} lá {day}",
     "lunar_month_start": "m{month}",
-    # The halves of the month as the phases name them, "ag fás" and "ag
-    # dul i laghad"
+    # The halves of the month in foclóir.ie's words for the Moon, "ag
+    # líonadh" and "ag dul ar gcúl": the date stands on the phase's line,
+    # whose "ag fás" and "ag dul i laghad" it would otherwise repeat
     "thai_month": "mí {month}",
-    "thai_waxing": "{month} · ag fás {day}",
-    "thai_waning": "{month} · ag dul i laghad {day}",
+    "thai_waxing": "{month} · ag líonadh {day}",
+    "thai_waning": "{month} · ag dul ar gcúl {day}",
     # ZODIAC holds each animal in the genitive with its article: "Bliain
     # an Chapaill", "Bliain na Muice"
     "animal_year": "Bliain {animal}",
@@ -733,12 +738,13 @@ SOLAR_TERMS = {
 }
 
 
-# Irish Wikipedia's "Bliain Nua na Síneach"; the festivals no Irish
-# source names read as in English, and the Korean, Japanese, and
-# Vietnamese names stand as they are
+# Irish Wikipedia's "Bliain Nua na Síneach", and its "Féile na Laindéar"
+# for the fifteenth day; the festivals no Irish source names read as in
+# English, and the Korean, Japanese, and Vietnamese names stand as they
+# are
 LUNAR_FESTIVALS = {
     "chinese_new_year": "Bliain Nua na Síneach",
-    "lantern_festival": "Lantern Festival",
+    "lantern_festival": "Féile na Laindéar",
     "dragon_boat": "Dragon Boat Festival",
     "qixi": "Qixi",
     "mid_autumn": "Mid-Autumn Festival",
@@ -846,7 +852,7 @@ SKY = {
     "facing": "i dtreo {dir}",
     "field_of_view": "{deg}° ar leithead",
     "overhead": "os ár gcionn",
-    "planets_none": "gan pláinéid in airde",
+    "planets_none": "gan phláinéid in airde",
     "star": "réalta",
     "magnitude": "méid {mag}",
     "search_prompt": "ainm nó ID catalóige",
@@ -1024,7 +1030,7 @@ CLI = {
 
     "weather_metric_help": "aonaid mhéadracha: celsius, km/h (m/s sna teangacha a úsáideann é), mm",
     "weather_imperial_help": "aonaid impiriúla: fahrenheit, mph, orlaí",
-    "weather_temp_range_help": ("scála ghraf na teochta: gnáthbhliain anseo (climate), an "
+    "weather_temp_range_help": ("scála graf na teochta: gnáthbhliain anseo (climate), an "
                                 "réamhaisnéis seo amháin (forecast), nó -40 go 50°C (world). "
                                 "Réamhshocrú: auto, is é sin climate nuair atá an fhuinneog ard go "
                                 "leor"),
@@ -1050,7 +1056,7 @@ CLI = {
                         "tomhaiste, mar a bhfuil siad ar fáil; tá foinse le tuar ar feadh na "
                         "bliana ag teastáil"),
     "tides_makeup_help": ("oscail ar an amharc comhdhéanaimh: an rud a ghluaiseann an taoide, a "
-                          "cúiseanna ar feadh na míosa, na bliana agus thimthriall fada na Gealaí; "
+                          "cúiseanna ar feadh na míosa, na bliana agus timthriall fada na Gealaí; "
                           "tá foinse le tuar ar feadh na bliana ag teastáil"),
 
     "sunshine_no_text_help": "folaigh an téacs tacaíochta, ach coinnigh an suíomh agus an clog (scoránaíonn t é)",
@@ -1088,7 +1094,7 @@ CLI = {
     "radar_metric_help": "aonaid mhéadracha: celsius, km/h (m/s sna teangacha a úsáideann é), ciliméadair",
     "radar_imperial_help": "aonaid impiriúla: fahrenheit, mph, mílte",
     "radar_zoom_help": "céimeanna domhanleithid ó bharr go bun (réamhshocrú 6)",
-    "radar_theme_help": ("{choices}\nAn scála dathanna don bháisteach agus don sneachta; roghnaíonn t "
+    "radar_theme_help": ("{choices}\nAn scála dathanna don bháisteach agus don tsneachta; roghnaíonn t "
                          "ceann beo. Réamhshocrú: terminal, scála a rinneadh as pailéad do "
                          "theirminéil féin"),
     "radar_layer_help": ("{choices}\nAn rud a thaispeánann an léarscáil: báisteach agus sneachta ón "
@@ -1121,7 +1127,7 @@ CLI = {
                           "faoin am sin."),
     "completion_shell_help": "bash, zsh, fish nó nu (nushell)",
     "completion_unknown_shell": "linecast completion: blaosc anaithnid '{shell}'",
-    "completion_shells": "Bhíothas ag súil le ceann de seo: {shells}",
+    "completion_shells": "Bhíothas ag súil le ceann díobh seo: {shells}",
 
     "link_description": "Déan (nó bain) na horduithe gearra mar naisc le linecast",
     "link_dir_help": "cá gcuirfear na naisc (réamhshocrú: le hais linecast)",
@@ -1341,15 +1347,15 @@ CLI = {
     "calendar_set_hawaiian": ("Socraíodh an féilire: {choice} — ainmníonn an ghealach gach oíche i "
                               "ngach teanga: an pō mahina, an anahulu agus an chomhairle"),
     "calendar_set_samoan": ("Socraíodh an féilire: {choice} — ainmníonn an ghealach gach oíche de "
-                            "réir fhéilire gealaí American Samoa (Masina Fou–Masina Maunā) i ngach "
+                            "réir féilire gealaí American Samoa (Masina Fou–Masina Maunā) i ngach "
                             "teanga"),
     "calendar_set_chamorro": ("Socraíodh an féilire: {choice} — ainmníonn an ghealach gach oíche de "
-                              "réir fhéilire gealaí Guam (Sinahen Håcha–Sinahi) i ngach teanga"),
+                              "réir féilire gealaí Guam (Sinahen Håcha–Sinahi) i ngach teanga"),
     "calendar_set_refaluwasch": ("Socraíodh an féilire: {choice} — ainmníonn an ghealach gach oíche "
-                                 "de réir fhéilire gealaí CNMI, an t-ainm CHamoru agus an t-ainm "
+                                 "de réir féilire gealaí CNMI, an t-ainm CHamoru agus an t-ainm "
                                  "Refaluwasch lena thaobh, i ngach teanga"),
     "calendar_set_islamic": ("Socraíodh an féilire: {choice} — taispeánann an ghealach an dáta Hijri "
-                             "de réir fhéilire Umm al-Qura, an chéad mhí eile agus an chéad fhéile "
+                             "de réir féilire Umm al-Qura, an chéad mhí eile agus an chéad fhéile "
                              "eile i ngach teanga"),
     "calendar_set_hebrew": ("Socraíodh an féilire: {choice} — taispeánann an ghealach an dáta "
                             "Eabhrach, an chéad mhí eile agus an chéad lá saoire eile i ngach "
