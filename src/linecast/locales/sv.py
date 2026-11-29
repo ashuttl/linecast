@@ -1016,7 +1016,7 @@ CLI = {
                                   "--nearby` för att lista de närmaste stationerna."),
     "tides_location_unknown": "Kunde inte avgöra platsen för att hitta en tidvattenstation.",
     "tides_no_station": ("Ingen tidvattenstation inom 100 nautiska mil, och den globala "
-                         "tidvattenmodellen täcker inte den här platsen (inlandet?)."),
+                         "tidvattenmodellen täcker inte den här platsen (inne i landet?)."),
     "tides_no_station_try": ("Prova `linecast tides --nearby` för att lista de närmaste "
                              "stationerna, eller `linecast tides --station <id or name>`."),
     "tides_tidecheck_hint": ("Ange LINECAST_TIDECHECK_KEY (gratis på tidecheck.com) för att "

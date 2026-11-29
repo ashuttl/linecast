@@ -1014,7 +1014,7 @@ CLI = {
                                   "`linecast tides --nearby` for å se de nærmeste stasjonene."),
     "tides_location_unknown": "Kunne ikke fastslå stedet for å finne en tidevannsstasjon.",
     "tides_no_station": ("Ingen tidevannsstasjon innenfor 100 nautiske mil, og den globale "
-                         "tidevannsmodellen dekker ikke dette stedet (innlandet?)."),
+                         "tidevannsmodellen dekker ikke dette stedet (inne i landet?)."),
     "tides_no_station_try": ("Prøv `linecast tides --nearby` for å se de nærmeste stasjonene, "
                              "eller `linecast tides --station <id or name>`."),
     "tides_tidecheck_hint": ("Sett LINECAST_TIDECHECK_KEY (gratis på tidecheck.com) for å "
