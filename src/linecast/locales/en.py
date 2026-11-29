@@ -1951,6 +1951,13 @@ DOCTOR = {
     # more_than's).
     "cache_exists": "exists; {count} files, {size}",
     "more_than": "more than {count}",
+    # The units of a size in bytes, by powers of 1000: bytes, kilobytes,
+    # megabytes, gigabytes.  Every language that writes these symbols
+    # shares them; French writes octets (o, ko, Mo, Go).
+    "unit_b": "B",
+    "unit_kb": "kB",
+    "unit_mb": "MB",
+    "unit_gb": "GB",
     "cache_writable": "writable",
     "cache_not_writable": "NOT writable ({reason})",
     # The map tiles' share of the cache, {size} of {cap} at most, which

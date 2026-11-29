@@ -638,3 +638,21 @@ class TestTheLanguagesPunctuation:
         monkeypatch.setenv("KONSOLE_VERSION", "250401")
         _, out, _ = _run("--offline", "--json", "--lang", "el", monkeypatch=monkeypatch)
         assert json.loads(out)["terminal"]["bidi"] == _collect_bidi(konsole)
+
+    def test_sizes_and_counts_are_written_the_languages_way(self, monkeypatch):
+        doctor = _doctor()
+        assert doctor._human(512) == "512 B"
+        assert doctor._human(3_140_000) == "3.1 MB"
+        assert doctor._human(3_140_000, "el") == "3,1 MB"
+        assert doctor._human(3_140_000, "fr") == "3,1 Mo"
+        assert doctor._human(0, "fr") == "0 o"
+        assert doctor._human(3_140_000, "ar") == "3.1 MB"      # with 0-9, not ٫
+        Path(os.environ["LINECAST_CACHE_DIR"]).mkdir(parents=True, exist_ok=True)
+        monkeypatch.setattr(doctor, "cache_usage", lambda root, **k: (1204, 3_140_000, True))
+        _, out, _ = _run("--offline", monkeypatch=monkeypatch)
+        assert "1,204 files, 3.1 MB" in out
+        _, out, _ = _run("--offline", "--lang", "fr", monkeypatch=monkeypatch)
+        assert "1\u00a0204 fichiers, 3,1 Mo" in out
+        _, out, _ = _run("--offline", "--json", "--lang", "fr", monkeypatch=monkeypatch)
+        paths = json.loads(out)["paths"]
+        assert (paths["cache_files"], paths["cache_bytes"]) == (1204, 3_140_000)

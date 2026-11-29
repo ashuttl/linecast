@@ -288,12 +288,19 @@ def cache_usage(root, limit=_WALK_LIMIT):
     return files, size, True
 
 
-def _human(n):
-    for unit in ("B", "kB", "MB", "GB"):
-        if n < 1000 or unit == "GB":
-            return f"{n:.0f} {unit}" if unit == "B" else f"{n:.1f} {unit}"
+def _human(n, lang="en"):
+    """A size in bytes as *lang* writes it: "3.1 MB", "3,1 Mo".  The
+    report's digits are 0-9 in every language, so a language whose own
+    digits have their own decimal mark (Arabic's ٫) takes the point, as
+    its views do with `linecast digits latin`."""
+    from linecast._i18n import setting
+    for unit in ("unit_b", "unit_kb", "unit_mb", "unit_gb"):
+        if n < 1000 or unit == "unit_gb":
+            break
         n /= 1000
-    return f"{n:.1f} GB"
+    mark = setting(lang, "decimal") if setting(lang, "digits") is None else "."
+    number = f"{n:.0f}" if unit == "unit_b" else f"{n:.1f}".replace(".", mark)
+    return f"{number} {ds(unit, lang)}"
 
 
 # ---------------------------------------------------------------------------
@@ -605,11 +612,12 @@ def render(report, lang="en"):
     else:
         settings = f"{paths['settings_file']}  ({say('not_created')})"
     if paths["cache_exists"]:
-        count = f"{paths['cache_files']:,}"
+        from linecast.maps.style import fmt_whole
+        count = fmt_whole(paths["cache_files"], lang)
         if not paths["cache_count_complete"]:
             count = say("more_than", count=count)
         state = counted(DOCTOR, "cache_exists", lang, paths["cache_files"],
-                        count=count, size=_human(paths["cache_bytes"]))
+                        count=count, size=_human(paths["cache_bytes"], lang))
     else:
         state = say("not_created")
     if paths["cache_writable"]:
@@ -620,8 +628,8 @@ def render(report, lang="en"):
     rows = [(say("settings"), settings), (say("cache"), cache)]
     if paths["cache_exists"] and paths["maps_cache_bytes"]:
         rows.append((say("map_tiles"),
-                     say("map_tiles_size", size=_human(paths["maps_cache_bytes"]),
-                         cap=_human(paths["maps_cache_limit"]))))
+                     say("map_tiles_size", size=_human(paths["maps_cache_bytes"], lang),
+                         cap=_human(paths["maps_cache_limit"], lang))))
     if paths["cache_legacy_location"]:
         rows.append(("", say("cache_legacy")))
     out += [""] + _section(say("paths"), rows)
