@@ -1338,6 +1338,8 @@ DOCTOR = {
     "cache_legacy": "eldri staðsetningin; ~/Library/Caches/linecast tekur við þegar þessi er fjarlægð",
     "size_unknown": "óþekkt (ekki útstöð)",
     "unset": "ekki stillt",
+    # Agrees with the row's "staðsetning"
+    "set": "stillt",
     "not_tty": "stdout er ekki tty",
     "theme_classic": "fast litaspjald (--classic-colors)",
     "theme_probed": "litaspjald útstöðvarinnar (spurt)",

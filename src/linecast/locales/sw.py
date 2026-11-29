@@ -1435,6 +1435,8 @@ DOCTOR = {
                      "panapoondolewa"),
     "size_unknown": "haijulikani (si terminali)",
     "unset": "haijawekwa",
+    # Agrees with the row's "eneo" (li-)
+    "set": "limewekwa",
     "not_tty": "stdout si tty",
     "theme_classic": "rangi zisizobadilika (--classic-colors)",
     "theme_probed": "rangi za terminali (zimeulizwa)",

@@ -1330,6 +1330,8 @@ DOCTOR = {
                      "ștearsă"),
     "size_unknown": "necunoscută (nu este un terminal)",
     "unset": "nesetat",
+    # Agrees with the row's "loc"
+    "set": "setat",
     "not_tty": "stdout nu este un tty",
     "theme_classic": "paletă fixă (--classic-colors)",
     "theme_probed": "paleta terminalului (interogat)",

@@ -1304,6 +1304,7 @@ DOCTOR = {
     "cache_legacy": "ตำแหน่งเก่า ~/Library/Caches/linecast จะใช้แทนเมื่อลบที่นี่ออก",
     "size_unknown": "ไม่ทราบ (ไม่ใช่เทอร์มินัล)",
     "unset": "ไม่ได้ตั้ง",
+    "set": "ตั้งแล้ว",
     "not_tty": "stdout ไม่ใช่ tty",
     "theme_classic": "ชุดสีคงที่ (--classic-colors)",
     "theme_probed": "ชุดสีของเทอร์มินัล (สอบถามแล้ว)",

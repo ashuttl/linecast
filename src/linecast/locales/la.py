@@ -1482,6 +1482,8 @@ DOCTOR = {
     "cache_legacy": "locus vetus; ~/Library/Caches/linecast succedet postquam hic remotus erit",
     "size_unknown": "ignota (non terminale)",
     "unset": "non positum",
+    # Agrees with the row's "locus"
+    "set": "positus",
     "not_tty": "stdout non est tty",
     "theme_classic": "colores fixi (--classic-colors)",
     "theme_probed": "colores terminalis (interrogati)",

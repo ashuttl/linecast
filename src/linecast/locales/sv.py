@@ -1307,6 +1307,7 @@ DOCTOR = {
                      "tagits bort"),
     "size_unknown": "okänd (inte en terminal)",
     "unset": "inte satt",
+    "set": "satt",
     "not_tty": "stdout är inte en tty",
     "theme_classic": "fast palett (--classic-colors)",
     "theme_probed": "terminalens palett (avläst)",

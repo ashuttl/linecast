@@ -1498,6 +1498,7 @@ DOCTOR = {
     "cache_legacy": "a régebbi hely; a ~/Library/Caches/linecast veszi át, amint ezt törlik",
     "size_unknown": "ismeretlen (nem terminál)",
     "unset": "nincs beállítva",
+    "set": "beállítva",
     "not_tty": "a stdout nem tty",
     "theme_classic": "rögzített paletta (--classic-colors)",
     "theme_probed": "a terminál palettája (lekérdezve)",

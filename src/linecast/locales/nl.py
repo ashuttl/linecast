@@ -1305,6 +1305,7 @@ DOCTOR = {
     "cache_legacy": "de oudere locatie; ~/Library/Caches/linecast neemt het over zodra deze is verwijderd",
     "size_unknown": "onbekend (geen terminal)",
     "unset": "niet ingesteld",
+    "set": "ingesteld",
     "not_tty": "stdout is geen tty",
     "theme_classic": "vast palet (--classic-colors)",
     "theme_probed": "terminalpalet (opgevraagd)",

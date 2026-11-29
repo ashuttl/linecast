@@ -1303,6 +1303,7 @@ DOCTOR = {
     "cache_legacy": "vị trí cũ; ~/Library/Caches/linecast sẽ thay thế khi thư mục này bị xóa",
     "size_unknown": "không rõ (không phải terminal)",
     "unset": "chưa đặt",
+    "set": "đã đặt",
     "not_tty": "stdout không phải tty",
     "theme_classic": "bảng màu cố định (--classic-colors)",
     "theme_probed": "bảng màu của terminal (đã thăm dò)",

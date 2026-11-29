@@ -1312,6 +1312,8 @@ DOCTOR = {
                      "forigita"),
     "size_unknown": "nekonata (ne terminalo)",
     "unset": "neagordita",
+    # Agrees with the row's "loko"
+    "set": "agordita",
     "not_tty": "stdout ne estas tty",
     "theme_classic": "fiksa paletro (--classic-colors)",
     "theme_probed": "paletro de la terminalo (pridemandita)",

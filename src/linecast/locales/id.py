@@ -1317,6 +1317,7 @@ DOCTOR = {
     "cache_legacy": "lokasi lama; ~/Library/Caches/linecast mengambil alih setelah yang ini dihapus",
     "size_unknown": "tidak diketahui (bukan terminal)",
     "unset": "tidak diatur",
+    "set": "diatur",
     "not_tty": "stdout bukan tty",
     "theme_classic": "palet tetap (--classic-colors)",
     "theme_probed": "palet terminal (diperiksa)",

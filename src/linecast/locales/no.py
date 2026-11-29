@@ -1303,6 +1303,7 @@ DOCTOR = {
                      "fjernet"),
     "size_unknown": "ukjent (ikke en terminal)",
     "unset": "ikke satt",
+    "set": "satt",
     "not_tty": "stdout er ikke en tty",
     "theme_classic": "fast palett (--classic-colors)",
     "theme_probed": "terminalens palett (avlest)",

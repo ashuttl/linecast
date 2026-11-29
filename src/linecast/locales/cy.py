@@ -1451,6 +1451,8 @@ DOCTOR = {
                      "wedi'i dynnu"),
     "size_unknown": "anhysbys (nid terfynell)",
     "unset": "heb ei osod",
+    # Agrees with the row's "lleoliad" (masculine), as heb ei osod
+    "set": "wedi'i osod",
     "not_tty": "nid tty yw stdout",
     "theme_classic": "palet sefydlog (--classic-colors)",
     "theme_probed": "palet y derfynell (wedi'i holi)",

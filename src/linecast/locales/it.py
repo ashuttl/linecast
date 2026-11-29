@@ -1336,6 +1336,8 @@ DOCTOR = {
                      "viene rimossa"),
     "size_unknown": "sconosciute (non è un terminale)",
     "unset": "non impostata",
+    # Agrees with the row's "località"
+    "set": "impostata",
     "not_tty": "stdout non è un tty",
     "theme_classic": "tavolozza fissa (--classic-colors)",
     "theme_probed": "tavolozza del terminale (rilevata)",

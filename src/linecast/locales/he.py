@@ -1367,6 +1367,8 @@ DOCTOR = {
     "cache_legacy": "המיקום הישן; ~/Library/Caches/linecast יחליף אותו לאחר שזה יוסר",
     "size_unknown": "לא ידוע (לא מסוף)",
     "unset": "לא מוגדר",
+    # Agrees with the row's "מיקום"
+    "set": "מוגדר",
     "not_tty": "stdout אינו tty",
     "theme_classic": "פלטה קבועה (--classic-colors)",
     "theme_probed": "פלטת המסוף (נבדקה)",

@@ -1335,6 +1335,8 @@ DOCTOR = {
                      "elimine esta"),
     "size_unknown": "desconocido (no es un terminal)",
     "unset": "sin definir",
+    # Agrees with the row's "ubicación"
+    "set": "definida",
     "not_tty": "stdout no es un tty",
     "theme_classic": "paleta fija (--classic-colors)",
     "theme_probed": "paleta del terminal (consultada)",

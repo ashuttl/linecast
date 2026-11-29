@@ -1406,6 +1406,7 @@ DOCTOR = {
     "cache_legacy": "محل قدیمی\u200cتر؛ پس از حذف آن، ~/Library/Caches/linecast جایش را می\u200cگیرد",
     "size_unknown": "نامشخص (پایانه نیست)",
     "unset": "تنظیم\u200cنشده",
+    "set": "تنظیم\u200cشده",
     "not_tty": "stdout یک tty نیست",
     "theme_classic": "پالت ثابت (--classic-colors)",
     "theme_probed": "پالت پایانه (از خود پایانه پرسیده شد)",

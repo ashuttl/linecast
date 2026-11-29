@@ -1385,6 +1385,7 @@ DOCTOR = {
     "cache_legacy": "vanha sijainti; ~/Library/Caches/linecast otetaan käyttöön, kun tämä poistetaan",
     "size_unknown": "tuntematon (ei pääte)",
     "unset": "ei asetettu",
+    "set": "asetettu",
     "not_tty": "stdout ei ole tty",
     "theme_classic": "kiinteä paletti (--classic-colors)",
     "theme_probed": "päätteen paletti (kysytty päätteeltä)",

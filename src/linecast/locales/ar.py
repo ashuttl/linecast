@@ -1369,6 +1369,8 @@ DOCTOR = {
     "cache_legacy": "الموقع القديم؛ يحل ~/Library/Caches/linecast محله بعد إزالة هذا",
     "size_unknown": "غير معروف (ليست طرفية)",
     "unset": "غير مضبوط",
+    # Agrees with the row's "الموقع"
+    "set": "مضبوط",
     "not_tty": "stdout ليس tty",
     "theme_classic": "لوحة ثابتة (--classic-colors)",
     "theme_probed": "لوحة الطرفية (بالاستعلام)",

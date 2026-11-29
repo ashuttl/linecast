@@ -1259,6 +1259,7 @@ DOCTOR = {
     "cache_legacy": "旧位置；删除它之后由 ~/Library/Caches/linecast 接替",
     "size_unknown": "未知（不是终端）",
     "unset": "未设置",
+    "set": "已设置",
     "not_tty": "stdout 不是 tty",
     "theme_classic": "固定调色板（--classic-colors）",
     "theme_probed": "终端调色板（已探测）",

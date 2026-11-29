@@ -1383,6 +1383,7 @@ DOCTOR = {
     "cache_legacy": "eski konum; bu silinince ~/Library/Caches/linecast devralır",
     "size_unknown": "bilinmiyor (terminal değil)",
     "unset": "ayarlanmamış",
+    "set": "ayarlanmış",
     "not_tty": "stdout bir tty değil",
     "theme_classic": "sabit palet (--classic-colors)",
     "theme_probed": "terminal paleti (yoklandı)",

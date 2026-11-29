@@ -1352,6 +1352,8 @@ DOCTOR = {
                      "for removido"),
     "size_unknown": "desconhecido (não é um terminal)",
     "unset": "não definida",
+    # Agrees with the row's "local"
+    "set": "definido",
     "not_tty": "stdout não é um tty",
     "theme_classic": "paleta fixa (--classic-colors)",
     "theme_probed": "paleta do terminal (consultada)",

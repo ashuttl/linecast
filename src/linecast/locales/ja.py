@@ -1317,6 +1317,7 @@ DOCTOR = {
     "cache_legacy": "以前の場所。これを削除すると ~/Library/Caches/linecast に移る",
     "size_unknown": "不明 (ターミナルではない)",
     "unset": "未設定",
+    "set": "設定済み",
     "not_tty": "標準出力が tty ではない",
     "theme_classic": "固定パレット (--classic-colors)",
     "theme_probed": "ターミナルのパレット (問い合わせ済み)",

@@ -1350,6 +1350,7 @@ DOCTOR = {
     "cache_legacy": "예전 위치. 이것을 지우면 ~/Library/Caches/linecast가 대신 쓰임",
     "size_unknown": "알 수 없음 (터미널 아님)",
     "unset": "설정 안 됨",
+    "set": "설정됨",
     "not_tty": "표준 출력이 tty가 아님",
     "theme_classic": "고정 팔레트 (--classic-colors)",
     "theme_probed": "터미널 팔레트 (조회함)",

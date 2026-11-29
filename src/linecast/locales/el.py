@@ -1441,6 +1441,7 @@ DOCTOR = {
     "cache_legacy": "η παλαιότερη θέση· το ~/Library/Caches/linecast αναλαμβάνει μόλις αφαιρεθεί αυτή",
     "size_unknown": "άγνωστο (όχι τερματικό)",
     "unset": "δεν έχει οριστεί",
+    "set": "έχει οριστεί",
     "not_tty": "το stdout δεν είναι tty",
     "theme_classic": "σταθερή παλέτα (--classic-colors)",
     "theme_probed": "παλέτα του τερματικού (ανιχνεύτηκε)",
