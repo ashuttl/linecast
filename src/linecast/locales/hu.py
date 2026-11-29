@@ -716,12 +716,16 @@ MOON = {
     "wan_phra": "Upószatha nap",
     "wan_phra_today": "Ma upószatha nap",
     # A Hungarian date runs from the year to the day; hu.wikipedia
-    # writes the era after the year, "1419 AH", as the month grid's
-    # title does
+    # writes the era after the year, "1419 AH", and the month grid's
+    # title runs from the year too: "1447 AH ramadán", "5787. tisrí"
     "hijri_date": "{year} {era} {month} {day}.",
     "hijri_era": "AH",
+    "hijri_title": "{year} {era} {month}",
+    "hijri_title_span": "{year} {era} {first} – {last}",
     "year_turn": "Noruz {year}",
     "hebrew_date": "{year}. {month} {day}.",
+    "hebrew_title": "{year}. {month}",
+    "hebrew_title_span": "{year}. {first} – {last}",
     "rosh_chodesh": "Ros hódes {month}",
 }
 

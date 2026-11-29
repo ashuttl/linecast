@@ -777,8 +777,13 @@ class TestTablesComplete:
     # two phrases in a row with "; " but where a semicolon reads
     # otherwise (Greek's question mark), and writes a size in B and MB
     # but in French (o, Mo); a help page's section title takes a colon,
-    # spaced in French and full-width in Chinese and Japanese.
+    # spaced in French and full-width in Chinese and Japanese.  The month
+    # grid names the Hijri and Hebrew months after the civil month in
+    # English's order, month then year, but where the language writes the
+    # year first (1447年ラマダーン月, 1447 AH ramadán).
     DEFAULTS = {
+        "linecast.moon.i18n": {"hijri_title", "hijri_title_span", "hebrew_title",
+                               "hebrew_title_span"},
         "linecast.weather.i18n": {"unit_kmh", "unit_ms", "unit_mph", "unit_kn", "unit_mm",
                                   "unit_cm", "unit_km", "unit_mi", "aqhi", "day_of_month"},
         "linecast.tides.i18n": {"period"},

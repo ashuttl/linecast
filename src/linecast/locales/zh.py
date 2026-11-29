@@ -570,11 +570,15 @@ MOON = {
     "wan_phra": "布萨日",
     "wan_phra_today": "今天是布萨日",
     # Chinese writes the year first and counts it with 年, so the era is
-    # 年: "1447年赖买丹月23日", and the grid's title "赖买丹月 1447 年"
+    # 年: "1447年赖买丹月23日", and the grid's title "1447年赖买丹月"
     "hijri_date": "{year}{era}{month}{day}日",
     "hijri_era": "年",
+    "hijri_title": "{year}{era}{month}",
+    "hijri_title_span": "{year}{era}{first} – {last}",
     "year_turn": "{year}年诺鲁孜节",
     "hebrew_date": "{year}年{month}{day}日",
+    "hebrew_title": "{year}年{month}",
+    "hebrew_title_span": "{year}年{first} – {last}",
     # The month's 朔, as 正月朔 is written: "尼散月朔" holds 月朔, the
     # new-moon feast of the Chinese Bible, without "尼散月月朔"'s second 月
     "rosh_chodesh": "{month}朔",

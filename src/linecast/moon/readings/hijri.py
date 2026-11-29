@@ -12,7 +12,7 @@ from linecast.astro.calendars.hijri import (
 )
 from linecast.moon.i18n import (
     hijri_date_label, hijri_era, hijri_month_name, hijri_observance_name,
-    hijri_sighting_note,
+    hijri_sighting_note, month_titles,
 )
 from linecast.moon.readings import Day, Panel, Reading, begun_at_sunset, evening, month_span
 
@@ -85,4 +85,4 @@ class Hijri(Reading):
         (y1, m1, _), (y2, m2, _) = hijri_date(first), hijri_date(last)
         return month_span((y1, m1, hijri_month_name(m1, ctx.lang)),
                           (y2, m2, hijri_month_name(m2, ctx.lang)),
-                          f" {hijri_era(ctx.lang)}")
+                          month_titles("hijri", ctx.lang), era=hijri_era(ctx.lang))

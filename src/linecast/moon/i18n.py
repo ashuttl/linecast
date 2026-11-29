@@ -511,6 +511,15 @@ def hijri_observance_name(key, lang):
     return lookup(HIJRI_OBSERVANCES, key, lang)
 
 
+def month_titles(cal, lang):
+    """How the month grid's title names *cal*'s months ("hijri" or
+    "hebrew") in *lang*: the template for one month and for two of one
+    year (readings.month_span fills them), `Ramadan 1447 AH`,
+    `1447年ラマダーン月`."""
+    return (lookup(_MOON_STRINGS, f"{cal}_title", lang),
+            lookup(_MOON_STRINGS, f"{cal}_title_span", lang))
+
+
 # Iran fixes the lunar months by its own sighting of the crescent, so its
 # Hijri dates can sit a day from Umm al-Qura's. Said once, in the grid's
 # hover, where the reader is looking at a single day.

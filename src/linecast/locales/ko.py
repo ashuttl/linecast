@@ -600,11 +600,15 @@ MOON = {
     # วันพระ: ko.wikipedia「태국 태음력」의 포살(불교 안식일)
     "wan_phra": "포살일",
     "wan_phra_today": "오늘은 포살일",
-    # 월 보기 제목에서는 연도 뒤에 {era}가 붙어 "라마단 1447 년"
     "hijri_date": "{year}{era} {month} {day}일",
     "hijri_era": "년",
+    # 월 보기 제목도 연도부터: "1447년 라마단", "1447년 라마단 – 샤우왈"
+    "hijri_title": "{year}{era} {month}",
+    "hijri_title_span": "{year}{era} {first} – {last}",
     "year_turn": "노루즈 ({year}년)",
     "hebrew_date": "{year}년 {month} {day}일",
+    "hebrew_title": "{year}년 {month}",
+    "hebrew_title_span": "{year}년 {first} – {last}",
     # ko.wikipedia「신월제」(Rosh Chodesh)
     "rosh_chodesh": "{month} 신월제",
 }

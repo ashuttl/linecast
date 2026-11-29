@@ -861,6 +861,16 @@ MOON = {
     # The era the Hijri year is counted in, after the year in the date
     # and in the month grid's title: AH, anno Hegirae
     "hijri_era": "AH",
+    # The Hijri months beside the civil month in the month grid's title,
+    # "Nov 2026 · Jumada al-Ula – Jumada al-Thani 1448 AH": one month,
+    # {month} one of HIJRI_MONTHS as it stands, and two months of one
+    # year, {first} and {last}; {year} is a number and {era} is
+    # hijri_era.  Two months of two years are two of the first, joined
+    # by " – ".  A language that writes the year first (1447年ラマダーン月,
+    # 1447 AH ramadán) gives its own order; the rest leave these out and
+    # read English's.
+    "hijri_title": "{month} {year} {era}",
+    "hijri_title_span": "{first} – {last} {year} {era}",
     # The moment the Persian year turns, at the March equinox, which the
     # panel counts down to in the month before Nowruz where the dates are
     # Solar Hijri; {year} is the Solar Hijri year it begins: "Nowruz 1406"
@@ -871,6 +881,10 @@ MOON = {
     # "20 Elul 5786".  Hebrew writes its own date in Hebrew letters,
     # which the code builds, so its file leaves it out.
     "hebrew_date": "{day} {month} {year}",
+    # The Hebrew months in the month grid's title, as hijri_title and
+    # hijri_title_span, with no era: "Tishrei – Cheshvan 5787"
+    "hebrew_title": "{month} {year}",
+    "hebrew_title_span": "{first} – {last} {year}",
     # The first day of a Hebrew month, before the date in the grid's
     # hover chip; {month} is one of HEBREW_MONTHS: "Rosh Chodesh Elul"
     "rosh_chodesh": "Rosh Chodesh {month}",

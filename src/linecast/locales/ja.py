@@ -567,12 +567,16 @@ MOON = {
     # วันพระ：ja.wikipedia「布薩」
     "wan_phra": "布薩日",
     "wan_phra_today": "今日は布薩日",
-    # 月名に「月」を添えて「1447年ラマダーン月23日」。暦の見出しでは
-    # 年のあとに {era} が付き「ラマダーン 1447 年」となる
+    # 月名に「月」を添えて「1447年ラマダーン月23日」
     "hijri_date": "{year}{era}{month}月{day}日",
     "hijri_era": "年",
+    # 月表示の見出しも年から「1447年ラマダーン月」「1447年ラマダーン月 – シャウワール月」
+    "hijri_title": "{year}{era}{month}月",
+    "hijri_title_span": "{year}{era}{first}月 – {last}月",
     "year_turn": "ノウルーズ（{year}年）",
     "hebrew_date": "{year}年{month}月{day}日",
+    "hebrew_title": "{year}年{month}月",
+    "hebrew_title_span": "{year}年{first}月 – {last}月",
     "rosh_chodesh": "{month}月のローシュ・ホデシュ",
 }
 
