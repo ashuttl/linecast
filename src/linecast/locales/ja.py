@@ -452,7 +452,35 @@ CHART_MONTHS = ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", 
 
 
 HOURS = {"night": "夜", "in_time": "{dur}後", "koku": "1刻", "fast": "断食",
-         "midnight": "夜半", "iftar": "イフタール"}
+         "midnight": "夜半", "iftar": "イフタール", "koku_half": "{name}半"}
+
+
+EDO_HOURS = {
+    "ake_mutsu": "明六つ",
+    "ake_mutsu_full": "明六つ",
+    "asa_itsutsu": "朝五つ",
+    "asa_itsutsu_full": "朝五つ",
+    "asa_yotsu": "朝四つ",
+    "asa_yotsu_full": "朝四つ",
+    "hiru_kokonotsu": "昼九つ",
+    "hiru_kokonotsu_full": "昼九つ",
+    "hiru_yatsu": "昼八つ",
+    "hiru_yatsu_full": "昼八つ",
+    "yuu_nanatsu": "夕七つ",
+    "yuu_nanatsu_full": "夕七つ",
+    "kure_mutsu": "暮六つ",
+    "kure_mutsu_full": "暮六つ",
+    "yoru_itsutsu": "夜五つ",
+    "yoru_itsutsu_full": "夜五つ",
+    "yoru_yotsu": "夜四つ",
+    "yoru_yotsu_full": "夜四つ",
+    "yoru_kokonotsu": "夜九つ",
+    "yoru_kokonotsu_full": "夜九つ",
+    "yoru_yatsu": "夜八つ",
+    "yoru_yatsu_full": "夜八つ",
+    "akatsuki_nanatsu": "暁七つ",
+    "akatsuki_nanatsu_full": "暁七つ",
+}
 
 
 MOON = {

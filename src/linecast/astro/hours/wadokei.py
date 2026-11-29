@@ -75,9 +75,9 @@ def wadokei(local_date, lat, lng, tzinfo=None):
 def koku_name(r, runtime):
     """The koku a moment falls in, with 半 for its second half: 昼四つ半
     in Japanese, 'morning four ½' elsewhere."""
-    from linecast.astro.hours.i18n import mark_name
+    from linecast.astro.hours.i18n import hs, mark_name
     key = (NIGHT_KOKU if r.night else DAY_KOKU)[r.index][0]
     name = mark_name("japanese", key, runtime, short=True)
     if r.fraction < 0.5:
         return name
-    return f"{name}半" if getattr(runtime, "lang", "en") == "ja" else f"{name} ½"
+    return hs("koku_half", runtime, name=name)

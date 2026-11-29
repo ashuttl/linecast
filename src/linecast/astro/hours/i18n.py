@@ -1,22 +1,23 @@
 """The names the traditional hours go by, in each language.
 
 The zmanim are transliterated in every language, as the Hebrew months
-are, with the Hebrew itself kept for `--json`. Latin is Latin
-everywhere. The Edo hours keep their kanji in Japanese and take the
-bell count and the animal's hour elsewhere. The prayer names are
-transliterated, with Indonesian's own spellings, as the Hijri months
-have theirs, Turkish's own names, İmsak to Yatsı, as the Diyanet
-prints them, and Persian's, امساک to نیمه\u200cشب شرعی, as Iranian
-timetables print them; sunrise, sunset, and the Ja'fari midnight read
-in each language's own word. Swahili time reads in Swahili
-everywhere, as Latin does.
+are, with the Hebrew itself kept for `--json`; candle lighting, which
+is described rather than named, reads in each language's words. Latin
+is Latin everywhere. The Edo hours keep their kanji in Japanese and
+take the bell count and the animal's hour elsewhere, from the EDO_HOURS
+table. The prayer names are transliterated, with Indonesian's own
+spellings, as the Hijri months have theirs, Turkish's own names, İmsak
+to Yatsı, as the Diyanet prints them, and Persian's, امساک to
+نیمه\u200cشب شرعی, as Iranian timetables print them, each in its
+language's PRAYERS table; sunrise, sunset, and the Ja'fari midnight
+read in each language's own word where its table has none. Swahili
+time reads in Swahili everywhere, as Latin does.
 
 Each mark has a short name for the line under the chart and a full
-name for `--json` and the help. Names that are the same in every
-language live in the English table and fall through `lookup`.
+name for `--json` and the help.
 """
 
-from linecast._i18n import LocaleTable, lang_of, lookup
+from linecast._i18n import LocaleTable, has_text, lang_of, lookup
 
 # key → (short, full, hebrew)
 _ZMANIM = {
@@ -29,10 +30,15 @@ _ZMANIM = {
     "mincha_gedola": ("mincha gedola", "mincha gedola", "מנחה גדולה"),
     "mincha_ketana": ("mincha ketana", "mincha ketana", "מנחה קטנה"),
     "plag": ("plag", "plag hamincha", "פלג המנחה"),
-    "candles": ("candles", "candle lighting", "הדלקת נרות"),
     "sunset": ("sunset", "sunset", "שקיעה"),
     "tzeit": ("tzeit", "tzeit hakochavim", "צאת הכוכבים"),
     "chatzot_halayla": ("chatzot halayla", "chatzot halayla", "חצות הלילה"),
+}
+# Candle lighting is described rather than named, so it reads in the
+# language's words: key → (short key, full key) in the HOURS table, and
+# the Hebrew.
+_ZMAN_GLOSSES = {
+    "candles": ("candles", "candle_lighting", "הדלקת נרות"),
 }
 
 # The Roman marks: key → (short, full). Latin in every language.
@@ -45,48 +51,25 @@ _ROMAN = {
     "vigilia_quarta": ("vigilia IV", "vigilia quarta"),
 }
 
-# The Edo koku: key → (Japanese, English short, English full). The
-# Japanese name stands in every language but the ones with their own
-# column; the animal's hour is the branch's, as the wall calendars
-# still print the 子の刻.
-_EDO = {
-    "ake_mutsu": ("明六つ", "dawn six", "dawn six, the hour of the Rabbit"),
-    "asa_itsutsu": ("朝五つ", "morning five", "morning five, the hour of the Dragon"),
-    "asa_yotsu": ("朝四つ", "morning four", "morning four, the hour of the Snake"),
-    "hiru_kokonotsu": ("昼九つ", "noon nine", "noon nine, the hour of the Horse"),
-    "hiru_yatsu": ("昼八つ", "day eight", "day eight, the hour of the Goat"),
-    "yuu_nanatsu": ("夕七つ", "evening seven", "evening seven, the hour of the Monkey"),
-    "kure_mutsu": ("暮六つ", "dusk six", "dusk six, the hour of the Rooster"),
-    "yoru_itsutsu": ("夜五つ", "night five", "night five, the hour of the Dog"),
-    "yoru_yotsu": ("夜四つ", "night four", "night four, the hour of the Pig"),
-    "yoru_kokonotsu": ("夜九つ", "midnight nine", "midnight nine, the hour of the Rat"),
-    "yoru_yatsu": ("夜八つ", "night eight", "night eight, the hour of the Ox"),
-    "akatsuki_nanatsu": ("暁七つ", "daybreak seven", "daybreak seven, the hour of the Tiger"),
-}
+# The Edo koku, by their keys in the EDO_HOURS table: each koku's short
+# name under its key, and its full name, with the animal's hour, under
+# the key and "_full". Japanese's are the kanji, which --json carries in
+# every language.
+EDO_HOURS = LocaleTable("EDO_HOURS")
 
-# The prayers: key → (English, Indonesian, Turkish, Persian, Arabic).
-# The English transliterations stand in every language but Indonesian,
-# which has its own spellings, as it has for the Hijri months, Turkish,
-# whose cards read İmsak, Güneş, Öğle, İkindi, Akşam, Yatsı, and
-# Persian, whose timetables (اوقات شرعی) name the calls to prayer:
-# اذان صبح, اذان ظهر, اذان مغرب.
-# The Diyanet's İmsak is the Fajr time, so Turkish reads Fajr as İmsak
+# The prayers, by their keys in the PRAYERS table. A language whose
+# table names sunrise, sunset, or the Ja'fari midnight as its prayer
+# cards do reads them so; any other reads its own word for each. The
+# Diyanet's İmsak is the Fajr time, so Turkish reads Fajr as İmsak
 # unless the table lists a separate Imsak before it, when Fajr is
-# Sabah, the morning prayer. Sunrise reads in each language's own word
-# but where the card has one.
-_PRAYERS = {
-    "imsak": ("Imsak", "Imsak", "İmsak", "امساک", "الإمساك"),
-    "fajr": ("Fajr", "Subuh", "İmsak", "اذان صبح", "الفجر"),
-    "sunrise": ("Sunrise", "Terbit", "Güneş", "طلوع آفتاب", "الشروق"),
-    "dhuhr": ("Dhuhr", "Zuhur", "Öğle", "اذان ظهر", "الظهر"),
-    "asr": ("Asr", "Asar", "İkindi", "عصر", "العصر"),
-    "maghrib": ("Maghrib", "Magrib", "Akşam", "اذان مغرب", "المغرب"),
-    "isha": ("Isha", "Isya", "Yatsı", "عشا", "العشاء"),
-    # The Iranian table's two: sunset, and the Ja'fari midnight.
-    "sunset": ("Sunset", "Terbenam", "Gün batımı", "غروب آفتاب", "الغروب"),
-    "midnight": ("Midnight", "Tengah malam", "Gece yarısı", "نیمه\u200cشب شرعی", "منتصف الليل"),
+# Sabah, the morning prayer: its "fajr_after_imsak".
+PRAYERS = LocaleTable("PRAYERS")
+# The Arabic, for --json, in every language.
+_PRAYERS_ARABIC = {
+    "imsak": "الإمساك", "fajr": "الفجر", "sunrise": "الشروق", "dhuhr": "الظهر",
+    "asr": "العصر", "maghrib": "المغرب", "isha": "العشاء", "sunset": "الغروب",
+    "midnight": "منتصف الليل",
 }
-_PRAYER_COLUMN = {"id": 1, "tr": 2, "fa": 3}
 
 # The strings the hours line and the corner need beyond the names:
 # "night" for the night hours, "in {dur}" for the countdown, and the
@@ -111,28 +94,28 @@ def mark_name(system, key, runtime, short=False, hours=None):
     """The name of a mark in the display language. *hours* is the
     table the mark is from, where the name depends on its company."""
     lang = lang_of(runtime)
-    if key in _SUN_KEYS and (system != "islamic" or lang not in _PRAYER_COLUMN):
+    if key in _SUN_KEYS and (system != "islamic" or not has_text(PRAYERS, key, lang)):
         from linecast.sunshine.i18n import sky_event
         return sky_event(_SUN_KEYS[key], runtime)
-    if system == "islamic" and key == "midnight" and lang not in _PRAYER_COLUMN:
+    if system == "islamic" and key == "midnight" and not has_text(PRAYERS, key, lang):
         return hs("midnight", runtime)
     if system == "halachic":
+        if key in _ZMAN_GLOSSES:
+            short_key, full_key, _hebrew = _ZMAN_GLOSSES[key]
+            return hs(short_key if short else full_key, runtime)
         short_name, full, _hebrew = _ZMANIM[key]
         return short_name if short else full
     if system == "roman":
         short_name, full = _ROMAN[key]
         return short_name if short else full
     if system == "japanese":
-        japanese, short_name, full = _EDO[key]
-        if lang_of(runtime) == "ja":
-            return japanese
-        return short_name if short else full
+        return lookup(EDO_HOURS, key if short else f"{key}_full", lang)
     if system == "islamic":
-        names = _PRAYERS[key]
-        if (lang == "tr" and key == "fajr" and hours is not None
-                and any(m.key == "imsak" for m in hours.marks)):
-            return "Sabah"
-        return names[_PRAYER_COLUMN.get(lang, 0)]
+        if (key == "fajr" and hours is not None
+                and any(m.key == "imsak" for m in hours.marks)
+                and has_text(PRAYERS, "fajr_after_imsak", lang)):
+            return lookup(PRAYERS, "fajr_after_imsak", lang)
+        return lookup(PRAYERS, key, lang)
     return key
 
 
@@ -140,11 +123,11 @@ def mark_native(system, key):
     """The name in the tradition's own script, for `--json`: the Hebrew
     of a zman. None where the display name already is it."""
     if system == "halachic":
-        return _ZMANIM[key][2]
+        return (_ZMANIM.get(key) or _ZMAN_GLOSSES[key])[2]
     if system == "japanese":
-        return _EDO[key][0]
+        return lookup(EDO_HOURS, key, "ja")
     if system == "islamic":
-        return _PRAYERS[key][4]
+        return _PRAYERS_ARABIC[key]
     return None
 
 

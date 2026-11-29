@@ -689,7 +689,90 @@ SUNSHINE = {
 
 
 HOURS = {"night": "night", "in_time": "in {dur}", "koku": "1 koku", "fast": "fast",
-         "midnight": "midnight", "iftar": "iftar"}
+         "midnight": "midnight", "iftar": "iftar",
+         # The lighting of the Sabbath candles before sunset on Friday, a
+         # mark of the halachic hours (`sunshine --hours halachic`): its
+         # short name on the marks line, and its name in full for
+         # --json.  The other zmanim are names and stay transliterated.
+         "candles": "candles", "candle_lighting": "candle lighting",
+         # The second half of an Edo koku in the corner's reading,
+         # {name} the koku: "morning four ½", "朝四つ半"
+         "koku_half": "{name} ½"}
+
+
+# The Edo hours (`sunshine --hours japanese`): the twelve koku Japan
+# kept until 1873, six from dawn to dusk and six from dusk to dawn, each
+# named for the strokes of its bell, nine at noon and midnight and one
+# fewer each koku after, with the time of day before the count.  Each
+# has a short name, for the marks line and the corner's reading, and a
+# full name, under its key with "_full", that adds the hour of the
+# zodiac animal the koku answers to, for --json and the help.  These
+# glosses translate the kanji beside each.
+EDO_HOURS = {
+    # 明六つ
+    "ake_mutsu": "dawn six",
+    "ake_mutsu_full": "dawn six, the hour of the Rabbit",
+    # 朝五つ
+    "asa_itsutsu": "morning five",
+    "asa_itsutsu_full": "morning five, the hour of the Dragon",
+    # 朝四つ
+    "asa_yotsu": "morning four",
+    "asa_yotsu_full": "morning four, the hour of the Snake",
+    # 昼九つ
+    "hiru_kokonotsu": "noon nine",
+    "hiru_kokonotsu_full": "noon nine, the hour of the Horse",
+    # 昼八つ
+    "hiru_yatsu": "day eight",
+    "hiru_yatsu_full": "day eight, the hour of the Goat",
+    # 夕七つ
+    "yuu_nanatsu": "evening seven",
+    "yuu_nanatsu_full": "evening seven, the hour of the Monkey",
+    # 暮六つ
+    "kure_mutsu": "dusk six",
+    "kure_mutsu_full": "dusk six, the hour of the Rooster",
+    # 夜五つ
+    "yoru_itsutsu": "night five",
+    "yoru_itsutsu_full": "night five, the hour of the Dog",
+    # 夜四つ
+    "yoru_yotsu": "night four",
+    "yoru_yotsu_full": "night four, the hour of the Pig",
+    # 夜九つ
+    "yoru_kokonotsu": "midnight nine",
+    "yoru_kokonotsu_full": "midnight nine, the hour of the Rat",
+    # 夜八つ
+    "yoru_yatsu": "night eight",
+    "yoru_yatsu_full": "night eight, the hour of the Ox",
+    # 暁七つ
+    "akatsuki_nanatsu": "daybreak seven",
+    "akatsuki_nanatsu_full": "daybreak seven, the hour of the Tiger",
+}
+
+
+# The Islamic prayers (`sunshine --hours islamic`), on the marks line,
+# in the corner's countdown, and in --json.  The names are transliterated
+# in every language unless the language's own prayer timetables name
+# them otherwise, as Indonesian's (Subuh), Turkish's (Öğle), and
+# Persian's (اذان ظهر) do; a language with none of its own leaves the
+# table out.  A table that has them may also name sunrise, sunset, and
+# the Ja'fari midnight of the Iranian timetables as its cards print
+# them ("sunrise", "sunset", "midnight"); without, each reads in the
+# language's own word, from SUNSHINE and HOURS.  Turkish adds
+# "fajr_after_imsak", the morning prayer's name when the table lists
+# Imsak apart from it.
+PRAYERS = {
+    # Ten minutes before dawn, when the fast begins in Ramadan
+    "imsak": "Imsak",
+    # Dawn
+    "fajr": "Fajr",
+    # Midday
+    "dhuhr": "Dhuhr",
+    # Afternoon
+    "asr": "Asr",
+    # Sunset
+    "maghrib": "Maghrib",
+    # Nightfall
+    "isha": "Isha",
+}
 
 
 MOON = {

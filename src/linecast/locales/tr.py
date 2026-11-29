@@ -482,6 +482,20 @@ HOURS = {"night": "gece", "in_time": "{dur} sonra", "koku": "1 koku", "fast": "o
          "midnight": "gece yarısı", "iftar": "iftar"}
 
 
+PRAYERS = {
+    "imsak": "İmsak",
+    "fajr": "İmsak",
+    "sunrise": "Güneş",
+    "dhuhr": "Öğle",
+    "asr": "İkindi",
+    "maghrib": "Akşam",
+    "isha": "Yatsı",
+    "sunset": "Gün batımı",
+    "midnight": "Gece yarısı",
+    "fajr_after_imsak": "Sabah",
+}
+
+
 MOON = {
     "illuminated": "%{pct} aydınlık",
     "age": "gün {age} / {total}",

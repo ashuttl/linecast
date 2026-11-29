@@ -445,6 +445,19 @@ HOURS = {"night": "malam", "in_time": "dalam {dur}", "koku": "1 koku", "fast": "
          "midnight": "tengah malam", "iftar": "berbuka"}
 
 
+PRAYERS = {
+    "imsak": "Imsak",
+    "fajr": "Subuh",
+    "sunrise": "Terbit",
+    "dhuhr": "Zuhur",
+    "asr": "Asar",
+    "maghrib": "Magrib",
+    "isha": "Isya",
+    "sunset": "Terbenam",
+    "midnight": "Tengah malam",
+}
+
+
 MOON = {
     "illuminated": "{pct}% diterangi",
     "age": "hari {age} dari {total}",

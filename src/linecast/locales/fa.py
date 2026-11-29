@@ -544,6 +544,19 @@ HOURS = {"night": "شب", "in_time": "{dur} دیگر", "koku": "۱ کوکو", "f
          "midnight": "نیمه\u200cشب شرعی", "iftar": "افطار"}
 
 
+PRAYERS = {
+    "imsak": "امساک",
+    "fajr": "اذان صبح",
+    "sunrise": "طلوع آفتاب",
+    "dhuhr": "اذان ظهر",
+    "asr": "عصر",
+    "maghrib": "اذان مغرب",
+    "isha": "عشا",
+    "sunset": "غروب آفتاب",
+    "midnight": "نیمه\u200cشب شرعی",
+}
+
+
 MOON = {
     "illuminated": "روشنایی {pct}٪",
     "age": "روز {age} از {total}",

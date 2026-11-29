@@ -771,20 +771,29 @@ class TestTablesComplete:
     # The Canadian index is named AQHI in English and CAS (cote air
     # santé) in French, and by its English name elsewhere.
     # A day of the month alone is its bare number but where the language
-    # counts it: 27日, 27일.
+    # counts it: 27日, 27일.  The prayers are transliterated in every
+    # language but the ones whose own timetables name them otherwise, and
+    # the half of an Edo koku is "½" but in Japanese, 半.
     DEFAULTS = {
         "linecast.weather.i18n": {"unit_kmh", "unit_ms", "unit_mph", "unit_kn", "unit_mm",
                                   "unit_cm", "unit_km", "unit_mi", "aqhi", "day_of_month"},
         "linecast.tides.i18n": {"period"},
         "linecast.radar.i18n": {"unit_km", "unit_mi"},
         "linecast.maps.i18n": {"unit_m", "unit_km", "unit_ft", "unit_mi"},
+        "linecast.astro.hours.i18n": {"imsak", "fajr", "dhuhr", "asr", "maghrib", "isha",
+                                      "koku_half"},
     }
     # Keys a language needs that English does not: the Slavic few-form,
-    # Romanian's one and its "de" form for a count of days, and a dawn
-    # and a dusk word where one twilight word will not do.
+    # Romanian's one and its "de" form for a count of days, a dawn and a
+    # dusk word where one twilight word will not do, and the sunrise,
+    # sunset, and midnight a language's prayer cards name as prayers
+    # (Terbit, Güneş, طلوع آفتاب), with Turkish's Sabah for Fajr after a
+    # separate İmsak.
     EXTRAS = {"linecast.sunshine.i18n": {"in_days_few", "days_ago_few", "in_days_two",
                                        "days_ago_two", "in_days_many", "days_ago_many"},
-              "linecast.moon.i18n": {"in_days_one", "in_days_many", "in_days_two", "in_days_few"}}
+              "linecast.moon.i18n": {"in_days_one", "in_days_many", "in_days_two", "in_days_few"},
+              "linecast.astro.hours.i18n": {"sunrise", "sunset", "midnight",
+                                            "fajr_after_imsak"}}
     # Variants of an English key: Greek's one o'clock, the precipitation
     # noun classes (Swahili ma- and ki-vi, the Romance, Finnish, Czech and
     # Polish plurals),
