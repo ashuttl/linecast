@@ -593,31 +593,36 @@ MOON = {
     "rosh_chodesh": "رأس شهر {month}",
 }
 
+# The one complete Arabic list, which People's Daily Arabic (2015) and
+# Xinhua Arabic (2016) share, with Xinhua's البذر الصيفي for 芒种; both
+# usually give a transliteration with the name as its gloss.  مطر
+# الحبوب and ماء المطر are People's Daily's later forms (2025).  No
+# Arab-authored list was found.
 SOLAR_TERMS = {
     "spring_equinox": "الاعتدال الربيعي",
-    "clear_and_bright": "الصفاء والإشراق",
+    "clear_and_bright": "يوم الصفاء",
     "grain_rain": "مطر الحبوب",
     "start_of_summer": "بداية الصيف",
-    "grain_buds": "امتلاء الحبوب",
-    "grain_in_ear": "الحبوب في السنابل",
+    "grain_buds": "امتلاء السنابل",
+    "grain_in_ear": "البذر الصيفي",
     "summer_solstice": "الانقلاب الصيفي",
-    "minor_heat": "الحر الأصغر",
-    "major_heat": "الحر الأكبر",
+    "minor_heat": "الحر الصغير",
+    "major_heat": "الحر الكبير",
     "start_of_autumn": "بداية الخريف",
-    "end_of_heat": "نهاية الحر",
+    "end_of_heat": "اختفاء الحر",
     "white_dew": "الندى الأبيض",
     "autumn_equinox": "الاعتدال الخريفي",
     "cold_dew": "الندى البارد",
     "frosts_descent": "نزول الصقيع",
     "start_of_winter": "بداية الشتاء",
-    "minor_snow": "الثلج الأصغر",
-    "major_snow": "الثلج الأكبر",
+    "minor_snow": "الثلجة الصغيرة",
+    "major_snow": "الثلجة الكبيرة",
     "winter_solstice": "الانقلاب الشتوي",
-    "minor_cold": "البرد الأصغر",
-    "major_cold": "البرد الأكبر",
+    "minor_cold": "البرد الصغير",
+    "major_cold": "البرد الكبير",
     "start_of_spring": "بداية الربيع",
     "rain_water": "ماء المطر",
-    "awakening_of_insects": "استيقاظ الحشرات",
+    "awakening_of_insects": "يقظة الحشرات",
 }
 
 LUNAR_FESTIVALS = {
