@@ -68,6 +68,23 @@ def test_the_hints_fit_a_narrow_terminal(lang):
             assert visible_len(TABLE[lang][key]) <= 44, (lang, key)
 
 
+def test_a_long_credit_label_gives_way_rather_than_overrun(monkeypatch):
+    # The footer's credits are rungs, longest first; a translated label
+    # that makes every rung too wide leaves the footer bare, never wrapped.
+    from linecast.maps import view
+    monkeypatch.setitem(TABLE, "xx", {
+        "credit_terrain": "Données de relief et de bathymétrie : {source}",
+        "credit_clouds": "Couverture nuageuse de cette heure : {source}",
+        "credit_lights": "Lumières nocturnes : {source}",
+        "credit_lake_depths": "Profondeur des lacs : {source}"})
+    for register, globe in (("terrain", False), ("terrain", True), ("street", False)):
+        credits = view._credits(register, globe, True, True, True, lang="xx")
+        assert "Données de relief" in credits[-1] or register == "street"
+        for width in range(1, 160):
+            foot = view._footer(credits, "", "hint", width, "xx")
+            assert visible_len(foot) <= width, (register, globe, width)
+
+
 @pytest.mark.parametrize("lang", sorted(TABLE))
 def test_the_help_panel_entries_fit_their_column(lang):
     # 47 columns wide, 9 of them the key column, 3 for the frame.

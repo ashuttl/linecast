@@ -52,7 +52,7 @@ from linecast.maps import places as _places
 from linecast.maps import style
 from linecast.maps import ui
 from linecast.terminal.color import fg, RESET, color_mode, BG_PRIMARY
-from linecast.maps.elevation import ATTRIBUTION
+from linecast.maps import elevation as _elevation
 from linecast.terminal.framebuffer import cell_aspect, get_terminal_size
 from linecast.terminal.textwidth import fit, pad, visible_len
 from linecast.terminal.live import overlay
@@ -199,13 +199,15 @@ def _scale_bar(bbox, graph_w):
             f"{fg(*MUTED)}{label}{RESET}  ")
 
 
-def _credits(view, globe, sun, clouds, lakes=False):
+def _credits(view, globe, sun, clouds, lakes=False, lang="en"):
     """Who the ground on screen is drawn from, as the footer's rungs.
 
     The longest comes first, and each after it is what a narrower
     footer keeps; the last is the least that is owed.  `lakes` is
-    whether a lake with sounded depths is on screen.
+    whether a lake with sounded depths is on screen.  A credit's label
+    ("Terrain:") is in `lang`; the names after it are the sources' own.
     """
+    terrain = _elevation.attribution(lang)
     # the Köppen credit is owed only where the climate grid is
     # colouring the ground: the terrain register, flat or globe
     kg = (_climate.ATTRIBUTION
@@ -214,10 +216,10 @@ def _credits(view, globe, sun, clouds, lakes=False):
         # either register's globe draws from the elevation tiles
         # (borders and cities are vendored Natural Earth); terrain's
         # adds the climate grid, this hour's clouds add theirs
-        base = f"{ATTRIBUTION} · {kg}" if kg else ATTRIBUTION
-        attribs = ((f"{base} · {globe_now.ATTRIBUTION}",
-                    base, ATTRIBUTION) if clouds
-                   else (base, ATTRIBUTION))
+        base = f"{terrain} · {kg}" if kg else terrain
+        attribs = ((f"{base} · {globe_now.attribution(lang)}",
+                    base, terrain) if clouds
+                   else (base, terrain))
     elif view == "street":
         from linecast.maps.vtiles import attribution_long
         tiles_long = attribution_long()
@@ -225,7 +227,7 @@ def _credits(view, globe, sun, clouds, lakes=False):
             # the settlement raster tints street ground too, and its
             # CC-BY credit rides the long rung as it does on terrain
             tiles_long = f"{tiles_long} · {_builtup.ATTRIBUTION}"
-        attribs = ((f"{tiles_long} · {globe_now.ATTRIBUTION}",
+        attribs = ((f"{tiles_long} · {globe_now.attribution(lang)}",
                     tiles_long,
                     style.ATTRIB_TILES_SHORT) if clouds
                    else (tiles_long, style.ATTRIB_TILES_SHORT))
@@ -233,23 +235,23 @@ def _credits(view, globe, sun, clouds, lakes=False):
         # terrain's lakes and rivers come from the tiles too, so the
         # first rung credits both sources and the fallbacks shorten;
         # the settlement raster earns its CC-BY credit when in use
-        both = f"{ATTRIBUTION} · {style.ATTRIB_TILES_SHORT}"
+        both = f"{terrain} · {style.ATTRIB_TILES_SHORT}"
         long = f"{both} · {kg}" if kg else both
         if _builtup.enabled():
             long = f"{long} · {_builtup.ATTRIBUTION}"
         if clouds:
-            long = f"{long} · {globe_now.ATTRIBUTION}"
-        attribs = (long, both, ATTRIBUTION)
+            long = f"{long} · {globe_now.attribution(lang)}"
+        attribs = (long, both, terrain)
     # the night lights are terrain's, flat or globe, and only the
     # sun puts them on screen; the rung above the ladder credits
     # them and every shorter rung stays as it was
     if sun and view != "street" and _night_lights.load():
-        attribs = (f"{attribs[0]} · {_night_lights.ATTRIBUTION}",
+        attribs = (f"{attribs[0]} · {_night_lights.attribution(lang)}",
                    *attribs)
     # the lake beds are terrain's too, and owed only where one is on
     # screen; the same rung above the ladder
     if lakes and view != "street":
-        attribs = (f"{attribs[0]} · {_lake_depth.ATTRIBUTION}",
+        attribs = (f"{attribs[0]} · {_lake_depth.attribution(lang)}",
                    *attribs)
     return attribs
 
@@ -1699,7 +1701,7 @@ def render_map(lat, lon, location_name, zoom, marker=None, runtime=None,
         # once a route stands, the footer teaches the route keys instead
         foot = _footer(_credits(view, globe, sun, clouds,
                                 view != "street"
-                                and _lake_depth.in_view(bbox)),
+                                and _lake_depth.in_view(bbox), lang),
                        (_scale_bar(bbox, graph_w)
                         if view == "street" and not globe else ""),
                        'hint_route' if route is not None else 'hint',

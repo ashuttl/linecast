@@ -474,6 +474,25 @@ MAPS = {
     "unit_mi": "mi",
     "hint": "wasd · v view · / search · ? help",
     "hint_route": "D directions · n clear",
+    # The footer's data credits, and the help panel's: a label in the
+    # reader's language, then {source}, the sources' own names and any
+    # licence, which stay as they are ("Mapzen/AWS (SRTM, GMTED,
+    # ETOPO1)", "© OpenStreetMap contributors", "LibreWXR · CC BY 4.0").
+    # The footer strings the credits together on one row with " · ", and
+    # drops the longer ones, then the keys' hint, then the credit itself,
+    # when the row is too narrow. At 80 columns it shows the terrain
+    # credit alone beside the hint: its label, with the space after it,
+    # has about 14 columns for that, and about 40 before the credit no
+    # longer fits at all. Lights, clouds, and lake depths are credited
+    # only on the longest rung, which needs a window of about 160
+    # columns. The help panel wraps the terrain and directions credits.
+    # credit_directions has no colon in English: "Directions ©
+    # OpenStreetMap contributors".
+    "credit_terrain": "Terrain: {source}",
+    "credit_lights": "Lights: {source}",
+    "credit_clouds": "Clouds: {source}",
+    "credit_lake_depths": "Lake depths: {source}",
+    "credit_directions": "Directions {source}",
     "unavailable": "terrain unavailable ({err})",
     "streets_unavailable": "street tiles unavailable ({err})",
     "offline": "no tiles",

@@ -19,6 +19,7 @@ from linecast.maps.tile_cache import note_tile_use
 from linecast._png import DecodeMemo, decode_rgba
 from linecast._xyz import lonlat_to_world, pick_zoom, stitch_xyz
 from linecast._log import log_failure
+from linecast.maps.i18n import ms
 
 DEFAULT_URL = "https://s3.amazonaws.com/elevation-tiles-prod"
 # SRTM's ~30 m native grid runs out around z13; beyond it the tiles are
@@ -28,7 +29,15 @@ MAX_ZOOM = 13
 # tight enough to pick z11+ merge their sea back in from here.
 BATHY_ZOOM = 10
 
-ATTRIBUTION = "Terrain: Mapzen/AWS (SRTM, GMTED, ETOPO1)"
+# The terrain's credit: the sources by their own names, after the
+# display language's label (MAPS credit_terrain, "Terrain: {source}").
+SOURCE = "Mapzen/AWS (SRTM, GMTED, ETOPO1)"
+
+
+def attribution(lang="en"):
+    """The terrain credit in `lang`: "Terrain: Mapzen/AWS (SRTM, …)"."""
+    return ms("credit_terrain", lang, source=SOURCE)
+
 
 # decoded tiles, so a pan re-decodes only the column it uncovered: a
 # view is built with a margin around the window and is at most a 5x4
