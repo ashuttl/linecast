@@ -861,6 +861,7 @@ CLI = {
     "argparse_usage": "utilisation\u00a0: ",
     "argparse_options": "options",
     "argparse_positionals": "arguments positionnels",
+    "argparse_heading": "{heading}\u00a0:",
     "argparse_error": "{prog}\u00a0: erreur\u00a0: {message}",
 
     "help_flag": "afficher ce message d’aide et quitter",

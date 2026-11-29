@@ -836,6 +836,7 @@ CLI = {
     "argparse_usage": "用法：",
     "argparse_options": "选项",
     "argparse_positionals": "位置参数",
+    "argparse_heading": "{heading}：",
     "argparse_error": "{prog}: 错误：{message}",
 
     "help_flag": "显示此帮助信息并退出",

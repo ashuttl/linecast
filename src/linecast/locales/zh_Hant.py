@@ -834,6 +834,7 @@ CLI = {
     "argparse_usage": "用法：",
     "argparse_options": "選項",
     "argparse_positionals": "位置引數",
+    "argparse_heading": "{heading}：",
     "argparse_error": "{prog}: 錯誤：{message}",
 
     "help_flag": "顯示此說明訊息並結束",

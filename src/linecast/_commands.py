@@ -133,6 +133,21 @@ def formatter_class():
         def start_section(self, heading):
             super().start_section(self._words(heading) if heading else heading)
 
+        class _Section(argparse.HelpFormatter._Section):
+            # argparse writes a title and a colon, "%(heading)s:", inside
+            # this method; a language with its own (argparse_heading)
+            # has the colon traded on the title's line once it is written
+            def format_help(self):
+                text = super().format_help()
+                heading = self.heading
+                if text and heading and heading is not argparse.SUPPRESS:
+                    from linecast.cli_i18n import cs, own
+                    lang = self.formatter._lang()
+                    if own("argparse_heading", lang):
+                        text = text.replace(f"{heading}:",
+                                            cs("argparse_heading", lang, heading=heading), 1)
+                return text
+
         def add_usage(self, usage, actions, groups, prefix=None):
             if prefix is None:
                 from linecast.cli_i18n import cs, own

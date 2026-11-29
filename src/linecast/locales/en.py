@@ -1253,6 +1253,11 @@ CLI = {
     # section takes, followed by a colon.
     "argparse_options": "options",
     "argparse_positionals": "positional arguments",
+    # Any section's title, {heading}, as it stands over what the
+    # section lists: "options:", "commands:".  Every language that
+    # writes a colon straight after the title shares this one, and
+    # argparse writes it.
+    "argparse_heading": "{heading}:",
     # The error line under the usage line: {prog} is the command
     # ("linecast weather"), {message} what went wrong.  argparse's own
     # messages ("unrecognized arguments: --foo") stay in English inside

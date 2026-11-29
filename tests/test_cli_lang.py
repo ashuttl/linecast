@@ -162,6 +162,19 @@ class TestPrinted:
         finally:
             del CLI["ja"]
 
+    def test_a_section_title_takes_the_languages_colon(self):
+        out, _err, _code = run("doctor", "--help", "--lang", "fr")
+        assert "\noptions\u00a0:\n" in out
+        out, _err, _code = run("--lang", "fr")
+        assert "\ncommandes\u00a0:\n" in out
+        out, _err, _code = run("doctor", "--help", "--lang", "zh")
+        assert "\n选项：\n" in out
+        # argparse's own colon where the language writes one straight on
+        english, _err, _code = run("doctor", "--help")
+        assert "\noptions:\n" in english
+        out, _err, _code = run("doctor", "--help", "--lang", "de")
+        assert out.count(":\n") == english.count(":\n")
+
     def test_without_its_own_words_a_language_reads_english(self):
         CLI["sw"] = {}
         try:

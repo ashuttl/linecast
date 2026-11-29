@@ -776,7 +776,8 @@ class TestTablesComplete:
     # the half of an Edo koku is "½" but in Japanese, 半.  Doctor joins
     # two phrases in a row with "; " but where a semicolon reads
     # otherwise (Greek's question mark), and writes a size in B and MB
-    # but in French (o, Mo).
+    # but in French (o, Mo); a help page's section title takes a colon,
+    # spaced in French and full-width in Chinese and Japanese.
     DEFAULTS = {
         "linecast.weather.i18n": {"unit_kmh", "unit_ms", "unit_mph", "unit_kn", "unit_mm",
                                   "unit_cm", "unit_km", "unit_mi", "aqhi", "day_of_month"},
@@ -786,7 +787,7 @@ class TestTablesComplete:
         "linecast.astro.hours.i18n": {"imsak", "fajr", "dhuhr", "asr", "maghrib", "isha",
                                       "koku_half"},
         "linecast.cli_i18n": {"unit_km", "unit_mi", "joiner", "unit_b", "unit_kb", "unit_mb",
-                              "unit_gb"},
+                              "unit_gb", "argparse_heading"},
     }
     # Keys a language needs that English does not: the Slavic few-form,
     # Romanian's one and its "de" form for a count of days, a dawn and a

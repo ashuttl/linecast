@@ -846,6 +846,7 @@ CLI = {
     "argparse_usage": "使い方: ",
     "argparse_options": "オプション",
     "argparse_positionals": "位置引数",
+    "argparse_heading": "{heading}：",
     "argparse_error": "{prog}: エラー: {message}",
 
     "help_flag": "このヘルプを表示して終了",
