@@ -1061,8 +1061,8 @@ CLI = {
     "link_removed": "удалено: {names}",
     "link_none_removed": "удалять нечего",
     "link_not_ours": "{name}: не ссылка на linecast, оставлено как есть",
-    "link_no_binary": ("linecast link нужен установленный исполняемый файл linecast; запустите "
-                       "`linecast link`, а не через python -m."),
+    "link_no_binary": ("Для linecast link нужен установленный исполняемый файл linecast; "
+                       "запускайте его как `linecast link`, а не через python -m."),
     "link_not_a_directory": "{directory} — не каталог.",
     "link_cannot_write": ("Не удаётся записать в {directory}: {reason}. --dir помещает ссылки в "
                           "ваш собственный каталог из PATH, например ~/.local/bin."),
@@ -1376,13 +1376,20 @@ DOCTOR = {
     # The count follows a colon, so no plural forms are needed
     "cache_exists": "существует; файлов: {count}, {size}",
     "more_than": "более {count}",
+    # As Russian file managers write sizes
+    "unit_b": "Б",
+    "unit_kb": "кБ",
+    "unit_mb": "МБ",
+    "unit_gb": "ГБ",
     "cache_writable": "доступен для записи",
     "cache_not_writable": "НЕ доступен для записи ({reason})",
     "map_tiles_size": "из них {size} (предел {cap}, чистится при запуске maps)",
-    "cache_legacy": ("старое расположение; ~/Library/Caches/linecast вступит в силу, когда этот "
+    "cache_legacy": ("старое расположение; ~/Library/Caches/linecast заменит его, когда этот "
                      "каталог будет удалён"),
     "size_unknown": "неизвестен (не терминал)",
     "unset": "не задана",
+    # The location row's value: место задано
+    "set": "задано",
     "not_tty": "stdout — не tty",
     "theme_classic": "фиксированная палитра (--classic-colors)",
     "theme_probed": "палитра терминала (получена запросом)",
