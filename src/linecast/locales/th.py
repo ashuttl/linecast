@@ -494,6 +494,36 @@ MOON = {
     "summer_solstice": "ครีษมายัน",
     "autumn_equinox": "ศารทวิษุวัต",
     "winter_solstice": "เหมายัน",
+    "animal_year": "ปี{animal}",
+    "wan_phra": "วันพระ",
+    "wan_phra_today": "วันนี้วันพระ",
+}
+
+
+THAI_FESTIVALS = {
+    "makha": "มาฆบูชา",
+    "visakha": "วิสาขบูชา",
+    "asalha": "อาสาฬหบูชา",
+    "khao_phansa": "เข้าพรรษา",
+    "ok_phansa": "ออกพรรษา",
+    "loy_krathong": "ลอยกระทง",
+    "songkran": "สงกรานต์",
+}
+
+
+ZODIAC = {
+    "rat": "ชวด",
+    "ox": "ฉลู",
+    "tiger": "ขาล",
+    "rabbit": "เถาะ",
+    "dragon": "มะโรง",
+    "snake": "มะเส็ง",
+    "horse": "มะเมีย",
+    "goat": "มะแม",
+    "monkey": "วอก",
+    "rooster": "ระกา",
+    "dog": "จอ",
+    "pig": "กุน",
 }
 
 

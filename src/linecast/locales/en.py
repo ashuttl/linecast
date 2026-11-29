@@ -712,6 +712,25 @@ MOON = {
     # The same calendars' first day of a month, in its cell of the month
     # grid, where a few letters fit: "m8", "8月"
     "lunar_month_start": "m{month}",
+    # The Thai lunar calendar's date, beside the phase, in the month
+    # grid, and in its hover chip.  A month by its number, {month}; in a
+    # leap year the eighth month comes twice, and the second is "8/8":
+    # "month 9".  The day is counted twice a month, through the waxing
+    # half and again through the waning half, so {day} runs 1 to 15, and
+    # {month} is the month as written above: "month 9 · waning 4".  Thai
+    # writes its own date in Thai numerals, which the code builds, so
+    # its file leaves these three out.
+    "thai_month": "month {month}",
+    "thai_waxing": "{month} · waxing {day}",
+    "thai_waning": "{month} · waning {day}",
+    # The Thai lunar year, named for its animal in the twelve-year cycle,
+    # where the year stands in the panel; {animal} is one of ZODIAC:
+    # "Year of the Horse"
+    "animal_year": "Year of the {animal}",
+    # The Buddhist holy day, kept at each quarter of the Moon: the
+    # panel's countdown to the next, and the same on the day itself
+    "wan_phra": "Wan Phra",
+    "wan_phra_today": "Wan Phra today",
 }
 
 
@@ -781,6 +800,41 @@ LUNAR_FESTIVALS = {
     "tet_trung_thu": "Mid-Autumn Festival",    # Tết Trung Thu, 8/15
     # The Kitchen Gods' departure a week before Tết
     "kitchen_gods": "Kitchen Gods' Day",       # Ông Táo về trời, 12/23
+}
+
+
+# The festivals of the Thai lunar calendar, counted down to in the
+# panel and named in their cells of the month grid, with the Thai name
+# beside each.  Songkran, the Thai new year, is on 13 April; the rest
+# follow the Moon.
+THAI_FESTIVALS = {
+    "makha": "Makha Bucha",                    # มาฆบูชา
+    "visakha": "Visakha Bucha",                # วิสาขบูชา
+    "asalha": "Asalha Bucha",                  # อาสาฬหบูชา
+    # The start and the end of the rains retreat
+    "khao_phansa": "Khao Phansa",              # เข้าพรรษา
+    "ok_phansa": "Ok Phansa",                  # ออกพรรษา
+    "loy_krathong": "Loy Krathong",            # ลอยกระทง
+    "songkran": "Songkran",                    # สงกรานต์
+}
+
+
+# The twelve animals of the cycle that names the Thai lunar year, in the
+# Thai year's animal_year.  Each is the word as it reads in that
+# template's {animal}.
+ZODIAC = {
+    "rat": "Rat",
+    "ox": "Ox",
+    "tiger": "Tiger",
+    "rabbit": "Rabbit",
+    "dragon": "Dragon",
+    "snake": "Snake",
+    "horse": "Horse",
+    "goat": "Goat",
+    "monkey": "Monkey",
+    "rooster": "Rooster",
+    "dog": "Dog",
+    "pig": "Pig",
 }
 
 

@@ -236,8 +236,9 @@ def ja_night_name(day):
 # ---------------------------------------------------------------------------
 # The Thai calendar's names (see astro/calendars/thai_lunar.py for the calendar
 # itself). Thai lunar dates are traditionally printed in Thai numerals
-# — ขึ้น ๘ ค่ำ เดือน ๓ — so the native labels keep them; the rest of
-# the UI stays with Arabic digits, as modern Thai print does.
+# — ขึ้น ๘ ค่ำ เดือน ๓ — so the Thai labels keep them, built here; the rest
+# of the UI stays with Arabic digits, as modern Thai print does. Every
+# other language reads the date from its MOON templates.
 # ---------------------------------------------------------------------------
 
 _TH_DIGITS = "๐๑๒๓๔๕๖๗๘๙"
@@ -250,7 +251,7 @@ def _th_num(n):
 def thai_month_label(month, doubled, lang):
     """เดือนอ้าย, เดือนยี่, เดือน ๓ … เดือน ๘๘ — the months as the
     printed calendars name them: the first two by their archaic names,
-    the doubled eighth by its doubled numeral."""
+    the doubled eighth by its doubled numeral. Elsewhere, month 8/8."""
     if lang == "th":
         if doubled:
             return "เดือน ๘๘"
@@ -259,7 +260,7 @@ def thai_month_label(month, doubled, lang):
         if month == 2:
             return "เดือนยี่"
         return f"เดือน {_th_num(month)}"
-    return f"month {'8/8' if doubled else month}"
+    return lookup(_MOON_STRINGS, "thai_month", lang, month="8/8" if doubled else month)
 
 
 def thai_lunar_label(month, day, doubled, lang):
@@ -267,48 +268,34 @@ def thai_lunar_label(month, day, doubled, lang):
     if lang == "th":
         phase, d = ("ขึ้น", day) if day <= 15 else ("แรม", day - 15)
         return f"{phase} {_th_num(d)} ค่ำ {thai_month_label(month, doubled, lang)}"
-    phase, d = ("waxing", day) if day <= 15 else ("waning", day - 15)
-    return f"{thai_month_label(month, doubled, lang)} · {phase} {d}"
+    key, d = ("thai_waxing", day) if day <= 15 else ("thai_waning", day - 15)
+    return lookup(_MOON_STRINGS, key, lang, month=thai_month_label(month, doubled, lang), day=d)
 
 
-# The twelve-animal cycle, indexed as year_animal_index counts it
-# (0 = ชวด, the rat).
-_TH_ANIMALS = ("ชวด", "ฉลู", "ขาล", "เถาะ", "มะโรง", "มะเส็ง",
-               "มะเมีย", "มะแม", "วอก", "ระกา", "จอ", "กุน")
-_TH_ANIMALS_EN = ("Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake",
-                  "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig")
+# The twelve-animal cycle, by its keys in the ZODIAC table, indexed as
+# year_animal_index counts it (0 = ชวด, the rat).
+ZODIAC = LocaleTable("ZODIAC")
+_ANIMAL_KEYS = ("rat", "ox", "tiger", "rabbit", "dragon", "snake",
+                "horse", "goat", "monkey", "rooster", "dog", "pig")
 
 
 def thai_year_label(animal_index, lang):
     """ปีมะเมีย — the lunar year named by its animal."""
-    if lang == "th":
-        return "ปี" + _TH_ANIMALS[animal_index]
-    return f"Year of the {_TH_ANIMALS_EN[animal_index]}"
+    animal = lookup(ZODIAC, _ANIMAL_KEYS[animal_index], lang)
+    return lookup(_MOON_STRINGS, "animal_year", lang, animal=animal)
 
 
 def wan_phra_label(today, lang):
     """The Buddhist holy day, named — today's, or the coming one's."""
-    if lang == "th":
-        return "วันนี้วันพระ" if today else "วันพระ"
-    return "Wan Phra today" if today else "Wan Phra"
+    return lookup(_MOON_STRINGS, "wan_phra_today" if today else "wan_phra", lang)
 
 
-# Festival names by the keys thai_lunar's next_thai_festival returns,
-# (native, customary English).
-_TH_FESTIVALS = {
-    "makha": ("มาฆบูชา", "Makha Bucha"),
-    "visakha": ("วิสาขบูชา", "Visakha Bucha"),
-    "asalha": ("อาสาฬหบูชา", "Asalha Bucha"),
-    "khao_phansa": ("เข้าพรรษา", "Khao Phansa"),
-    "ok_phansa": ("ออกพรรษา", "Ok Phansa"),
-    "loy_krathong": ("ลอยกระทง", "Loy Krathong"),
-    "songkran": ("สงกรานต์", "Songkran"),
-}
+# Festival names by the keys thai_lunar's next_thai_festival returns.
+THAI_FESTIVALS = LocaleTable("THAI_FESTIVALS")
 
 
 def thai_festival_name(key, lang):
-    native, english = _TH_FESTIVALS[key]
-    return native if lang == "th" else english
+    return lookup(THAI_FESTIVALS, key, lang)
 
 
 # Hawaiʻi names the nights too — the pō mahina, as the WPRFMC's annual

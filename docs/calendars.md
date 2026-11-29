@@ -16,7 +16,7 @@ The months, leap months, and solar terms are computed from the ephemeris at each
 
 ## Thai
 
-The Thai lunar calendar, ปฏิทินจันทรคติไทย, gives the waxing or waning day beside the phase in Thai numerals, as the printed calendars have it (แรม ๔ ค่ำ เดือน ๙), with the year's animal, a countdown to the next วันพระ (the four Buddhist holy days of each month), and the coming festival, from มาฆบูชา to ลอยกระทง. In other languages it reads "month 9 · waning 4" and "Loy Krathong Nov 24".
+The Thai lunar calendar, ปฏิทินจันทรคติไทย, gives the waxing or waning day beside the phase in Thai numerals, as the printed calendars have it (แรม ๔ ค่ำ เดือน ๙), with the year's animal, a countdown to the next วันพระ (the four Buddhist holy days of each month), and the coming festival, from มาฆบูชา to ลอยกระทง. Other languages read it in their own words where the translation has them, and otherwise as "month 9 · waning 4" and "Loy Krathong Nov 24".
 
 This calendar is arithmetic rather than astronomical. The months run on the old Suriyayart reckoning, in which 800 solar years are exactly 292,207 days, the same rule every printed Thai calendar uses. It is checked against the official holy days of 2023 through 2026.
 

@@ -808,14 +808,16 @@ class TestTablesComplete:
     # language without "later" for a part named twice in one sentence
     # names it twice ("*" is every language).
     # Chinese and Vietnamese write the lunar date with day names of their
-    # own (农历八月十五, rằm tháng 8 âm lịch), built in moon/i18n.py, so
-    # they have no use for the templates.
+    # own (农历八月十五, rằm tháng 8 âm lịch), and Thai its date in Thai
+    # numerals (แรม ๔ ค่ำ เดือน ๙), built in moon/i18n.py, so they have
+    # no use for the templates.
     _LUNAR_DATE = {"lunar_date", "lunar_date_leap", "lunar_month_start"}
     OPTIONAL = {("linecast.weather.i18n", "th"): {"same_time"},
                 ("linecast.weather.i18n", "*"): {"same_part_later"},
                 ("linecast.moon.i18n", "zh"): _LUNAR_DATE,
                 ("linecast.moon.i18n", "zh-Hant"): _LUNAR_DATE,
-                ("linecast.moon.i18n", "vi"): _LUNAR_DATE}
+                ("linecast.moon.i18n", "vi"): _LUNAR_DATE,
+                ("linecast.moon.i18n", "th"): {"thai_month", "thai_waxing", "thai_waning"}}
 
     # Keys whose presence switches a feature on, and the languages it is
     # on in: Canada's humidex and wind chill show in English and French,
