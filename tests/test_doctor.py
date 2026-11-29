@@ -621,3 +621,20 @@ class TestRightToLeft:
         text = _collect_bidi({"TERM_PROGRAM": "Apple_Terminal"})
         assert text.startswith("Terminal.app orders")
         assert "another terminal" in text
+
+
+class TestTheLanguagesPunctuation:
+    def test_two_phrases_in_a_row_are_joined_the_languages_way(self, monkeypatch):
+        from linecast.cli_i18n import ds
+        from linecast.doctor import _collect_bidi
+        konsole = {"KONSOLE_VERSION": "250401"}
+        assert _collect_bidi(konsole) == (ds("bidi_terminal_known", "en", terminal="Konsole")
+                                          + "; " + ds("bidi_reads_backwards", "en"))
+        # Greek's ; is its question mark
+        assert _collect_bidi(konsole, "el") == (
+            ds("bidi_terminal_known", "el", terminal="Konsole") + " · "
+            + ds("bidi_reads_backwards", "el"))
+        # and the JSON is English's
+        monkeypatch.setenv("KONSOLE_VERSION", "250401")
+        _, out, _ = _run("--offline", "--json", "--lang", "el", monkeypatch=monkeypatch)
+        assert json.loads(out)["terminal"]["bidi"] == _collect_bidi(konsole)

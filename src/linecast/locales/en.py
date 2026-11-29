@@ -1988,7 +1988,7 @@ DOCTOR = {
     # terminal ({terminal}, its name: Konsole, Terminal.app), and what
     # to do if it reads backwards.  LINECAST_BIDI=... are settings to
     # type; the set -g line is a tmux command.  A sentence after the
-    # first follows it after a semicolon.
+    # first follows it after joiner (below).
     "bidi_off": "not ordered (LINECAST_BIDI=off)",
     "bidi_terminal_set": ("the terminal (LINECAST_BIDI=terminal) orders each piece and joins "
                           "the letters, where linecast lays it out"),
@@ -2006,6 +2006,11 @@ DOCTOR = {
     # Tides take their own units where they differ: "tides imperial
     # (TIDES_UNITS)", {units} and {source} as code.
     "tides_units": "tides {units} ({source})",
+    # Between two phrases in one row, "3.6 MB; writable": a semicolon
+    # and a space.  Every language that writes it so shares this one; a
+    # language whose semicolon reads otherwise (Greek's ; is its question
+    # mark) carries its own.
+    "joiner": "; ",
     # The location row when no place is saved: found from the internet
     # address.
     "location_auto": "auto (IP geolocation)",

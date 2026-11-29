@@ -373,7 +373,7 @@ def _collect_terminal(lang="en"):
         name = _term.terminal_name or "tmux"
         if not name.startswith("tmux "):
             name = "tmux"
-        theme += "; " + ds("theme_tmux", lang, name=name)
+        theme += ds("joiner", lang) + ds("theme_tmux", lang, name=name)
     size = shutil.get_terminal_size(fallback=(0, 0))
     runtime = RuntimeConfig.defaults()
     icon_set, icon_source = resolve_icons(None, env)
@@ -416,11 +416,11 @@ def _collect_bidi(env, lang="en"):
         else:
             text = ds("bidi_terminal_known", lang, terminal=known)
         if known in _bidi.MISPLACES_TEXT:
-            return text + "; " + ds("bidi_misplaces", lang, terminal=known)
-        return text + "; " + ds("bidi_reads_backwards", lang)
+            return text + ds("joiner", lang) + ds("bidi_misplaces", lang, terminal=known)
+        return text + ds("joiner", lang) + ds("bidi_reads_backwards", lang)
     text = ds("bidi_linecast", lang)
     if env.get("TMUX"):
-        text += "; " + ds("bidi_tmux", lang)
+        text += ds("joiner", lang) + ds("bidi_tmux", lang)
     return text
 
 
@@ -613,9 +613,9 @@ def render(report, lang="en"):
     else:
         state = say("not_created")
     if paths["cache_writable"]:
-        state += "; " + say("cache_writable")
+        state += say("joiner") + say("cache_writable")
     else:
-        state += "; " + say("cache_not_writable", reason=paths["cache_writable_reason"])
+        state += say("joiner") + say("cache_not_writable", reason=paths["cache_writable_reason"])
     cache = f"{paths['cache_dir']}  ({state})"
     rows = [(say("settings"), settings), (say("cache"), cache)]
     if paths["cache_exists"] and paths["maps_cache_bytes"]:
@@ -652,7 +652,7 @@ def render(report, lang="en"):
     units = f"{prefs['units']} ({prefs['units_source']})"
     if (prefs["tides_units"], prefs["tides_units_source"]) != (
             prefs["units"], prefs["units_source"]):
-        units += "; " + say("tides_units", units=prefs["tides_units"],
+        units += say("joiner") + say("tides_units", units=prefs["tides_units"],
                             source=prefs["tides_units_source"])
     rows = [
         (say("units"), units),

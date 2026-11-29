@@ -1468,6 +1468,7 @@ DOCTOR = {
     "bidi_tmux": ("μέσα στο tmux το αίτημα φτάνει στο εξωτερικό τερματικό μόνο με 'set -g "
                   "allow-passthrough on'"),
     "tides_units": "παλίρροιες {units} ({source})",
+    "joiner": " · ",
     "location_auto": "auto (γεωεντοπισμός IP)",
     "nothing_set": "δεν έχει οριστεί τίποτα",
     "providers_skipped": "παραλείφθηκε (--offline)",
