@@ -1344,6 +1344,8 @@ DOCTOR = {
     "bidi_tmux": ("tmux 内では、'set -g allow-passthrough on' がないとこの依頼は外側のターミナルに"
                   "届かない"),
     "tides_units": "潮汐 {units} ({source})",
+    # 全角のセミコロン。行の一つは読点で区切った句を二つつなぐので、読点ではなくこれで区切る
+    "joiner": "；",
     "location_auto": "auto (IPアドレスから推定)",
     "nothing_set": "設定なし",
     "providers_skipped": "省略 (--offline)",

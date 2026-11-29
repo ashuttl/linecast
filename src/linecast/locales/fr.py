@@ -1418,6 +1418,9 @@ DOCTOR = {
     "bidi_tmux": ("dans tmux, la demande n’atteint le terminal extérieur qu’avec 'set -g "
                   "allow-passthrough on'"),
     "tides_units": "marées {units} ({source})",
+    # The semicolon takes the no-break space this file sets before the
+    # other high marks (\u00a0: and \u00a0?)
+    "joiner": "\u00a0; ",
     "location_auto": "auto (géolocalisation par IP)",
     "nothing_set": "rien de défini",
     "providers_skipped": "ignorés (--offline)",

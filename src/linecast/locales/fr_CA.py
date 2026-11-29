@@ -73,3 +73,10 @@ CLI = {
     "did_you_mean": "Vouliez-vous dire '{command}'?",
     "sky_not_found_near": "rien dans le ciel ne s’appelle {name}. Vouliez-vous dire {near}?",
 }
+
+
+# Quebec sets no space before a semicolon either, so doctor joins two
+# phrases with a plain one.
+DOCTOR = {
+    "joiner": "; ",
+}

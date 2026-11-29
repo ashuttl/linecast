@@ -1432,6 +1432,8 @@ DOCTOR = {
                       "آن\u200cها را همان\u200cگونه که فرستاده شده بکشد"),
     "bidi_tmux": "درون tmux این درخواست فقط با 'set -g allow-passthrough on' به پایانهٔ بیرونی می\u200cرسد",
     "tides_units": "جزر و مد {units} ({source})",
+    # The Persian semicolon
+    "joiner": "؛ ",
     "location_auto": "auto (مکان\u200cیابی با IP)",
     "nothing_set": "چیزی تنظیم نشده",
     "providers_skipped": "رد شد (--offline)",

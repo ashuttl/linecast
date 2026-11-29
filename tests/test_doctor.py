@@ -634,6 +634,10 @@ class TestTheLanguagesPunctuation:
         assert _collect_bidi(konsole, "el") == (
             ds("bidi_terminal_known", "el", terminal="Konsole") + " · "
             + ds("bidi_reads_backwards", "el"))
+        # France spaces the semicolon and Quebec does not; Persian and
+        # Arabic have their own, and Chinese and Japanese the full width
+        assert [ds("joiner", lang) for lang in ("fr", "fr-CA", "fa", "ar", "zh", "zh-HK", "ja")] \
+            == ["\N{NO-BREAK SPACE}; ", "; ", "؛ ", "؛ ", "；", "；", "；"]
         # and the JSON is English's
         monkeypatch.setenv("KONSOLE_VERSION", "250401")
         _, out, _ = _run("--offline", "--json", "--lang", "el", monkeypatch=monkeypatch)

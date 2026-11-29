@@ -1282,6 +1282,8 @@ DOCTOR = {
     "bidi_linecast": "由 linecast 排序并连接字母，并要求终端按原样绘制",
     "bidi_tmux": "在 tmux 中，只有设置了 'set -g allow-passthrough on'，此请求才能到达外层终端",
     "tides_units": "潮汐 {units}（{source}）",
+    # The full-width semicolon, as the rows' own commas are full-width
+    "joiner": "；",
     "location_auto": "auto（IP 地理定位）",
     "nothing_set": "未设置任何变量",
     "providers_skipped": "已跳过（--offline）",

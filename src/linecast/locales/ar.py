@@ -1397,6 +1397,8 @@ DOCTOR = {
     "bidi_tmux": ("داخل tmux لا يصل الطلب إلى الطرفية الخارجية إلا مع 'set -g allow-passthrough "
                   "on'"),
     "tides_units": "المد والجزر {units} ({source})",
+    # The Arabic semicolon
+    "joiner": "؛ ",
     "location_auto": "auto (تحديد الموقع عبر IP)",
     "nothing_set": "لا شيء مضبوط",
     "providers_skipped": "تم التخطي (--offline)",
