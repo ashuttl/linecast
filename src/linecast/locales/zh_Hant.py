@@ -572,8 +572,9 @@ MOON = {
     "hijri_era": "年",
     "year_turn": "{year}年諾魯孜節",
     "hebrew_date": "{year}年{month}{day}日",
-    # 月朔, the new-moon feast of the Chinese Bible
-    "rosh_chodesh": "{month}月朔",
+    # The month's 朔, as 正月朔 is written: "尼散月朔" holds 月朔, the
+    # new-moon feast of the Chinese Bible, without "尼散月月朔"'s second 月
+    "rosh_chodesh": "{month}朔",
 }
 
 
@@ -634,8 +635,8 @@ LUNAR_FESTIVALS = {
 }
 
 
-# zh.wikipedia's names, but for 萬佛節, which it lacks and Chinese
-# writing about Thailand uses
+# zh.wikipedia's titles (衛塞節, 轉法輪日); 萬佛節 and 守夏節 as its 泰國陰曆
+# has them, and 解夏節 for the retreat's end, which it writes 出夏節
 THAI_FESTIVALS = {
     "makha": "萬佛節",
     "visakha": "衛塞節",
@@ -1122,7 +1123,9 @@ CLI = {
     "calendar_help_thai": "จันทรคติไทย — 依 Suriyayart 演算法推算，含 วันพระ 和節日",
     "calendar_help_hawaiian": "Kaulana Mahina — 從夏威夷上空首次可見眉月時起數夜",
     "calendar_help_samoan": "美屬薩摩亞 — 從帕果帕果上空首次可見眉月時起數夜",
-    "calendar_help_chamorro": "關島 — 從阿加尼亞上空首次可見眉月時起數夜",
+    # Hagåtña as Taiwan writes it (zh.wikipedia's zh-tw title, 亞加納);
+    # the mainland and Hong Kong write 阿加尼亞
+    "calendar_help_chamorro": "關島 — 從亞加納上空首次可見眉月時起數夜",
     "calendar_help_refaluwasch": "北馬里亞納群島 — 同樣的夜，查莫羅語和加羅林語名稱並列",
     "calendar_help_islamic": ("烏姆古拉曆 — 依沙烏地阿拉伯官方規則推算的伊斯蘭曆日期，"
                               "含齋戒月、開齋節、宰牲節及其他節日"),
