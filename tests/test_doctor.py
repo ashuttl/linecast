@@ -20,6 +20,14 @@ def _doctor():
     return importlib.import_module("linecast.doctor")
 
 
+def _english_report(monkeypatch, lang):
+    """The report's labels in English under `lang`: these tests read the
+    values and their sources, whatever the language calls the rows."""
+    import linecast.cli_i18n as cli_i18n
+    monkeypatch.setitem(cli_i18n.DOCTOR, lang, {})
+    monkeypatch.setitem(cli_i18n.CLI, lang, {})
+
+
 def _run(*args, monkeypatch):
     """(exit code, stdout, stderr) of `linecast doctor *args`."""
     cli = importlib.import_module("linecast.__main__")
@@ -81,6 +89,7 @@ class TestOffline:
         _config.write_config({"digits": "latin", "dates": "gregorian",
                               "zzz": 1})
         monkeypatch.setenv("LINECAST_LANG", "fa")
+        _english_report(monkeypatch, "fa")
         _, out, _ = _run("--offline", monkeypatch=monkeypatch)
         assert "(exists; dates, digits, zzz)" in out
         assert "  dates     gregorian (config)" in out
@@ -105,6 +114,7 @@ class TestOffline:
         monkeypatch.setenv("TIDES_UNITS", "imperial")
         monkeypatch.setenv("WEATHER_LOCATION", "1.5,2.5")
         monkeypatch.setenv("LINECAST_LANG", "fr")
+        _english_report(monkeypatch, "fr")
         _, out, _ = _run("--offline", monkeypatch=monkeypatch)
         assert "  units     metric (WEATHER_UNITS); tides imperial (TIDES_UNITS)" in out
         assert "  location  (set) (WEATHER_LOCATION)" in out

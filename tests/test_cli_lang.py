@@ -163,8 +163,12 @@ class TestPrinted:
             del CLI["ja"]
 
     def test_without_its_own_words_a_language_reads_english(self):
-        out, _err, _code = run("--lang", "sw", "--help")
-        assert "commands:" in out
+        CLI["sw"] = {}
+        try:
+            out, _err, _code = run("--lang", "sw", "--help")
+            assert "commands:" in out
+        finally:
+            del CLI["sw"]
 
 
 class TestCost:
