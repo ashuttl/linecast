@@ -32,6 +32,7 @@ from linecast.weather.forecast import local_now, fetch_forecast, forecast_is_tod
 from linecast.weather.air import apply_national_index, fetch_canada_aqhi, fetch_aqi
 from linecast.weather.location_menu import LocationMenu
 from linecast.weather.humidex import apply_canadian_indices
+from linecast.weather.i18n import _s
 from linecast.weather.observed import (
     apply_observation,
     fetch_observation,
@@ -328,7 +329,6 @@ class WeatherApp(LocationMenu, _live.LiveApp):
     def _render_month(self, mouse_pos):
         from linecast.tides.month import month_of
         from linecast.weather.month import render_month
-        from linecast.weather.i18n import _s
         self._step_month(0)
         cached = self._month
         now = local_now(self.data)
@@ -346,7 +346,6 @@ class WeatherApp(LocationMenu, _live.LiveApp):
     def _month_toast(self, cols, rows):
         if not self.month_view or self._flash is not None or not self._month_busy():
             return ""
-        from linecast.weather.i18n import _s
         return self.busy_toast(_s("month_loading", self.runtime), cols, rows,
                                after=self._month_asked[2] + 0.2 - _t.monotonic())
 
@@ -524,7 +523,6 @@ class WeatherApp(LocationMenu, _live.LiveApp):
         from linecast.maps.search import ATTRIBUTION
         lang = self.runtime.lang
         if self.month_view:
-            from linecast.weather.i18n import _s
             return ("Open-Meteo", *(_s(key, self.runtime) for key in (
                 "month_average", "month_rows", "month_missing", "month_extremes")), ATTRIBUTION)
         observed = ((self.data or {}).get("current") or {}).get("observed")
@@ -676,7 +674,8 @@ def _main():
     # its line on cancellation. gather bounds all providers with one deadline.
     from contextlib import nullcontext
     from linecast.terminal.spinner import Spinner
-    with nullcontext() if runtime.json_mode or runtime.prose else Spinner():
+    with (nullcontext() if runtime.json_mode or runtime.prose
+          else Spinner(_s("loading", runtime))):
         result = gather(lat, lng, country_code, runtime, geo_label)
 
     location_name = result.get("name", "")
@@ -721,7 +720,6 @@ def _main():
         from linecast.terminal.textwidth import calibrate_from_terminal
         from linecast.weather.hourly_history import fetch_month
         from linecast.weather.month import render_month
-        from linecast.weather.i18n import _s
         now = local_now(data)
         with Spinner(_s("month_loading", runtime)):
             series, complete = fetch_month(lat, lng, now.date())
@@ -734,7 +732,7 @@ def _main():
         from linecast.terminal.textwidth import calibrate_from_terminal
         from linecast.weather.year import fetch_year, render_year, year_days
         today = local_now(data).date()
-        with Spinner():
+        with Spinner(_s("loading", runtime)):
             climate, archive = fetch_year(lat, lng, today, runtime)
         calibrate_from_terminal()
         _live.print_frame(render_year(

@@ -208,6 +208,9 @@ WEATHER = {
     "forecast_stale_at": ("This forecast is from {day}; a newer one could not be "
                           "fetched at {time}."),
     "forecast_fetching": "Fetching a newer forecast…",
+    # The spinner on the terminal while the forecast first loads, before
+    # the view is drawn
+    "loading": "Loading",
     "alerts_unavailable": "Alerts could not be checked.",
     "alerts_stale": "Alerts as of {when}; could not check for newer ones.",
     "retry_run": "Run again to retry.",
@@ -549,6 +552,9 @@ TIDES = {
     # until its source names it, or when the source gives no name:
     # "Station 8418150". {id} is the source's own code for the station.
     "station_id": "Station {id}",
+    # The spinner on the terminal while the station and its tides first
+    # load, before the view is drawn
+    "loading": "Loading",
     # A wave's period, after its height: "Waves 0.4m @ 3s"
     "period": " @ {s}s",
     # The live view's location menu: a place without tides, or a failed load.

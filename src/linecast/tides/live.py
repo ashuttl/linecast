@@ -541,7 +541,7 @@ def main():
     # everything from here to the first paint may block on the network
     # (station lookup, metadata, two weeks of predictions) — spin
     # (suppressed for --json: stdout must carry nothing but the payload)
-    spin = Spinner()
+    spin = Spinner(ts("loading", runtime))
     if not runtime.json_mode:
         spin.start()
     try:
