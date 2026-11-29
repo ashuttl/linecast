@@ -807,7 +807,7 @@ CLI = {
                     "stacio mankas"),
     "blurb_radar": "Veterradaro sur mapo, la lasta horo kaj la venonta",
     "blurb_maps": "Stratmapoj, ombrigita tereno kaj itineroj",
-    "blurb_link": "Krei weather, moon, … kiel mallongajn komandojn apud linecast",
+    "blurb_link": "Mallongaj komandoj weather, moon, … apud linecast",
     "blurb_doctor": "Kie la dosieroj loĝas, kion la terminalo subtenas, kiuj provizantoj respondas",
     "blurb_completion": "Kompletiga skripto por bash, zsh, fish aŭ nushell",
     "blurb_location": "Fiksa loko anstataŭ tiu, kiun sugestas via IP-adreso",
@@ -884,9 +884,9 @@ CLI = {
                                 "Defaŭlte: auto, t.e. climate, kiam la fenestro estas sufiĉe alta"),
     "weather_no_shading_help": "sen ombrigo de tago kaj nokto malantaŭ la hora grafikaĵo",
     "weather_year_help": ("malfermi la jaran vidon: maksimumoj, minimumoj kaj precipitaĵoj kompare "
-                          "kun la pasintaj dek jaroj (v alternas prognozo / monato / jaro)"),
+                          "kun la pasintaj dek jaroj (v alternas inter prognozo / monato / jaro)"),
     "weather_month_help": ("malfermi la horajn temperaturojn de ĉi tiu monato (sagoj foliumas "
-                           "monatojn; m alternas temperaturo / devio)"),
+                           "monatojn; m alternas inter temperaturo kaj devio)"),
     "weather_month_departure_help": ("malfermi la deviojn de ĉi tiu monato de la dekjara hora "
                                      "mezumo"),
 
