@@ -890,11 +890,11 @@ CLI = {
     "blurb_moon": "Η Σελήνη όπως φαίνεται απόψε, η ανατολή και η δύση της, και μηνιαίο ημερολόγιο",
     "blurb_sky": "Τα αστέρια, οι πλανήτες και ο Γαλαξίας από πάνω σας, όπως θα τα βλέπατε",
     "blurb_tides": "Διάγραμμα παλίρροιας από τον πλησιέστερο σταθμό ή από παγκόσμιο μοντέλο",
-    "blurb_radar": "Μετεωρολογικό ραντάρ πάνω σε χάρτη, η τελευταία ώρα και η επόμενη",
+    "blurb_radar": "Ραντάρ καιρού σε χάρτη, η τελευταία ώρα και η επόμενη",
     "blurb_maps": "Οδικοί χάρτες, σκιασμένο ανάγλυφο και διαδρομές",
     "blurb_link": "Σύντομες εντολές weather, moon, … δίπλα στο linecast",
     "blurb_doctor": "Πού είναι τα αρχεία, τι υποστηρίζει το τερματικό, ποιοι πάροχοι απαντούν",
-    "blurb_completion": "Σενάριο αυτόματης συμπλήρωσης για bash, zsh, fish ή nushell",
+    "blurb_completion": "Σενάριο συμπλήρωσης για bash, zsh, fish ή nushell",
     "blurb_location": "Σταθερή τοποθεσία, αντί για αυτή που υποδεικνύει η διεύθυνση IP σας",
     "blurb_units": "{choices}",
     "blurb_wind": "{choices}: η μονάδα της ταχύτητας ανέμου, ανεξάρτητα από τις άλλες μονάδες",
@@ -1269,11 +1269,14 @@ CLI = {
     "calendar_help_vietnamese": "âm lịch — οι ίδιοι κανόνες σε UTC+7",
     "calendar_help_thai": "จันทรคติไทย — η αριθμητική Suriyayart, με τις วันพระ και τις γιορτές",
     "calendar_help_hawaiian": ("Kaulana Mahina — οι νύχτες μετρημένες από τον πρώτο ορατό μηνίσκο "
-                               "πάνω από το Hawaiʻi"),
-    "calendar_help_samoan": ("American Samoa — οι νύχτες μετρημένες από τον πρώτο ορατό μηνίσκο "
-                             "πάνω από το Pago Pago"),
-    "calendar_help_chamorro": ("Guam — οι νύχτες μετρημένες από τον πρώτο ορατό μηνίσκο πάνω από "
-                               "την Hagåtña"),
+                               "πάνω από τη Χαβάη"),
+    # Χαβάη, Αμερικανική Σαμόα, Πάγκο Πάγκο, Γκουάμ and Χαγκάτνια are the
+    # Greek Wikipedia's titles, as calendar_set_samoan and _chamorro name
+    # the islands
+    "calendar_help_samoan": ("Αμερικανική Σαμόα — οι νύχτες μετρημένες από τον πρώτο ορατό "
+                             "μηνίσκο πάνω από το Πάγκο Πάγκο"),
+    "calendar_help_chamorro": ("Γκουάμ — οι νύχτες μετρημένες από τον πρώτο ορατό μηνίσκο πάνω από "
+                               "τη Χαγκάτνια"),
     "calendar_help_refaluwasch": "CNMI — οι ίδιες νύχτες, με τα ονόματα CHamoru και Refaluwasch μαζί",
     # The festivals by the names the moon panel gives them
     "calendar_help_islamic": ("Umm al-Qura — η ημερομηνία της Εγίρας κατά τον πολιτικό κανόνα της "
