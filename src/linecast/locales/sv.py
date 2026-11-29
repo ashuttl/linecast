@@ -652,15 +652,16 @@ ZODIAC = {
 }
 
 
-# sv.wikipedia, "Islamiska kalendern", in lower case as its running text
-# has them
+# sv.wikipedia, "Muslimska kalendern" (its months' article titles: Rabi'
+# al-akhir, Jumada al-awwal, Jumada al-akhira), in lower case as its
+# running text has them
 HIJRI_MONTHS = {
     "muharram": "muharram",
     "safar": "safar",
     "rabi_al_awwal": "rabiʻ al-awwal",
-    "rabi_al_thani": "rabiʻ al-thani",
-    "jumada_al_ula": "jumada al-ula",
-    "jumada_al_thani": "jumada al-thani",
+    "rabi_al_thani": "rabiʻ al-akhir",
+    "jumada_al_ula": "jumada al-awwal",
+    "jumada_al_thani": "jumada al-akhira",
     "rajab": "rajab",
     "shaban": "shaʻban",
     "ramadan": "ramadan",
@@ -801,7 +802,7 @@ CLI = {
                     "finns"),
     "blurb_radar": "Väderradar över en karta, den senaste timmen och nästa",
     "blurb_maps": "Gatukartor, terräng med relief och rutter",
-    "blurb_link": "Skapa weather, moon, … som korta kommandon bredvid linecast",
+    "blurb_link": "Skapa weather, moon, … som kommandon bredvid linecast",
     "blurb_doctor": "Var filerna ligger, vad terminalen klarar och vilka leverantörer som svarar",
     "blurb_completion": "Kompletteringsskript för bash, zsh, fish eller nushell",
     "blurb_location": "En fast plats i stället för den din IP-adress antyder",
@@ -871,7 +872,7 @@ CLI = {
     "view_flag_refused_today": ("{flag} ger ingen utdata med {mode} ({flag} är en vy; {mode} "
                                 "beskriver i dag)"),
     "view_flag_refused_now": ("{flag} ger ingen utdata med {mode} ({flag} är en vy; {mode} "
-                              "beskriver just nu)"),
+                              "beskriver nuet)"),
 
     "weather_metric_help": "metriska enheter: celsius, km/h (m/s på de språk som använder det), mm",
     "weather_imperial_help": "imperiska enheter: fahrenheit, mph, tum",
@@ -993,7 +994,7 @@ CLI = {
 
     "unknown_command": "linecast: okänt kommando '{command}'",
     "did_you_mean": "Menade du '{command}'?",
-    "run_help": "Kör 'linecast --help' för användning.",
+    "run_help": "Kör 'linecast --help' för hjälp.",
     "place_not_found": "Inga platser matchar \"{query}\".",
     "place_off_planet": ("\"{query}\" finns inte på planeten: latitud går från -90 till 90 och "
                          "longitud från -180 till 180."),
