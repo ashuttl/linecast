@@ -650,34 +650,36 @@ MOON = {
 }
 
 
-# Swahili has no renderings of the Chinese solar terms, so they read as
-# English writes them; the equinoxes and solstices are named for their
-# months, as MOON names them.
+# Swahili has no names of its own for the terms.  CRI Kiswahili, the one
+# Swahili outlet found that names any, calls them by their pinyin
+# ("Sikukuu ya Qingming", Chunfen), so they are in pinyin, spelled as the
+# other pinyin tables spell it; the equinoxes and solstices are named for
+# their months, as MOON names them.
 SOLAR_TERMS = {
     "spring_equinox": "Ikwinoksi ya Machi",            # 春分
-    "clear_and_bright": "Clear and Bright",            # 清明
-    "grain_rain": "Grain Rain",                        # 谷雨
-    "start_of_summer": "Start of Summer",              # 立夏
-    "grain_buds": "Grain Buds",                        # 小满
-    "grain_in_ear": "Grain in Ear",                    # 芒种
+    "clear_and_bright": "Qingming",                    # 清明
+    "grain_rain": "Guyu",                              # 谷雨
+    "start_of_summer": "Lixia",                        # 立夏
+    "grain_buds": "Xiaoman",                           # 小满
+    "grain_in_ear": "Mangzhong",                       # 芒种
     "summer_solstice": "Solstisi ya Juni",             # 夏至
-    "minor_heat": "Minor Heat",                        # 小暑
-    "major_heat": "Major Heat",                        # 大暑
-    "start_of_autumn": "Start of Autumn",              # 立秋
-    "end_of_heat": "End of Heat",                      # 处暑
-    "white_dew": "White Dew",                          # 白露
+    "minor_heat": "Xiaoshu",                           # 小暑
+    "major_heat": "Dashu",                             # 大暑
+    "start_of_autumn": "Liqiu",                        # 立秋
+    "end_of_heat": "Chushu",                           # 处暑
+    "white_dew": "Bailu",                              # 白露
     "autumn_equinox": "Ikwinoksi ya Septemba",         # 秋分
-    "cold_dew": "Cold Dew",                            # 寒露
-    "frosts_descent": "Frost's Descent",               # 霜降
-    "start_of_winter": "Start of Winter",              # 立冬
-    "minor_snow": "Minor Snow",                        # 小雪
-    "major_snow": "Major Snow",                        # 大雪
+    "cold_dew": "Hanlu",                               # 寒露
+    "frosts_descent": "Shuangjiang",                   # 霜降
+    "start_of_winter": "Lidong",                       # 立冬
+    "minor_snow": "Xiaoxue",                           # 小雪
+    "major_snow": "Daxue",                             # 大雪
     "winter_solstice": "Solstisi ya Desemba",          # 冬至
-    "minor_cold": "Minor Cold",                        # 小寒
-    "major_cold": "Major Cold",                        # 大寒
-    "start_of_spring": "Start of Spring",              # 立春
-    "rain_water": "Rain Water",                        # 雨水
-    "awakening_of_insects": "Awakening of Insects",    # 惊蛰
+    "minor_cold": "Xiaohan",                           # 小寒
+    "major_cold": "Dahan",                             # 大寒
+    "start_of_spring": "Lichun",                       # 立春
+    "rain_water": "Yushui",                            # 雨水
+    "awakening_of_insects": "Jingzhe",                 # 惊蛰
 }
 
 
