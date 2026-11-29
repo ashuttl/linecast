@@ -1116,7 +1116,8 @@ CLI = {
     "radar_unknown_source": "Άγνωστη πηγή ραντάρ. Πηγές: librewxr, rainviewer, iem.",
     "sky_not_a_direction": "δεν είναι κατεύθυνση: {text}",
     "sky_not_found": "δεν υπάρχει τίποτα στον ουρανό με το όνομα {name}",
-    "sky_not_found_near": "δεν υπάρχει τίποτα στον ουρανό με το όνομα {name}· μήπως εννοούσατε {near};",
+    # After a colon: "εννοούσατε Αφροδίτη" would want "την Αφροδίτη"
+    "sky_not_found_near": "δεν υπάρχει τίποτα στον ουρανό με το όνομα {name}· μήπως εννοούσατε: {near};",
     "tides_no_station_matching": ("Δεν βρέθηκαν σταθμοί για «{query}». Δοκιμάστε `linecast tides "
                                   "--nearby` για τη λίστα των πλησιέστερων σταθμών."),
     "tides_location_unknown": ("Δεν ήταν δυνατός ο προσδιορισμός της τοποθεσίας για την εύρεση "

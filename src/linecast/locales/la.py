@@ -1183,7 +1183,8 @@ CLI = {
     "radar_unknown_source": "Fons radar ignotus. Fontes: librewxr, rainviewer, iem.",
     "sky_not_a_direction": "non est directio: {text}",
     "sky_not_found": "nihil in caelo appellatur {name}",
-    "sky_not_found_near": "nihil in caelo appellatur {name}; fortasse {near} voluisti?",
+    # The name after a colon, where "Venus voluisti" would want Venerem
+    "sky_not_found_near": "nihil in caelo appellatur {name}; fortasse hoc voluisti: {near}?",
     "tides_no_station_matching": ("Nulla statio cum \"{query}\" congruit. Tempta `linecast tides "
                                   "--nearby` ut stationes proximas enumeres."),
     "tides_location_unknown": "Locus ad stationem aestuum quaerendam definiri non potuit.",

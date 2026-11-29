@@ -1013,7 +1013,8 @@ CLI = {
     "radar_unknown_source": "Nekonata radara fonto. Fontoj: librewxr, rainviewer, iem.",
     "sky_not_a_direction": "ne direkto: {text}",
     "sky_not_found": "nenio en la ĉielo nomiĝas {name}",
-    "sky_not_found_near": "nenio en la ĉielo nomiĝas {name}; ĉu vi celis {near}?",
+    # After a colon, where "ĉu vi celis Venuso" would want Venuson
+    "sky_not_found_near": "nenio en la ĉielo nomiĝas {name}; ĉu vi celis: {near}?",
     "tides_no_station_matching": ("Neniu stacio kongruas kun \"{query}\". Provu `linecast tides "
                                   "--nearby` por listigi la plej proksimajn staciojn."),
     "tides_location_unknown": "Ne eblis determini la lokon por serĉi tajdan stacion.",

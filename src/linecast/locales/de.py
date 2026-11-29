@@ -1016,7 +1016,9 @@ CLI = {
     "radar_unknown_source": "Unbekannte Radarquelle. Quellen: librewxr, rainviewer, iem.",
     "sky_not_a_direction": "keine Richtung: {text}",
     "sky_not_found": "nichts am Himmel namens {name}",
-    "sky_not_found_near": "nichts am Himmel namens {name}; meinten Sie {near}?",
+    # After a colon, as a suggestion is set: "meinten Sie Großer Wagen?" would want
+    # the accusative
+    "sky_not_found_near": "nichts am Himmel namens {name}; meinten Sie: {near}?",
     "tides_no_station_matching": ("Keine Stationen passend zu \"{query}\". `linecast tides "
                                   "--nearby` listet die nächsten Stationen."),
     "tides_location_unknown": "Der Standort für die Suche nach einer Gezeitenstation konnte nicht ermittelt werden.",
