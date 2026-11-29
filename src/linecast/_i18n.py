@@ -14,8 +14,8 @@ from collections.abc import MutableMapping
 # The display order shared by help, `linecast language`, and completions;
 # keep both READMEs in step. English first, with Welsh beside it, then
 # loose regional clusters:
-# Romance, German/Dutch, Nordic, Central European, East Slavic, Greek,
-# Turkish, Persian, Hebrew, Arabic, Swahili, East Asian, Southeast Asian, and
+# Romance, German/Dutch, Nordic, Central European, Baltic, East Slavic,
+# Greek, Turkish, Persian, Hebrew, Arabic, Swahili, East Asian, Southeast Asian, and
 # Esperanto and Latin, the two that belong to no country, last. Keep both
 # Chinese scripts together.
 LANGUAGES = (
@@ -26,6 +26,7 @@ LANGUAGES = (
     ("da", "Danish"), ("no", "Norwegian"), ("sv", "Swedish"),
     ("is", "Icelandic"), ("fi", "Finnish"),
     ("cs", "Czech"), ("sk", "Slovak"), ("pl", "Polish"), ("hu", "Hungarian"),
+    ("lt", "Lithuanian"),
     ("ru", "Russian"), ("uk", "Ukrainian"),
     ("el", "Greek"), ("tr", "Turkish"), ("fa", "Persian"),
     ("he", "Hebrew"), ("ar", "Arabic"), ("sw", "Swahili"),

@@ -86,6 +86,10 @@ def month_title(year, month, lang, full=False):
     if lang == "hu":
         # Hungarian dates run from the year: "2026. szept."
         return f"{year}. {months[month - 1]}"
+    if lang == "lt":
+        # So do Lithuanian ones, the year with its "m." (metai): "2026 m.
+        # lapkritis"
+        return f"{year} m. {months[month - 1]}"
     if lang == "th":
         # Thai calendars year themselves in the Buddhist Era.
         return f"{months[month - 1]} {year + 543}"

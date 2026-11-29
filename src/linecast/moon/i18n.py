@@ -82,6 +82,8 @@ def gregorian_date_label(dt, lang):
         return f"{md}, {dt.year}"
     if base == "hu":
         return f"{dt.year}. {md}"
+    if base == "lt":
+        return f"{dt.year} m. {md}"
     return f"{md} {dt.year}"
 
 

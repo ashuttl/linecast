@@ -621,6 +621,74 @@ class TestCatalanWeather:
         assert DAY_NAMES["ca"] == ["dl.", "dt.", "dc.", "dj.", "dv.", "ds.", "dg."]
 
 
+class TestLithuanianWeather:
+    def test_the_comparison_is_the_forecaster_s_adverb(self):
+        # "šilčiau", "vėsiau" agree with nothing; the reference day is an adverb too
+        runtime = SimpleNamespace(lang="lt", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == "Rytoj bus 4° šilčiau nei šiandien"
+        assert same == "Rytoj bus panašiai kaip šiandien"
+
+    def test_the_time_comes_before_the_verb(self):
+        # The verb is the same for one and many, and the sentence does not
+        # end on the abbreviation's full stop
+        runtime = SimpleNamespace(lang="lt", use_24h=True)
+        now = datetime(2026, 8, 24, 12, 10)
+
+        def hourly(code, chance):
+            return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                    "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                    "weather_code": [0, 0, 0, 0, 0, code]}
+        assert "Apie 17 val. tikriausiai prasidės lietus" in (
+            _precipitation_line(hourly(63, 70), now, runtime))
+        assert "Apie 17 val. tikriausiai prasidės trumpas lietus" in (
+            _precipitation_line(hourly(81, 70), now, runtime))
+        assert "Apie 17 val. gali prasidėti perkūnija" in (
+            _precipitation_line(hourly(95, 40), now, runtime))
+        assert "Apie 17 val. prasidės sniego grūdai" in (
+            _precipitation_line(hourly(77, 90), now, runtime))
+
+    def test_days_take_their_case(self):
+        from linecast.weather.narrative import _day_span, _time_phrase
+        runtime = SimpleNamespace(lang="lt", use_24h=True)
+        now = datetime(2026, 8, 24, 12)     # a Monday
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        assert _day_span([wednesday, thursday], now, runtime) == "trečiadienį ir ketvirtadienį"
+        assert _day_span([thursday, friday, saturday], now, runtime) == (
+            "nuo ketvirtadienio iki šeštadienio")
+        assert _day_span([tuesday, wednesday, thursday], now, runtime) == (
+            "nuo rytojaus iki ketvirtadienio")
+        # The weekday in full and in the accusative, not its abbreviation "Tr"
+        assert _time_phrase(datetime(2026, 8, 26, 15), now, runtime) == "trečiadienį"
+
+    def test_past_precipitation_takes_the_genitive(self):
+        runtime = SimpleNamespace(lang="lt", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "Per pastarąsias 24 valandas iškrito 4,0 mm lietaus" in (
+            _past_precip_line(hourly, now, runtime))
+
+    def test_the_wind_is_in_metres_per_second(self):
+        from linecast._runtime import WeatherRuntime
+        runtime = WeatherRuntime(lang="lt", live=False, icons="emoji", oneline=False,
+                                 celsius=True, metric=True, shading=False)
+        assert runtime.wind_unit == wind_unit_label(runtime) == "m/s"
+
+    def test_dates_run_from_the_year(self):
+        from linecast.moon.calendar import month_title
+        from linecast.moon.i18n import gregorian_date_label
+        assert month_title(2026, 11, "lt") == "2026 m. lapkr."
+        assert month_title(2026, 11, "lt", full=True) == "2026 m. lapkritis"
+        assert gregorian_date_label(datetime(2026, 11, 29), "lt") == "2026 m. lapkr. 29 d."
+
+    def test_weekdays_use_the_calendar_abbreviations(self):
+        assert DAY_NAMES["lt"] == ["Pr", "An", "Tr", "Kt", "Pn", "Št", "Sk"]
+
+
 class TestMixedDays:
     def test_a_freezing_day_s_chance_is_named_in_words(self):
         """The hover names the kind as the past day's total does, not by
@@ -1400,6 +1468,18 @@ class TestRelativeDays:
                 "other", "other", "other", "other", "other", "other", "many"]
         finally:
             del _SETTINGS["xx"]
+
+    def test_lithuanian_counts_the_teens_with_the_tens(self):
+        # "po" takes the genitive, singular after 1 and 21 and plural
+        # otherwise; "prieš" the accusative, plural from 2 to 9 but the
+        # genitive plural from 10 to 20
+        from linecast.sunshine.i18n import relative_day
+        runtime = SimpleNamespace(lang="lt")
+        expected = {1: "po 1 dienos", 2: "po 2 dienų", 11: "po 11 dienų", 21: "po 21 dienos",
+                    -1: "prieš 1 dieną", -3: "prieš 3 dienas", -12: "prieš 12 dienų",
+                    -21: "prieš 21 dieną", -22: "prieš 22 dienas"}
+        for diff, text in expected.items():
+            assert relative_day(diff, runtime) == text, diff
 
     def test_the_moon_counts_romanian_days_the_same_way(self):
         from linecast.moon.i18n import _ms

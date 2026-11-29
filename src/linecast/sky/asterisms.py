@@ -76,7 +76,9 @@ ASTERISMS = [
                "he": "משולש הקיץ", "ar": "مثلث الصيف", "th": "สามเหลี่ยมฤดูร้อน",
                "cy": "Triongl yr Haf", "id": "Segitiga Musim Panas",
                # ca: the article title.
-               "ca": "Triangle d'estiu"}},
+               "ca": "Triangle d'estiu",
+               # lt: lt.wikipedia "Asterizmas (astronomija)".
+               "lt": "Vasaros trikampis"}},
     {"name": "Winter Triangle",
      "stars": ["α CMa", "α CMi", "α Ori"],
      "aliases": [],
@@ -94,7 +96,9 @@ ASTERISMS = [
                "ar": "مثلث الشتاء", "th": "สามเหลี่ยมฤดูหนาว", "cy": "Triongl y Gaeaf",
                "id": "Segitiga Musim Dingin",
                # ca: the article title.
-               "ca": "Triangle Hivernal"}},
+               "ca": "Triangle Hivernal",
+               # lt: lt.wikipedia "Asterizmas (astronomija)".
+               "lt": "Žiemos trikampis"}},
     {"name": "Winter Hexagon",
      "stars": ["α CMa", "α CMi", "β Gem", "α Aur", "α Tau", "β Ori"],
      "aliases": ["Winter Circle"],
@@ -130,7 +134,9 @@ ASTERISMS = [
                "he": "משולש האביב", "ar": "مثلث الربيع", "cy": "Triongl y Gwanwyn",
                "sv": "Vårtriangeln", "pt": "Triângulo da Primavera",
                # ca: the article title.
-               "ca": "Triangle de Primavera"}},
+               "ca": "Triangle de Primavera",
+               # lt: lt.wikipedia "Asterizmas (astronomija)".
+               "lt": "Pavasario trikampis"}},
     {"name": "Great Square of Pegasus",
      "stars": ["α Peg", "β Peg", "γ Peg", "α And"],
      "aliases": ["Great Square", "Square of Pegasus"],
@@ -192,7 +198,10 @@ ASTERISMS = [
                "th": "ดาวไถ", "ko": "오리온의 허리띠", "he": "חגורת אוריון",
                "is": "Fjósakonurnar",
                # ca: the article title.
-               "ca": "Cinturó d'Orió"}},
+               "ca": "Cinturó d'Orió",
+               # lt: lt.wikipedia "Orionas (žvaigždynas)" and "Asterizmas
+               # (astronomija)".
+               "lt": "Oriono juosta"}},
     {"name": "Teapot",
      "stars": ["λ Sgr", "φ Sgr", "δ Sgr", "ε Sgr", "ζ Sgr", "σ Sgr", "τ Sgr", "γ Sgr"],
      "aliases": [],
