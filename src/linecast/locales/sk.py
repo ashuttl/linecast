@@ -1464,6 +1464,7 @@ DOCTOR = {
                      "~/Library/Caches/linecast"),
     "size_unknown": "neznáma (nie je terminál)",
     "unset": "nenastavené",
+    "set": "nastavené",
     "not_tty": "stdout nie je tty",
     "theme_classic": "pevná paleta (--classic-colors)",
     "theme_probed": "paleta terminálu (zistená dopytom)",

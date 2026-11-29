@@ -1377,6 +1377,7 @@ DOCTOR = {
     "cache_legacy": "starší umístění; po jeho odstranění převezme roli ~/Library/Caches/linecast",
     "size_unknown": "neznámá (není terminál)",
     "unset": "nenastaveno",
+    "set": "nastaveno",
     "not_tty": "stdout není tty",
     "theme_classic": "pevná paleta (--classic-colors)",
     "theme_probed": "paleta terminálu (zjištěna dotazem)",
