@@ -830,9 +830,9 @@ CLI = {
     "blurb_tides": "Sjávarfallarit frá næstu stöð, eða úr hnattrænu líkani þar sem engin stöð er",
     "blurb_radar": "Veðurratsjá á korti, síðasta klukkustund og sú næsta",
     "blurb_maps": "Götukort, skyggt landslag og leiðir",
-    "blurb_link": "Búa til stuttar skipanir (weather, moon, …) við hlið linecast",
+    "blurb_link": "Stuttar skipanir (weather, moon, …) við hlið linecast",
     "blurb_doctor": "Hvar skrár eru geymdar, hvað útstöðin styður, hvaða gagnaveitur svara",
-    "blurb_completion": "Skrifta fyrir sjálfvirka útfyllingu í bash, zsh, fish eða nushell",
+    "blurb_completion": "Skrifta fyrir útfyllingu í bash, zsh, fish eða nushell",
     "blurb_location": "Fastur staður í stað þess sem IP-talan bendir til",
     "blurb_units": "{choices}",
     "blurb_wind": "{choices}: eining vindhraða, óháð öðrum einingum",
@@ -1035,7 +1035,8 @@ CLI = {
     "radar_unknown_source": "Óþekkt uppspretta ratsjár. Uppsprettur: librewxr, rainviewer, iem.",
     "sky_not_a_direction": "ekki átt: {text}",
     "sky_not_found": "ekkert á himninum heitir {name}",
-    "sky_not_found_near": "ekkert á himninum heitir {name}; áttirðu við {near}?",
+    # "eiga við" wants the accusative (Sólina), so the name is quoted
+    "sky_not_found_near": "ekkert á himninum heitir {name}; áttirðu við '{near}'?",
     "tides_no_station_matching": ("Engar stöðvar fundust fyrir „{query}“. Prófaðu `linecast tides "
                                   "--nearby` til að lista næstu stöðvar."),
     "tides_location_unknown": "Ekki tókst að ákvarða staðsetningu til að finna sjávarfallastöð.",
@@ -1297,7 +1298,8 @@ DOCTOR = {
     "version": "útgáfa",
     "platform": "kerfi",
     "install": "uppsetning",
-    "settings": "stillingar",
+    # The file, so it does not read as the stillingar section below
+    "settings": "stillingaskrá",
     "cache": "skyndiminni",
     "map_tiles": "kortaflísar",
     "color": "litir",
@@ -1324,9 +1326,9 @@ DOCTOR = {
     "settings_exists": "til; {keys}",
     "settings_ignored": "{name} (hunsað)",
     "settings_no_keys": "engir lyklar",
-    # The settings file and the cache folder are both feminine (skrá,
-    # mappa)
-    "not_created": "ekki enn búin til",
+    # "til" agrees with nothing, so it fits the stillingaskrá row and the
+    # neuter skyndiminni row alike, as cache_exists does
+    "not_created": "ekki til enn",
     "cache_exists": "til; {count} skrár, {size}",
     "cache_exists_one": "til; {count} skrá, {size}",
     "more_than": "yfir {count}",
