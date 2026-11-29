@@ -590,13 +590,13 @@ SOLAR_TERMS = {
 }
 
 
-# no.wikipedia: Kinesisk nyttår (and its "lanternefestival"), Dragebåtfesten
-# (under Duanwu), Månefesten.  The Korean, Japanese, and Vietnamese names
+# no.wikipedia: Kinesisk nyttår, and Lanternefesten, Dragebåtfesten and
+# Månefesten as "Den kinesiske kalender" lists the festivals.  The Korean, Japanese, and Vietnamese names
 # stay as they are; the two Vietnamese days English glosses have no
 # Norwegian name and read in Vietnamese, as the other Vietnamese days do.
 LUNAR_FESTIVALS = {
     "chinese_new_year": "Kinesisk nyttår",
-    "lantern_festival": "Lanternefestivalen",
+    "lantern_festival": "Lanternefesten",
     "dragon_boat": "Dragebåtfesten",
     "qixi": "Qixi",
     "mid_autumn": "Månefesten",
@@ -668,8 +668,9 @@ HIJRI_MONTHS = {
 }
 
 
-# snl.no and no.wikipedia (Id al-fitr, Id al-adha, laylat al-qadr, Mawlid;
-# "Arafat-dagen" in no.wikipedia's Hajj)
+# snl.no and no.wikipedia (Id al-fitr, Id al-adha, laylat al-qadr, Mawlid);
+# Arafat-dagen on the place's name as no.wikipedia's Hajj writes it
+# ("Arafat-sletten"; nn.wikipedia has "Arafa-dagen")
 HIJRI_OBSERVANCES = {
     "new_year": "Islamsk nyttår",
     "ashura": "Ashura",
@@ -799,7 +800,7 @@ CLI = {
                     "ikke finnes noen"),
     "blurb_radar": "Værradar over et kart, den siste timen og den neste",
     "blurb_maps": "Gatekart, terreng med relieff og ruter",
-    "blurb_link": "Lag weather, moon, … som korte kommandoer ved siden av linecast",
+    "blurb_link": "Lag weather, moon, … som lenker ved siden av linecast",
     "blurb_doctor": "Hvor filene ligger, hva terminalen støtter og hvilke leverandører som svarer",
     "blurb_completion": "Fullføringsskript for bash, zsh, fish eller nushell",
     "blurb_location": "Et fast sted i stedet for det IP-adressen din tyder på",
@@ -990,7 +991,7 @@ CLI = {
 
     "unknown_command": "linecast: ukjent kommando '{command}'",
     "did_you_mean": "Mente du '{command}'?",
-    "run_help": "Kjør 'linecast --help' for bruk.",
+    "run_help": "Kjør 'linecast --help' for hjelp.",
     "place_not_found": "Fant ingen steder som passer til \"{query}\".",
     "place_off_planet": ("\"{query}\" er ikke på planeten: breddegrad går fra -90 til 90, og "
                          "lengdegrad fra -180 til 180."),
