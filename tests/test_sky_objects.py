@@ -37,7 +37,12 @@ def test_catalogue_has_real_extents_and_local_names():
     assert m31['size'] == [190, 60]
     assert m31['pa'] == 37.7
     assert _sky_objects.object_name(m31, 'fr') == "Galaxie d'Andromède"
-    assert _sky_objects.object_name(m31, 'th') == 'Andromeda Galaxy'
+    assert _sky_objects.object_name(m31, 'th') == 'ดาราจักรแอนดรอมิดา'
+    # A regional variant reads its base language's names; a language
+    # without a name of its own reads the English.
+    assert _sky_objects.object_name(m31, 'fr-CA') == "Galaxie d'Andromède"
+    assert _sky_objects.object_name(_object('M1'), 'zh-HK') == '蟹狀星雲'
+    assert _sky_objects.object_name(m31, 'sw') == 'Andromeda Galaxy'
     assert _object('M42')['name'] == 'Orion Nebula'
     assert _object('M45')['type'] == 'oc'
 
