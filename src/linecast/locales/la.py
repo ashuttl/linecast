@@ -69,14 +69,15 @@ SOLAR_HIJRI_MONTHS = {
 
 
 # Vicipaedia's names (Phasis lunaris): horned, halved, and, where it
-# has "in orbem insinuata", the astronomers' gibbosa.
+# has "in orbem insinuata", the astronomers' gibbosa; crescens for its
+# accrescens, as the file says it elsewhere (luna crescente).
 MOON_PHASES = ["Luna nova", "Luna crescens corniculata", "Luna crescens dimidiata",
                "Luna crescens gibbosa", "Luna plena", "Luna decrescens gibbosa",
                "Luna decrescens dimidiata", "Luna decrescens corniculata"]
 
 
-# Commands in the imperative, as the Latin interface of MediaWiki has
-# them ("Quaere", "Muta")
+# Commands in the imperative ("quaere", "muta"); MediaWiki's Latin
+# interface uses the infinitive instead ("Quaerere")
 HELP = {
     "hint_colors": "colores",
     "hint_mode": "modus",
@@ -153,7 +154,7 @@ WEATHER = {
     "month_average": "Media: eadem hora, dies septem utrimque, anni decem.",
     "month_rows": "In terminalibus humilibus bini dies singulos versus implent; index ambos legit.",
     "month_missing": "Horae quae desunt vacuae manent; horae iteratae in mediam rediguntur.",
-    "month_extremes": "Columna dextra: lectiones horariae minima et maxima cuiusque versus.",
+    "month_extremes": "Columna dextra: lectiones horariae minimae et maximae cuiusque versus.",
     "today": "Hodie",
     "today_short": "Hod.",
     # {day} is a day's name or a date, in the nominative, so it stands
@@ -685,8 +686,8 @@ MOON = {
     "light_hold": "radices esculentae",
     "dark_good": "radices esculentae, putatio, runcatio",
     "dark_hold": "sementis frugum quae supra terram crescunt",
-    "solunar_major": "Solunaris maior",
-    "solunar_minor": "minor",
+    "solunar_major": "Solunaria maiora",
+    "solunar_minor": "minora",
     "spring_equinox": "Aequinoctium vernum",
     "summer_solstice": "Solstitium aestivum",
     "autumn_equinox": "Aequinoctium autumnale",
@@ -945,11 +946,11 @@ HEBREW_HOLIDAYS = {
 
 
 # The command line.  What the reader does is in the imperative, as in
-# HELP and the Latin interface of MediaWiki ("hoc auxilium ostende et
-# exi"); what a command does is said of it in the third person.  The
-# words are those of MediaWiki's Latin messages and of Vicipaedia where
-# they have one: iussum for a command (Vicipaedia's "interpretatio
-# iussorum"), optio, praeferentiae for settings, fasciculus for a file
+# HELP ("hoc auxilium ostende et exi"); what a command does is said of
+# it in the third person.  The words are those of MediaWiki's Latin
+# messages and of Vicipaedia where they have one: iussum for a command
+# (Vicipaedia's "interpretatio iussorum"), optio, praeferentiae for
+# settings, fasciculus for a file
 # (MediaWiki's File namespace), nexus for a link, auxilium, error,
 # praefinitus for a default (as in LOCATIONS).  The rest are coined and
 # listed in the sweep's report: promptuarium for the cache, a store
@@ -973,7 +974,7 @@ CLI = {
     "blurb_moon": "Luna qualis hac nocte videtur, ortus eius et occasus, calendarium mensis",
     "blurb_sky": "Stellae, planetae, Via Lactea supra te, ut oculis apparent",
     "blurb_tides": "Aestus maris ex statione proxima, vel ex exemplari universali ubi nulla est",
-    "blurb_radar": "Radar tempestatis in tabula, hora proxime praeterita et ventura",
+    "blurb_radar": "Radar tempestatis in tabula, hora praeterita et ventura",
     "blurb_maps": "Tabulae viarum, terrae forma umbris expressa, itinera",
     "blurb_link": "Iussa brevia weather, moon, … iuxta linecast facit",
     "blurb_doctor": "Ubi fasciculi sint, quid terminale sustineat, qui fontes respondeant",
@@ -1070,7 +1071,7 @@ CLI = {
     "tides_month_help": ("aperi in conspectu mensis: versus pro aestibus cuiusque diei (v "
                          "conspectus vertit)"),
     "tides_year_help": ("aperi in conspectu anni: amplitudines cotidianae praedictae et extrema "
-                        "mensa, ubi praesto sunt; fontem postulat qui per totum annum praedicit"),
+                        "observata, ubi praesto sunt; fontem postulat qui per totum annum praedicit"),
     "tides_makeup_help": ("aperi in causis aestus: quid eum per mensem, annum, longumque Lunae "
                           "cyclum moveat; fontem postulat qui per totum annum praedicit"),
 
@@ -1099,23 +1100,23 @@ CLI = {
     "sky_at_help": ("aperi ad rem caelestem nomine vel numero catalogi designatam (Vega, Iuppiter, "
                     "Orion, M31), ita amplificatam ut tota appareat"),
     "sky_fov_help": ("quot gradus caeli fenestra in latitudinem complectatur, a 6 ad 236 "
-                     "(praefinitum 110; + et - vivo amplificant)"),
+                     "(praefinitum 110; + et - in conspectu vivo amplificant)"),
     "sky_culture_help": ("{choices}\nConstellationes et nomina stellarum alterius traditionis pro "
-                         "eis IAU pingit; t eas vivo percurrit. Praefinitum: caelum linguae tuae, "
-                         "si quod habet; 'linecast culture' unam servat"),
+                         "eis IAU pingit; t eas in conspectu vivo percurrit. Praefinitum: caelum "
+                         "linguae tuae, si quod habet; 'linecast culture' unam servat"),
 
     "radar_metric_help": ("unitates metricae: gradus Celsii, km/h (m/s in linguis quae eo "
                           "utuntur), chiliometra"),
     "radar_imperial_help": "unitates imperiales: gradus Fahrenheit, mph, miliaria",
     "radar_zoom_help": "gradus latitudinis a summo ad imum ostensi (praefinitum 6)",
-    "radar_theme_help": ("{choices}\nScala colorum qua pluvia et nix pinguntur; t unam vivo "
-                         "eligit. Praefinitum: terminal, scala ex coloribus ipsius terminalis "
-                         "facta"),
+    "radar_theme_help": ("{choices}\nScala colorum qua pluvia et nix pinguntur; t unam in "
+                         "conspectu vivo eligit. Praefinitum: terminal, scala ex coloribus ipsius "
+                         "terminalis facta"),
     "radar_layer_help": ("{choices}\nQuid tabula ostendat: pluviam et nivem ex radar, vel "
-                         "imaginem nubium horariam ex satellite; S inter eas vivo vertit. "
-                         "Praefinitum: radar"),
+                         "imaginem nubium horariam ex satellite; S inter eas in conspectu vivo "
+                         "vertit. Praefinitum: radar"),
     "radar_layers_help": ("{choices}\nAdduntur: temperatura ut color et ventus ut sagittae; c et "
-                          "W ea vivo vertunt. Praefinitum: neutrum"),
+                          "W ea in conspectu vivo vertunt. Praefinitum: neutrum"),
     "radar_source_help": ("librewxr, rainviewer vel iem (NEXRAD, in Civitatibus Foederatis "
                           "tantum): unus fons imaginum, pro eo qui loco electus est, ut conferas "
                           "quid quisque ostendat"),
@@ -1151,7 +1152,7 @@ CLI = {
     "link_kept": "iam nexa: {names}",
     "link_refused": ("{name}: aliud hic institutum est, intactum relictum (pro eo adhibe alias "
                      "{name}='linecast {name}')"),
-    "link_not_on_path": "{directory} in PATH tua non est.",
+    "link_not_on_path": "{directory} in PATH tuo non est.",
     "link_removed": "remota: {names}",
     "link_none_removed": "nihil removendum",
     "link_not_ours": "{name}: non est nexus ad linecast, intactum relictum",
@@ -1207,7 +1208,7 @@ CLI = {
 
     "doctor_description": ("Ostende ubi linecast fasciculos suos servet, quid de terminali videat, "
                            "qui fontes respondeant"),
-    "doctor_offline_help": "fontes ne interroga",
+    "doctor_offline_help": "noli fontes interrogare",
     "doctor_json_help": "eadem relatio ut unum obiectum JSON, ad errores nuntiandos",
 
     "setting_fixed": "servatum",
@@ -1390,7 +1391,7 @@ CLI = {
     "hours_help_islamic_hanafi": "eadem, cum Asr scholae Hanafi",
     "hours_help_islamic_shafii": "eadem, cum Asr scholae Shafi'i",
     "hours_help_method": "conventio {name}",
-    "hours_help_swahili": "tempus Suahilicum: saa 1 asubuhi est 7:00, saa 1 usiku est 19:00",
+    "hours_help_swahili": "tempus Suahelicum: saa 1 asubuhi est 7:00, saa 1 usiku est 19:00",
     "hours_help_none": "nullae horae, quaecumque est lingua",
     "hours_help_auto": "horas servatas dele et linguam sequere",
     "hours_natural": "swahili cum --lang sw, ceteroqui none",
@@ -1406,11 +1407,11 @@ CLI = {
     "hours_set_roman": ("Horae {choice} positae: sunshine diem in duodecim horas diei et quattuor "
                         "vigilias noctis dividit"),
     "hours_set_japanese": ("Horae {choice} positae: sunshine diem in sex koku diei et sex noctis "
-                           "dividit, a 明六つ ad 暮六つ, ut campanae Edo pulsabant"),
+                           "dividit, a 明六つ ad 暮六つ, ut campanae Edo sonabant"),
     "hours_set_islamic": ("Horae {choice} positae: sunshine diem secundum tempora precum dividit, "
                           "a Fajr ad Isha, secundum conventionem regionis, et ieiunium in Ramadano "
                           "ostendit"),
-    "hours_set_swahili": ("Horae {choice} positae: sunshine diem tempore Suahilico dividit: "
+    "hours_set_swahili": ("Horae {choice} positae: sunshine diem tempore Suahelico dividit: "
                           "duodecim horae a 6:00 et duodecim a 18:00, saa 1 asubuhi est 7:00"),
     "hours_set_islamic_hanafi": ("Horae {choice} positae: sunshine diem secundum tempora precum "
                                  "dividit, cum Asr seriore scholae Hanafi"),
@@ -1500,9 +1501,9 @@ DOCTOR = {
                           "iungit, linecast autem versus disponit"),
     "bidi_terminal_known": ("{terminal} quamque partem ordinat litterasque iungit, linecast autem "
                             "versus disponit"),
-    "bidi_misplaces": ("{terminal} quae scripturam sinistrorsum sequuntur nimis dextrorsum pingit, "
-                       "quod linecast corrigere non potest: ad linguam Persicam, Arabicam, "
-                       "Hebraicam aliud terminale adhibe"),
+    "bidi_misplaces": ("{terminal} quae scripturam sinistrorsum currentem sequuntur nimis "
+                       "dextrorsum pingit, quod linecast corrigere non potest: ad linguam "
+                       "Persicam, Arabicam, Hebraicam aliud terminale adhibe"),
     "bidi_reads_backwards": ("si lingua Persica, Arabica vel Hebraica retrorsum legitur, ordinatio "
                              "bidi ipsius terminalis exstincta est: pone LINECAST_BIDI=linecast"),
     "bidi_linecast": ("linecast litteras ordinat et iungit, et terminale rogat ut eas sicut missae "
