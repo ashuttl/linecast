@@ -1228,7 +1228,9 @@ CLI = {
                      "--help for options."),
     # The line under the page about the Moon tonight: its icon, the
     # phase's name and how much of it is lit, "🌔 Waxing Gibbous, 82% lit".
-    # {percent} is the number with the language's percent sign.
+    # {name} is the phase as MOON_PHASES gives it, in the nominative, so
+    # keep it where it can stand as it is; {percent} is the number with
+    # the language's percent sign.
     "moon_tonight": "{icon} {name}, {percent} lit",
     # One line for each command, beside its name on the usage screen;
     # a view's line also opens its own --help page.
@@ -1552,7 +1554,11 @@ CLI = {
     "radar_unknown_source": "Unknown radar source. Sources: librewxr, rainviewer, iem.",
     # sky --facing that is no direction, and --at that names nothing in
     # the sky, with the nearest name where there is one; {text} and
-    # {name} are what was typed, quoted.
+    # {name} are what was typed, quoted.  {near} is not quoted: it is
+    # the nearest object's name as the sky shows it in your language,
+    # bare and in the nominative ("Venus").  Where your verb would put
+    # it in another case or give it an article, quote it or set it
+    # after a colon.
     "sky_not_a_direction": "not a direction: {text}",
     "sky_not_found": "nothing in the sky called {name}",
     "sky_not_found_near": "nothing in the sky called {name}; did you mean {near}?",
@@ -1640,8 +1646,10 @@ CLI = {
     "config_not_object": "it does not hold a JSON object; fix or remove it, then try again",
 
     # `linecast location`.  IP geolocation is the guess at the place
-    # from the internet address.  {label} is the place's name, {latlng}
-    # its coordinates.
+    # from the internet address.  {label} is the place's name as the
+    # geocoder gives it, in the nominative (set it after a colon or in
+    # apposition where your grammar would bend it), {latlng} its
+    # coordinates.
     "location_description": "Show or set a fixed location that overrides IP geolocation",
     "location_help_set": "save a fixed location",
     "location_help_place": "place name or 'lat,lng'",
@@ -1678,8 +1686,12 @@ CLI = {
     "language_pick": "Run 'linecast language <code>' to pick one of:",
     "language_variants": "or a regional variant:",
     "language_run_auto": "Run 'linecast language auto' to follow the terminal's language.",
+    # {code} is the code as typed; {name} the language's name in itself
+    # (LANGUAGE_NAME: "Français", "日本語"), the same whatever the
+    # interface language, so it stands in brackets as it is.
     "language_set": "Language set to {code} ({name})",
-    # {source} is the variable that gave the terminal's language, LANG.
+    # {code} and {name} as language_set's; {source} is the variable that
+    # gave the terminal's language, LANG.
     "language_auto_locale": "Language set to auto ({code} {name}, from {source})",
     "language_auto_english": "Language set to auto (English)",
 
@@ -1859,7 +1871,9 @@ CLI = {
     "hours_help_islamic_hanafi": "the same, with the Hanafi Asr",
     "hours_help_islamic_shafii": "the same, with the Shafi'i Asr",
     # Each prayer-time convention's line: {name} is the body whose
-    # convention it is, "Muslim World League", in English.
+    # convention it is, "Muslim World League", in English, which no
+    # grammar can bend: let it stand after your word for convention, or
+    # in quotes.
     "hours_help_method": "the {name} convention",
     "hours_help_swahili": "Swahili time: saa 1 asubuhi at seven, saa 1 usiku at seven in the evening",
     "hours_help_none": "no hours, whatever the language",
@@ -1908,7 +1922,8 @@ CLI = {
     "culture_run_to_fix": "Run 'linecast culture NAME' to fix one; 'linecast culture --help' lists them.",
     "culture_set_none": "Culture turned off; the sky keeps the IAU constellations and names",
     # {choice} is the choice as typed; {title} the culture's name as
-    # SKY_CULTURES gives it in your language ("Norse").  Where your
+    # SKY_CULTURES gives it in your language, in the nominative
+    # ("Norse").  Where your
     # grammar would bend the name, set it apart instead (in quotes,
     # after a colon), so it reads as it stands.
     "culture_set": ("Culture set to {choice}: the sky draws the {title} constellations and star "
