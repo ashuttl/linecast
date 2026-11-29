@@ -932,6 +932,68 @@ class TestIrishWeather:
         assert DAY_NAMES["ga"] == ["Luan", "Máirt", "Céad", "Déar", "Aoine", "Sath", "Domh"]
 
 
+class TestUrduWeather:
+    def test_the_comparison_agrees_with_the_temperature(self):
+        # The subject is درجہ حرارت, masculine, whatever the comparison
+        runtime = SimpleNamespace(lang="ur", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == "کل کا زیادہ سے زیادہ درجہ حرارت آج سے 4\u00a0ڈگری زیادہ ہوگا"
+        assert same == "کل کا زیادہ سے زیادہ درجہ حرارت تقریباً آج جتنا ہوگا"
+
+    def test_the_verb_agrees_with_what_falls_or_with_the_odds(self):
+        # Every precipitation noun is feminine: what will happen agrees
+        # with it, and a hedge with امکان
+        runtime = SimpleNamespace(lang="ur", use_24h=False)
+        now = datetime(2026, 8, 24, 12, 10)
+
+        def hourly(code, chance):
+            return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                    "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                    "weather_code": [0, 0, 0, 0, 0, code]}
+        assert "بارش شام\u00a05\u00a0بجے کے قریب شروع ہوگی" in (
+            _precipitation_line(hourly(63, 90), now, runtime))
+        assert "شام\u00a05\u00a0بجے کے قریب وقفے وقفے سے بارش شروع ہونے کا قوی امکان ہے" in (
+            _precipitation_line(hourly(81, 70), now, runtime))
+        assert "شام\u00a05\u00a0بجے کے قریب گرج چمک کے ساتھ بارش کا امکان ہے" in (
+            _precipitation_line(hourly(95, 40), now, runtime))
+
+    def test_the_hour_carries_the_part_of_the_day(self):
+        # As the Pakistan Meteorological Department and the papers write it
+        from linecast._timefmt import fmt_hour_phrase
+        assert [fmt_hour_phrase(h, False, "ur") for h in (0, 9, 12, 15, 18, 21)] == [
+            "رات\u00a012\u00a0بجے", "صبح\u00a09\u00a0بجے", "دوپہر\u00a012\u00a0بجے",
+            "سہ پہر\u00a03\u00a0بجے", "شام\u00a06\u00a0بجے", "رات\u00a09\u00a0بجے"]
+        assert fmt_hour_phrase(15, True, "ur") == "15\u00a0بجے"
+
+    def test_days_take_ko(self):
+        from linecast.weather.narrative import _day_span, _time_phrase
+        runtime = SimpleNamespace(lang="ur", use_24h=False)
+        now = datetime(2026, 8, 24, 12)     # a Monday
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        assert _day_span([wednesday, thursday], now, runtime) == "بدھ اور جمعرات کو"
+        assert _day_span([thursday, friday, saturday], now, runtime) == "جمعرات سے ہفتہ تک"
+        assert _day_span([tuesday, wednesday, thursday], now, runtime) == "کل سے جمعرات تک"
+        assert _time_phrase(datetime(2026, 8, 26, 15), now, runtime) == "بدھ کو"
+
+    def test_past_precipitation_is_recorded(self):
+        runtime = SimpleNamespace(lang="ur", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "گزشتہ 24 گھنٹوں میں 4.0\u00a0ملی میٹر بارش ریکارڈ کی گئی" in (
+            _past_precip_line(hourly, now, runtime))
+
+    def test_the_paragraph_ends_on_the_urdu_full_stop(self):
+        assert _s("sentence_end", SimpleNamespace(lang="ur")) == "۔"
+
+    def test_weekdays_are_written_whole(self):
+        # Urdu calendars and CLDR do not abbreviate the days
+        assert DAY_NAMES["ur"] == ["پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ", "اتوار"]
+
+
 class TestMixedDays:
     def test_a_freezing_day_s_chance_is_named_in_words(self):
         """The hover names the kind as the past day's total does, not by
@@ -1331,6 +1393,40 @@ class TestPersianOrthography:
         found = [f"{path}: {self.ARABIC[ch]} in {text!r}"
                  for path, text in self._persian()
                  for ch in self.ARABIC if ch in text]
+        assert not found, "\n".join(found)
+
+
+class TestUrduOrthography:
+    """Urdu writes its own kaf, yeh and heh (ک ی ہ, with ھ and ے), never
+    the Arabic look-alikes (ك ي ه ى ة) an Arabic keyboard leaves behind:
+    they join, sort and search differently, and ه is not ہ."""
+
+    ARABIC = {"ك": "ARABIC LETTER KAF", "ي": "ARABIC LETTER YEH",
+              "ه": "ARABIC LETTER HEH", "ى": "ARABIC LETTER ALEF MAKSURA",
+              "ة": "ARABIC LETTER TEH MARBUTA"}
+
+    def _urdu(self):
+        import importlib
+        import pkgutil
+        import linecast
+        from linecast import _timefmt
+        strings = TestPersianOrthography()._strings
+        yield "linecast._timefmt._HOUR_24['ur']", _timefmt._HOUR_24["ur"]
+        yield "linecast._timefmt._urdu_hour", "".join(
+            _timefmt.fmt_hour_phrase(h, False, "ur") for h in range(24))
+        for info in pkgutil.walk_packages(linecast.__path__, "linecast."):
+            if "i18n" not in info.name:
+                continue
+            module = importlib.import_module(info.name)
+            for name, obj in vars(module).items():
+                if isinstance(obj, Mapping) and "ur" in obj:
+                    yield from strings(obj["ur"], f"{info.name}.{name}['ur']")
+
+    def test_no_arabic_look_alikes_in_urdu(self):
+        texts = list(self._urdu())
+        assert len(texts) > 1000
+        found = [f"{path}: {self.ARABIC[ch]} in {text!r}"
+                 for path, text in texts for ch in self.ARABIC if ch in text]
         assert not found, "\n".join(found)
 
 

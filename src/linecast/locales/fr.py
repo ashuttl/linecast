@@ -1234,7 +1234,7 @@ CLI = {
     "calendar_help_none": "aucune ligne de calendrier, quelle que soit la langue",
     "calendar_help_auto": "effacer le calendrier enregistré et suivre la langue",
     "calendar_natural": ("chinese avec --lang zh, japanese avec ja, korean avec ko, vietnamese "
-                         "avec vi, thai avec th, islamic avec fa ou ar, hebrew avec he, "
+                         "avec vi, thai avec th, islamic avec fa, ar ou ur, hebrew avec he, "
                          "icelandic avec is, none sinon"),
     "calendar_set_none": ("Calendrier désactivé\u00a0: le panneau de la Lune ne garde que les "
                           "lignes de phase"),
@@ -1268,7 +1268,7 @@ CLI = {
                              "jardinage de l’Old Farmer's Almanac et les périodes solunaires du "
                              "jour, dans toutes les langues"),
     "calendar_auto": ("Calendrier réglé sur auto (chinese avec --lang zh, japanese avec ja, "
-                      "korean avec ko, vietnamese avec vi, thai avec th, islamic avec fa ou ar, "
+                      "korean avec ko, vietnamese avec vi, thai avec th, islamic avec fa, ar ou ur, "
                       "hebrew avec he, icelandic avec is, none sinon)"),
 
     "hours_description": ("Afficher ou définir le système d’heures selon lequel sunshine découpe "

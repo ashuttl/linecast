@@ -1279,7 +1279,7 @@ CLI = {
     "calendar_help_none": "без рядків календаря, незалежно від мови",
     "calendar_help_auto": "скинути збережений календар і вибирати його за мовою",
     "calendar_natural": ("chinese з --lang zh, japanese з ja, korean з ko, vietnamese з vi, "
-                         "thai з th, islamic з fa або ar, hebrew з he, icelandic з is; інакше "
+                         "thai з th, islamic з fa, ar або ur, hebrew з he, icelandic з is; інакше "
                          "none"),
     "calendar_set_none": "Календар вимкнено; на панелі Місяця залишаються лише рядки фази",
     "calendar_set_lunisolar": ("Календар задано: {choice} — на панелі Місяця місячна дата, "
@@ -1308,7 +1308,7 @@ CLI = {
     "calendar_set_almanac": ("Календар задано: {choice} — на панелі Місяця садівниче правило "
                              "Old Farmer's Almanac і солунарні періоди дня, будь-якою мовою"),
     "calendar_auto": ("Календар задано: auto (chinese з --lang zh, japanese з ja, korean з ko, "
-                      "vietnamese з vi, thai з th, islamic з fa або ar, hebrew з he, icelandic "
+                      "vietnamese з vi, thai з th, islamic з fa, ar або ur, hebrew з he, icelandic "
                       "з is; інакше none)"),
 
     "hours_description": "Показати або задати систему годин, за якою sunshine ділить день",

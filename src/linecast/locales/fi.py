@@ -1242,7 +1242,7 @@ CLI = {
     "calendar_help_none": "ei kalenteririvejä kielestä riippumatta",
     "calendar_help_auto": "tyhjennä tallennettu kalenteri ja seuraa kieltä",
     "calendar_natural": ("--lang zh: chinese, ja: japanese, ko: korean, vi: vietnamese, th: thai, "
-                         "fa tai ar: islamic, he: hebrew, is: icelandic; muuten none"),
+                         "fa, ar tai ur: islamic, he: hebrew, is: icelandic; muuten none"),
     "calendar_set_none": "Kalenteri poistettu käytöstä; kuun paneelissa on vain vaiherivit",
     "calendar_set_lunisolar": ("Kalenteriksi asetettu {choice}: kuu näyttää kuukalenterin "
                                "päivämäärän, aurinkojakson ja seuraavan juhlan kaikilla kielillä"),
@@ -1272,7 +1272,7 @@ CLI = {
                              "-almanakan puutarhasäännön ja päivän solunaarijaksot kaikilla "
                              "kielillä"),
     "calendar_auto": ("Kalenteriksi asetettu auto (--lang zh: chinese, ja: japanese, ko: korean, "
-                      "vi: vietnamese, th: thai, fa tai ar: islamic, he: hebrew, is: icelandic; "
+                      "vi: vietnamese, th: thai, fa, ar tai ur: islamic, he: hebrew, is: icelandic; "
                       "muuten none)"),
 
     # The zmanim's and the prayers' names stay as the English has them;

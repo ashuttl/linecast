@@ -1312,7 +1312,7 @@ CLI = {
     "calendar_help_none": "dim llinellau calendr, beth bynnag fo'r iaith",
     "calendar_help_auto": "clirio'r calendr a gadwyd a dilyn yr iaith",
     "calendar_natural": ("chinese gyda --lang zh, japanese gyda ja, korean gyda ko, vietnamese gyda "
-                         "vi, thai gyda th, islamic gyda fa neu ar, hebrew gyda he, icelandic gyda "
+                         "vi, thai gyda th, islamic gyda fa, ar neu ur, hebrew gyda he, icelandic gyda "
                          "is; none fel arall"),
     "calendar_set_none": "Calendr wedi'i ddiffodd; mae panel y lleuad yn cadw'r llinellau gwedd yn unig",
     # The night names stand between dashes, not after "i", which would
@@ -1342,7 +1342,7 @@ CLI = {
                              "Farmer's Almanac ar gyfer garddio a chyfnodau solunar y dydd ym mhob "
                              "iaith"),
     "calendar_auto": ("Calendr wedi'i osod: auto (chinese gyda --lang zh, japanese gyda ja, korean "
-                      "gyda ko, vietnamese gyda vi, thai gyda th, islamic gyda fa neu ar, hebrew "
+                      "gyda ko, vietnamese gyda vi, thai gyda th, islamic gyda fa, ar neu ur, hebrew "
                       "gyda he, icelandic gyda is; none fel arall)"),
 
     # Alot and tzeit take the article, "o'r alot i'r tzeit": after a bare

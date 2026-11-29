@@ -79,6 +79,8 @@ _HOUR_24 = {
     # Persian names the hour with its word, as IRIMO and the news do:
     # "حدود ساعت ۱۵", "از ساعت ۱۵"
     "fa": "ساعت\u00a0{h}",
+    # Urdu on the 24-hour clock, which it writes only when asked: "15 بجے"
+    "ur": "{h}\u00a0بجے",
 }
 
 
@@ -93,6 +95,8 @@ def fmt_hour_phrase(hour, use_24h=False, lang="en"):
     if use_24h:
         form = _HOUR_24.get(lang, _HOUR_24.get(base_language(lang), "{h:02d}h"))
         return form.format(h=hour)
+    if base_language(lang) == "ur":
+        return _urdu_hour(hour)
     h12 = hour % 12 or 12
     if lang == "el":
         # Words fit running prose and avoid a full stop after an am/pm
@@ -121,6 +125,16 @@ def _swahili_hour(hour):
     part = ("usiku" if hour < 4 or hour >= 19 else "alfajiri" if hour < 6
             else "asubuhi" if hour < 12 else "mchana" if hour < 16 else "jioni")
     return f"{count} {part}"
+
+
+def _urdu_hour(hour):
+    """The hour as the Pakistan Meteorological Department and the Urdu
+    papers write it, on the 12-hour clock with the part of the day
+    before it: "صبح 8 بجے", "دوپہر 12 بجے", "سہ پہر 3 بجے", "شام 6
+    بجے", "رات 11 بجے"; midnight is "رات 12 بجے"."""
+    part = ("رات" if hour < 4 or hour >= 20 else "صبح" if hour < 12
+            else "دوپہر" if hour < 15 else "سہ پہر" if hour < 17 else "شام")
+    return f"{part}\u00a0{hour % 12 or 12}\u00a0بجے"
 
 
 def _hong_kong_hour(hour):

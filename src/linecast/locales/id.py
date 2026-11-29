@@ -1176,7 +1176,7 @@ CLI = {
     "calendar_help_none": "tanpa baris kalender, apa pun bahasanya",
     "calendar_help_auto": "hapus kalender tersimpan dan ikuti bahasa",
     "calendar_natural": ("chinese dengan --lang zh, japanese dengan ja, korean dengan ko, "
-                         "vietnamese dengan vi, thai dengan th, islamic dengan fa atau ar, hebrew "
+                         "vietnamese dengan vi, thai dengan th, islamic dengan fa, ar atau ur, hebrew "
                          "dengan he, icelandic dengan is; selain itu none"),
     "calendar_set_none": "Kalender dimatikan; panel bulan hanya menampilkan baris fase",
     "calendar_set_lunisolar": ("Kalender diatur ke {choice}: tampilan bulan menampilkan tanggal "
@@ -1210,8 +1210,8 @@ CLI = {
                              "berkebun Old Farmer's dan periode solunar hari itu dalam setiap "
                              "bahasa"),
     "calendar_auto": ("Kalender diatur ke auto (chinese dengan --lang zh, japanese dengan ja, "
-                      "korean dengan ko, vietnamese dengan vi, thai dengan th, islamic dengan fa "
-                      "atau ar, hebrew dengan he, icelandic dengan is; selain itu none)"),
+                      "korean dengan ko, vietnamese dengan vi, thai dengan th, islamic dengan fa, "
+                      "ar atau ur, hebrew dengan he, icelandic dengan is; selain itu none)"),
 
     # The prayers by the names PRAYERS gives them: Subuh, Asar, Isya
     "hours_description": "Tampilkan atau atur sistem jam yang dipakai sunshine untuk membaca hari",

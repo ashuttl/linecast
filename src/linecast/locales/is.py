@@ -1199,7 +1199,7 @@ CLI = {
     "calendar_help_none": "engar tímatalslínur, óháð tungumáli",
     "calendar_help_auto": "hreinsa vistaða tímatalið og fylgja tungumálinu",
     "calendar_natural": ("--lang zh: chinese, ja: japanese, ko: korean, vi: vietnamese, th: thai, "
-                         "fa eða ar: islamic, he: hebrew, is: icelandic; annars none"),
+                         "fa, ar eða ur: islamic, he: hebrew, is: icelandic; annars none"),
     "calendar_set_none": "Slökkt á tímatali; tunglspjaldið sýnir aðeins kvartilalínurnar",
     "calendar_set_lunisolar": ("Tímatal stillt: {choice}; tunglið sýnir tungldagsetningu, "
                                "sólartímabil og næstu hátíð á öllum tungumálum"),
@@ -1226,7 +1226,7 @@ CLI = {
     "calendar_set_almanac": ("Tímatal stillt: {choice}; tunglið sýnir garðyrkjureglu Old Farmer's "
                              "Almanac og solunar-tímabil dagsins á öllum tungumálum"),
     "calendar_auto": ("Tímatal stillt: auto (--lang zh: chinese, ja: japanese, ko: korean, vi: "
-                      "vietnamese, th: thai, fa eða ar: islamic, he: hebrew, is: icelandic; annars "
+                      "vietnamese, th: thai, fa, ar eða ur: islamic, he: hebrew, is: icelandic; annars "
                       "none)"),
 
     # The zmanim's and the prayers' names stay as the English has them

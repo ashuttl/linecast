@@ -234,6 +234,12 @@ class ResolveLangTests(ConfigDirMixin):
                                       {"LANG": "en_IE.UTF-8"}),
                          ("ga", "flag"))
 
+    def test_every_urdu_locale_reads_urdu(self):
+        # Pakistan's and India's
+        for value in ("ur_PK.UTF-8", "ur_IN", "ur_IN.UTF-8", "ur"):
+            self.assertEqual(resolve_lang(None, {"LANG": value}), ("ur", "LANG"), value)
+        self.assertEqual(resolve_lang(None, {"LINECAST_LANG": "ur-PK"}), ("ur", "LINECAST_LANG"))
+
     def test_chinese_locales_name_their_script(self):
         # Taiwan, Hong Kong, and Macau write the traditional characters,
         # Hong Kong and Macau with their own words; the mainland and

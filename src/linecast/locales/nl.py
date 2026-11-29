@@ -1167,7 +1167,7 @@ CLI = {
     "calendar_help_none": "geen kalenderregels, ongeacht de taal",
     "calendar_help_auto": "de opgeslagen kalender wissen en de taal volgen",
     "calendar_natural": ("chinese met --lang zh, japanese met ja, korean met ko, vietnamese met "
-                         "vi, thai met th, islamic met fa of ar, hebrew met he, icelandic met is; "
+                         "vi, thai met th, islamic met fa, ar of ur, hebrew met he, icelandic met is; "
                          "anders none"),
     "calendar_set_none": "Kalender uitgeschakeld; het maanpaneel toont alleen nog de faseregels",
     "calendar_set_lunisolar": ("Kalender ingesteld op {choice}: de maan toont in elke taal de "
@@ -1196,7 +1196,7 @@ CLI = {
                              "tuinregel van de Old Farmer's Almanac en de solunaire perioden van "
                              "de dag"),
     "calendar_auto": ("Kalender ingesteld op auto (chinese met --lang zh, japanese met ja, korean "
-                      "met ko, vietnamese met vi, thai met th, islamic met fa of ar, hebrew met "
+                      "met ko, vietnamese met vi, thai met th, islamic met fa, ar of ur, hebrew met "
                       "he, icelandic met is; anders none)"),
 
     # Zmaniem, fadjr, isja: the Dutch spellings

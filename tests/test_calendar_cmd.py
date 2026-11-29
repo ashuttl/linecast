@@ -23,9 +23,11 @@ class CalendarCommandTests(ConfigDirMixin):
         import re
         from linecast._i18n import LANGUAGES, setting
         from linecast.cli_i18n import cs
-        pairs = re.findall(r"(\w+) with ([^,;]+)", cs("calendar_natural", "en"))
+        # "islamic with fa, ar, or ur": a list runs to the next "with" or ";"
+        pairs = re.findall(r"(\w+) with ((?:(?!, \w+ with)[^;])+)", cs("calendar_natural", "en"))
         said = {(cal, lang) for cal, langs in pairs
-                for lang in re.findall(r"[\w-]+", langs.replace("--lang", "").replace(" or ", " "))}
+                for lang in re.findall(r"[\w-]+", langs.replace("--lang", "").replace(" or ", " ")
+                                   .replace(",", " "))}
         native = {(setting(code, "calendar"), code.split("-")[0]) for code, _name in LANGUAGES
                   if setting(code, "calendar")}
         self.assertEqual(said, native)

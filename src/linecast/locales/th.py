@@ -1171,7 +1171,7 @@ CLI = {
     "calendar_help_none": "ไม่มีบรรทัดปฏิทิน ไม่ว่าจะใช้ภาษาใด",
     "calendar_help_auto": "ล้างปฏิทินที่บันทึกไว้ และใช้ตามภาษา",
     "calendar_natural": ("chinese เมื่อใช้ --lang zh, japanese กับ ja, korean กับ ko, vietnamese "
-                         "กับ vi, thai กับ th, islamic กับ fa หรือ ar, hebrew กับ he, icelandic "
+                         "กับ vi, thai กับ th, islamic กับ fa, ar หรือ ur, hebrew กับ he, icelandic "
                          "กับ is นอกนั้น none"),
     "calendar_set_none": "ปิดปฏิทินแล้ว แผงดวงจันทร์แสดงเฉพาะบรรทัดข้างขึ้นข้างแรม",
     "calendar_set_lunisolar": ("ตั้งปฏิทินเป็น {choice} แล้ว: มุมมองดวงจันทร์แสดงวันที่ทางจันทรคติ "
@@ -1198,7 +1198,7 @@ CLI = {
     "calendar_set_almanac": ("ตั้งปฏิทินเป็น {choice} แล้ว: มุมมองดวงจันทร์แสดงหลักการทำสวน "
                              "ของ Old Farmer's และช่วงโซลูนาร์ของวัน ในทุกภาษา"),
     "calendar_auto": ("ตั้งปฏิทินเป็น auto แล้ว (chinese เมื่อใช้ --lang zh, japanese กับ ja, "
-                      "korean กับ ko, vietnamese กับ vi, thai กับ th, islamic กับ fa หรือ ar, "
+                      "korean กับ ko, vietnamese กับ vi, thai กับ th, islamic กับ fa, ar หรือ ur, "
                       "hebrew กับ he, icelandic กับ is นอกนั้น none)"),
 
     # The prayers keep the transliterated names sunshine shows (Fajr,

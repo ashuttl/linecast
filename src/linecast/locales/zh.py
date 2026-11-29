@@ -1141,7 +1141,7 @@ CLI = {
     "calendar_help_none": "不显示历法信息，不论使用何种语言",
     "calendar_help_auto": "清除保存的历法，跟随语言",
     "calendar_natural": ("--lang zh 时为 chinese，ja 时为 japanese，ko 时为 korean，"
-                         "vi 时为 vietnamese，th 时为 thai，fa 或 ar 时为 islamic，"
+                         "vi 时为 vietnamese，th 时为 thai，fa、ar 或 ur 时为 islamic，"
                          "he 时为 hebrew，is 时为 icelandic；其他为 none"),
     "calendar_set_none": "已关闭历法；月亮面板只保留月相信息",
     "calendar_set_lunisolar": ("历法已设为 {choice}：在所有语言中，月亮视图都显示其阴历日期、"
@@ -1165,7 +1165,7 @@ CLI = {
     "calendar_set_almanac": ("历法已设为 {choice}：在所有语言中，月亮视图都显示 Old Farmer's "
                              "Almanac 的园艺规则和当天的日月时段"),
     "calendar_auto": ("历法已设为 auto（--lang zh 时为 chinese，ja 时为 japanese，"
-                      "ko 时为 korean，vi 时为 vietnamese，th 时为 thai，fa 或 ar 时为 islamic，"
+                      "ko 时为 korean，vi 时为 vietnamese，th 时为 thai，fa、ar 或 ur 时为 islamic，"
                       "he 时为 hebrew，is 时为 icelandic；其他为 none）"),
 
     "hours_description": "显示或设置 sunshine 解读一天所用的计时法",

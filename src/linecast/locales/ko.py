@@ -1219,7 +1219,7 @@ CLI = {
     "calendar_help_none": "언어와 관계없이 달력 줄을 표시하지 않음",
     "calendar_help_auto": "저장된 달력을 지우고 언어를 따름",
     "calendar_natural": ("--lang zh에서는 chinese, ja에서는 japanese, ko에서는 korean, vi에서는 "
-                         "vietnamese, th에서는 thai, fa와 ar에서는 islamic, he에서는 hebrew, is에서는 "
+                         "vietnamese, th에서는 thai, fa, ar, ur에서는 islamic, he에서는 hebrew, is에서는 "
                          "icelandic, 그 외에는 none"),
     "calendar_set_none": "달력을 껐습니다. 달 패널에는 위상 줄만 남습니다",
     "calendar_set_lunisolar": ("달력을 {choice}(으)로 설정했습니다: 모든 언어에서 달 보기에 음력 날짜, "
@@ -1245,7 +1245,7 @@ CLI = {
     "calendar_set_almanac": ("달력을 {choice}(으)로 설정했습니다: 모든 언어에서 달 보기에 『Old "
                              "Farmer's Almanac』의 원예 규칙과 그날의 솔루나 시간대를 표시합니다"),
     "calendar_auto": ("달력을 auto로 설정했습니다 (--lang zh에서는 chinese, ja에서는 japanese, "
-                      "ko에서는 korean, vi에서는 vietnamese, th에서는 thai, fa와 ar에서는 islamic, "
+                      "ko에서는 korean, vi에서는 vietnamese, th에서는 thai, fa, ar, ur에서는 islamic, "
                       "he에서는 hebrew, is에서는 icelandic, 그 외에는 none)"),
 
     # linecast hours. zmanim, Gr"a, Magen Avraham, alot, tzeit, horae,

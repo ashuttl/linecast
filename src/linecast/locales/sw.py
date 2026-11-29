@@ -1295,7 +1295,7 @@ CLI = {
     "calendar_help_none": "hakuna mistari ya kalenda, bila kujali lugha",
     "calendar_help_auto": "futa kalenda iliyohifadhiwa na ufuate lugha",
     "calendar_natural": ("chinese kwa --lang zh, japanese kwa ja, korean kwa ko, vietnamese kwa vi, "
-                         "thai kwa th, islamic kwa fa au ar, hebrew kwa he, icelandic kwa is; "
+                         "thai kwa th, islamic kwa fa, ar au ur, hebrew kwa he, icelandic kwa is; "
                          "vinginevyo none"),
     "calendar_set_none": "Kalenda imezimwa; paneli ya mwezi inabaki na mistari ya awamu pekee",
     "calendar_set_lunisolar": ("Kalenda imewekwa kuwa {choice}: mwezi huonyesha tarehe yake ya "
@@ -1324,7 +1324,7 @@ CLI = {
                              "Old Farmer's Almanac na vipindi vya jua na mwezi vya siku katika kila "
                              "lugha"),
     "calendar_auto": ("Kalenda imewekwa kuwa auto (chinese kwa --lang zh, japanese kwa ja, korean "
-                      "kwa ko, vietnamese kwa vi, thai kwa th, islamic kwa fa au ar, hebrew kwa "
+                      "kwa ko, vietnamese kwa vi, thai kwa th, islamic kwa fa, ar au ur, hebrew kwa "
                       "he, icelandic kwa is; vinginevyo none)"),
 
     # The prayers as PRAYERS names them.  The halachic hours are

@@ -1343,7 +1343,7 @@ CLI = {
     "calendar_help_none": "nulli versus calendarii, quaecumque est lingua",
     "calendar_help_auto": "calendarium servatum dele et linguam sequere",
     "calendar_natural": ("chinese cum --lang zh, japanese cum ja, korean cum ko, vietnamese cum "
-                         "vi, thai cum th, islamic cum fa vel ar, hebrew cum he, icelandic cum is; "
+                         "vi, thai cum th, islamic cum fa, ar vel ur, hebrew cum he, icelandic cum is; "
                          "ceteroqui none"),
     "calendar_set_none": "Calendarium remotum; tabula Lunae solos versus phasium servat",
     # The choice stands beside the noun it names, and the colon opens
@@ -1374,7 +1374,7 @@ CLI = {
     "calendar_set_almanac": ("Calendarium {choice} positum: Luna regulam hortensem Old Farmer's "
                              "Almanac et tempora solunaria diei in omni lingua ostendit"),
     "calendar_auto": ("Calendarium auto positum (chinese cum --lang zh, japanese cum ja, korean "
-                      "cum ko, vietnamese cum vi, thai cum th, islamic cum fa vel ar, hebrew cum "
+                      "cum ko, vietnamese cum vi, thai cum th, islamic cum fa, ar vel ur, hebrew cum "
                       "he, icelandic cum is; ceteroqui none)"),
 
     # The Roman hours are horae and vigiliae in their own language.  An

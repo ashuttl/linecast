@@ -4,7 +4,7 @@
 
 ## Choosing one
 
-In Chinese, Japanese, Korean, Vietnamese, Thai, Persian, Arabic, Hebrew, and Icelandic the calendar follows the language; Persian and Arabic use the Islamic calendar, and Hebrew uses the Hebrew calendar. You can choose any calendar in any language: `linecast moon --calendar hebrew` for one run, or `linecast calendar hebrew` to save it for every run. `linecast calendar none` turns it off, and `linecast calendar auto` goes back to following the language. The names are `chinese`, `japanese`, `korean`, `vietnamese`, `thai`, `hawaiian`, `samoan`, `chamorro`, `refaluwasch`, `islamic`, `hebrew`, `icelandic`, and `almanac`.
+In Chinese, Japanese, Korean, Vietnamese, Thai, Persian, Arabic, Urdu, Hebrew, and Icelandic the calendar follows the language; Persian, Arabic, and Urdu use the Islamic calendar, and Hebrew uses the Hebrew calendar. You can choose any calendar in any language: `linecast moon --calendar hebrew` for one run, or `linecast calendar hebrew` to save it for every run. `linecast calendar none` turns it off, and `linecast calendar auto` goes back to following the language. The names are `chinese`, `japanese`, `korean`, `vietnamese`, `thai`, `hawaiian`, `samoan`, `chamorro`, `refaluwasch`, `islamic`, `hebrew`, `icelandic`, and `almanac`.
 
 Whichever calendar is active, the month grid (press `v`, or open on it with `linecast moon --month`) uses it too: the calendar's months in the title, each day's date in the corner of its cell, the month starts and observances marked, and the full date in the hover chip. Click a day and the disc view opens on it.
 
@@ -36,11 +36,13 @@ Each is checked against every month the Council has printed since 2021. In a few
 
 `islamic` follows the Umm al-Qura calendar, Saudi Arabia's civil calendar and the one Islamic calendar a program can compute. Since 1423 AH its rule has been geometric: a month begins the day after the first sunset at Mecca that follows the new moon with the Moon still above the horizon. linecast applies that rule with the same ephemeris the rest of the app uses. Checked against the published calendar for 1423 through 1500 AH, it matches every month but one, in 2006, where the new moon fell five minutes before Mecca's sunset by one reckoning and after it by the other.
 
-The Hijri date is shown beside the phase (23 Ramadan 1447 AH) and changes at sunset where you are, since the Hijri day begins in the evening. The coming month and the next observance follow with their civil dates: Islamic New Year, Ashura, Mawlid, the start of Ramadan, Laylat al-Qadr, Eid al-Fitr, the Day of Arafah, and Eid al-Adha. On the day before one, the countdown says it begins at sunset. The months are in Arabic script in Arabic and Persian, Indonesian has its own spellings (Ramadan, Syawal, Zulhijah), and other languages use their own names where the translation has them and the English transliterations where it does not.
+The Hijri date is shown beside the phase (23 Ramadan 1447 AH) and changes at sunset where you are, since the Hijri day begins in the evening. The coming month and the next observance follow with their civil dates: Islamic New Year, Ashura, Mawlid, the start of Ramadan, Laylat al-Qadr, Eid al-Fitr, the Day of Arafah, and Eid al-Adha. On the day before one, the countdown says it begins at sunset. The months are in Arabic script in Arabic, Persian, and Urdu, Indonesian has its own spellings (Ramadan, Syawal, Zulhijah), and other languages use their own names where the translation has them and the English transliterations where it does not.
 
 Most countries begin Ramadan and the Eids on a sighting of the crescent, so a country's announced dates may differ from these by a day. Saudi Arabia's own announcements sometimes do.
 
 In Persian the months are named as Iranian calendars print them (محرم، صفر، ربیع‌الاول) with the era ق, and the Islamic date is the moon's calendar by default, since Iranian calendars print it beside the solar date. Iran fixes its lunar months by its own sighting, so its dates can differ by a day from these; the grid's hover says so. Iran also keeps some observances on other days than Umm al-Qura's tradition, Mawlid on 17 Rabi' al-Awwal and the nights of Qadr on the 19th, 21st, and 23rd of Ramadan; linecast does not yet follow them.
+
+In Urdu the months are named as Urdu newspapers print them on their mastheads (محرم، صفر، ربیع الاول، جمادی الثانی، ذوالحجہ), with the era ھ written onto the year, and the Islamic date is the moon's calendar by default. Pakistan begins its months on its own Ruet-e-Hilal Committee's sighting, so its dates can differ by a day from these; the grid's hover says so.
 
 ## Hebrew
 

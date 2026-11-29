@@ -1270,7 +1270,7 @@ CLI = {
     "calendar_help_none": "بدون سطرهای تقویم، صرف\u200cنظر از زبان",
     "calendar_help_auto": "پاک کردن تقویم ذخیره\u200cشده و پیروی از زبان",
     "calendar_natural": ("chinese با --lang zh، japanese با ja، korean با ko، vietnamese با vi، "
-                         "thai با th، islamic با fa یا ar، hebrew با he، icelandic با is؛ در غیر "
+                         "thai با th، islamic با fa, ar یا ur، hebrew با he، icelandic با is؛ در غیر "
                          "این صورت none"),
     "calendar_set_none": "تقویم خاموش شد؛ پنل ماه فقط سطرهای گام ماه را نگه می\u200cدارد",
     "calendar_set_lunisolar": ("تقویم روی {choice} تنظیم شد: نمای ماه در همهٔ زبان\u200cها تاریخ "
@@ -1296,7 +1296,7 @@ CLI = {
     "calendar_set_almanac": ("تقویم روی {choice} تنظیم شد: نمای ماه در همهٔ زبان\u200cها قاعدهٔ "
                              "باغبانی Old Farmer's Almanac و دوره\u200cهای سولونار روز را نشان می\u200cدهد"),
     "calendar_auto": ("تقویم روی auto تنظیم شد (chinese با --lang zh، japanese با ja، korean "
-                      "با ko، vietnamese با vi، thai با th، islamic با fa یا ar، hebrew با he، "
+                      "با ko، vietnamese با vi، thai با th، islamic با fa, ar یا ur، hebrew با he، "
                       "icelandic با is؛ در غیر این صورت none)"),
 
     # linecast hours.  The prayers as PRAYERS names them (اذان صبح،
