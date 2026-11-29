@@ -44,6 +44,7 @@ WEATHER = {
                "then_later_morning": "a meio da manhã",
                "then_later_afternoon": "a meio da tarde",
                "loading": "A carregar",
+               "month_loading": "A carregar o histórico horário…",
 }
 
 
@@ -92,6 +93,7 @@ MAPS = {
             "poi_ferry": "ferry · marina",
             "hov_path": "trilho",
             "sun_over": "sol no zénite: {place}",
+            "dir_wait": "a calcular…",
 }
 
 
