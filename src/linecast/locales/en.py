@@ -787,6 +787,11 @@ PRAYERS = {
 MOON = {
     "illuminated": "{pct}% illuminated",
     "age": "day {age} of {total}",
+    # A language that numbers the days of the Moon as the computus does,
+    # luna I to luna XXX, may add "luna", with {n} the day in Roman
+    # numerals: Latin's "luna {n}", "luna XVII". It stands before the
+    # age in the panel and ends the one-line summary when no calendar
+    # does. English has none, and shows the age in days alone.
     "lunar_age": "lunar age {age}d",
     "up_now": "Up now",
     "above_horizon": "{alt}° above the horizon",

@@ -596,6 +596,8 @@ HOURS = {"night": "nox", "in_time": "post {dur}", "koku": "1 koku", "fast": "iei
 MOON = {
     "illuminated": "{pct}% illuminata",
     "age": "dies {age} ex {total}",
+    # The day of the Moon, as Bede and the Martyrology number it
+    "luna": "luna {n}",
     "lunar_age": "aetas Lunae {age} d",
     "up_now": "Nunc in caelo",
     "above_horizon": "{alt}° supra horizontem",

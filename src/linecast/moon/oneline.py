@@ -1,6 +1,8 @@
 """moon --oneline: the phase, the next rising and setting, and the
 calendar's date in one line."""
 
+from datetime import timezone
+
 from linecast._i18n import fmt_percent
 from linecast._timefmt import fmt_time_dt
 from linecast.terminal import theme as _theme
@@ -20,7 +22,9 @@ def moon_oneline(now_local, lat, lng, runtime, calendar=None):
     name where the calendar names nights, and the lunar date (or the
     anahulu, or the almanac's half of the month) after the events —
     ``… ↓4:12a ↑9:41p · 20 Elul 5786`` — so the line a status bar
-    already shows is unchanged up to the new ending.
+    already shows is unchanged up to the new ending. Without one, a
+    language that numbers the days of the Moon ends the line with the
+    day: ``… ↑20:55 ↓07:49 · luna XVII``.
     """
     from linecast.moon.readings import context, reading
     from linecast.moon.phase import moon_illumination, moon_phase, upcoming_moon_events
@@ -54,5 +58,14 @@ def moon_oneline(now_local, lat, lng, runtime, calendar=None):
         parts.append(f"{color}{arrow}{text}{fmt_time_dt(dt, use_24h=runtime.use_24h)}")
     if aside:
         parts.append(f"{text}· {aside}")
+    else:
+        # The day of the Moon, where the language counts it (Latin's
+        # "luna XVII"). A calendar's date already counts the month's
+        # days, so with one in effect the date has the line's end.
+        from linecast.astro.ephemeris import moon_age_days
+        from linecast.moon.i18n import has_luna, luna_label
+        if has_luna(runtime):
+            age = moon_age_days(now_local.astimezone(timezone.utc))
+            parts.append(f"{text}· {luna_label(age, runtime)}")
 
     return " ".join(parts) + RESET

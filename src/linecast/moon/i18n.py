@@ -91,6 +91,54 @@ def _day_abbrev(dt, runtime):
 
 
 # ---------------------------------------------------------------------------
+# The Moon's age numbered as the computus numbers the days of the Moon,
+# luna I to luna XXX, as Bede's tables and the Roman Martyrology do. The
+# count here runs from the astronomical new moon; the computus's runs
+# from its tabular one, about a day later, so this one is about a day
+# ahead of the Martyrology's, whose luna XIV, the Paschal full moon, is
+# luna XV here. A language that counts so carries the "luna" key
+# (Latin's "luna {n}"); English and the rest have none, and show the
+# age in days alone.
+# ---------------------------------------------------------------------------
+
+_ROMAN = ((1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"),
+          (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I"))
+
+
+def to_roman(n):
+    """*n*, 1 to 3999, in Roman numerals: XIV for 14, XXIX for 29."""
+    if not 0 < n < 4000:
+        raise ValueError(f"no Roman numeral for {n}")
+    out = ""
+    for value, letters in _ROMAN:
+        while n >= value:
+            out += letters
+            n -= value
+    return out
+
+
+def luna_day(age):
+    """The day of the Moon *age* days after the new moon, counted from
+    one: the first twenty-four hours from the new moon are luna I, and
+    the Moon is in luna XVII from sixteen days on. The days are the
+    age's own, not the calendar's, so the label agrees with the age in
+    days printed beside it whatever the hour of the new moon; a lunation
+    runs 29.3 to 29.8 days, so its last hours are luna XXX."""
+    return min(30, max(1, int(age) + 1))
+
+
+def has_luna(runtime):
+    """Whether the display language numbers the days of the Moon."""
+    return has_text(_MOON_STRINGS, "luna", lang_of(runtime))
+
+
+def luna_label(age, runtime):
+    """"luna XVII" for the Moon *age* days old, in a language that
+    numbers the days of the Moon (has_luna)."""
+    return _ms("luna", runtime, n=to_roman(luna_day(age)))
+
+
+# ---------------------------------------------------------------------------
 # The lunisolar calendar's names (see astro/calendars/lunisolar.py for the calendar
 # itself). Each reads in the UI language by the tables, in the language's
 # own words where it has them and in the customary English where it does

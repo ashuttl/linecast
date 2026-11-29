@@ -46,8 +46,8 @@ from linecast._location import (
 )
 from linecast.astro.calendars.lunisolar import resolve_calendar
 from linecast.moon.i18n import (
-    _day_abbrev, fmt_month_day, _ms, _season_label, solar_hijri_observance_name,
-    year_turn_label,
+    _day_abbrev, fmt_month_day, has_luna, luna_label, _ms, _season_label,
+    solar_hijri_observance_name, year_turn_label,
 )
 from linecast._i18n import moon_name
 from linecast.astro.calendars.civil import (
@@ -642,6 +642,11 @@ def _corners(moon, found, ctx, offset_minutes):
     extra = found.panel(ctx) if found else Panel()
     if found and found.plain_age:
         age_txt = _ms('lunar_age', runtime, age=fmt_decimal(moon.age, 1, runtime))
+    elif has_luna(runtime):
+        # The day of the Moon, where the language counts it, before the
+        # age it numbers: "Luna XVII · dies 16.3 ex 29.6". A calendar
+        # that names its nights says which night it is instead.
+        age_txt = f"{luna_label(moon.age, runtime)} · {age_txt}"
     for items, stands, rows in ((extra.month, month_now, month_rows),
                                 (extra.year, year_now, year_rows)):
         for item in items:

@@ -789,10 +789,12 @@ class TestTablesComplete:
     # dusk word where one twilight word will not do, and the sunrise,
     # sunset, and midnight a language's prayer cards name as prayers
     # (Terbit, Güneş, طلوع آفتاب), with Turkish's Sabah for Fajr after a
-    # separate İmsak.
+    # separate İmsak; and Latin's day of the Moon, luna XVII, which
+    # English does not count.
     EXTRAS = {"linecast.sunshine.i18n": {"in_days_few", "days_ago_few", "in_days_two",
                                        "days_ago_two", "in_days_many", "days_ago_many"},
-              "linecast.moon.i18n": {"in_days_one", "in_days_many", "in_days_two", "in_days_few"},
+              "linecast.moon.i18n": {"in_days_one", "in_days_many", "in_days_two", "in_days_few",
+                                     "luna"},
               "linecast.astro.hours.i18n": {"sunrise", "sunset", "midnight",
                                             "fajr_after_imsak"}}
     # Variants of an English key: Greek's one o'clock, the precipitation

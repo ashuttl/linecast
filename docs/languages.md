@@ -49,6 +49,8 @@ The grammar follows classical prose. The words are the ones the language kept us
 
 Dates are Gregorian, with the month abbreviations Latin calendars use (24 Nov.), and the days of the week are the planetary ones, dies Lunae to dies Solis. Times use the 24-hour clock and numbers use the digits 0 to 9. Compass points are the international letters N, E, S, and W, as Vicipaedia writes coordinates. `linecast hours roman` reads the day in the Roman horae and vigiliae in any language.
 
+The Moon's panel and `moon --oneline` number the day of the Moon as Bede's tables and the Roman Martyrology do, luna I to luna XXX. The count is the Moon's astronomical age, the same age the panel gives in days beside it: luna I is the first twenty-four hours after the new moon and luna XVII begins sixteen days after it, so the label turns at the hour of the new moon rather than at midnight. The Martyrology counts from a tabular new moon that usually falls about a day after the real one, so it is usually a day behind: on 2 April 2026, the Paschal full moon, it reads luna XIV where linecast reads luna XV. With a calendar chosen by `linecast calendar`, the one-line summary ends with that calendar's date instead.
+
 ## Persian and right-to-left text
 
 Persian support is experimental. A native reader has not yet checked the translation, and right-to-left text does not work in every terminal. If something reads oddly, please open an [issue](https://github.com/ashuttl/linecast/issues).
