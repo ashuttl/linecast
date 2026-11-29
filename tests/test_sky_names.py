@@ -1,0 +1,62 @@
+"""Every display language appears in every table of sky names, or is
+listed here with the reason it has none. A language may lack the name
+of one star or pattern, since it takes only names its own sources use;
+what this catches is a language missing from a whole table, so that a
+language added to LANGUAGES does not silently get no names at all."""
+
+import gzip
+import json
+
+from linecast._i18n import LANGUAGE_CODES
+from linecast._paths import data_path
+from linecast.sky.asterisms import ASTERISMS
+
+# The languages with no names in a table, and why. English is the
+# names' own language and is never listed. When a language gains a
+# name, its entry comes out.
+ACCEPTED = {
+    "asterisms": {
+        "sw": "No Swahili source names an asterism.",
+    },
+    "constellations": {
+        "id": "Indonesian astronomers write the Latin names (langitselatan.com), and "
+              "Indonesian Wikipedia's list of the constellations gives them in Latin.",
+    },
+    "stars": {
+        "id": "Indonesian Wikipedia titles the stars by their IAU names or Bayer letters.",
+        "sw": "Swahili keeps the IAU star names until a source names one (STARS.md).",
+    },
+    "deep_sky": {
+        "sw": "Swahili takes only sourced names, and none is sourced for a Messier object.",
+    },
+}
+
+
+def _tables():
+    """{table: [{lang: name}, …]} for each set of names the sky shows."""
+    sky = json.loads(gzip.decompress((data_path() / "sky.json.gz").read_bytes()))
+    objects = json.loads(gzip.decompress((data_path() / "sky-objects.json.gz").read_bytes()))
+    return {
+        "asterisms": [a["names"] for a in ASTERISMS],
+        "constellations": [c["names"] for c in sky["constellations"]],
+        "stars": [rest[0] for _index, _proper, _desig, *rest in sky["names"] if rest],
+        "deep_sky": [o["names"] for o in objects],
+    }
+
+
+def test_every_language_has_names_in_every_table_or_a_reason():
+    languages = set(LANGUAGE_CODES) - {"en"}
+    for table, records in _tables().items():
+        named = {lang for names in records for lang in names}
+        without = languages - named
+        accepted = set(ACCEPTED[table])
+        assert without == accepted, (
+            f"{table}: no names and no reason: {sorted(without - accepted)}; "
+            f"listed but named now: {sorted(accepted - without)}")
+
+
+def test_asterism_names_are_keyed_by_display_language():
+    # A misspelled code ("zh_Hant", "nb") would never be read.
+    languages = set(LANGUAGE_CODES) - {"en"}
+    for asterism in ASTERISMS:
+        assert set(asterism["names"]) <= languages, asterism["name"]
