@@ -574,15 +574,19 @@ MOON = {
 }
 
 
-# No Romanian list of the solar terms was found to follow; these
-# translate the Chinese names, as the French and German lists do.
+# Romanian has no settled names.  ro.wikipedia's "Calendarul
+# chinezesc" and CRI's Romanian service both list the terms in pinyin
+# with a Romanian gloss, and most of these take the gloss from one or
+# the other; 清明 is Qingming, as both call it.  Apa ploii, Trezirea
+# insectelor, Ninsoarea mică and mare, and Frigul mic are linecast's own
+# glosses, with no published Romanian source.
 SOLAR_TERMS = {
     "spring_equinox": "Echinocțiul de primăvară",
-    "clear_and_bright": "Lumină pură",
-    "grain_rain": "Ploaia grânelor",
+    "clear_and_bright": "Qingming",
+    "grain_rain": "Ploile cerealelor",
     "start_of_summer": "Începutul verii",
-    "grain_buds": "Umplerea boabelor",
-    "grain_in_ear": "Spicul grânelor",
+    "grain_buds": "Debutul coacerii grânelor",
+    "grain_in_ear": "Coacerea cerealelor",
     "summer_solstice": "Solstițiul de vară",
     "minor_heat": "Căldura mică",
     "major_heat": "Căldura mare",

@@ -621,7 +621,10 @@ MOON = {
 
 
 # The aurinkojaksot (jieqi) as fi.wikipedia's Kiinalainen kalenteri
-# names them
+# names them, the one Finnish set; fengshuimestari.fi's calendar uses
+# the same names.  Helteen loppu for 处暑 is linecast's correction of a
+# misreading in that table: its Helteen varasto reads 處 as chù (a
+# store), where the term means the heat's end (chǔ).
 SOLAR_TERMS = {
     "spring_equinox": "Kevätpäiväntasaus",
     "clear_and_bright": "Kirkas-kuulas",
@@ -633,7 +636,7 @@ SOLAR_TERMS = {
     "minor_heat": "Pieni helle",
     "major_heat": "Kova helle",
     "start_of_autumn": "Syksyn alku",
-    "end_of_heat": "Helteen varasto",
+    "end_of_heat": "Helteen loppu",
     "white_dew": "Valkoinen kaste",
     "autumn_equinox": "Syyspäiväntasaus",
     "cold_dew": "Kylmä kaste",

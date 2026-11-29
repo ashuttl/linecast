@@ -618,9 +618,11 @@ MOON = {
 }
 
 
-# Polish Wikipedia has no list of the terms; these render the Chinese
-# names, with the equinoxes and solstices as MOON names them and the
-# agronomists' nalewanie ziarna and kłoszenie for 小满 and 芒种.
+# There is no Polish reference list.  These are the names of the four
+# popular ones, China Radio International's Polish service, chiny.pl,
+# TCMblog.pl and a salon24.pl blog: the one most of them share, or one
+# of theirs where they differ.  Nalewanie ziarna for 小满 is the
+# agronomists' word for grain filling, which none of them uses.
 SOLAR_TERMS = {
     "spring_equinox": "Równonoc wiosenna",
     "clear_and_bright": "Czysta jasność",
@@ -641,8 +643,8 @@ SOLAR_TERMS = {
     "minor_snow": "Mały śnieg",
     "major_snow": "Wielki śnieg",
     "winter_solstice": "Przesilenie zimowe",
-    "minor_cold": "Mały mróz",
-    "major_cold": "Wielki mróz",
+    "minor_cold": "Małe zimno",
+    "major_cold": "Wielkie zimno",
     "start_of_spring": "Początek wiosny",
     "rain_water": "Deszczowa woda",
     "awakening_of_insects": "Przebudzenie owadów",

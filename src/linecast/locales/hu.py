@@ -730,35 +730,37 @@ MOON = {
 }
 
 
-# hu.wikipedia has no Hungarian names for the terms; these are the
-# Chinese names in the Hungarian transcription, as it writes the two it
-# mentions (csingming, tungcse), but for the equinoxes and solstices,
-# which go by their Hungarian names, as the panel names them beside
+# hu.wikipedia has no list.  Hungarian writers on the terms translate
+# them rather than transcribe them, and these are their names: the one
+# most of them share, or where they differ one of theirs (Tiszta
+# ragyogás, Gabonaérés, Szem a kalászban, Dérhullás).  The sources:
+# okori-kinai-versforditasok.hu, Kultúrzuhany, Kína Fókusz, Judy
+# Harmony, Flying Bird Teahouse, and CRI Hungarian ("Guyu, a gabonaeső").
 SOLAR_TERMS = {
     "spring_equinox": "Tavaszi napéjegyenlőség",
-    "clear_and_bright": "Csingming",
-    "grain_rain": "Kujü",
-    "start_of_summer": "Lihszia",
-    "grain_buds": "Hsziaoman",
-    "grain_in_ear": "Mangcsung",
+    "clear_and_bright": "Tiszta ragyogás",
+    "grain_rain": "Gabonaeső",
+    "start_of_summer": "Nyár kezdete",
+    "grain_buds": "Gabonaérés",
+    "grain_in_ear": "Szem a kalászban",
     "summer_solstice": "Nyári napforduló",
-    "minor_heat": "Hsziaosu",
-    "major_heat": "Tasu",
-    "start_of_autumn": "Licsiu",
-    "end_of_heat": "Csusu",
-    "white_dew": "Pajlu",
+    "minor_heat": "Kis forróság",
+    "major_heat": "Nagy forróság",
+    "start_of_autumn": "Ősz kezdete",
+    "end_of_heat": "Hőség vége",
+    "white_dew": "Fehér harmat",
     "autumn_equinox": "Őszi napéjegyenlőség",
-    "cold_dew": "Hanlu",
-    "frosts_descent": "Suangcsiang",
-    "start_of_winter": "Litung",
-    "minor_snow": "Hsziaohszüe",
-    "major_snow": "Tahszüe",
+    "cold_dew": "Hideg harmat",
+    "frosts_descent": "Dérhullás",
+    "start_of_winter": "Tél kezdete",
+    "minor_snow": "Kis hó",
+    "major_snow": "Nagy hó",
     "winter_solstice": "Téli napforduló",
-    "minor_cold": "Hsziaohan",
-    "major_cold": "Tahan",
-    "start_of_spring": "Licsun",
-    "rain_water": "Jüsuj",
-    "awakening_of_insects": "Csingcsö",
+    "minor_cold": "Kis hideg",
+    "major_cold": "Nagy hideg",
+    "start_of_spring": "Tavasz kezdete",
+    "rain_water": "Esővíz",
+    "awakening_of_insects": "Rovarok ébredése",
 }
 
 

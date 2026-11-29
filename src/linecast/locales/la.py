@@ -718,9 +718,9 @@ MOON = {
 }
 
 
-# No Latin list of the solar terms was found: these say what each
-# Chinese name says, in the words the MOON table already uses for the
-# equinoxes and solstices.
+# No Latin list of the solar terms was found.  These are linecast's own
+# glosses of the Chinese, with no published Latin source; the equinoxes
+# and solstices are in the words the MOON table uses.
 SOLAR_TERMS = {
     "spring_equinox": "Aequinoctium vernum",
     "clear_and_bright": "Lux pura",

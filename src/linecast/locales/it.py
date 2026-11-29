@@ -565,27 +565,25 @@ MOON = {
 }
 
 
-# Italian has no settled set.  Inizio della primavera, Acqua piovana,
-# Risveglio degli insetti, Luminosità pura and Grande freddo are as
-# viaggioincina.net's "I 24 termini solari" gives them, Inizio
-# dell'inverno as Italian writing on the terms has it; the rest are the
-# plain Italian renderings that go with them.
+# Italian has no settled set.  These follow CRI's Italian service and
+# viaggioincina.net's "I 24 termini solari" where either has a name;
+# Italian scholarship (Treccani) gives the pinyin with a gloss instead.
 SOLAR_TERMS = {
     "spring_equinox": "Equinozio di primavera",
-    "clear_and_bright": "Luminosità pura",
-    "grain_rain": "Pioggia del grano",
+    "clear_and_bright": "Chiaro e luminoso",
+    "grain_rain": "Pioggia per il grano",
     "start_of_summer": "Inizio dell’estate",
-    "grain_buds": "Piccola pienezza",
+    "grain_buds": "Germogli di grano",
     "grain_in_ear": "Grano in spiga",
     "summer_solstice": "Solstizio d’estate",
-    "minor_heat": "Piccolo caldo",
-    "major_heat": "Grande caldo",
+    "minor_heat": "Piccolo calore",
+    "major_heat": "Grande calore",
     "start_of_autumn": "Inizio dell’autunno",
     "end_of_heat": "Fine del caldo",
     "white_dew": "Rugiada bianca",
     "autumn_equinox": "Equinozio d’autunno",
     "cold_dew": "Rugiada fredda",
-    "frosts_descent": "Discesa della brina",
+    "frosts_descent": "Discesa del gelo",
     "start_of_winter": "Inizio dell’inverno",
     "minor_snow": "Piccola neve",
     "major_snow": "Grande neve",

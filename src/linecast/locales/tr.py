@@ -623,11 +623,13 @@ MOON = {
 }
 
 
-# The renderings of The Epoch Times Türkçe's list of the 24 terms and
-# CRI Türkçe's "böceklerin uyanışı"; where those calque the English
-# (Kulaktaki Tahıl, Donun İnişi, Sıcaklığın Sonu), the Chinese sense in
-# plain Turkish: grain in the ear (başak), hoarfrost falling, the end of
-# the hot days.  The equinoxes and solstices as MOON names them.
+# Turkish has no settled set.  CRI Türkçe gives the pinyin with a gloss
+# written for each article; the one full Turkish list, The Epoch Times
+# Türkçe's, is machine-translated from English and is not a source.
+# These are linecast's own glosses of the Chinese, with no published
+# Turkish source; Parlak ve berrak and Bahar yağmurları are found only
+# in that machine translation.  The equinoxes and solstices as MOON
+# names them.
 SOLAR_TERMS = {
     "spring_equinox": "İlkbahar ekinoksu",          # 春分
     "clear_and_bright": "Parlak ve berrak",         # 清明

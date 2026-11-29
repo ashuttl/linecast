@@ -573,19 +573,23 @@ MOON = {
 
 
 
-# id.wikipedia, Posisi matahari; the solstices as MOON names them
+# id.wikipedia's Posisi matahari table, but for four names.  Cengbeng is
+# KBBI's word for 清明.  The table's glosses for 小满, 芒种 and 处暑
+# misread the Chinese, so Penuh kecil is from id.wikipedia's Xiaoman
+# article, and Mangzhong and Berakhirnya musim panas are as CRI
+# Indonesian names them.  The solstices as MOON names them.
 SOLAR_TERMS = {
     "spring_equinox": "Ekuinoks musim semi",
-    "clear_and_bright": "Cerah dan terang",
+    "clear_and_bright": "Cengbeng",
     "grain_rain": "Hujan padi-padian",
     "start_of_summer": "Awal musim panas",
-    "grain_buds": "Kelebihan kecil",
-    "grain_in_ear": "Membersihkan semak",
+    "grain_buds": "Penuh kecil",
+    "grain_in_ear": "Mangzhong",
     "summer_solstice": "Solstis musim panas",
     "minor_heat": "Panas kecil",
     "major_heat": "Panas besar",
     "start_of_autumn": "Awal musim gugur",
-    "end_of_heat": "Penyimpanan panas",
+    "end_of_heat": "Berakhirnya musim panas",
     "white_dew": "Embun putih",
     "autumn_equinox": "Ekuinoks musim gugur",
     "cold_dew": "Embun dingin",

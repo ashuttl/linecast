@@ -555,8 +555,10 @@ MOON = {
 }
 
 
-# No published Danish list of the terms was found; these render the
-# Chinese names as the Norwegian and Swedish Wikipedias do theirs
+# These are linecast's own glosses of the Chinese; no published Danish
+# list was found that could be read (Leif Littrup's Copenhagen teaching
+# handout, Kinesisk kalender, glosses all 24, but its host was down).
+# The equinoxes and solstices as MOON names them.
 SOLAR_TERMS = {
     "spring_equinox": "Forårsjævndøgn",
     "clear_and_bright": "Klart og lyst",
