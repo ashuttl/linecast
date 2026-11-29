@@ -99,6 +99,64 @@ class TestPrinted:
         assert code == 0
         assert "天気の画面" in out
 
+    def test_an_error_has_argparses_frame_in_the_language(self):
+        CLI["ja"] = {"argparse_usage": "使い方: ", "argparse_error": "{prog}: エラー: {message}",
+                     "zoom_invalid": "0 より大きい度数（{value}）",
+                     "argparse_options": "オプション"}
+        try:
+            _out, err, code = run("radar", "--zoom", "0", "--lang", "ja")
+            assert code == 2
+            assert err.startswith("使い方: linecast radar [options]\n")
+            assert "linecast radar: エラー: argument --zoom: 0 より大きい度数（'0'）" in err
+            out, _err, _code = run("doctor", "--help", "--lang", "ja")
+            assert "オプション:" in out
+            assert out.startswith("使い方: ")
+        finally:
+            del CLI["ja"]
+
+    def test_in_english_argparse_writes_its_own_frame(self):
+        _out, err, code = run("radar", "--zoom", "0")
+        assert code == 2
+        assert err.startswith("usage: linecast radar [options]\n")
+        assert "linecast radar: error: argument --zoom: expected degrees above 0, got '0'" in err
+
     def test_without_its_own_words_a_language_reads_english(self):
         out, _err, _code = run("--lang", "sw", "--help")
         assert "commands:" in out
+
+
+class TestCost:
+    def test_building_a_parser_reads_no_words(self, monkeypatch):
+        """A run that prints no help resolves no language and loads no
+        locale file for the command line: the parsers hold keys, read
+        when a page is printed."""
+        import linecast._i18n as i18n
+        from linecast import _parsers
+        from linecast.link import link_parser
+        monkeypatch.setattr(i18n, "_locales", {})
+        asked = []
+        monkeypatch.setattr(_runtime, "resolve_lang",
+                            lambda *a, **k: asked.append(a) or ("en", "default"))
+        for name in ("weather", "sunshine", "moon", "sky", "tides", "radar", "maps",
+                     "doctor"):
+            getattr(_parsers, f"{name}_parser")()
+        link_parser()
+        assert i18n._locales == {}
+        assert asked == []
+
+    def test_a_help_built_from_choices_keeps_its_shape(self):
+        """The choices on their own first line, then the sentence: the
+        shape every language's text for such a help keeps."""
+        from linecast.locales import en
+        shaped = [key for key, text in en.CLI.items() if text.startswith("{choices}\n")]
+        assert "wind_units_help" in shaped
+        for code in _i18n_codes():
+            table = CLI.get(code) or {}
+            for key in shaped:
+                if key in table:
+                    assert table[key].startswith("{choices}\n"), (code, key)
+
+
+def _i18n_codes():
+    from linecast._i18n import LOCALE_CODES
+    return LOCALE_CODES

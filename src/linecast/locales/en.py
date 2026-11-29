@@ -1229,4 +1229,204 @@ CLI = {
     # the prayer-time conventions, which `linecast hours --help` lists.
     "blurb_hours": ("halachic, halachic-mga, roman, japanese, islamic, swahili, or none: "
                     "the hours sunshine reads the day in"),
+
+    # argparse's own words, printed on every help page and error.  A
+    # language without them leaves them to argparse, which writes them
+    # in English.  argparse_usage opens the usage line, before the
+    # command and its placeholders, and ends in a space.
+    "argparse_usage": "usage: ",
+    # The section titles argparse gives the flags and arguments no other
+    # section takes, followed by a colon.
+    "argparse_options": "options",
+    "argparse_positionals": "positional arguments",
+    # The error line under the usage line: {prog} is the command
+    # ("linecast weather"), {message} what went wrong.  argparse's own
+    # messages ("unrecognized arguments: --foo") stay in English inside
+    # it; linecast's own are translated.
+    "argparse_error": "{prog}: error: {message}",
+
+    # The flags every command shares, in its --help.
+    "help_flag": "show this help message and exit",
+    "version_flag": "show program's version number and exit",
+    "debug_flag": "show diagnostic info on stderr",
+
+    # A view's --help: the line under its options.  ? and Esc are keys.
+    "view_epilog": "In a live view, press ? for controls; Esc closes help.",
+    # The section titles over a view's flags, each followed by a colon.
+    # The first section names what the flags in it set: units, clock and
+    # language, as many of them as the view has.
+    "group_units_clock_language": "units, clock, and language",
+    "group_units_language": "units and language",
+    "group_clock_language": "clock and language",
+    "group_language": "language",
+    "group_icons_colors": "icons and colors",
+    "group_output": "output",
+    "group_other": "other",
+
+    # The flags most views share.  A help with choices keeps the house
+    # shape: {choices} alone on the first line, then one general
+    # sentence, then the default; keep the line break after {choices}.
+    # The detail of each choice is on the settings command's own page.
+    "location_help": "location as 'lat,lng' or place name",
+    "celsius_help": "celsius temperatures, whatever the other units",
+    "fahrenheit_help": "fahrenheit temperatures, whatever the other units",
+    # kn is the unit as typed; knots its name, in the --wind-units
+    # choices.
+    "kn_knots": "kn (knots)",
+    "wind_units_help": ("{choices}\nWind speeds in this unit, whatever the other units. "
+                        "Default: mph with imperial units; with metric, m/s in the "
+                        "languages whose forecasts use it, else km/h; 'linecast wind' "
+                        "saves one"),
+    "clock_24_help": "24-hour clock",
+    "clock_12_help": "12-hour clock",
+    # The house shape, with the codes for {codes} and the regional
+    # variants' codes for {variants}.
+    "lang_help": ("{codes}; or a regional variant: {variants}\nThe language linecast "
+                  "speaks. Default: the terminal's; 'linecast language' saves one"),
+    # Nerd Font is a family of fonts; emoji and Unicode as usual.
+    "icons_help": ("Nerd Font glyphs, standard emoji, or plain Unicode. Default: what the "
+                   "terminal can show; 'linecast icons' saves one"),
+    "classic_colors_help": "a fixed palette, instead of one matched to the terminal's colors",
+    "print_help": "print once, instead of the live view",
+    # 80, 24 and 50% are examples of what the flag takes.
+    "width_help": ("rendering width in cells or terminal percentage, e.g. 80 or 50% "
+                   "(implies --print)"),
+    "height_help": ("rendering height in cells or terminal percentage, e.g. 24 or 50% "
+                    "(implies --print)"),
+    "oneline_help": "a single line, for a status bar or prompt",
+    "prose_help": "print the prose forecast; follows --oneline when combined",
+    "json_help": "machine-readable JSON output (implies --print)",
+    # --search on weather, radar and maps.
+    "search_help": "search for a location and exit",
+
+    # Errors in the flags, after the usage line and argparse_error's
+    # "error:".  {value} is what was typed, quoted.
+    "zoom_invalid": "expected degrees above 0, got {value}",
+    "dimension_invalid": "expected a positive cell count or percentage (0 < % <= 100)",
+    # {choices} is the wind units, joined by or_more.
+    "wind_units_invalid": "expected {choices}, got {value}",
+    # Two flags that cannot go together: "--prose cannot be combined
+    # with --json".
+    "flags_together": "{first} cannot be combined with {second}",
+    # --width and --height with flags that print no view; {flags} is
+    # "--prose", or "--oneline or --json" joined by or_two.
+    "size_flags_together": "--width and --height size a view; cannot use with {flags}",
+    # A flag that opens another view (--year, --month) with one that
+    # prints the present moment instead (--json, --oneline, --prose):
+    # "--year has no --json output (--year is a view; --json describes
+    # today)".  The first is for a view that gives today, the second for
+    # one that gives the present moment (moon).
+    "view_flag_refused_today": "{flag} has no {mode} output ({flag} is a view; {mode} describes today)",
+    "view_flag_refused_now": "{flag} has no {mode} output ({flag} is a view; {mode} describes now)",
+
+    # weather --help.  climate, forecast, world and auto in the
+    # temp-range help are its choices, typed as they are; v and m are
+    # keys in the live view.
+    "weather_metric_help": "metric units: celsius, km/h (m/s in the languages that use it), mm",
+    "weather_imperial_help": "imperial units: fahrenheit, mph, inches",
+    "weather_temp_range_help": ("the temperature graph's scale: a typical year here (climate), "
+                                "this forecast alone (forecast), or -40 to 50°C (world). "
+                                "Default: auto, which is climate when the window is tall "
+                                "enough for it"),
+    "weather_no_shading_help": "no day and night shading behind the hourly graph",
+    "weather_year_help": ("open on the year view: highs, lows and precipitation against the "
+                          "past ten years (v cycles forecast / month / year)"),
+    "weather_month_help": ("open on this month's hourly temperatures (arrows browse months; "
+                           "m switches temperature / departure)"),
+    "weather_month_departure_help": "open on this month's departures from the ten-year hourly average",
+
+    # tides --help.  v is the key that changes views.
+    "tides_metric_help": "heights in meters",
+    "tides_imperial_help": "heights in feet",
+    "tides_location_help": ("find the nearest station to 'lat,lng' or a place name instead "
+                            "of your location"),
+    "tides_station_help": "station ID or name (any provider)",
+    "tides_search_help": "search for a station and exit; with no query, the same as --nearby",
+    "tides_nearby_help": "list the nearest tide stations and exit",
+    "tides_month_help": "open on the month view: a row for each day's tides (v cycles through the views)",
+    "tides_year_help": ("open on the year view: predicted daily ranges and measured extremes, "
+                        "where available; requires a source with year-round predictions"),
+    "tides_makeup_help": ("open on what moves the tide: its causes through the month, year, "
+                          "and Moon's long cycle; requires a source with year-round predictions"),
+
+    # sunshine --help.  t and v are keys in the live view.
+    "sunshine_no_text_help": "hide supporting text, keeping the location and clock (t toggles)",
+    "sunshine_year_help": ("open on the year view: each day of the year as a column of day and "
+                           "night sky (v flips between the views)"),
+    "sunshine_dst_help": ("in the year view, show clock changes as steps, each day in its own "
+                          "UTC offset (default: today's offset all year)"),
+    # The house shape.  islamic-mwl is a choice, typed as it is.
+    "sunshine_hours_help": ("{choices}\nReads the day in a tradition's hours. The prayer times "
+                            "by a named convention or school, such as islamic-mwl, are listed "
+                            "in 'linecast hours --help'. Default: your language's own, if any; "
+                            "'linecast hours' saves one"),
+
+    # moon --help.  t and v are keys in the live view.
+    "moon_no_text_help": "hide the disc view's text (t toggles; calendar unchanged)",
+    "moon_month_help": ("open on the month view: a calendar of the month's phases (v flips "
+                        "between the views)"),
+    # The house shape.  The Old Farmer's Almanac is a book's title.
+    "moon_calendar_help": ("{choices}\nAdds a traditional calendar and its festivals, or the "
+                           "Old Farmer's Almanac. Default: your language's own calendar, if "
+                           "any; 'linecast calendar' saves one"),
+    "moon_week_start_help": ("the day the month view's week opens on. Default: whichever your "
+                             "country's calendars use; 'linecast week' saves one"),
+
+    # sky --help.  N, NE, E are compass points as typed; Vega, Jupiter,
+    # Orion and M31 are examples, which may take your language's names;
+    # + and - are keys.
+    "sky_facing_help": ("which way to look: a compass point (N, NE, E, …) or a bearing in "
+                        "degrees (default: the Moon if it is up, else a bright planet, else "
+                        "south)"),
+    "sky_at_help": ("open on a sky object by name or catalog ID (Vega, Jupiter, Orion, M31), "
+                    "zoomed to frame it"),
+    "sky_fov_help": ("how many degrees of sky across the screen, 6 to 236 (default 110; zoom "
+                     "live with + and -)"),
+    # The house shape.  The IAU is the International Astronomical Union,
+    # whose constellations are the default; t is a key.
+    "sky_culture_help": ("{choices}\nDraws another tradition's constellations and star names "
+                         "in place of the IAU's; t steps through them live. Default: your "
+                         "language's own sky, if any; 'linecast culture' saves one"),
+
+    # radar --help.  t, S, c and W are keys in the live view.
+    "radar_metric_help": ("metric units: celsius, km/h (m/s in the languages that use it), "
+                          "kilometers"),
+    "radar_imperial_help": "imperial units: fahrenheit, mph, miles",
+    "radar_zoom_help": "degrees of latitude shown top-to-bottom (default 6)",
+    # The house shape; "terminal" is the default theme's name, typed as
+    # it is.
+    "radar_theme_help": ("{choices}\nThe color scale rain and snow are drawn in; t picks one "
+                         "live. Default: terminal, a scale made from your terminal's own palette"),
+    "radar_layer_help": ("{choices}\nWhat the map shows: rain and snow from radar, or the "
+                         "hourly satellite mosaic of clouds; S switches between them live. "
+                         "Default: radar"),
+    "radar_layers_help": ("{choices}\nAdded to it: the temperature as a tint and the wind as "
+                          "arrows; c and W toggle them live. Default: neither"),
+    # librewxr, rainviewer and iem are the choices, typed as they are;
+    # NEXRAD is the US radar network.
+    "radar_source_help": ("librewxr, rainviewer, or iem (NEXRAD, US only): one source for the "
+                          "frames, instead of the one chosen for the place, to compare what "
+                          "each shows"),
+
+    # maps --help.  t, l and r are keys in the live view.
+    "maps_metric_help": "metric units: kilometers and meters",
+    "maps_imperial_help": "imperial units: miles and feet",
+    "maps_no_text_help": "hide the header and footer (t toggles; l controls labels)",
+    "maps_zoom_help": ("degrees of latitude shown top-to-bottom (default 0.05 in street view, "
+                       "4 in terrain)"),
+    # street, terrain and now are the choices, typed as they are.
+    "maps_view_help": ("a street map, terrain relief, or now: the terrain globe with daylight "
+                       "and clouds, slowly rotating with text and labels hidden (t, l, r "
+                       "toggle). Default: street"),
+    "maps_to_help": "route to a place or 'lat,lng' from the origin",
+    "maps_from_help": "route from a place or 'lat,lng' (default: your location)",
+    # {choices} is car, bike, and foot, typed as they are; car is the
+    # default.
+    "maps_profile_help": "{choices}: how to travel the route (default car)",
+
+    # doctor --help.
+    "doctor_description": ("Show where linecast keeps its files, what it sees of the terminal, "
+                           "and which providers answer"),
+    "doctor_offline_help": "skip the provider probes",
+    "doctor_json_help": "the same report as one JSON object, for bug reports",
 }
