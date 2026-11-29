@@ -575,8 +575,9 @@ MOON = {
     "hijri_era": "年",
     "year_turn": "{year}年诺鲁孜节",
     "hebrew_date": "{year}年{month}{day}日",
-    # 月朔, the new-moon feast of the Chinese Bible
-    "rosh_chodesh": "{month}月朔",
+    # The month's 朔, as 正月朔 is written: "尼散月朔" holds 月朔, the
+    # new-moon feast of the Chinese Bible, without "尼散月月朔"'s second 月
+    "rosh_chodesh": "{month}朔",
 }
 
 
@@ -637,8 +638,8 @@ LUNAR_FESTIVALS = {
 }
 
 
-# zh.wikipedia's names, but for 万佛节, which it lacks and Chinese
-# writing about Thailand uses
+# zh.wikipedia's titles (卫塞节, 转法轮日); 万佛节 and 守夏节 as its 泰国阴历
+# has them, and 解夏节 for the retreat's end, which it writes 出夏节
 THAI_FESTIVALS = {
     "makha": "万佛节",
     "visakha": "卫塞节",
