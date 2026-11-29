@@ -655,7 +655,7 @@ SOLAR_TERMS = {
 LUNAR_FESTIVALS = {
     "chinese_new_year": "Kiinalainen uusivuosi",
     "lantern_festival": "Lyhtyjuhla",
-    "dragon_boat": "Lohikäärmevenejuhla",
+    "dragon_boat": "Lohikäärmeveneiden juhla",
     "qixi": "Qixi",
     "mid_autumn": "Keskisyksyn juhla",
     "double_ninth": "Tuplayhdeksän juhla",
@@ -868,7 +868,7 @@ CLI = {
     "blurb_maps": "Katukartat, varjostettu maasto ja reitit",
     "blurb_link": "Lyhyet komennot weather, moon, … linecastin rinnalle",
     "blurb_doctor": "Missä tiedostot ovat, mitä pääte tukee, mitkä palvelut vastaavat",
-    "blurb_completion": "Komentotulkin täydennysskripti: bash, zsh, fish tai nushell",
+    "blurb_completion": "Täydennysskripti: bash, zsh, fish tai nushell",
     "blurb_location": "Kiinteä sijainti IP-osoitteesta arvatun sijaan",
     "blurb_units": "{choices}",
     "blurb_wind": "{choices}: tuulen nopeuden yksikkö muista yksiköistä riippumatta",
@@ -1075,7 +1075,9 @@ CLI = {
     "radar_unknown_source": "Tuntematon tutkalähde. Lähteet: librewxr, rainviewer, iem.",
     "sky_not_a_direction": "ei suunta: {text}",
     "sky_not_found": "taivaalla ei ole mitään nimeltä {name}",
-    "sky_not_found_near": "taivaalla ei ole mitään nimeltä {name}; tarkoititko {near}?",
+    # "tarkoittaa" wants a partitive object (Jupiteria), so the name is
+    # quoted, as did_you_mean quotes its command
+    "sky_not_found_near": "taivaalla ei ole mitään nimeltä {name}; tarkoititko '{near}'?",
     "tides_no_station_matching": ("Haulla ”{query}” ei löytynyt asemia. Lähimmät asemat "
                                   "luettelee `linecast tides --nearby`."),
     "tides_location_unknown": "Sijaintia ei voitu määrittää vuorovesiaseman hakua varten.",
@@ -1343,7 +1345,8 @@ DOCTOR = {
     "version": "versio",
     "platform": "alusta",
     "install": "asennus",
-    "settings": "asetukset",
+    # The file, so it does not read as the asetukset section below
+    "settings": "asetustiedosto",
     "cache": "välimuisti",
     "map_tiles": "karttaruudut",
     "color": "värit",
@@ -1375,7 +1378,7 @@ DOCTOR = {
     "more_than": "yli {count}",
     "cache_writable": "kirjoitettavissa",
     "cache_not_writable": "EI kirjoitettavissa ({reason})",
-    "map_tiles_size": "{size} siitä (enintään {cap}, siivotaan kun maps käynnistyy)",
+    "map_tiles_size": "{size} siitä (enintään {cap}, siivotaan, kun maps käynnistyy)",
     "cache_legacy": "vanha sijainti; ~/Library/Caches/linecast otetaan käyttöön, kun tämä poistetaan",
     "size_unknown": "tuntematon (ei pääte)",
     "unset": "ei asetettu",
