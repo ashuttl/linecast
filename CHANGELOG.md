@@ -6,6 +6,26 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 
 - Weather: After half an inch of rain or 5 cm of snow, the prose gives the last day's total even on a day with a lot else to say.
 - Maps: The shading for built-up areas is downloaded from `linecast-tiles.ashuttleworth.com`, behind Cloudflare's cache, instead of an address meant for development.
+- Language: Latin. `linecast language la`, or `--lang la` on any command, puts every view in Latin: classical grammar with the vocabulary later scientific Latin and Vicipaedia use, ordinary dates and digits, and place names as Vicipaedia has them (Londinium, Novum Eboracum). The Moon's panel numbers the day of the Moon as the Martyrology does, luna I to luna XXX. No Latinist has read it yet; corrections are welcome in an [issue](https://github.com/ashuttl/linecast/issues).
+- Languages: The command line follows the language: `linecast --help`, every command's `--help`, the settings commands, `doctor`, `link`, and the errors a command ends with before a view opens.
+- Languages: `--lang` works on every command, before or after its name: `linecast --lang ja --help`, `linecast wind --lang ja`.
+- Languages: `linecast language` lists each language under its own name (日本語, Français, فارسی).
+- Moon: A calendar read in another language uses that language's words. The Islamic calendar in Turkish reads 16 Ramazan 1447 and Kurban Bayramı, the Hebrew calendar in French Roch Hachana, and the Chinese calendar in Japanese 旧暦1月17日, where each read in English before.
+- Moon: In Russian, Ukrainian, Czech, Slovak, and Greek, Hijri, Hebrew, and Solar Hijri dates put the month in the form a date takes (16 рамадана). In Japanese, Korean, Chinese, and Hungarian, the month view's title for those calendars gives the year first.
+- Maps: Seas, bays, and lakes are named in your language where a source names them, so the Japanese globe reads 太陽は太平洋の上空.
+- Maps: Cities and waters are named in Thai, Romanian, Danish, Norwegian, Finnish, Czech, Slovak, Icelandic, Welsh, Swahili, Esperanto, and Latin, such as กรุงเทพมหานคร, Kodaň, and Llundain.
+- Sky: Galaxies, nebulae, and clusters carry their names in 20 more languages, and regional variants read their base language's names instead of English.
+- Sky: Asterisms such as the Summer Triangle and Orion's Belt are named in Greek, Hebrew, Arabic, Indonesian, Thai, Icelandic, Welsh, the Nordic languages, and Portuguese where those languages' own sources name them.
+- Sky: Welsh names 26 constellations, up from eleven, and Sirius and Capella. In Swahili, Leo and Gemini are Simba and Mapacha.
+- Languages: Map and radar credits, a tide station's stand-in name, the loading word, an unnamed alert, and the sky's magnitude label are translated; the sources' names and licences stay as written.
+- Languages: In Persian, Arabic, and Hebrew, flags, commands, and paths in help text read as typed.
+- Languages: Japanese and Chinese help text wraps between characters instead of stranding a Latin word on its own line.
+- Languages: Vietnamese festival names take a capital on the first syllable only (Tết Nguyên đán), as Vietnamese sources print them. Finnish sets the percent sign off with a space (73 %). Indonesian is listed as Bahasa Indonesia.
+- Languages: Slovak snow totals say "by tomorrow morning" where they said "by tomorrow noon", European Spanish and Portuguese no longer borrow the Latin American wording in three notices, and the Icelandic calendar's moons are no longer called full moons in Indonesian.
+- Doctor: The report follows the language: its separator, file sizes, and counts are written as the language writes them, so Greek no longer joins phrases with its question mark and French gives sizes in octets.
+- Radar: In a narrow window the credit shortens to the source's name and licence instead of running off the edge.
+- Tides: A data source's name too long for a narrow window's footer is cut to fit.
+- Contributors: CONTRIBUTING.md says where the sky's and the map's names live and what a new name needs.
 
 ## 2.13.1 — 2026-11-25
 
