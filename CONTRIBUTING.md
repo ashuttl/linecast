@@ -38,6 +38,8 @@ A text in braces, `{time}` or `{name}`, is filled in when it is shown. Keep the 
 
 A regional variant, such as `pt_PT.py` or `fr_CA.py`, holds only the words that differ from its base language's file.
 
+The names in the sky are not in these files. The asterisms' names are in [src/linecast/sky/asterisms.py](src/linecast/sky/asterisms.py), beside their stars. The stars', constellations', and deep-sky objects' names are built from Wikidata by `scripts/build_sky_catalogue.py` and `scripts/build_sky_objects.py`, and names checked by hand are in the `OVERRIDES` tables there. A sky name goes in only where the language's own sources use it, such as its Wikipedia or its astronomers' writing, with the source in a comment beside it. Where a language has no name of its own, it leaves the name out and shows the English or Latin one.
+
 Each file starts with `SETTINGS`: how the language writes numbers, percentages, and durations, which plural rule it follows, whether it reads right to left, and what else follows it, such as metres per second for the wind or a traditional calendar. `en.py` lists every setting with a note on each and its default, and another language's file lists only the ones where it differs.
 
 To add a language, start from a copy of `en.py`, go through its settings, add the code to `LANGUAGES` in `src/linecast/_i18n.py`, and say in the pull request what you are unsure of. Some grammar lives in code rather than in the files, such as the plural rules themselves and the precipitation nouns' agreement in `weather/i18n.py`. If your language needs something there, describe it in the pull request and we can work it out together.
