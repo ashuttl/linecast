@@ -43,6 +43,20 @@ SOLAR_HIJRI_MONTHS = {
     "dey": "дей",
     "bahman": "бахман",
     "esfand": "эсфанд",
+    # Inside a date the month is in the genitive, as the article's own
+    # dates are (1 фарвардина, 12 бахмана)
+    "farvardin_in_date": "фарвардина",
+    "ordibehesht_in_date": "ордибехешта",
+    "khordad_in_date": "хордада",
+    "tir_in_date": "тира",
+    "mordad_in_date": "мордада",
+    "shahrivar_in_date": "шахривара",
+    "mehr_in_date": "мехра",
+    "aban_in_date": "абана",
+    "azar_in_date": "азара",
+    "dey_in_date": "дея",
+    "bahman_in_date": "бахмана",
+    "esfand_in_date": "эсфанда",
 }
 
 
@@ -743,6 +757,14 @@ HIJRI_MONTHS = {
     "shawwal": "шавваль",
     "dhu_al_qadah": "зу-ль-када",
     "dhu_al_hijjah": "зу-ль-хиджа",
+    # Inside a date the one-word names take the genitive, as Russian
+    # Wikipedia writes "10 мухаррама"; the compound names stay as they are
+    "muharram_in_date": "мухаррама",
+    "safar_in_date": "сафара",
+    "rajab_in_date": "раджаба",
+    "shaban_in_date": "шабана",
+    "ramadan_in_date": "рамадана",
+    "shawwal_in_date": "шавваля",
 }
 
 
@@ -837,6 +859,22 @@ HEBREW_MONTHS = {
     "adar": "адар",
     "adar_2": "адар II",
     "adar_1": "адар I",
+    # Inside a date the month is in the genitive, as the article's own
+    # dates are (15-го нисана, 10-е тишрея)
+    "nisan_in_date": "нисана",
+    "iyar_in_date": "ияра",
+    "sivan_in_date": "сивана",
+    "tammuz_in_date": "таммуза",
+    "av_in_date": "ава",
+    "elul_in_date": "элула",
+    "tishrei_in_date": "тишрея",
+    "cheshvan_in_date": "хешвана",
+    "kislev_in_date": "кислева",
+    "tevet_in_date": "тевета",
+    "shevat_in_date": "швата",
+    "adar_in_date": "адара",
+    "adar_2_in_date": "адара II",
+    "adar_1_in_date": "адара I",
 }
 
 

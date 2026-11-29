@@ -44,6 +44,19 @@ SOLAR_HIJRI_MONTHS = {
     "dey": "dej",
     "bahman": "bahman",
     "esfand": "esfand",
+    # Inside a date the month is in the genitive, as Czech writes a
+    # foreign month there (15. nisanu); dej is left as it is
+    "farvardin_in_date": "farvardínu",
+    "ordibehesht_in_date": "ordíbeheštu",
+    "khordad_in_date": "chordádu",
+    "tir_in_date": "tíru",
+    "mordad_in_date": "mordádu",
+    "shahrivar_in_date": "šahrívaru",
+    "mehr_in_date": "mehru",
+    "aban_in_date": "ábánu",
+    "azar_in_date": "ázaru",
+    "bahman_in_date": "bahmanu",
+    "esfand_in_date": "esfandu",
 }
 
 
@@ -731,6 +744,15 @@ HIJRI_MONTHS = {
     "shawwal": "šawwál",
     "dhu_al_qadah": "dhú'l-ka'da",
     "dhu_al_hijjah": "dhú'l-hidždža",
+    # Inside a date the one-word names take the genitive (27. ramadánu),
+    # as Czech Wikipedia's prose writes a foreign month after the day;
+    # the compound names stay as they are
+    "muharram_in_date": "muharramu",
+    "safar_in_date": "safaru",
+    "rajab_in_date": "radžabu",
+    "shaban_in_date": "ša'bánu",
+    "ramadan_in_date": "ramadánu",
+    "shawwal_in_date": "šawwálu",
 }
 
 
@@ -826,6 +848,22 @@ HEBREW_MONTHS = {
     "adar": "adar",
     "adar_2": "adar II.",
     "adar_1": "adar I.",
+    # Inside a date the month is in the genitive, as Czech Wikipedia's
+    # prose writes it (15. nisanu, 9. avu, 17. tamuzu); tišri does not
+    # decline
+    "nisan_in_date": "nisanu",
+    "iyar_in_date": "ijaru",
+    "sivan_in_date": "sivanu",
+    "tammuz_in_date": "tamuzu",
+    "av_in_date": "avu",
+    "elul_in_date": "elulu",
+    "cheshvan_in_date": "chešvanu",
+    "kislev_in_date": "kislevu",
+    "tevet_in_date": "tevetu",
+    "shevat_in_date": "ševatu",
+    "adar_in_date": "adaru",
+    "adar_2_in_date": "adaru II.",
+    "adar_1_in_date": "adaru I.",
 }
 
 

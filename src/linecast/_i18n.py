@@ -237,6 +237,16 @@ def has_text(table, key, lang):
     return any(key in table[code] for code in own)
 
 
+def name_in_date(table, key, lang):
+    """A month's name from *table* as *lang* writes it inside a date: its
+    "_in_date" form where the language has one (Russian's "16 рамадана",
+    the genitive), else the name as it stands, which is what a month
+    grid's title and cells take."""
+    if has_text(table, f"{key}_in_date", lang):
+        key = f"{key}_in_date"
+    return lookup(table, key, lang)
+
+
 def is_language_code(value):
     """A language code linecast could act on, whether or not it has strings
     for it: two letters, a script (zh-Hant, zh_Hant), a region (pt-PT,

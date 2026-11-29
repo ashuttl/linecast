@@ -811,8 +811,12 @@ class TestTablesComplete:
     # name, a unit spaced or spelled out in a sentence ("12 mm of
     # rain", "3 inches of snow"), rain likely in a part of the day
     # rather than from an hour, and Hungarian's showers and storms, which
-    # form rather than begin.
+    # form rather than begin; and a month's name as a date bends it
+    # (Russian's "16 рамадана"), for the Hijri, Hebrew and Solar Hijri
+    # dates (_i18n.name_in_date).
     VARIANTS = {"linecast.sunshine.i18n": ("_dawn", "_dusk"),
+                "linecast.moon.i18n": ("_in_date",),
+                "linecast._i18n": ("_in_date",),
                 # a count's plural forms, cli_i18n.counted
                 "linecast.cli_i18n": ("_zero", "_one", "_two", "_few", "_many", "_other"),
                 "linecast.weather.i18n": ("_one", "_ma", "_vi", "_pl", "_by", "_few", "_many",

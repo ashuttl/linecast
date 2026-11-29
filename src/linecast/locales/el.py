@@ -749,6 +749,9 @@ HIJRI_MONTHS = {
     "shawwal": "Σαουάλ",
     "dhu_al_qadah": "Ντου αλ-Καντά",
     "dhu_al_hijjah": "Ντου αλ-Χιτζά",
+    # Inside a date Ραμαζάνι takes its genitive, as the Greek Wikipedia's
+    # "του Ραμαζανιού"; the other names do not decline
+    "ramadan_in_date": "Ραμαζανιού",
 }
 
 

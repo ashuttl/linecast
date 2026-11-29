@@ -116,7 +116,11 @@ FULL_MONTHS = ["January", "February", "March", "April", "May", "June",
 # which Persian writes every date and which `linecast dates solar-hijri`
 # chooses in any language: the moon's panel and month grid and the
 # sunshine year's axis and hover ("1 Mehr 1405").  These are the
-# customary English transliterations of فروردین to اسفند.
+# customary English transliterations of فروردین to اسفند.  A language
+# whose dates bend the month's name may add the form a date takes under
+# the key with "_in_date" ("mehr_in_date": Russian's "1 мехра 1405",
+# the genitive); a date reads it, and a month heading a calendar keeps
+# the name as it stands.
 SOLAR_HIJRI_MONTHS = {
     "farvardin": "Farvardin",
     "ordibehesht": "Ordibehesht",
@@ -851,7 +855,8 @@ MOON = {
     "wan_phra_today": "Wan Phra today",
     # The Islamic (Hijri) date, beside the phase and in the month grid's
     # hover chip; {day} and {year} are numbers, {month} is one of
-    # HIJRI_MONTHS, and {era} is hijri_era: "23 Ramadan 1447 AH"
+    # HIJRI_MONTHS (its "_in_date" form where your file has one), and
+    # {era} is hijri_era: "23 Ramadan 1447 AH"
     "hijri_date": "{day} {month} {year} {era}",
     # The era the Hijri year is counted in, after the year in the date
     # and in the month grid's title: AH, anno Hegirae
@@ -862,8 +867,9 @@ MOON = {
     "year_turn": "Nowruz {year}",
     # The Hebrew date, beside the phase and in the month grid's hover
     # chip; {day} and {year} are numbers and {month} is one of
-    # HEBREW_MONTHS: "20 Elul 5786".  Hebrew writes its own date in
-    # Hebrew letters, which the code builds, so its file leaves it out.
+    # HEBREW_MONTHS (its "_in_date" form where your file has one):
+    # "20 Elul 5786".  Hebrew writes its own date in Hebrew letters,
+    # which the code builds, so its file leaves it out.
     "hebrew_date": "{day} {month} {year}",
     # The first day of a Hebrew month, before the date in the grid's
     # hover chip; {month} is one of HEBREW_MONTHS: "Rosh Chodesh Elul"
@@ -1016,7 +1022,11 @@ ZODIAC = {
 # in the date beside the phase, the panel's coming month, the month
 # grid's title, and the corner of each day's cell.  These are the
 # customary English transliterations; a language whose own sources write
-# the months another way (Ramazan, Şevval) uses its own.
+# the months another way (Ramazan, Şevval) uses its own.  A language
+# whose dates bend the month's name may add the form MOON's hijri_date
+# takes under the key with "_in_date" ("ramadan_in_date": Russian's
+# "16 рамадана", the genitive); everything else keeps the name as it
+# stands, and a month the language leaves unbent needs none.
 HIJRI_MONTHS = {
     "muharram": "Muharram",
     "safar": "Safar",
@@ -1129,7 +1139,9 @@ SKY_CULTURES = {
 # The months of the Hebrew calendar: in the date beside the phase, the
 # panel's coming month, the month grid's title, and the corner of each
 # day's cell.  These are the customary transliterations, Nisan to Adar;
-# a year that adds a month has two Adars, Adar I and Adar II.
+# a year that adds a month has two Adars, Adar I and Adar II.  As with
+# HIJRI_MONTHS, a language may add the form MOON's hebrew_date takes
+# under the key with "_in_date" ("kislev_in_date": "19 кислева").
 HEBREW_MONTHS = {
     "nisan": "Nisan",
     "iyar": "Iyar",

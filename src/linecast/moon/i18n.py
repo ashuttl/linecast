@@ -5,7 +5,7 @@ views; this module holds the strings specific to the ``moon`` command
 and the way each language writes a month and day.
 """
 
-from linecast._i18n import DAY_NAMES, MONTHS, LocaleTable, base_language, has_text, lang_of, lookup, plural_category, setting, table_for
+from linecast._i18n import DAY_NAMES, MONTHS, LocaleTable, base_language, has_text, lang_of, lookup, name_in_date, plural_category, setting, table_for
 
 _MOON_STRINGS = LocaleTable("MOON")
 
@@ -500,8 +500,10 @@ def hijri_month_name(month, lang):
 
 
 def hijri_date_label(year, month, day, lang):
-    """23 Ramadan 1447 AH — the Hijri date as it is customarily written."""
-    return lookup(_MOON_STRINGS, "hijri_date", lang, day=day, month=hijri_month_name(month, lang),
+    """23 Ramadan 1447 AH — the Hijri date as it is customarily written,
+    the month in the form a date takes (23 рамадана)."""
+    month_name = name_in_date(_HIJRI_MONTHS, _HIJRI_MONTH_KEYS[month - 1], lang)
+    return lookup(_MOON_STRINGS, "hijri_date", lang, day=day, month=month_name,
                   year=year, era=hijri_era(lang))
 
 
@@ -569,19 +571,23 @@ _GERESH, _GERSHAYIM = "׳", "״"
 
 
 
+def _hebrew_month_key(year, month):
+    from linecast.astro.calendars.hebrew import is_leap_year
+    return "adar_1" if month == 12 and is_leap_year(year) else _HEBREW_MONTH_KEYS[month - 1]
+
+
 def hebrew_month_name(year, month, lang="en"):
     """The month's name; the twelfth is Adar I in a year with two Adars."""
-    from linecast.astro.calendars.hebrew import is_leap_year
-    key = "adar_1" if month == 12 and is_leap_year(year) else _HEBREW_MONTH_KEYS[month - 1]
-    return lookup(HEBREW_MONTHS, key, lang)
+    return lookup(HEBREW_MONTHS, _hebrew_month_key(year, month), lang)
 
 
 def hebrew_date_label(year, month, day, lang="en"):
-    """23 Tishrei 5787 — the Hebrew date as it is customarily written."""
+    """23 Tishrei 5787 — the Hebrew date as it is customarily written,
+    the month in the form a date takes (23 тишрея)."""
     if lang == "he":
         return hebrew_date_hebrew(year, month, day)
-    return lookup(_MOON_STRINGS, "hebrew_date", lang, day=day,
-                  month=hebrew_month_name(year, month, lang), year=year)
+    month_name = name_in_date(HEBREW_MONTHS, _hebrew_month_key(year, month), lang)
+    return lookup(_MOON_STRINGS, "hebrew_date", lang, day=day, month=month_name, year=year)
 
 
 def hebrew_holiday_name(key, lang="en"):

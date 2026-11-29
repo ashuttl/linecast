@@ -302,6 +302,18 @@ class TestLabels:
         assert hijri_date_label(1447, 12, 10, "hi") == "10 Dhu al-Hijjah 1447 AH"
         assert hijri_date_label(1447, 12, 10, "fr") == "10 Dhou al-hijja 1447 AH"
 
+    def test_a_date_bends_the_month_where_the_language_does(self):
+        # The genitive inside a date; the name stays as it stands in the
+        # month grid and where a language leaves it unbent
+        assert hijri_date_label(1447, 9, 16, "ru") == "16 рамадана 1447 г. х."
+        assert hijri_date_label(1447, 8, 6, "uk") == "6 шаабана 1447 р. х."
+        assert hijri_date_label(1447, 9, 27, "cs") == "27. ramadánu 1447 AH"
+        assert hijri_date_label(1447, 1, 10, "sk") == "10. muharramu 1447 AH"
+        assert hijri_date_label(1447, 9, 16, "el") == "16 Ραμαζανιού 1447 μ.Ε."
+        assert hijri_date_label(1447, 9, 16, "pl") == "16 ramadan 1447 A.H."
+        assert hijri_date_label(1448, 6, 19, "ru") == "19 джумада аль-ахира 1448 г. х."
+        assert hijri_month_name(9, "ru") == "рамадан"
+
     def test_indonesian_spellings(self):
         assert hijri_date_label(1447, 10, 1, "id") == "1 Syawal 1447 H"
         assert hijri_month_name(3, "id") == "Rabiulawal"
