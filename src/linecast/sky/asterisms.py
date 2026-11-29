@@ -49,7 +49,9 @@ ASTERISMS = [
                # in Estonian folk astronomy.
                "et": "Suur Vanker",
                # ga: ga.wikipedia "Camchéachta", and "An Béar Mór", lead.
-               "ga": "An Camchéachta"}},
+               "ga": "An Camchéachta",
+               # tl: the article title, tl.wikipedia "Malaking Pangsawsaw".
+               "tl": "Malaking Pangsawsaw"}},
     {"name": "Little Dipper",
      "stars": ["α UMi", "β UMi", "γ UMi", "δ UMi", "ε UMi", "ζ UMi", "η UMi"],
      "aliases": [],
@@ -270,7 +272,10 @@ ASTERISMS = [
                "ga": "Slat an Rí",
                # lt: lt.wikipedia "Orionas (žvaigždynas)" and "Asterizmas
                # (astronomija)".
-               "lt": "Oriono juosta"}},
+               "lt": "Oriono juosta",
+               # tl: tl.wikipedia "Balatik (asterismo)", whose lead gives
+               # "Sinturon ni Orion" as the Western name.
+               "tl": "Balatik"}},
     {"name": "Teapot",
      "stars": ["λ Sgr", "φ Sgr", "δ Sgr", "ε Sgr", "ζ Sgr", "σ Sgr", "τ Sgr", "γ Sgr"],
      "aliases": [],

@@ -33,7 +33,7 @@ LANGUAGES = (
     ("he", "Hebrew"), ("ar", "Arabic"), ("sw", "Swahili"), ("am", "Amharic"),
     ("zh", "Simplified Chinese"), ("zh-Hant", "Traditional Chinese"),
     ("ja", "Japanese"), ("ko", "Korean"),
-    ("th", "Thai"), ("vi", "Vietnamese"), ("id", "Indonesian"),
+    ("th", "Thai"), ("vi", "Vietnamese"), ("id", "Indonesian"), ("tl", "Filipino"),
     ("eo", "Esperanto"), ("la", "Latin"),
 )
 LANGUAGE_CODES = tuple(code for code, _name in LANGUAGES)
@@ -69,9 +69,14 @@ VARIANT_NAMES = {
 # and fr_CH need no entry.  Where the variant has a fuller country list
 # (Spain's Spanish is Spain's alone, Canada's French is Canada's alone),
 # the base is what the rest of the world gets.
+# Filipino is the one language whose locales name it in three letters:
+# glibc's fil_PH and CLDR's fil, beside ISO 639-1's tl and the older
+# tl_PH.  A three-letter code is read only where it is a key here, so
+# fil is never taken for Finnish.
 LANGUAGE_ALIASES = {
     "iw": "he",
     "nb": "no", "nn": "no",
+    "fil": "tl",
     "zh-hant": "zh-Hant", "zh-tw": "zh-Hant",
     "zh-hk": "zh-HK", "zh-mo": "zh-HK", "zh-hant-hk": "zh-HK", "zh-hant-mo": "zh-HK",
     "zh-hans": "zh", "zh-cn": "zh", "zh-sg": "zh",
@@ -251,14 +256,14 @@ def name_in_date(table, key, lang):
 
 def is_language_code(value):
     """A language code linecast could act on, whether or not it has strings
-    for it: two letters, a script (zh-Hant, zh_Hant), a region (pt-PT,
-    es_MX, es-419), or an alias of one.  An unlisted code leaves the app
-    in English and still reaches the providers that publish in it, as
-    India's alerts do."""
+    for it: two letters, or a longer alias (fil), then a script (zh-Hant,
+    zh_Hant) and a region (pt-PT, es_MX, es-419, fil_PH), or an alias of
+    one.  An unlisted code leaves the app in English and still reaches
+    the providers that publish in it, as India's alerts do."""
     if not isinstance(value, str) or not value.isascii():
         return False
-    return (re.fullmatch(r"[A-Za-z]{2}([-_][A-Za-z]{4})?([-_]([A-Za-z]{2}|[0-9]{3}))?", value)
-            is not None
+    m = re.fullmatch(r"([A-Za-z]{2,3})([-_][A-Za-z]{4})?([-_]([A-Za-z]{2}|[0-9]{3}))?", value)
+    return ((m is not None and (len(m.group(1)) == 2 or m.group(1).lower() in LANGUAGE_ALIASES))
             or value.lower() in LANGUAGE_ALIASES)
 
 

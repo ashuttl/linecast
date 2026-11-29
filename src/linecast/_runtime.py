@@ -229,13 +229,14 @@ def language_of(value):
     is "fr-CA", while "pt_BR" and "fr_BE" are the base "pt" and "fr".
     Chinese is two scripts, told apart by the subtags: "zh_TW", "zh_HK",
     "zh_MO", and "zh-Hant" name the traditional, "zh", "zh_CN", "zh_SG",
-    and "zh-Hans" the simplified.  "C", "POSIX", "C.UTF-8", and
-    three-letter codes such as "fil_PH" name none linecast could act on,
-    and neither does junk.
+    and "zh-Hans" the simplified.  A three-letter code counts only where
+    it is an alias: "fil" and "fil_PH" name Filipino, "tl".  "C",
+    "POSIX", "C.UTF-8", any other three-letter code such as "csb_PL",
+    and junk name none linecast could act on.
     """
-    from linecast._i18n import canonical_language
+    from linecast._i18n import LANGUAGE_ALIASES, canonical_language
     m = re.match(r"([a-z]+)((?:[-_][a-z0-9]+)*)", (value or "").strip().lower())
-    if m is None or len(m.group(1)) != 2:
+    if m is None or (len(m.group(1)) != 2 and m.group(1) not in LANGUAGE_ALIASES):
         return None
     return canonical_language(m.group(0))
 

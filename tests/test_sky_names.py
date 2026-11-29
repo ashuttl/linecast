@@ -45,6 +45,8 @@ ACCEPTED = {
         "lt": "The catalogue was baked before Lithuanian was a display language; Lithuanian "
               "Wikipedia names the constellations (Didieji Grįžulo Ratai, Orionas, Gulbė) for "
               "the next bake to read.",
+        "tl": "The catalogue was baked before Filipino was a display language; Wikidata's "
+              "Tagalog labels are few (Ursa Mayor, Orion) and mostly the Latin names.",
     },
     "stars": {
         "id": "Indonesian Wikipedia titles the stars by their IAU names or Bayer letters.",
@@ -66,6 +68,8 @@ ACCEPTED = {
               "has no article on Sirius or Polaris.",
         "lt": "The catalogue was baked before Lithuanian was a display language (Lithuanian "
               "Wikipedia has Sirijus, Denebas, Altayras).",
+        "tl": "The catalogue was baked before Filipino was a display language; Wikidata's "
+              "Tagalog labels are the IAU names (Sirius).",
     },
     "deep_sky": {
         "sw": "Swahili takes only sourced names, and none is sourced for a Messier object.",
@@ -84,6 +88,8 @@ ACCEPTED = {
               "am.wikipedia names the Milky Way (ሚልኪ ዌይ) but no Messier object.",
         "lt": "The deep-sky objects were baked before Lithuanian was a display language "
               "(Lithuanian Wikipedia has Sietynas, Andromedos ūkas).",
+        "tl": "The deep-sky objects were baked before Filipino was a display language "
+              "(Wikidata has Galaksiyang Andromeda).",
     },
 }
 
