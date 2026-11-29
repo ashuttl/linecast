@@ -39,6 +39,10 @@ _build_forms()
 
 ZWNJ, ZWJ, _TATWEEL = "\u200c", "\u200d", "\u0640"
 _HEH_HAMZA = "\u0647\u0654"
+# Urdu's izafat after heh goal, \u06c2: the one letter Urdu writes that has
+# no presentation forms, and the composed form of heh goal and the
+# hamza above
+_HEH_GOAL_HAMZA = "\u06c2"
 
 
 def joining_type(ch):
@@ -73,6 +77,10 @@ def shape(cells):
             # drawn as the one letter that has forms of its own: a mark
             # over a presentation form sits badly in a terminal's cell
             cell[0] = "\u06c0" + cell[0][2:]
+        elif cell[0].startswith(_HEH_GOAL_HAMZA):
+            # Drawn as heh goal's form with the hamza riding on it, so
+            # it joins the letter before it as heh goal does: \u0642\u0644\u0639\u06c2
+            cell[0] = "\u06c1\u0654" + cell[0][1:]
     n = len(cells)
     kinds = []
     for cell in cells:
