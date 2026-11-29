@@ -425,7 +425,7 @@ TIDES = {
     "high": "滿潮",
     "low": "乾潮",
     "no_data": "無潮汐資料",
-    "flood_stage": "警戒潮位",
+    "flood_stage": "警戒值",
     "highest_on": "最高潮位 {h} {date}",
     "predicted": "預報",
     "measured": "實測",
