@@ -562,7 +562,8 @@ def main():
                 matches = _find_matching_stations(override,
                                                   cli_location=args.location)
                 if not matches:
-                    from linecast.cli_i18n import cs, say
+                    from linecast._commands import say
+                    from linecast.cli_i18n import cs
                     say(cs("tides_no_station_matching", runtime.lang, query=override),
                         runtime.lang, sys.stderr)
                     sys.exit(1)
@@ -586,7 +587,8 @@ def main():
             lat, lng, country_code, resolved_label = resolve_location(
                 args.location, lang=runtime.lang, return_label=True)
             if lat is None:
-                from linecast.cli_i18n import cs, say
+                from linecast._commands import say
+                from linecast.cli_i18n import cs
                 say(cs("tides_location_unknown", runtime.lang), runtime.lang, sys.stderr)
                 sys.exit(1)
             # The lookups from here to the station's may all wait on the
@@ -635,7 +637,8 @@ def main():
                 return
 
             if station_id is None:
-                from linecast.cli_i18n import cs, say
+                from linecast._commands import say
+                from linecast.cli_i18n import cs
                 say(cs("tides_no_station", runtime.lang), runtime.lang, sys.stderr)
                 say("  " + cs("tides_no_station_try", runtime.lang), runtime.lang, sys.stderr)
                 if not TIDECHECK.available():

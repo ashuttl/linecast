@@ -188,7 +188,8 @@ def main():
     theme_arg = (args.theme
                  or os.environ.get("LINECAST_RADAR_THEME", "").strip()
                  or DEFAULT_THEME)
-    from linecast.cli_i18n import cs, say
+    from linecast._commands import say
+    from linecast.cli_i18n import cs
     theme = theme_id(theme_arg)
     if theme is None:
         say(cs("radar_unknown_theme", runtime.lang, theme=theme_arg,

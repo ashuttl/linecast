@@ -700,10 +700,10 @@ def main():
     if args.json_mode:
         print(json.dumps(collect(offline=args.offline), ensure_ascii=False, indent=2))
     else:
+        from linecast._commands import say
         from linecast._runtime import cli_lang
-        from linecast.terminal.bidi import for_stream
         lang = cli_lang()
-        print(for_stream(render(collect(offline=args.offline, lang=lang), lang)))
+        say(render(collect(offline=args.offline, lang=lang), lang), lang)
 
 
 if __name__ == "__main__":

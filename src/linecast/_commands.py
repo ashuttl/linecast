@@ -69,6 +69,17 @@ def translate(text, lang):
     return lookup(CLI, text, lang, **(kwargs_for(lang) if kwargs_for else {}))
 
 
+def say(text, lang, file=None):
+    """Print a line of the command line's text to *file* (stdout by
+    default), its right-to-left runs ordered for the terminal
+    (terminal.bidi.printed), whatever language the rest is in."""
+    file = sys.stdout if file is None else file
+    if not text.isascii():
+        from linecast.terminal.bidi import printed
+        text = printed(text, lang, file)
+    print(text, file=file)
+
+
 def formatter_class():
     """argparse's help formatter, keeping hyphenated words whole and
     speaking the command line's language.
@@ -165,6 +176,15 @@ def parser_class():
         def __init__(self, *args, **kwargs):
             super().__init__(*args, **kwargs)
             self._negative_number_matcher = re.compile(r"-\.?\d")
+
+        def _print_message(self, message, file=None):
+            # a help page or an error, through the same pass as the rest
+            # of the command line's text
+            if message and not message.isascii():
+                from linecast._runtime import cli_lang
+                from linecast.terminal.bidi import printed
+                message = printed(message, cli_lang(), file or sys.stderr)
+            super()._print_message(message, file)
 
         def error(self, message):
             from linecast._runtime import cli_lang

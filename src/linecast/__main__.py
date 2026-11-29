@@ -96,6 +96,14 @@ def main():
             _main()
         finally:
             sys.stdout.flush()
+    except SystemExit as exc:
+        # sys.exit(message), a UserError's: the message goes out through
+        # the pass the rest of the command line's text takes
+        if isinstance(exc.code, str) and not exc.code.isascii():
+            from linecast._runtime import cli_lang
+            from linecast.terminal.bidi import printed
+            exc.code = printed(exc.code, cli_lang(), sys.stderr)
+        raise
     except KeyboardInterrupt:
         # Ctrl-C while a view is still fetching, or in --print: the
         # reader's choice again, not a traceback's
@@ -148,12 +156,15 @@ def _main():
     # print it look it up.
     if not args or args[0] in ("-h", "--help"):
         from linecast import __version__
+        from linecast._commands import say
+        from linecast._runtime import cli_lang
         _set_lang(_lang_off(args)[1] or lead)
-        print(help_text(__version__))
+        lang = cli_lang()
+        say(help_text(__version__), lang)
         sky = sky_now()
         if sky:
             print()
-            print(sky)
+            say(sky, lang)
         sys.exit(0)
 
     if args[0] in ("-v", "--version"):
@@ -165,13 +176,16 @@ def _main():
         completion_args, flag = _lang_off(args[1:])
         _set_lang(flag or lead)
         if not completion_args or completion_args[0] in ("-h", "--help"):
-            print(completion_help())
+            from linecast._commands import say
+            from linecast._runtime import cli_lang
+            say(completion_help(), cli_lang())
             sys.exit(0)
         try:
             print(render_completion(completion_args[0]), end="")
         except ValueError:
             from linecast._runtime import cli_lang
-            from linecast.cli_i18n import cs, say
+            from linecast._commands import say
+            from linecast.cli_i18n import cs
             lang = cli_lang()
             say(cs("completion_unknown_shell", lang, shell=completion_args[0]), lang, sys.stderr)
             say(cs("completion_shells", lang, shells=", ".join(available_shells())), lang,
@@ -183,7 +197,8 @@ def _main():
     if cmd not in COMMANDS and cmd not in HIDDEN:
         import difflib
         from linecast._runtime import cli_lang
-        from linecast.cli_i18n import cs, say
+        from linecast._commands import say
+        from linecast.cli_i18n import cs
         _set_lang(lead)
         lang = cli_lang()
         say(cs("unknown_command", lang, command=cmd), lang, sys.stderr)

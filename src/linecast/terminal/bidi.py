@@ -510,6 +510,46 @@ def for_stream(text, stream=None):
     return "\n".join(_digits_only(line) for line in text.split("\n"))
 
 
+def printed(text, lang="en", stream=None, environ=None):
+    """`text` that is printed rather than laid out as a view -- a help
+    page, a settings command's report, an error -- as it should go to
+    `stream` (stdout by default).
+
+    On a terminal, each run of right-to-left text is ordered and its
+    letters joined as display() orders a view's rows, by the same mode
+    (LINECAST_BIDI, and the terminals known to order text themselves),
+    a stretch holding right-to-left text reading from the right in a
+    right-to-left `lang`, and the whole asked to be drawn as sent where
+    this pass does the ordering.  The digits are left as they are typed,
+    whatever the language: such text is full of flags and values to
+    type, --24h and 41.88,-87.63.  To a pipe it goes in logical order.
+    Text with no right-to-left letter comes back as it is.  The view's
+    own settings are put back afterwards."""
+    import sys
+    global _ui_rtl, _digits, _to_latin, _reorder, _visual
+    if not text or not _RTL_OR_CONTROL.search(text):
+        return text
+    stream = sys.stdout if stream is None else stream
+    try:
+        tty = stream.isatty()
+    except Exception:
+        tty = False
+    if not tty:
+        return text
+    from linecast._i18n import base_language, is_rtl
+    mode = bidi_mode(environ)
+    saved = (_ui_rtl, _digits, _to_latin, _reorder, _visual)
+    _ui_rtl, _digits, _to_latin = is_rtl(base_language(lang or "en")), None, False
+    _reorder, _visual = mode != "off", mode == "linecast"
+    try:
+        out = display(text)
+        from linecast.terminal.live import bidi_modes
+        explicit, implicit = bidi_modes()
+        return f"{explicit}{out}{implicit}"
+    finally:
+        _ui_rtl, _digits, _to_latin, _reorder, _visual = saved
+
+
 def _localise(ch):
     if _to_latin:
         o = ord(ch)

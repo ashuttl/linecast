@@ -15,7 +15,8 @@ from linecast._commands import formatter_class, parser_class
 from linecast._parsers import VersionAction
 from linecast._config import saved_location
 from linecast._log import UserError, exits_on_user_error
-from linecast.cli_i18n import cs, say
+from linecast._commands import say
+from linecast.cli_i18n import cs
 from linecast.settings._command import forget, remember, show_help
 
 

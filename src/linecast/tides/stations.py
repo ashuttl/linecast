@@ -357,6 +357,7 @@ def _find_matching_stations(query, cli_location=None):
 def _search_stations(query, metric=False, limit=20, cli_location=None, lang="en"):
     """Print stations matching *query* (all stations when empty), nearest
     first, in *lang*."""
+    from linecast._commands import say
     from linecast.cli_i18n import CLI, counted, cs
     nearby = not query.strip()
     matches = _find_matching_stations(query, cli_location=cli_location)
@@ -369,7 +370,7 @@ def _search_stations(query, metric=False, limit=20, cli_location=None, lang="en"
 
     if nearby:
         matches = [c for c in matches if c["dist_nm"] is not None] or matches
-        print(cs("tides_nearest", lang))
+        say(cs("tides_nearest", lang), lang)
 
     for c in matches[:limit]:
         left = c["name"] if c["id"] == c["name"] else f"{c['id']}  {c['name']}"
@@ -379,13 +380,13 @@ def _search_stations(query, metric=False, limit=20, cli_location=None, lang="en"
                 dist = f" — {c['dist_nm'] * 1.852:.0f} {cs('unit_km', lang)}"
             else:
                 dist = f" — {c['dist_nm'] * 1.15078:.0f} {cs('unit_mi', lang)}"
-        print(f"  {left}{dist}{PROVIDERS[c['source']].tag}")
+        say(f"  {left}{dist}{PROVIDERS[c['source']].tag}", lang)
 
     if len(matches) > limit:
         more = len(matches) - limit
-        print("  " + counted(CLI, "tides_more_stations", lang, more, n=more))
+        say("  " + counted(CLI, "tides_more_stations", lang, more, n=more), lang)
     print()
-    print(cs("tides_station_hint", lang))
+    say(cs("tides_station_hint", lang), lang)
     budget = tidecheck_budget_line(lang)
     if budget:
         print(budget)

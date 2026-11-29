@@ -13,7 +13,8 @@ Unicode when piped).
 """
 
 from linecast._config import saved
-from linecast.cli_i18n import cs, say
+from linecast._commands import say
+from linecast.cli_i18n import cs
 from linecast.settings._command import auto_line, fix_line, forget, remember, run, show, show_help
 from linecast._log import exits_on_user_error
 

@@ -19,7 +19,8 @@ from linecast._commands import fill, formatter_class, parser_class
 from linecast._runtime import LOCALE_VARS, cli_lang, resolve_lang
 from linecast._parsers import VersionAction
 from linecast._config import saved
-from linecast.cli_i18n import cs, say
+from linecast._commands import say
+from linecast.cli_i18n import cs
 from linecast.settings._command import forget, remember, show
 from linecast._log import exits_on_user_error
 

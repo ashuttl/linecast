@@ -13,8 +13,6 @@ These are the strings alone, below everything that prints them; the
 language a run speaks is _runtime.cli_lang's to say.
 """
 
-import sys
-
 from linecast._i18n import LocaleTable, fallbacks, has_text, lookup, plural_category
 
 CLI = LocaleTable("CLI")
@@ -103,8 +101,3 @@ def or_list(items, lang):
     if len(items) == 2:
         return cs("or_two", lang, first=items[0], last=items[1])
     return cs("or_more", lang, rest=", ".join(items[:-1]), last=items[-1])
-
-
-def say(text, lang, file=None):
-    """Print a line of the command line's text."""
-    print(text, file=sys.stdout if file is None else file)

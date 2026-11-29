@@ -20,7 +20,8 @@ from linecast import _runtime
 from linecast._commands import VIEW_NAMES, formatter_class, parser_class
 from linecast._parsers import VersionAction
 from linecast._log import exits_on_user_error
-from linecast.cli_i18n import cs, say
+from linecast._commands import say
+from linecast.cli_i18n import cs
 
 SHORT_NAMES = VIEW_NAMES
 

@@ -202,3 +202,40 @@ class TestCost:
 def _i18n_codes():
     from linecast._i18n import LOCALE_CODES
     return LOCALE_CODES
+
+
+class _Terminal(io.StringIO):
+    def isatty(self):
+        return True
+
+
+class TestRightToLeft:
+    LINE = "  --24h                 ساعت ۲۴ و 41.88"
+
+    def test_on_a_terminal_the_runs_are_ordered_and_the_digits_kept(self, monkeypatch):
+        from linecast.terminal.bidi import TERMINAL_EXPLICIT, TERMINAL_IMPLICIT, printed
+        monkeypatch.delenv("LINECAST_BIDI", raising=False)
+        out = printed(self.LINE, "fa", _Terminal())
+        assert out.startswith(TERMINAL_EXPLICIT + "  --24h ")
+        assert out.endswith(TERMINAL_IMPLICIT)
+        assert "41.88" in out and "--24h" in out        # no Persian digits put in
+        assert "ساعت" not in out                         # ordered and joined
+
+    def test_a_pipe_gets_it_as_it_is(self):
+        from linecast.terminal.bidi import printed
+        assert printed(self.LINE, "fa", io.StringIO()) == self.LINE
+        assert printed("usage: linecast", "fa", _Terminal()) == "usage: linecast"
+
+    def test_a_terminal_that_orders_text_itself_is_not_asked_to_stop(self, monkeypatch):
+        from linecast.terminal.bidi import TERMINAL_EXPLICIT, printed
+        monkeypatch.setenv("LINECAST_BIDI", "terminal")
+        out = printed(self.LINE, "fa", _Terminal())
+        assert TERMINAL_EXPLICIT not in out
+        assert "ساعت" in out                             # left in logical order, isolated
+
+    def test_the_views_own_settings_are_kept(self):
+        from linecast.terminal import bidi
+        bidi.configure("fa", {})
+        before = (bidi._ui_rtl, bidi._digits)
+        bidi.printed(self.LINE, "en", _Terminal())
+        assert (bidi._ui_rtl, bidi._digits) == before

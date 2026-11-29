@@ -12,7 +12,8 @@ saved or terminal's language.
 from linecast._commands import formatter_class, parser_class
 from linecast._config import read_config, save_config
 from linecast._parsers import VersionAction
-from linecast.cli_i18n import cs, or_list, say
+from linecast._commands import say
+from linecast.cli_i18n import cs, or_list
 
 
 def remember(key, value, lang="en"):
