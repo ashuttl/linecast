@@ -576,8 +576,11 @@ MOON = {
 }
 
 
-# No Portuguese list of the terms was found; these follow the Chinese
-# and the Spanish es.wikipedia gives, for a native reader to check
+# No Portuguese reference work names the terms.  These are the names
+# Xinhua's and People's Daily's Portuguese services use, and Ibrachina's
+# list (São Paulo) where they have none; those outlets often give the
+# pinyin instead.  Pequeno calor, Pequena neve and Pequena maturação are
+# glosses with no Portuguese source.
 SOLAR_TERMS = {
     "spring_equinox": "Equinócio de primavera",
     "clear_and_bright": "Claridade pura",
@@ -593,7 +596,7 @@ SOLAR_TERMS = {
     "white_dew": "Orvalho branco",
     "autumn_equinox": "Equinócio de outono",
     "cold_dew": "Orvalho frio",
-    "frosts_descent": "Descida da geada",
+    "frosts_descent": "Queda da geada",
     "start_of_winter": "Início do inverno",
     "minor_snow": "Pequena neve",
     "major_snow": "Grande neve",
