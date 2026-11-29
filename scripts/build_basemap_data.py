@@ -7,16 +7,57 @@ authoring time:
     NE_DIR=/path/to/geojson python3 scripts/build_basemap_data.py
 
 Output: src/linecast/data/basemap.json.gz
+
+The seven GeoJSON files named in main() come from the natural-earth-vector
+repository's geojson/ folder.  The vendored file was built from commit
+ca96624a (2 June 2022, version 5.2.0-pre), which is still master:
+
+    https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/<name>.geojson
+
+Natural Earth names its places and waters in 25 languages.  For the
+languages linecast speaks that it has no column for (WIKIDATA_LANG), the
+names are Wikidata's labels (CC0) for the item each feature's wikidataid
+points to.  They are asked for a thousand at a time and kept in NE_DIR as
+wikidata_labels.csv, so a rerun is offline; delete the file to ask again.
+The same seven files and the same wikidata_labels.csv rebuild the file
+byte for byte.
 """
 
+import csv
 import gzip
+import io
 import json
 import math
 import os
+import re
+import time
+import urllib.parse
+import urllib.request
 
 NE_DIR = os.environ.get("NE_DIR", ".")
 OUT = os.path.join(os.path.dirname(__file__), "..", "src", "linecast",
                    "data", "basemap.json.gz")
+
+# The languages linecast speaks that Natural Earth has no name column for,
+# and the Wikidata label language behind each, as
+# scripts/build_sky_catalogue.py asks for them.  Thai alone for now, the
+# one of them not written in the Latin alphabet.  The other ten (ro, da,
+# no as "nb", fi, cs, sk, is, cy, sw, eo) would add about 68 KB to the
+# file between them.
+WIKIDATA_LANG = {"th": "th"}
+WIKIDATA = "https://query.wikidata.org/sparql"
+WIKIDATA_CACHE = "wikidata_labels.csv"
+USER_AGENT = "basemap-label-bake/1.0 (Python urllib)"
+
+# Natural Earth's own name columns on the water layers, by its suffixes.
+# English is left out: the default name is already the English one, and
+# name_en drops the hemisphere ("Pacific Ocean" for both halves).  So are
+# Bengali, Hindi, and Urdu, which the cities carry but linecast does not
+# speak; they would add 23 KB.
+NE_WATER_LANGS = (
+    "ar", "de", "el", "es", "fa", "fr", "he", "hu", "id", "it", "ja", "ko",
+    "nl", "pl", "pt", "ru", "sv", "tr", "uk", "vi", "zh", "zht",
+)
 
 # whole world (lon_min, lat_min, lon_max, lat_max)
 REGION = (-180.0, -90.0, 180.0, 90.0)
@@ -24,7 +65,8 @@ REGION = (-180.0, -90.0, 180.0, 90.0)
 # Simplification tolerance in degrees.  Coastlines and lake shorelines (the
 # drawn foreground) and borders share one density here; marine polygons are
 # naming-only and never drawn, so they can be far coarser.  (The sister
-# project blips keeps a finer EPS_COAST — the copies differ only here.)
+# project blips keeps a finer EPS_COAST — the copies differ here, and in
+# the water names and the Wikidata names, which only this copy adds.)
 EPS_COAST = 0.012
 EPS_BORDER = 0.012
 EPS_MARINE = 0.05     # naming only, never drawn — can be much coarser
@@ -43,6 +85,112 @@ LAND_MIN_KM2 = 1.0
 def _load(name):
     with open(os.path.join(NE_DIR, name)) as fh:
         return json.load(fh)["features"]
+
+
+def _ask_wikidata(query):
+    """The query service's answer to a SPARQL query, as CSV rows."""
+    request = urllib.request.Request(
+        WIKIDATA, data=urllib.parse.urlencode({"query": query}).encode(),
+        headers={"Accept": "text/csv", "User-Agent": USER_AGENT})
+    text = urllib.request.urlopen(request, timeout=300).read().decode("utf-8")
+    return list(csv.DictReader(io.StringIO(text)))
+
+
+def wikidata_labels(qids):
+    """{qid: {wikidata lang: label}} for the items, from NE_DIR's
+    wikidata_labels.csv when it is there, else asked of the query
+    service a thousand items at a time and kept there.  The English
+    label comes too, so the kept answer shows which item each place was
+    joined to.  An item merged into another since answers with the other's
+    labels under the id that was asked for; a deleted one does not answer."""
+    path = os.path.join(NE_DIR, WIKIDATA_CACHE)
+    if not os.path.exists(path):
+        langs = ", ".join(f'"{code}"' for code in sorted({*WIKIDATA_LANG.values(), "en"}))
+        tail = ("rdfs:label ?l . BIND(LANG(?l) AS ?lang) "
+                "FILTER(?lang IN (" + langs + ")) }")
+        wanted = sorted(qids, key=lambda q: int(q[1:]))
+        print(f"asking Wikidata for {len(wanted)} items")
+        rows = []
+        for i in range(0, len(wanted), 1000):
+            if i:
+                time.sleep(5)
+            values = " ".join(f"wd:{qid}" for qid in wanted[i:i + 1000])
+            rows += _ask_wikidata("SELECT ?item ?lang ?l WHERE { VALUES ?item { "
+                                  + values + " } ?item " + tail)
+        found = {row["item"] for row in rows}
+        merged = [q for q in wanted if f"http://www.wikidata.org/entity/{q}" not in found]
+        if merged:
+            values = " ".join(f"wd:{qid}" for qid in merged)
+            rows += _ask_wikidata("SELECT ?item ?lang ?l WHERE { VALUES ?item { "
+                                  + values + " } ?item owl:sameAs ?to . ?to " + tail)
+        with open(path, "w", encoding="utf-8", newline="") as fh:
+            out = csv.DictWriter(fh, ("item", "lang", "l"), lineterminator="\n")
+            out.writeheader()
+            out.writerows(sorted(
+                rows, key=lambda r: (int(r["item"].rsplit("Q", 1)[-1]), r["lang"])))
+    labels = {}
+    with open(path, encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh):
+            qid = row["item"].rsplit("/", 1)[-1]
+            labels.setdefault(qid, {})[row["lang"]] = row["l"]
+    return labels
+
+
+# Words Thai Wikipedia puts before a place's name to say what kind of
+# division it is, which a map leaves off, as the sky's build drops
+# Hungarian's "csillagkép": เทศบาลนครเชียงใหม่ is the city municipality of
+# เชียงใหม่, ประเทศสิงคโปร์ the country of สิงคโปร์, อำเภอ a district.
+# The longest first, so เทศบาลนคร comes off whole.
+TH_DIVISIONS = ("เทศบาลนคร", "เทศบาลเมือง", "เทศบาลตำบล", "ประเทศ", "จังหวัด",
+                "อำเภอ", "มณฑล", "เขต")
+
+
+def place_label(label, lang, default):
+    """A Wikidata label as a map would print it, or None.  A trailing
+    parenthesis disambiguates the article and is not part of the name
+    ("พอร์ตแลนด์ (รัฐเมน)" is พอร์ตแลนด์), nor is a trailing ", country"
+    where the default name has no comma ("กอมบี, ไนจีเรีย" is กอมบี).  A
+    label with a digit in it is not a name, and neither is a Thai label
+    with Latin letters in it ("panama city fl")."""
+    text = re.sub(r"\s*\(.*?\)\s*$", "", label).strip()
+    if "," in text and "," not in default:
+        text = text.split(",")[0].strip()
+    if lang == "th":
+        if re.search(r"[A-Za-z]", text):
+            return None
+        for word in TH_DIVISIONS:
+            if text.startswith(word) and len(text) > len(word):
+                text = text[len(word):]
+                break
+    if not text or any(ch.isdigit() for ch in text):
+        return None
+    return text
+
+
+def wikidata_names(qid, default, labels, ne_id=None):
+    """{lang: name} from Wikidata's labels for the item, only where the
+    name differs from the default one; OVERRIDES, by the feature's
+    ne_id, have the last word."""
+    found = labels.get(qid or "", {})
+    out = {}
+    for lang, wd_lang in WIKIDATA_LANG.items():
+        text = place_label(found.get(wd_lang, ""), lang, default)
+        text = OVERRIDES.get(lang, {}).get(ne_id, text)
+        if text and text != default:
+            out[lang] = text
+    return out
+
+
+# Wikidata labels that are not the place's name, by language and the
+# feature's ne_id; an empty string drops the label, so the default name
+# shows.  Natural Earth joins these four places to another place's item,
+# and the label names that other place: Pyongsan (38.3°N) to Pyongyang's,
+# Bose (Baise) to Baicheng's, "Jianmen" (Tianmen, by its coordinates) to
+# Jingmen's, and Jalal-Abad to an item now labelled Manas.  Natural Earth's
+# own name columns carry the same mistakes (平壌 for Pyongsan in Japanese).
+OVERRIDES = {
+    "th": {1159139161: "", 1159149783: "", 1159146993: "", 1159136459: ""},
+}
 
 
 def _bbox_hit(coords):
@@ -155,8 +303,25 @@ def _polys(features, eps, min_ring=6):
     return out
 
 
-def _marine(features, eps):
-    """[name, area_deg2, rings] per named water body, smallest-first.
+def water_names(props, default, labels):
+    """{lang: name} for a water body: Natural Earth's name_<lang> columns,
+    then Wikidata's labels for the languages it has no column for, only
+    where the name differs from the default one.  The traditional
+    Chinese ``zht`` is dropped where it equals ``zh``, as for the cities."""
+    out = {}
+    for lang in NE_WATER_LANGS:
+        text = (props.get(f"name_{lang}") or "").strip()
+        if text and text != default:
+            out[lang] = text
+    if out.get("zht") == out.get("zh"):
+        out.pop("zht", None)
+    out.update(wikidata_names(props.get("wikidataid"), default, labels,
+                              props.get("ne_id")))
+    return out
+
+
+def _marine(features, eps, labels):
+    """[name, area_deg2, rings, names?] per named water body, smallest-first.
 
     Only used at runtime for point-in-polygon naming ("which water body is
     the view centre in?"), so simplification can be much coarser than the
@@ -164,7 +329,8 @@ def _marine(features, eps):
     exteriors and holes alike) are flattened into one list: even-odd ray
     casting over the lot gives correct containment.  Smallest-area-first
     ordering makes the first hit the most specific name (Gulf of Maine
-    before North Atlantic Ocean).
+    before North Atlantic Ocean).  The optional 4th element is the
+    {lang: name} dict of `water_names`, read as a city's names are.
     """
     out = []
     for ft in features:
@@ -176,6 +342,7 @@ def _marine(features, eps):
             name = (ft["properties"].get("name_en") or name.title()).strip()
         if not name:
             continue
+        names = water_names(ft["properties"], name, labels)
         g = ft["geometry"]
         polys = ([g["coordinates"]] if g["type"] == "Polygon"
                  else g["coordinates"] if g["type"] == "MultiPolygon" else [])
@@ -191,12 +358,26 @@ def _marine(features, eps):
                 if len(simp) >= 4:
                     rings.append(simp)
         if rings:
-            out.append([name, round(max(area, 0.0), 2), rings])
+            entry = [name, round(max(area, 0.0), 2), rings]
+            if names:
+                entry.append(names)
+            out.append(entry)
     out.sort(key=lambda m: m[1])
     return out
 
 
-def build_cities(features):
+def place_kept(ft):
+    """Whether a populated place makes the list: 40,000 people or a capital."""
+    minlon, minlat, maxlon, maxlat = REGION
+    lon, lat = ft["geometry"]["coordinates"]
+    if not (minlon <= lon <= maxlon and minlat <= lat <= maxlat):
+        return False
+    pr = ft["properties"]
+    capital = "capital" in (pr.get("FEATURECLA") or "").lower()
+    return int(pr.get("POP_MAX") or 0) >= 40000 or capital
+
+
+def build_cities(features, labels):
     """Extract [lon, lat, pop, name, translations?] entries from NE places.
 
     Uses the *full* ne_10m_populated_places set (not the _simple variant),
@@ -206,6 +387,7 @@ def build_cities(features):
     that actually differ from the default name, so Latin-script duplicates
     cost nothing.  The traditional-Chinese ``zht`` value is dropped when it
     equals the simplified ``zh`` value (they coincide for most places).
+    Wikidata's labels (`wikidata_names`) follow Natural Earth's columns.
 
     The stored population is POP_MAX — the LandScan urban-agglomeration
     figure — only for a place that can answer for its agglomeration:
@@ -218,19 +400,15 @@ def build_cities(features):
     the city proper undercounts exactly the places that matter most:
     San Francisco is 732k inside its own lines.
     """
-    minlon, minlat, maxlon, maxlat = REGION
     cities = []
     for ft in features:
-        lon, lat = ft["geometry"]["coordinates"]
-        if not (minlon <= lon <= maxlon and minlat <= lat <= maxlat):
+        if not place_kept(ft):
             continue
+        lon, lat = ft["geometry"]["coordinates"]
         pr = ft["properties"]
         pop_max = int(pr.get("POP_MAX") or 0)
         pop_min = int(pr.get("POP_MIN") or 0)
         fcla = pr.get("FEATURECLA") or ""
-        capital = "capital" in fcla.lower()
-        if pop_max < 40000 and not capital:
-            continue
         anchor = (pr.get("MEGACITY") == 1 or pop_min >= 1_000_000
                   or fcla.startswith("Admin-0 capital"))
         pop = pop_max if anchor else min(pop_max, pop_min)
@@ -240,6 +418,8 @@ def build_cities(features):
               if k.startswith("NAME_") and pr[k] and pr[k] != name}
         if tr.get("zht") == tr.get("zh"):
             tr.pop("zht", None)
+        # then Wikidata's, for the languages Natural Earth has no column for
+        tr.update(wikidata_names(pr.get("WIKIDATAID"), name, labels, pr.get("NE_ID")))
         entry = [round(lon, 3), round(lat, 3), pop, name]
         if tr:
             entry.append(tr)
@@ -274,15 +454,22 @@ def main():
 
     # 1:10m places (the 1:50m set is mostly capitals — it misses mid-size
     # cities like Portland, ME), filtered to keep the file reasonable
-    cities = build_cities(_load("ne_10m_populated_places.geojson"))
+    places = [f for f in _load("ne_10m_populated_places.geojson") if place_kept(f)]
+    seas = _load("ne_10m_geography_marine_polys.geojson")
+    named_lakes = _load("ne_50m_lakes.geojson")
+    labels = wikidata_labels(
+        {f["properties"]["WIKIDATAID"] for f in places if f["properties"].get("WIKIDATAID")}
+        | {f["properties"]["wikidataid"] for f in seas + named_lakes
+           if f["properties"].get("wikidataid") and f["properties"].get("name")})
+    cities = build_cities(places, labels)
 
     # named water bodies (gulfs, bays, seas, oceans) for the header's
     # "where am I" readout — naming only, never drawn.  Named inland lakes
     # join the list so the readout treats them as seas too ("Lake Superior");
     # unnamed lakes are dropped by tides.marine.  Re-sort so smallest-area-first
     # (most specific name) holds across the merged set.
-    marine = (_marine(_load("ne_10m_geography_marine_polys.geojson"), eps=EPS_MARINE)
-              + _marine(_load("ne_50m_lakes.geojson"), eps=EPS_MARINE))
+    marine = (_marine(seas, eps=EPS_MARINE, labels=labels)
+              + _marine(named_lakes, eps=EPS_MARINE, labels=labels))
     marine.sort(key=lambda m: m[1])
 
     data = {"region": list(REGION), "land": land, "lakes": lakes,

@@ -390,6 +390,23 @@ class TestVendoredDataLookups:
     def test_open_atlantic(self):
         assert marine_region(35.0, -40.0) == "North Atlantic Ocean"
 
+    def test_water_named_in_the_language(self):
+        # Natural Earth's own columns, and Wikidata's labels for Thai
+        assert marine_region(-30.0, -120.0, "ja") == "太平洋"
+        assert marine_region(43.3, -68.4, "ja") == "メイン湾"
+        assert marine_region(-30.0, -120.0, "th") == "มหาสมุทรแปซิฟิก"
+        # English keeps the hemisphere Natural Earth's name_en drops
+        assert marine_region(-30.0, -120.0, "en") == "South Pacific Ocean"
+
+    def test_thai_cities_named_from_wikidata(self):
+        # Natural Earth has no Thai column; the names are Wikidata's labels
+        assert nearest_city(13.75, 100.5, "th")[0] == "กรุงเทพมหานคร"
+        assert nearest_city(51.5, -0.12, "th")[0] == "ลอนดอน"
+        # less the municipality's designation (เทศบาลนครเชียงใหม่)
+        assert nearest_city(18.79, 98.98, "th")[0] == "เชียงใหม่"
+        # a language with neither keeps the default name
+        assert nearest_city(51.5, -0.12, "cy")[0] == "London"
+
     def test_land_is_not_water(self):
         assert marine_region(42.36, -71.06) is None  # Boston
 
