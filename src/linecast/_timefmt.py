@@ -56,6 +56,9 @@ _HOUR_24 = {
     # Catalan writes the hour with its symbol, as the IEC sets it: "cap a
     # les 15 h", "a la 1 h", one o'clock by the "_one" templates.
     "ca": "{h}\u00a0h",
+    # Latvian names the hour with its abbreviation, as a forecast or a
+    # timetable writes it: "ap plkst. 15", "līdz plkst. 21".
+    "lv": "plkst.\u00a0{h}",
     # Spanish and Portuguese drop the leading zero in running text: "hacia
     # las 9:00", "por volta das 9h".  One o'clock takes the singular
     # article ("hacia la 1:00", "por volta da 1h"), by the "_one" forms of

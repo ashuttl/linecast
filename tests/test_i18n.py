@@ -621,6 +621,85 @@ class TestCatalanWeather:
         assert DAY_NAMES["ca"] == ["dl.", "dt.", "dc.", "dj.", "dv.", "ds.", "dg."]
 
 
+class TestLatvianWeather:
+    def test_the_comparison_agrees_with_the_maximum(self):
+        # The subject is maksimālā temperatūra, the other day an adverb
+        runtime = SimpleNamespace(lang="lv", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == "Rītdienas maksimālā temperatūra būs par 4° augstāka nekā šodien"
+        assert same == "Rītdienas maksimālā temperatūra būs līdzīga kā šodien"
+
+    @staticmethod
+    def _hourly(code, chance):
+        return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                "weather_code": [0, 0, 0, 0, 0, code]}
+
+    def test_a_verb_is_the_same_for_one_and_many(self):
+        runtime = SimpleNamespace(lang="lv", use_24h=True)
+        now = datetime(2026, 8, 24, 12, 10)
+        assert "Lietus, visticamāk, sāksies ap plkst. 17" in (
+            _precipitation_line(self._hourly(63, 70), now, runtime))
+        assert "Lietusgāzes, visticamāk, sāksies ap plkst. 17" in (
+            _precipitation_line(self._hourly(81, 70), now, runtime))
+
+    def test_the_participle_agrees_with_what_falls(self):
+        # LVĢMC's iespējams agrees in gender and number: masculine
+        # singular, masculine plural (sniega graudi), feminine plural
+        # (lietusgāzes)
+        runtime = SimpleNamespace(lang="lv", use_24h=True)
+        now = datetime(2026, 8, 24, 12, 10)
+        assert "Ap plkst. 17 iespējams pērkona negaiss" in (
+            _precipitation_line(self._hourly(95, 40), now, runtime))
+        assert "Ap plkst. 17 iespējami sniega graudi" in (
+            _precipitation_line(self._hourly(77, 40), now, runtime))
+        assert "Ap plkst. 17 iespējamas lietusgāzes" in (
+            _precipitation_line(self._hourly(81, 40), now, runtime))
+
+    def test_the_hour_takes_its_abbreviation(self):
+        from linecast._timefmt import fmt_hour_phrase
+        runtime = SimpleNamespace(lang="lv")
+        assert fmt_hour_phrase(15, True, "lv") == "plkst. 15"
+        assert _s("around", runtime, time=fmt_hour_phrase(1, True, "lv")) == "ap plkst. 1"
+
+    def test_days_take_the_case_their_place_asks(self):
+        from linecast.weather.narrative import _day_span, _time_phrase
+        runtime = SimpleNamespace(lang="lv", use_24h=True)
+        now = datetime(2026, 8, 24, 12)     # a Monday
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        assert _day_span([wednesday, thursday], now, runtime) == "trešdien un ceturtdien"
+        # "no" takes the genitive, "līdz" the dative
+        assert _day_span([thursday, friday, saturday], now, runtime) == (
+            "no ceturtdienas līdz sestdienai")
+        assert _day_span([tuesday, wednesday, thursday], now, runtime) == (
+            "no rītdienas līdz ceturtdienai")
+        # The weekday's own "on" form, not its abbreviation "Tr"
+        assert _time_phrase(datetime(2026, 8, 26, 15), now, runtime) == "trešdien"
+
+    def test_past_precipitation_takes_the_genitive_and_the_decimal_comma(self):
+        runtime = SimpleNamespace(lang="lv", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "Pēdējās 24 stundās nokrita 4,0 mm lietus" in (
+            _past_precip_line(hourly, now, runtime))
+
+    def test_a_count_ending_in_one_but_not_eleven_is_singular(self):
+        from linecast.sunshine.i18n import relative_day
+        runtime = SimpleNamespace(lang="lv")
+        assert relative_day(1, runtime) == "pēc 1 dienas"
+        assert relative_day(21, runtime) == "pēc 21 dienas"
+        assert relative_day(11, runtime) == "pēc 11 dienām"
+        assert relative_day(10, runtime) == "pēc 10 dienām"
+        assert relative_day(-2, runtime) == "pirms 2 dienām"
+
+    def test_weekdays_use_the_cldr_abbreviations(self):
+        assert DAY_NAMES["lv"] == ["Pr", "Ot", "Tr", "Ce", "Pk", "Se", "Sv"]
+
+
 class TestMixedDays:
     def test_a_freezing_day_s_chance_is_named_in_words(self):
         """The hover names the kind as the past day's total does, not by

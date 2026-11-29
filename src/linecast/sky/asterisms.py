@@ -39,7 +39,9 @@ ASTERISMS = [
                # (אסטרונומיה)", lead.
                "pt": "Grande Carro", "ar": "بنات نعش الكبرى", "he": "העגלה הגדולה",
                # ca: the article title.
-               "ca": "Carro Gros"}},
+               "ca": "Carro Gros",
+               # lv: lv.wikipedia "Lielais Lācis", lead and text.
+               "lv": "Lielie Greizie Rati"}},
     {"name": "Little Dipper",
      "stars": ["α UMi", "β UMi", "γ UMi", "δ UMi", "ε UMi", "ζ UMi", "η UMi"],
      "aliases": [],
@@ -57,7 +59,9 @@ ASTERISMS = [
                "he": "העגלה הקטנה", "ar": "بنات نعش الصغرى", "fi": "Pieni Otava",
                "nl": "Kleine Steelpan", "ja": "小北斗七星", "id": "Biduk Kecil",
                # ca: ca.wikipedia "Constel·lació de l'Ossa Menor", lead.
-               "ca": "Carro Petit"}},
+               "ca": "Carro Petit",
+               # lv: lv.wikipedia "Mazais Lācis", lead.
+               "lv": "Mazie Greizie Rati"}},
     {"name": "Summer Triangle",
      "stars": ["α Lyr", "α Cyg", "α Aql"],
      "aliases": [],
@@ -76,7 +80,9 @@ ASTERISMS = [
                "he": "משולש הקיץ", "ar": "مثلث الصيف", "th": "สามเหลี่ยมฤดูร้อน",
                "cy": "Triongl yr Haf", "id": "Segitiga Musim Panas",
                # ca: the article title.
-               "ca": "Triangle d'estiu"}},
+               "ca": "Triangle d'estiu",
+               # lv: lv.wikipedia "Asterisms", its list.
+               "lv": "Vasaras trijstūris"}},
     {"name": "Winter Triangle",
      "stars": ["α CMa", "α CMi", "α Ori"],
      "aliases": [],
@@ -94,7 +100,9 @@ ASTERISMS = [
                "ar": "مثلث الشتاء", "th": "สามเหลี่ยมฤดูหนาว", "cy": "Triongl y Gaeaf",
                "id": "Segitiga Musim Dingin",
                # ca: the article title.
-               "ca": "Triangle Hivernal"}},
+               "ca": "Triangle Hivernal",
+               # lv: lv.wikipedia "Asterisms", its list.
+               "lv": "Ziemas trijstūris"}},
     {"name": "Winter Hexagon",
      "stars": ["α CMa", "α CMi", "β Gem", "α Aur", "α Tau", "β Ori"],
      "aliases": ["Winter Circle"],
@@ -130,7 +138,9 @@ ASTERISMS = [
                "he": "משולש האביב", "ar": "مثلث الربيع", "cy": "Triongl y Gwanwyn",
                "sv": "Vårtriangeln", "pt": "Triângulo da Primavera",
                # ca: the article title.
-               "ca": "Triangle de Primavera"}},
+               "ca": "Triangle de Primavera",
+               # lv: lv.wikipedia "Asterisms", its list.
+               "lv": "Pavasara trijstūris"}},
     {"name": "Great Square of Pegasus",
      "stars": ["α Peg", "β Peg", "γ Peg", "α And"],
      "aliases": ["Great Square", "Square of Pegasus"],
@@ -152,7 +162,10 @@ ASTERISMS = [
                "pt": "Quadrado do Pégaso", "fi": "Pegasuksen neliö",
                "da": "Pegasus-firkanten",
                # ca: the article title.
-               "ca": "Quadrat del Pegàs"}},
+               "ca": "Quadrat del Pegàs",
+               # lv: lv.wikipedia "Pegazs (zvaigznājs)", which writes
+               # "Pegasa kvadrātu"; the constellation's spelling there.
+               "lv": "Pegaza kvadrāts"}},
     {"name": "Northern Cross",
      "stars": ["α Cyg", "β Cyg", "γ Cyg", "δ Cyg", "ε Cyg"],
      "aliases": [],
@@ -171,7 +184,9 @@ ASTERISMS = [
                "is": "Norðurkrossinn", "id": "Salib Utara", "ko": "북십자성",
                "th": "กางเขนเหนือ", "pt": "Cruz do Norte",
                # ca: the article title.
-               "ca": "Creu del Nord"}},
+               "ca": "Creu del Nord",
+               # lv: lv.wikipedia "Gulbis (zvaigznājs)", lead.
+               "lv": "Ziemeļu krusts"}},
     {"name": "Orion's Belt",
      "stars": ["δ Ori", "ε Ori", "ζ Ori"],
      "aliases": ["Belt of Orion", "Three Kings", "Three Sisters", "Tres Marías",
@@ -192,7 +207,9 @@ ASTERISMS = [
                "th": "ดาวไถ", "ko": "오리온의 허리띠", "he": "חגורת אוריון",
                "is": "Fjósakonurnar",
                # ca: the article title.
-               "ca": "Cinturó d'Orió"}},
+               "ca": "Cinturó d'Orió",
+               # lv: the article title.
+               "lv": "Oriona josta"}},
     {"name": "Teapot",
      "stars": ["λ Sgr", "φ Sgr", "δ Sgr", "ε Sgr", "ζ Sgr", "σ Sgr", "τ Sgr", "γ Sgr"],
      "aliases": [],

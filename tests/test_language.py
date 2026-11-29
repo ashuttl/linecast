@@ -207,6 +207,11 @@ class ResolveLangTests(ConfigDirMixin):
             self.assertEqual(resolve_lang(None, {"LANG": value}), ("ca", "LANG"), value)
         self.assertEqual(resolve_lang(None, {"LINECAST_LANG": "ca-ES"}), ("ca", "LINECAST_LANG"))
 
+    def test_a_latvian_locale_reads_latvian(self):
+        for value in ("lv_LV.UTF-8", "lv_LV", "lv"):
+            self.assertEqual(resolve_lang(None, {"LANG": value}), ("lv", "LANG"), value)
+        self.assertEqual(resolve_lang(None, {"LINECAST_LANG": "lv-LV"}), ("lv", "LINECAST_LANG"))
+
     def test_chinese_locales_name_their_script(self):
         # Taiwan, Hong Kong, and Macau write the traditional characters,
         # Hong Kong and Macau with their own words; the mainland and
