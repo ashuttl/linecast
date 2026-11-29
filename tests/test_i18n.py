@@ -831,7 +831,13 @@ class TestTablesComplete:
                 ("linecast.moon.i18n", "zh-Hant"): _LUNAR_DATE,
                 ("linecast.moon.i18n", "vi"): _LUNAR_DATE,
                 ("linecast.moon.i18n", "th"): {"thai_month", "thai_waxing", "thai_waning"},
-                ("linecast.moon.i18n", "he"): {"hebrew_date"}}
+                ("linecast.moon.i18n", "he"): {"hebrew_date"},
+                # The Council's own words, carried by its leave: they
+                # stay as it wrote them until a translation has its
+                # leave too. Only "Source:" is the app's to translate.
+                ("linecast.moon.i18n", "*"): {
+                    "anahulu_hoonui", "anahulu_poepoe", "anahulu_hoemi", "kapu_ku", "ole",
+                    "kapu_hua", "kapu_kaloa", "kapu_kane", "kapu_kane_lono"}}
 
     # Keys whose presence switches a feature on, and the languages it is
     # on in: Canada's humidex and wind chill show in English and French,
