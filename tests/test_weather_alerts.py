@@ -70,6 +70,18 @@ class TestBadgeLayout:
             lines = render_alerts(_alerts(), width=width)
             assert all(visible_len(line) <= width for line in lines)
 
+    def test_an_unnamed_alert_is_called_so_in_the_display_language(self):
+        from linecast.weather.i18n import _STRINGS
+        _STRINGS["xx"] = {"alert_unnamed": "Inconnue"}
+        try:
+            for alerts in (_alerts([""]), _alerts(["", ""])):
+                text = "".join(render_alerts(alerts, width=80, runtime=_runtime(lang="xx")))
+                assert "Inconnue" in text
+                assert "Unknown" not in text
+        finally:
+            del _STRINGS["xx"]
+        assert "Unknown" in "".join(render_alerts(_alerts([""]), width=80, runtime=_runtime()))
+
 
 class TestClickTargets:
     def test_a_click_finds_the_badge_under_it(self):

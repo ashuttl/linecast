@@ -416,6 +416,10 @@ WEATHER = {
     "Snow": "Snow",
     "Rain": "Rain",
     "Mix": "Mix",
+    # The name on an alert's badge, and on its panel, for a warning whose
+    # feed gave it none: "⚠ Unknown". A badge is fitted to the width, so
+    # a long word is cut short there.
+    "alert_unnamed": "Unknown",
     # Alert modal hints
     "q_to_close": "q to close",
     "o_to_open": "o to open in browser",
