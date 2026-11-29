@@ -734,6 +734,11 @@ SKY = {
     "overhead": "overhead",
     "planets_none": "no planets up",
     "star": "star",
+    # A star's, planet's or deep-sky object's brightness in the hover
+    # chip, {mag} the magnitude, signed for a planet: "mag 4.3",
+    # "mag +0.5", "mag −1.5". Short: it shares a line with the catalogue
+    # name or the object's size, "M31 · mag 3.4 · 178′ × 63′".
+    "magnitude": "mag {mag}",
     "search_prompt": "name or catalog ID",
     "search_none": "nothing by that name",
     "rises_at": "{name} rises at {time} in the {dir}",

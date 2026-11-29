@@ -950,11 +950,13 @@ def _chip(mouse_pos, hits, scene, runtime, cols, rows, graph_w, graph_h, view):
         major, minor = record['size']
         size = f"{major:g}′" if major == minor else f"{major:g}′ × {minor:g}′"
         size = size.replace(".", setting(lang_of(runtime), "decimal"))
-        detail = f"{record['id']} · mag {fmt_decimal(record['mag'], 1, runtime)} · {size}"
+        mag_txt = _sk("magnitude", runtime, mag=fmt_decimal(record['mag'], 1, runtime))
+        detail = f"{record['id']} · {mag_txt} · {size}"
     elif kind == "planet":
         key, alt, az, mag = payload
         sign = "+" if mag >= 0 else ""
-        title, detail = body_name(key, runtime), f"mag {sign}{fmt_decimal(mag, 1, runtime)}"
+        title = body_name(key, runtime)
+        detail = _sk("magnitude", runtime, mag=f"{sign}{fmt_decimal(mag, 1, runtime)}")
     else:
         i, alt, mag = payload
         lang = lang_of(runtime)
@@ -962,7 +964,7 @@ def _chip(mouse_pos, hits, scene, runtime, cols, rows, graph_w, graph_h, view):
                          else star_names(lang)).get(i, ("", ""))
         iau_name = star_names().get(i, ("", ""))[0]
         title = proper or desig or _sk("star", runtime)
-        mag_txt = f"mag {fmt_decimal(mag, 1, runtime)}"
+        mag_txt = _sk("magnitude", runtime, mag=fmt_decimal(mag, 1, runtime))
         detail = f"{desig} · {mag_txt}" if proper and desig else mag_txt
         if iau_name and iau_name != proper:
             # A culture's name, or the language's own, with the IAU's beside it.
