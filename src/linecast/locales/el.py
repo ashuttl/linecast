@@ -637,17 +637,17 @@ MOON = {
 }
 
 
-# The Greek renderings of the Chinese terms in The Epoch Times' Greek
-# list of the 24 solar terms and the Greek People's Daily (Λευκή
-# δροσιά); where those calque the English ("ear", "dew" as πάχνη), the
-# Chinese sense is kept: 芒种 is grain in the ear of corn, 白露 and 寒露
-# are dew.
+# The names two Greek feng-shui writers share (Λ. Παπανικός,
+# fengshui.gr; Τ. Καραγιαννόπουλος, astrofengshui.gr), as the Greek
+# People's Daily and CRI write several of them (Λευκή δροσιά, Μεγάλη
+# ζέστη); where the two differ, fengshui.gr's.  Σπόροι στο στάχυ for
+# 芒种 is a plain rendering: the two lists disagree there.
 SOLAR_TERMS = {
     "spring_equinox": "Εαρινή ισημερία",            # 春分
-    "clear_and_bright": "Λαμπερά και καθαρά",       # 清明
-    "grain_rain": "Βροχή των σπόρων",               # 谷雨
+    "clear_and_bright": "Καθαρό φως",               # 清明
+    "grain_rain": "Βροχή σιτηρών",                  # 谷雨
     "start_of_summer": "Αρχή του καλοκαιριού",      # 立夏
-    "grain_buds": "Φύτρα των σπόρων",               # 小满
+    "grain_buds": "Μικρή πλήρωση",                  # 小满
     "grain_in_ear": "Σπόροι στο στάχυ",             # 芒种
     "summer_solstice": "Θερινό ηλιοστάσιο",         # 夏至
     "minor_heat": "Μικρή ζέστη",                    # 小暑
@@ -657,7 +657,7 @@ SOLAR_TERMS = {
     "white_dew": "Λευκή δροσιά",                    # 白露
     "autumn_equinox": "Φθινοπωρινή ισημερία",       # 秋分
     "cold_dew": "Κρύα δροσιά",                      # 寒露
-    "frosts_descent": "Ερχομός της παγωνιάς",       # 霜降
+    "frosts_descent": "Πτώση πάχνης",               # 霜降
     "start_of_winter": "Αρχή του χειμώνα",          # 立冬
     "minor_snow": "Μικρό χιόνι",                    # 小雪
     "major_snow": "Μεγάλο χιόνι",                   # 大雪
@@ -665,7 +665,7 @@ SOLAR_TERMS = {
     "minor_cold": "Μικρό κρύο",                     # 小寒
     "major_cold": "Μεγάλο κρύο",                    # 大寒
     "start_of_spring": "Αρχή της άνοιξης",          # 立春
-    "rain_water": "Ανοιξιάτικες βροχές",            # 雨水
+    "rain_water": "Βρόχινα νερά",                   # 雨水
     "awakening_of_insects": "Ξύπνημα των εντόμων",  # 惊蛰
 }
 
