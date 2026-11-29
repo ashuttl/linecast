@@ -1152,3 +1152,81 @@ HEBREW_HOLIDAYS = {
     "shavuot": "Shavuot",
     "tisha_bav": "Tisha B'Av",
 }
+
+
+# The command line: what `linecast` prints outside a view.  Command
+# names, flags, choices and the placeholders in capitals (PLACE, QUERY,
+# LAT,LNG) are typed as they are, so they stay as they are in every
+# language, and so does a command quoted inside a sentence ('linecast
+# wind km/h').  A help line is wrapped to the terminal, so none has a
+# width limit unless its note gives one.
+CLI = {
+    # The words that join a list of choices, the choices typed as they
+    # are: "radar or satellite", "km/h, m/s, mph, or kn".  {first} and
+    # {last} are single choices; {rest} is every choice but the last,
+    # already joined by ", ".
+    "or_two": "{first} or {last}",
+    "or_more": "{rest}, or {last}",
+
+    # `linecast` alone, or `linecast --help`: the usage screen.
+    # Its first line, under the usage line; {version} is the version
+    # number, "2.13.1".
+    "usage_description": ("linecast {version} — weather, sunlight, the moon, the sky, "
+                          "tides, radar, and maps for the terminal"),
+    # The section titles over the three lists of commands.  The second
+    # says how a settings command works: alone it shows the setting,
+    # given a value it saves it.
+    "section_commands": "commands",
+    "section_settings": "settings (run alone to show, give a value to set)",
+    "section_housekeeping": "housekeeping",
+    # The page's last paragraph.  "Québec" and 41.88,-87.63 are examples
+    # of a place, by name and by coordinates; a name from your own
+    # language's world may stand in for Québec.  The flags stay as they
+    # are.
+    "usage_epilog": ("For one run, a flag stands in for a setting: --location \"Québec\" "
+                     "or 41.88,-87.63, --lang fr, --imperial, --24h. Run any command with "
+                     "--help for options."),
+    # The line under the page about the Moon tonight: its icon, the
+    # phase's name and how much of it is lit, "🌔 Waxing Gibbous, 82% lit".
+    # {percent} is the number with the language's percent sign.
+    "moon_tonight": "{icon} {name}, {percent} lit",
+    # One line for each command, beside its name on the usage screen;
+    # a view's line also opens its own --help page.
+    "blurb_weather": "Conditions now, the day's temperature curve, the forecast, and alerts",
+    "blurb_sunshine": "The sun's arc across the sky, dawn to dusk, or the whole year",
+    "blurb_moon": "The moon as it looks tonight, its rise and set, and a month calendar",
+    "blurb_sky": "The stars, planets, and Milky Way over you, as you would see them",
+    "blurb_tides": "Tide chart from the nearest station, or a global model where there is none",
+    "blurb_radar": "Weather radar over a map, the last hour and the next",
+    "blurb_maps": "Street maps, hillshaded terrain, and routes",
+    # "weather, moon, …" are command names, which stay as they are.
+    "blurb_link": "Make weather, moon, … short commands beside linecast",
+    "blurb_doctor": "Where files live, what the terminal supports, which providers answer",
+    # bash, zsh, fish and nushell are the shells' names.
+    "blurb_completion": "Shell completion script for bash, zsh, fish, or nushell",
+    # The settings commands' lines.  {choices} is the setting's choices,
+    # typed as they are and joined by or_two or or_more ("metric or
+    # imperial"); keep it first, where the reader looks for what to
+    # type, then what the setting does.
+    "blurb_location": "A fixed place, instead of the one your IP address suggests",
+    "blurb_units": "{choices}",
+    "blurb_wind": "{choices}: the unit for wind speeds, whatever the other units",
+    # The two choices are typed 12 and 24; these are their names.
+    "blurb_clock": "12-hour or 24-hour",
+    "blurb_week": "{choices}: where the week opens in the moon's month view",
+    "blurb_dates": "{choices}, for writing dates (solar-hijri is the default in Persian)",
+    # latin and native are typed as they are; 0-9 and ۰-۹ are the
+    # digits each writes.
+    "blurb_digits": ("latin (0-9) or native, for writing numbers (native, ۰-۹, is the "
+                     "default in Persian)"),
+    "blurb_icons": "{choices}",
+    "blurb_calendar": "{choices}: the traditional calendar the moon follows",
+    # The five named here are choices, typed as they are; seventeen is
+    # how many more there are.
+    "blurb_culture": ("chinese, hawaiian, norse, maori, boorong, and seventeen more, or "
+                      "none: whose constellations the sky draws"),
+    # The choices named here are typed as they are; the list leaves out
+    # the prayer-time conventions, which `linecast hours --help` lists.
+    "blurb_hours": ("halachic, halachic-mga, roman, japanese, islamic, swahili, or none: "
+                    "the hours sunshine reads the day in"),
+}

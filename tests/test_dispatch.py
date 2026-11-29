@@ -183,10 +183,13 @@ class Argv0DispatchTests(unittest.TestCase):
     def test_help_shares_the_commands_own_blurbs(self):
         # `linecast --help` and `linecast weather --help` open with the
         # same line, so the two pages cannot drift
+        # (the description is the CLI table's key, read as it prints)
         from linecast._parsers import weather_parser, maps_parser
+        from linecast.cli_i18n import cs
         for parser in (weather_parser(), maps_parser()):
             with self.subTest(prog=parser.prog):
-                self.assertIn(parser.description, self._unwrapped_help("/usr/bin/linecast"))
+                self.assertIn(cs(parser.description, "en"),
+                              self._unwrapped_help("/usr/bin/linecast"))
 
     def test_oneline_is_offered_only_by_the_views_that_have_a_line(self):
         from linecast import _parsers

@@ -18,14 +18,18 @@ def sky_now():
     try:
         from datetime import datetime, timezone
         from types import SimpleNamespace
-        from linecast._runtime import resolve_icons
+        from linecast._i18n import fmt_percent, moon_name
+        from linecast._runtime import cli_lang, resolve_icons
         from linecast.astro.ephemeris import moon_illuminated_fraction
+        from linecast.cli_i18n import cs
         from linecast.moon.phase import moon_phase
         from linecast.terminal import theme
         now = datetime.now(timezone.utc)
         icons, _source = resolve_icons()
-        _idx, name, icon = moon_phase(now, SimpleNamespace(icons=icons), bg_color=theme.theme_bg)
-        return f"{icon} {name}, {moon_illuminated_fraction(now) * 100:.0f}% lit"
+        runtime = SimpleNamespace(icons=icons, lang=cli_lang())
+        idx, _name, icon = moon_phase(now, runtime, bg_color=theme.theme_bg)
+        return cs("moon_tonight", runtime.lang, icon=icon, name=moon_name(idx, runtime),
+                  percent=fmt_percent(moon_illuminated_fraction(now) * 100, runtime))
     except Exception:
         return ""
 

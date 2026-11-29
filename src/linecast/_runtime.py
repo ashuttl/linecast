@@ -286,6 +286,19 @@ def resolve_lang(namespace=None, environ=None):
     return "en", "default"
 
 
+def cli_lang():
+    """The language the command line speaks in this run: a --lang on the
+    command line (still in sys.argv for a view, whose --help is printed
+    before its parser has read the rest of the line; taken off it by
+    __main__ for the other commands, into LANG_FLAG), else
+    LINECAST_LANG, the saved language, the terminal's locale, and
+    English, as resolve_lang has them."""
+    from types import SimpleNamespace
+    from linecast.cli_i18n import flag_lang
+    flag = flag_lang(sys.argv[1:])
+    return resolve_lang(SimpleNamespace(lang=flag) if flag else None)[0]
+
+
 def units_pref(env_var="WEATHER_UNITS", environ=None):
     """The user's explicit units preference, or None if they have none.
 

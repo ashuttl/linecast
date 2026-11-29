@@ -35,7 +35,7 @@ SRC = Path(__file__).resolve().parent.parent / "src" / "linecast"
 COMMANDS = {"weather", "sunshine", "moon", "sky", "tides", "radar", "maps"}
 LAYERS = {
     **dict.fromkeys(("__init__", "_paths", "_plaintext", "_geo", "_png", "_i18n", "_log",
-                     "_timefmt", "locales"), 0),
+                     "_timefmt", "locales", "cli_i18n"), 0),
     **dict.fromkeys(("_cache", "_http", "_rate_limit", "_config", "_location", "_geocode",
                      "_fanout"), 1),
     **dict.fromkeys(("terminal", "astro", "_xyz", "_commands", "_parsers", "_runtime"), 2),
