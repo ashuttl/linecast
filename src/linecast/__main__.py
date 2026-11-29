@@ -182,12 +182,15 @@ def _main():
     cmd = args[0]
     if cmd not in COMMANDS and cmd not in HIDDEN:
         import difflib
+        from linecast._runtime import cli_lang
+        from linecast.cli_i18n import cs, say
         _set_lang(lead)
-        print(f"linecast: unknown command '{cmd}'", file=sys.stderr)
+        lang = cli_lang()
+        say(cs("unknown_command", lang, command=cmd), lang, sys.stderr)
         near = difflib.get_close_matches(cmd, list(COMMANDS), n=1)
         if near:
-            print(f"Did you mean 'linecast {near[0]}'?", file=sys.stderr)
-        print("Run 'linecast --help' for usage.", file=sys.stderr)
+            say(cs("did_you_mean", lang, command=f"linecast {near[0]}"), lang, sys.stderr)
+        say(cs("run_help", lang), lang, sys.stderr)
         sys.exit(1)
 
     if cmd in OWN_LANG:

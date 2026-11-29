@@ -148,6 +148,20 @@ class TestPrinted:
         finally:
             del DOCTOR["ja"]
 
+    def test_errors_before_a_view_speak_the_runs_language(self):
+        CLI["ja"] = {"unknown_command": "linecast: 「{command}」というコマンドはありません",
+                     "did_you_mean": "もしかして「{command}」？",
+                     "radar_unknown_layer": "レーダーの層が違います: radar, satellite"}
+        try:
+            _out, err, code = run("--lang", "ja", "wether")
+            assert code == 1
+            assert err.startswith("linecast: 「wether」というコマンドはありません\n"
+                                  "もしかして「linecast weather」？\n")
+            _out, err, code = run("radar", "--layer", "fog", "--lang", "ja")
+            assert (code, err) == (2, "レーダーの層が違います: radar, satellite\n")
+        finally:
+            del CLI["ja"]
+
     def test_without_its_own_words_a_language_reads_english(self):
         out, _err, _code = run("--lang", "sw", "--help")
         assert "commands:" in out

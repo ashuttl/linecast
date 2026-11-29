@@ -782,6 +782,7 @@ class TestTablesComplete:
         "linecast.maps.i18n": {"unit_m", "unit_km", "unit_ft", "unit_mi"},
         "linecast.astro.hours.i18n": {"imsak", "fajr", "dhuhr", "asr", "maghrib", "isha",
                                       "koku_half"},
+        "linecast.cli_i18n": {"unit_km", "unit_mi"},
     }
     # Keys a language needs that English does not: the Slavic few-form,
     # Romanian's one and its "de" form for a count of days, a dawn and a

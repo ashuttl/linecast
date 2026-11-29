@@ -121,20 +121,21 @@ def _fetch(url, timeout=10):
     return fetch_json(url, headers=_headers(), timeout=timeout)
 
 
-def budget_line() -> str | None:
-    """One line on where today's requests stand, or None without a key:
+def budget_line(lang: str = "en") -> str | None:
+    """One line on where today's requests stand, or None without a key,
+    in *lang*:
 
         TideCheck: 12 of 50 free-tier requests used today (UTC)
     """
     if not is_available():
         return None
+    from linecast.cli_i18n import CLI, counted
     used = requests_today()
     if paid_tier():
-        return f"TideCheck: {used} requests sent today (UTC)"
+        return counted(CLI, "tidecheck_sent", lang, used, used=used)
     if used >= FREE_TIER_LIMIT:
-        return (f"TideCheck: all {FREE_TIER_LIMIT} free-tier requests used today"
-                " (UTC); cached results only until it resets")
-    return f"TideCheck: {used} of {FREE_TIER_LIMIT} free-tier requests used today (UTC)"
+        return counted(CLI, "tidecheck_spent", lang, FREE_TIER_LIMIT, limit=FREE_TIER_LIMIT)
+    return counted(CLI, "tidecheck_used", lang, used, used=used, limit=FREE_TIER_LIMIT)
 
 
 # ---------------------------------------------------------------------------

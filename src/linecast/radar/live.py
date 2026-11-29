@@ -188,34 +188,33 @@ def main():
     theme_arg = (args.theme
                  or os.environ.get("LINECAST_RADAR_THEME", "").strip()
                  or DEFAULT_THEME)
+    from linecast.cli_i18n import cs, say
     theme = theme_id(theme_arg)
     if theme is None:
-        print(f'Unknown radar theme "{theme_arg}". '
-              f'Themes: {", ".join(THEMES)}.', file=sys.stderr)
+        say(cs("radar_unknown_theme", runtime.lang, theme=theme_arg,
+               themes=", ".join(THEMES)), runtime.lang, sys.stderr)
         sys.exit(2)
 
     layer_arg = (args.layers
                  or os.environ.get("LINECAST_RADAR_LAYERS", "")).strip()
     layers = parse_layers(layer_arg)
     if layers is None:
-        print(f'Unknown radar layer in "{layer_arg}". Layers: temp, wind.',
-              file=sys.stderr)
+        say(cs("radar_unknown_layers", runtime.lang, layers=layer_arg), runtime.lang,
+            sys.stderr)
         sys.exit(2)
 
     layer = {"radar": "radar", "satellite": "sat", "sat": "sat"}.get(
         (args.layer or os.environ.get("LINECAST_RADAR_LAYER", "").strip()
          or "radar").lower())
     if layer is None:
-        print('Unknown radar layer. Layers: radar, satellite.',
-              file=sys.stderr)
+        say(cs("radar_unknown_layer", runtime.lang), runtime.lang, sys.stderr)
         sys.exit(2)
 
     source_arg = (args.source
                   or os.environ.get("LINECAST_RADAR_SOURCE", "")).strip().lower()
     if source_arg:
         if source_arg not in ("librewxr", "rainviewer", "iem"):
-            print('Unknown radar source. Sources: librewxr, rainviewer, iem.',
-                  file=sys.stderr)
+            say(cs("radar_unknown_source", runtime.lang), runtime.lang, sys.stderr)
             sys.exit(2)
         _sources.FORCED_SOURCE = source_arg
 

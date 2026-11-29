@@ -998,7 +998,8 @@ def parse_facing(text, runtime=None):
         for i, p in enumerate(points):
             if t.upper() == p.upper():
                 return i * 45.0
-    raise ValueError(f"not a direction: {text!r}")
+    from linecast.cli_i18n import cs
+    raise ValueError(cs("sky_not_a_direction", lang_of(runtime), text=repr(text)))
 
 
 @exits_on_user_error
@@ -1030,9 +1031,12 @@ def main():
         pool = targets(runtime, culture)
         found = search(args.at, pool, limit=1)
         if not found:
+            from linecast.cli_i18n import cs
             near = nearest_name(args.at, pool)
-            parser.error(f"nothing in the sky called {args.at!r}"
-                         + (f"; did you mean {near.label.split(' · ')[0]}?" if near else ""))
+            if near:
+                parser.error(cs("sky_not_found_near", runtime.lang, name=repr(args.at),
+                                near=near.label.split(" · ")[0]))
+            parser.error(cs("sky_not_found", runtime.lang, name=repr(args.at)))
         target = found[0]
         scene = Scene(_now().astimezone(timezone.utc), lat, lng)
         aim = target.place(scene)

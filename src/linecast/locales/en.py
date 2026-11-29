@@ -1477,6 +1477,81 @@ CLI = {
     "link_cannot_write": ("Cannot write in {directory}: {reason}. --dir puts the links in a "
                           "directory of your own on your PATH, such as ~/.local/bin."),
 
+    # Errors a command ends with before a view opens, on stderr.
+    # `linecast nosuch`: {command} as typed, and the nearest command,
+    # 'linecast weather'.
+    "unknown_command": "linecast: unknown command '{command}'",
+    "did_you_mean": "Did you mean '{command}'?",
+    "run_help": "Run 'linecast --help' for usage.",
+    # A place --location, `linecast location`, or a search found
+    # nothing; {query} is what was typed.  The second is for a pair of
+    # numbers that are no place on Earth.
+    "place_not_found": "No locations matching \"{query}\".",
+    "place_off_planet": ("\"{query}\" is not on the planet: latitude runs from -90 to 90, and "
+                         "longitude from -180 to 180."),
+    # The geocoder could not be reached; {error} is why, in English.
+    "search_failed": "Search failed: {error}",
+    # No place given, and none could be found from the internet address.
+    "location_unknown": "Could not determine location.",
+    # Under the places a --search lists: how to use one.  {prog} is the
+    # command ("linecast weather"); LAT,LNG is a placeholder.  The
+    # second line's "or:" is set under the first's "Usage:", so the
+    # commands start in one column: pad it with spaces to the width of
+    # your word for Usage.
+    "search_usage_flag": "Usage: {prog} --location LAT,LNG",
+    "search_usage_or": "   or: linecast location set LAT,LNG",
+    "search_usage": "Usage: linecast location set LAT,LNG",
+    # maps: a --profile that is none of the choices ({choices}, typed as
+    # they are), and a --to or --from ({flag}) no geocoder could look up.
+    "maps_invalid_profile": "maps: invalid profile '{profile}' — choose {choices}",
+    "maps_geocoder_unreachable": "maps: could not reach a geocoder for {flag}",
+    # radar: a theme, layer or source that is none of the choices; the
+    # choices are typed as they are.
+    "radar_unknown_theme": "Unknown radar theme \"{theme}\". Themes: {themes}.",
+    "radar_unknown_layers": "Unknown radar layer in \"{layers}\". Layers: temp, wind.",
+    "radar_unknown_layer": "Unknown radar layer. Layers: radar, satellite.",
+    "radar_unknown_source": "Unknown radar source. Sources: librewxr, rainviewer, iem.",
+    # sky --facing that is no direction, and --at that names nothing in
+    # the sky, with the nearest name where there is one; {text} and
+    # {name} are what was typed, quoted.
+    "sky_not_a_direction": "not a direction: {text}",
+    "sky_not_found": "nothing in the sky called {name}",
+    "sky_not_found_near": "nothing in the sky called {name}; did you mean {near}?",
+    # tides.  {query} is what was typed; the commands are typed as they
+    # are; 100nm is a hundred nautical miles.
+    "tides_no_station_matching": ("No stations matching \"{query}\". Try `linecast tides "
+                                  "--nearby` to list the nearest stations."),
+    "tides_location_unknown": "Could not determine location for tide station lookup.",
+    # Three lines, the second and third indented under the first.
+    "tides_no_station": ("No tide station within 100nm, and the global tide model has no "
+                         "coverage here (inland?)."),
+    "tides_no_station_try": ("Try `linecast tides --nearby` to list the nearest stations, or "
+                             "`linecast tides --station <id or name>`."),
+    "tides_tidecheck_hint": ("For more station coverage, set LINECAST_TIDECHECK_KEY (free at "
+                             "tidecheck.com)."),
+    # --year or --makeup ({flag}) at a station ({station}, its name)
+    # whose source predicts no further than a few days.
+    "tides_view_unavailable": ("{flag} is unavailable for {station}: this source has no "
+                               "year-round predictions; try --month"),
+    # `tides --nearby` and `tides --search`: the list's title, the count
+    # left off its end ({n}; a count, which may take the plural forms
+    # your language has: tides_more_stations_one, _few, _many), and how
+    # to open one.  The distance after each station is in unit_km or
+    # unit_mi.
+    "tides_nearest": "Nearest tide stations:",
+    "tides_more_stations": "... and {n} more",
+    "tides_station_hint": "Use `linecast tides --station <id or name>` to view one.",
+    "unit_km": "km",
+    "unit_mi": "mi",
+    # Where today's TideCheck requests stand, under the station list
+    # (TideCheck is a tide service with a free daily allowance; UTC
+    # says when the day turns).  {used} and {limit} are counts and may
+    # take the plural forms your language has (tidecheck_used_one, …).
+    "tidecheck_used": "TideCheck: {used} of {limit} free-tier requests used today (UTC)",
+    "tidecheck_spent": ("TideCheck: all {limit} free-tier requests used today (UTC); cached "
+                        "results only until it resets"),
+    "tidecheck_sent": "TideCheck: {used} requests sent today (UTC)",
+
     # doctor --help.
     "doctor_description": ("Show where linecast keeps its files, what it sees of the terminal, "
                            "and which providers answer"),

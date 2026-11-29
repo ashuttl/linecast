@@ -359,21 +359,23 @@ def without_country(label: str) -> str:
 def print_search(query, lang="en", prog=None):
     """Search cities using Open-Meteo geocoding API and print results,
     then how to use one: with *prog*'s --location, or by saving it."""
+    from linecast.cli_i18n import cs
     try:
         results = geocode(query, lang=lang)
     except GeocoderUnavailable as exc:
-        raise UserError(f"Search failed: {exc}") from exc
+        raise UserError(cs("search_failed", lang, error=exc)) from exc
     if not results:
         # as a --location that finds nothing ends: on stderr, status 1
-        raise UserError(f'No locations matching "{query}".')
+        raise UserError(cs("place_not_found", lang, query=query))
 
     for result in results:
         lat = result.get("latitude", 0)
         lng = result.get("longitude", 0)
         print(f"  {lat:.4f},{lng:.4f}  {result_label(result)}")
 
+    print()
     if prog:
-        print(f"\nUsage: {prog} --location LAT,LNG")
-        print("   or: linecast location set LAT,LNG")
+        print(cs("search_usage_flag", lang, prog=prog))
+        print(cs("search_usage_or", lang))
     else:
-        print("\nUsage: linecast location set LAT,LNG")
+        print(cs("search_usage", lang))

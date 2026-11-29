@@ -609,8 +609,7 @@ def set_current(runtime):
     _bidi.configure(getattr(runtime, "lang", "en"))
 
 
-def place_for(args, runtime, unknown="Could not determine location.", zone=False,
-              name=False):
+def place_for(args, runtime, unknown=None, zone=False, name=False):
     """The place a view is for, as (lat, lng, country, label, runtime).
 
     It is the place --location names, else the user's own: the one
@@ -637,7 +636,8 @@ def place_for(args, runtime, unknown="Could not determine location.", zone=False
     lat, lng, country, label = resolve_location(
         args.location, lang=runtime.lang, return_label=True)
     if lat is None:
-        raise UserError(unknown)
+        from linecast.cli_i18n import cs
+        raise UserError(unknown or cs("location_unknown", runtime.lang))
     # A saved place has the name it was saved under, which the views show
     # as they show a typed place's, rather than asking the geocoder for
     # one, when the name is in the language on screen.  In another, the

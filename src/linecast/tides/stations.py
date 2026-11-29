@@ -354,9 +354,10 @@ def _find_matching_stations(query, cli_location=None):
     return candidates
 
 
-def _search_stations(query, metric=False, limit=20, cli_location=None):
+def _search_stations(query, metric=False, limit=20, cli_location=None, lang="en"):
     """Print stations matching *query* (all stations when empty), nearest
-    first."""
+    first, in *lang*."""
+    from linecast.cli_i18n import CLI, counted, cs
     nearby = not query.strip()
     matches = _find_matching_stations(query, cli_location=cli_location)
 
@@ -364,26 +365,27 @@ def _search_stations(query, metric=False, limit=20, cli_location=None):
     # finds nothing
     if not matches and not nearby:
         # as a --station that finds nothing ends: on stderr, status 1
-        raise UserError(f"No stations matching \"{query}\". "
-                        "Try `linecast tides --nearby` to list the nearest stations.")
+        raise UserError(cs("tides_no_station_matching", lang, query=query))
 
     if nearby:
         matches = [c for c in matches if c["dist_nm"] is not None] or matches
-        print("Nearest tide stations:")
+        print(cs("tides_nearest", lang))
 
     for c in matches[:limit]:
         left = c["name"] if c["id"] == c["name"] else f"{c['id']}  {c['name']}"
         dist = ""
         if c["dist_nm"] is not None:
             if metric:
-                dist = f" — {c['dist_nm'] * 1.852:.0f} km"
+                dist = f" — {c['dist_nm'] * 1.852:.0f} {cs('unit_km', lang)}"
             else:
-                dist = f" — {c['dist_nm'] * 1.15078:.0f} mi"
+                dist = f" — {c['dist_nm'] * 1.15078:.0f} {cs('unit_mi', lang)}"
         print(f"  {left}{dist}{PROVIDERS[c['source']].tag}")
 
     if len(matches) > limit:
-        print(f"  ... and {len(matches) - limit} more")
-    print("\nUse `linecast tides --station <id or name>` to view one.")
-    budget = tidecheck_budget_line()
+        more = len(matches) - limit
+        print("  " + counted(CLI, "tides_more_stations", lang, more, n=more))
+    print()
+    print(cs("tides_station_hint", lang))
+    budget = tidecheck_budget_line(lang)
     if budget:
         print(budget)

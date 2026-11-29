@@ -530,7 +530,7 @@ def main():
         query = args.search or ""
         _search_stations(query, metric=runtime.metric,
                          limit=15 if not query.strip() else 20,
-                         cli_location=args.location)
+                         cli_location=args.location, lang=runtime.lang)
         return
 
     # Ask the terminal how wide it draws things before the spinner has
@@ -562,9 +562,9 @@ def main():
                 matches = _find_matching_stations(override,
                                                   cli_location=args.location)
                 if not matches:
-                    print(f'No stations matching "{override}". '
-                          "Try `linecast tides --nearby` to list the nearest stations.",
-                          file=sys.stderr)
+                    from linecast.cli_i18n import cs, say
+                    say(cs("tides_no_station_matching", runtime.lang, query=override),
+                        runtime.lang, sys.stderr)
                     sys.exit(1)
                 best = matches[0]
                 provider = PROVIDERS[best["source"]]
@@ -586,7 +586,8 @@ def main():
             lat, lng, country_code, resolved_label = resolve_location(
                 args.location, lang=runtime.lang, return_label=True)
             if lat is None:
-                print("Could not determine location for tide station lookup.", file=sys.stderr)
+                from linecast.cli_i18n import cs, say
+                say(cs("tides_location_unknown", runtime.lang), runtime.lang, sys.stderr)
                 sys.exit(1)
             # The lookups from here to the station's may all wait on the
             # network, so the global model is asked ahead beside them
@@ -634,20 +635,19 @@ def main():
                 return
 
             if station_id is None:
-                hint = ("No tide station within 100nm, and the global tide "
-                        "model has no coverage here (inland?).\n"
-                        "  Try `linecast tides --nearby` to list the nearest stations, "
-                        "or `linecast tides --station <id or name>`.")
+                from linecast.cli_i18n import cs, say
+                say(cs("tides_no_station", runtime.lang), runtime.lang, sys.stderr)
+                say("  " + cs("tides_no_station_try", runtime.lang), runtime.lang, sys.stderr)
                 if not TIDECHECK.available():
-                    hint += ("\n  For more station coverage, set "
-                             "LINECAST_TIDECHECK_KEY (free at tidecheck.com).")
-                print(hint, file=sys.stderr)
+                    say("  " + cs("tides_tidecheck_hint", runtime.lang), runtime.lang,
+                        sys.stderr)
                 sys.exit(1)
 
         if args.view in ("year", "makeup") and not provider.year_view:
             spin.stop()
-            parser.error(f"--{args.view} is unavailable for {station_name}: "
-                         "this source has no year-round predictions; try --month")
+            from linecast.cli_i18n import cs
+            parser.error(cs("tides_view_unavailable", runtime.lang, flag=f"--{args.view}",
+                            station=station_name))
 
         station_meta, station_name, station_tz = _station_details(
             provider, station_id, station_name)

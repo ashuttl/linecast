@@ -1135,8 +1135,9 @@ def main():
         args.zoom = style.DEFAULT_ZOOM[args.view]
 
     if args.profile not in _route.PROFILES:
-        print(f"maps: invalid profile '{args.profile}' — choose "
-              f"{', '.join(_route.PROFILES)}", file=sys.stderr)
+        from linecast.cli_i18n import cs, say
+        say(cs("maps_invalid_profile", runtime.lang, profile=args.profile,
+               choices=", ".join(_route.PROFILES)), runtime.lang, sys.stderr)
         sys.exit(2)
 
     if args.search:
@@ -1172,14 +1173,15 @@ def main():
     # process when the network is down, which is no way to fail a
     # lighthouse.
     def _endpoint(query, flag):
+        from linecast.cli_i18n import cs, say
         try:
             hit = resolve_place(query, runtime.lang, near=(lat, lon))
         except SearchUnavailable:
-            print(f"maps: could not reach a geocoder for {flag}",
-                  file=sys.stderr)
+            say(cs("maps_geocoder_unreachable", runtime.lang, flag=flag), runtime.lang,
+                sys.stderr)
             sys.exit(1)
         if hit is None:
-            print(f'No locations matching "{query}".', file=sys.stderr)
+            say(cs("place_not_found", runtime.lang, query=query), runtime.lang, sys.stderr)
             sys.exit(1)
         return hit
 

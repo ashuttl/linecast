@@ -57,10 +57,10 @@ def _cmd_set(query):
         try:
             results = geocode(query)
         except GeocoderUnavailable as exc:
-            raise UserError(f"Search failed: {exc}") from exc
+            raise UserError(cs("search_failed", words, error=exc)) from exc
         if not results:
             from linecast._location import not_found
-            raise UserError(not_found(query))
+            raise UserError(not_found(query, words))
         r = results[0]
         lat, lng = r.get("latitude", 0), r.get("longitude", 0)
         label = result_label(r)
@@ -81,7 +81,7 @@ def _cmd_auto():
 def _cmd_search(query):
     from linecast._geocode import print_search
 
-    print_search(query)
+    print_search(query, lang=_lang())
 
 
 _ACTIONS = ("show", "set", "auto", "search")
