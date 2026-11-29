@@ -301,7 +301,7 @@ WEATHER = {
     "this_afternoon_by": "do večeri",
     "this_evening_by": "tijekom večeri",
     "tonight_by": "do ponoći",
-    "tomorrow_morning_by": "do sutra u podne",
+    "tomorrow_morning_by": "do sutra ujutro",
     "tomorrow_afternoon_by": "do sutra navečer",
     "tomorrow_evening_by": "sutra do ponoći",
     # DHMZ's nouns: "postupno razvedravanje", "naoblačenje"
@@ -425,10 +425,10 @@ LOCATIONS = {
     "add": "Dodaj mjesto",
     "clear": "Obriši nedavna mjesta",
     "loading": "Učitavanje: {name}…",
-    "failed": "{name}: vremenska prognoza nije se mogla učitati. Pokušajte ponovno.",
+    "failed": "{name}: vremenska prognoza se nije mogla učitati. Pokušajte ponovno.",
     "save": "Postavi kao zadano: {name}",
     "saved": "{name} je sada zadano mjesto za sve prikaze.",
-    "save_failed": "Zadano mjesto nije se moglo spremiti. Pokušajte ponovno.",
+    "save_failed": "Zadano mjesto se nije moglo spremiti. Pokušajte ponovno.",
 }
 
 
@@ -480,8 +480,10 @@ MAPS = {
     "profile_car": "automobilom",
     "profile_bike": "biciklom",
     "profile_foot": "pješice",
-    "dir_from": "od",
-    "dir_to": "do",
+    # Labels before a place's name: after "od" and "do" it would have to
+    # decline (od Zagreba); after the questions it stands as it is
+    "dir_from": "odakle",
+    "dir_to": "kamo",
     "dir_mode": "način",
     "steps_hint": "↑↓ korak · esc zatvori",
     "help_zoom_pointer": "zum na pokazivaču",
@@ -543,7 +545,7 @@ TIDES = {
     "station_id": "Postaja {id}",
     "loading": "Učitavanje",
     "no_tides": "{name}: nema prognoze morskih mijena.",
-    "load_failed": "{name}: morske mijene nisu se mogle učitati. Pokušajte ponovno.",
+    "load_failed": "{name}: morske mijene se nisu mogle učitati. Pokušajte ponovno.",
     "high": "Plima",
     "low": "Oseka",
     "no_data": "Nema podataka o mijenama",
@@ -1015,7 +1017,7 @@ CLI = {
     "fahrenheit_help": "temperature u Fahrenheitovim stupnjevima, neovisno o ostalim jedinicama",
     "kn_knots": "kn (čvorovi)",
     "wind_units_help": ("{choices}\nBrzina vjetra u ovoj jedinici, neovisno o ostalim jedinicama. "
-                        "Zadano: mph uz imperijalne jedinice; uz metričke m/s u jezicima čije je "
+                        "Zadano: mph uz imperijalne jedinice; uz metričke m/s u jezicima čije ih "
                         "prognoze koriste, inače km/h; 'linecast wind' sprema odabir"),
     "clock_24_help": "24-satni prikaz vremena",
     "clock_12_help": "12-satni prikaz vremena",
@@ -1070,9 +1072,9 @@ CLI = {
     "tides_month_help": ("otvara mjesečni prikaz: redak s mijenama svakog dana (v izmjenjuje "
                          "prikaze)"),
     "tides_year_help": ("otvara godišnji prikaz: predviđeni dnevni rasponi i izmjerene krajnosti, "
-                        "gdje postoje; traži izvor s cjelogodišnjim prognozama"),
+                        "gdje postoje; zahtijeva izvor s cjelogodišnjim prognozama"),
     "tides_makeup_help": ("otvara prikaz onoga što pokreće mijene: njihove uzroke kroz mjesec, "
-                          "godinu i dugi Mjesečev ciklus; traži izvor s cjelogodišnjim "
+                          "godinu i dugi Mjesečev ciklus; zahtijeva izvor s cjelogodišnjim "
                           "prognozama"),
 
     "sunshine_no_text_help": "skriva prateći tekst, a ostavlja mjesto i sat (t prebacuje)",
@@ -1173,7 +1175,7 @@ CLI = {
                          "od -180 do 180."),
     "search_failed": "Pretraživanje nije uspjelo: {error}",
     "location_unknown": "Lokacija se nije mogla utvrditi.",
-    "weather_unavailable": "Meteorološki podaci nisu se mogli dohvatiti.",
+    "weather_unavailable": "Meteorološki podaci se nisu mogli dohvatiti.",
     "search_usage_flag": "Uporaba: {prog} --location LAT,LNG",
     "search_usage_or": "    ili: linecast location set LAT,LNG",
     "search_usage": "Uporaba: linecast location set LAT,LNG",
@@ -1189,7 +1191,7 @@ CLI = {
     "sky_not_found_near": "na nebu nema ničega pod nazivom {name}; jeste li mislili „{near}”?",
     "tides_no_station_matching": ("Nema postaja koje odgovaraju upitu „{query}”. Najbliže "
                                   "postaje ispisuje `linecast tides --nearby`."),
-    "tides_location_unknown": "Lokacija za traženje mareografske postaje nije se mogla utvrditi.",
+    "tides_location_unknown": "Nije se mogla utvrditi lokacija za traženje mareografske postaje.",
     "tides_no_station": ("Unutar 100 nautičkih milja nema mareografske postaje, a globalni model "
                          "mijena ovdje nema pokrivenost (unutrašnjost?)."),
     "tides_no_station_try": ("Pokušajte `linecast tides --nearby` za popis najbližih postaja ili "
