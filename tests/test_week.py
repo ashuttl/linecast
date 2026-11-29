@@ -62,6 +62,11 @@ class ResolveWeekStartTests(ConfigDirMixin):
         self.assertEqual(resolve_week_start(None, {}, country="US"),
                          ("sunday", "auto"))
 
+    def test_default_is_sunday_in_ethiopia(self):
+        # As glibc's am_ET (week 7;19971130, a Sunday), CLDR, and
+        # Microsoft's Amharic style guide have it
+        self.assertEqual(default_week_start("ET"), "sunday")
+
     def test_default_is_saturday_in_egypt_and_the_gulf(self):
         for country in ("EG", "AE", "QA", "IR"):
             self.assertEqual(default_week_start(country), "saturday", country)
