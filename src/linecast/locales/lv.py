@@ -311,7 +311,7 @@ WEATHER = {
     # A part of the day as a deadline, for the snow on the ground by then
     "this_morning_by": "līdz pusdienlaikam",
     "this_afternoon_by": "līdz vakaram",
-    "this_evening_by": "vakara gaitā",
+    "this_evening_by": "līdz vēlam vakaram",
     "tonight_by": "līdz pusnaktij",
     "tomorrow_morning_by": "līdz rītdienas rītam",
     "tomorrow_afternoon_by": "līdz rītdienas pēcpusdienai",
@@ -700,13 +700,16 @@ MOON = {
     "animal_year": "{animal} gads",
     "wan_phra": "Wan Phra",
     "wan_phra_today": "Wan Phra šodien",
-    # The day with its full stop and the month in the nominative, as
-    # lv.wikipedia's "Islāma kalendārs" dates "1. muharams"
-    "hijri_date": "{day}. {month} {year} {era}",
+    # A full date runs from the year with its word, as a Gregorian one
+    # does ("2026. gada 23. sept."); the day with its full stop and the
+    # month in the nominative, as lv.wikipedia's "Islāma kalendārs" dates
+    # "1. muharams".  The month names the calendar, so the era is left
+    # to the titles.
+    "hijri_date": "{year}. gada {day}. {month}",
     "hijri_era": "AH",
     "year_turn": "Novrūzs {year}",
-    # As lv.wikipedia's "Hanuka" dates "25. kisļevs"
-    "hebrew_date": "{day}. {month} {year}",
+    # As lv.wikipedia's "Hanuka" dates "25. kisļevs", after the year
+    "hebrew_date": "{year}. gada {day}. {month}",
     "rosh_chodesh": "Roš Hodeš: {month}",
 }
 
@@ -745,8 +748,9 @@ SOLAR_TERMS = {
 
 
 # lv.wikipedia's titles: "Ķīniešu Jaunais gads", "Rudens vidus svētki";
-# the Dragon Boat Festival as its "Cjui Juaņs" names it, and Seollal as
-# its "Korejas kalendārs" does.  The Lantern Festival, Qixi and the
+# the Dragon Boat Festival as its "Cjui Juaņs" names it, Seollal as its
+# "Korejas kalendārs" does, and Chuseok as its "Dienvidkorejas vona"
+# does ("Čusoka (Chuseok)").  The Lantern Festival, Qixi and the
 # Double Ninth have no Latvian name in any source and take the Latvian
 # transcription of the Chinese, as lv.wikipedia writes 栖霞 Cjisja, with
 # svētki for 节.  The Japanese, the other Korean and the Vietnamese
@@ -764,7 +768,7 @@ LUNAR_FESTIVALS = {
     "seollal": "Sollals",
     "daeboreum": "Daeboreum",
     "dano": "Dano",
-    "chuseok": "Chuseok",
+    "chuseok": "Čusoks",
     "tet": "Tết",
     "tet_nguyen_tieu": "Tết Nguyên Tiêu",
     "hung_kings": "Giỗ Tổ Hùng Vương",
@@ -834,13 +838,13 @@ HIJRI_MONTHS = {
 }
 
 
-# lv.wikipedia's titles "Āšūra", "Dzīru svētki" and "Upurēšanas svētki";
-# Milad un-nabi and Lajlats al-kadrs as its "Islāma kalendārs" lists
-# them; the Day of Arafah after Arafata kalns in its "Hādžs"
+# lv.wikipedia's titles "Āšūra", "Maulids", "Dzīru svētki" and
+# "Upurēšanas svētki"; Lajlats al-kadrs as its "Islāma kalendārs" lists
+# it; the Day of Arafah after Arafata kalns in its "Hādžs"
 HIJRI_OBSERVANCES = {
     "new_year": "Islāma Jaunais gads",
     "ashura": "Āšūra",
-    "mawlid": "Milad un-nabi",
+    "mawlid": "Maulids",
     "ramadan": "Ramadāna sākums",
     "qadr": "Lajlats al-kadrs",
     "eid_fitr": "Dzīru svētki",
@@ -916,7 +920,10 @@ SKY_CULTURES = {
 # In lower case, as lv.wikipedia's "Hanuka" and "Pesahs" write kisļevs,
 # tevets and nisans; tišrejs as its "Sukots" writes it, and adars as its
 # "Purims".  The months no Latvian page names take the same
-# transcription.  A date names the month in the nominative.
+# transcription.  A date names the month in the nominative.  The two
+# Adars of a leap year are counted as the file counts the two rabī,
+# "1. adars" and "2. adars", spelled out inside a date; "adars II" lost
+# its last letter in the month grid's corner and read as "adars I".
 HEBREW_MONTHS = {
     "nisan": "nisans",
     "iyar": "ijars",
@@ -930,8 +937,10 @@ HEBREW_MONTHS = {
     "tevet": "tevets",
     "shevat": "ševats",
     "adar": "adars",
-    "adar_2": "adars II",
-    "adar_1": "adars I",
+    "adar_2": "2. adars",
+    "adar_2_in_date": "otrais adars",
+    "adar_1": "1. adars",
+    "adar_1_in_date": "pirmais adars",
 }
 
 
@@ -981,7 +990,7 @@ CLI = {
     "blurb_link": "Īsās komandas weather, moon, … blakus linecast",
     "blurb_doctor": "Faili, termināļa iespējas un pakalpojumu pieejamība",
     "blurb_completion": "Čaulas pabeigšanas skripts bash, zsh, fish vai nushell",
-    "blurb_location": "Fiksēta vieta, nevis tā, ko liecina jūsu IP adrese",
+    "blurb_location": "Fiksēta vieta, nevis tā, ko norāda jūsu IP adrese",
     "blurb_units": "{choices}",
     "blurb_wind": "{choices}: vēja ātruma mērvienība neatkarīgi no citām",
     "blurb_clock": "12 stundu vai 24 stundu",
@@ -990,7 +999,7 @@ CLI = {
     "blurb_digits": ("latin (0-9) vai native, skaitļu rakstībai (persiešu valodā noklusējums ir "
                      "native, ۰-۹)"),
     "blurb_icons": "{choices}",
-    "blurb_calendar": "{choices}: tradicionālais kalendārs, kam seko Mēness",
+    "blurb_calendar": "{choices}: tradicionālais kalendārs Mēness skatā",
     "blurb_culture": ("chinese, hawaiian, norse, maori, boorong un vēl septiņpadsmit vai none: "
                       "kuras tradīcijas zvaigznājus zīmē debesis"),
     "blurb_hours": ("halachic, halachic-mga, roman, japanese, islamic, swahili vai none: stundas, "
@@ -1127,8 +1136,8 @@ CLI = {
                          "mākoņu mozaīku katru stundu; S tos pārslēdz skatā. Noklusējums: radar"),
     "radar_layers_help": ("{choices}\nPapildus: temperatūra kā tonējums un vējš kā bultiņas; c "
                           "un W tos ieslēdz un izslēdz skatā. Noklusējums: neviens"),
-    "radar_source_help": ("librewxr, rainviewer vai iem (NEXRAD, tikai ASV): viens kadru avots "
-                          "vietai izvēlētā vietā, lai salīdzinātu, ko rāda katrs"),
+    "radar_source_help": ("librewxr, rainviewer vai iem (NEXRAD, tikai ASV): viens kadru avots, "
+                          "nevis vietai izvēlētais, lai salīdzinātu, ko rāda katrs"),
 
     # maps --help
     "maps_metric_help": "metriskās mērvienības: kilometri un metri",
@@ -1345,7 +1354,7 @@ CLI = {
     "icons_auto": "Ikonas iestatītas uz auto (nosaka pēc termināļa)",
 
     # linecast calendar
-    "calendar_description": "Parādīt vai iestatīt tradicionālo kalendāru, kam seko Mēness",
+    "calendar_description": "Parādīt vai iestatīt tradicionālo kalendāru Mēness skatā",
     "calendar_help_chinese": "农历 — mēneši no jaunmēnešiem pēc UTC+8",
     "calendar_help_japanese": "旧暦 — tie paši noteikumi pēc UTC+9",
     "calendar_help_korean": "음력 — tie paši noteikumi pēc UTC+9",
