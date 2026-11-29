@@ -60,7 +60,7 @@ Catalan (`ca`) is central Catalan, as written in Barcelona, and its weather word
 
 ## Filipino
 
-Filipino (`tl`) is the national language as the Komisyon sa Wikang Filipino writes it, under the name the Komisyon and Filipino software give it. `--lang fil`, `--lang tl`, and the locales `fil_PH` and `tl_PH` all choose it. Its weather words are PAGASA's: maaliwalas, bahagyang maulap, makulimlim, ambon, pag-ulan, pagkidlat-pagkulog, and damang init for the heat index. Times in a sentence are on the 12-hour clock with the part of the day, "bandang alas-3 ng hapon", unless you choose the 24-hour clock; dates put the month first, "Nob 29", and compass points are the letters Filipino schoolbooks use, H, S, T, and K for hilaga, silangan, timog, and kanluran.
+Filipino (`tl`) is the national language as the Komisyon sa Wikang Filipino writes it, under the name the Komisyon and Filipino software give it. `--lang fil`, `--lang tl`, and the locales `fil_PH` and `tl_PH` all choose it. Its weather words are PAGASA's: maaliwalas, bahagyang maulap, makulimlim, ambon, pag-ulan, pagkidlat-pagkulog, and damang init for the heat index. Times in a sentence are on the 12-hour clock with the part of the day, "bandang alas-3 ng hapon", unless you choose the 24-hour clock, and dates put the month first, "Nob 29".
 
 ## Latin
 

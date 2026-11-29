@@ -117,7 +117,7 @@ HELP = {
     "figures": "hugis / pangalan ng konstelasyon",
     "cultures": "tradisyon ng langit",
     "play_time": "patakbuhin ang oras: oras / araw / linggo bawat segundo",
-    "compass": "humarap sa H, HS, S, TS, T, TK, K, HK",
+    "compass": "humarap sa N, NE, E, SE, S, SW, W, NW",
     "zenith": "tumingin nang diretso sa itaas",
     "moon": "humarap sa Buwan kapag nasa langit",
     "frames": "isa-isang frame at i-pause",
@@ -416,12 +416,12 @@ RADAR = {
              "c temp · W hangin · t tema · S satellite · q umalis"),
     "theme": "tema",
     "now": "ngayon",
-    # "ng" takes a place's name as it stands: "15 km sa HS ng Maynila"
+    # "ng" takes a place's name as it stands: "15 km sa NE ng Maynila"
     "near": "{dist} {unit} sa {dir} ng {name}",
-    # The eight points as DepEd's Araling Panlipunan marks them: hilaga,
-    # hilagang-silangan, silangan, timog-silangan, timog, timog-kanluran,
-    # kanluran, hilagang-kanluran
-    "compass": "H HS S TS T TK K HK",
+    # The international letters, as PAGASA's English bulletins, Filipino
+    # maps and the bilingual guides print them; S is timog, as `sky
+    # --facing S` reads it
+    "compass": "N NE E SE S SW W NW",
     "forecast": "taya",
     "echo_pct": "{pct}% echo",
     "cloud_pct": "{pct}% ulap",

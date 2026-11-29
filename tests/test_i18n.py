@@ -693,12 +693,6 @@ class TestFilipinoWeather:
         from linecast.moon.i18n import gregorian_date_label
         assert gregorian_date_label(datetime(2026, 11, 29), "tl") == "Nob 29, 2026"
 
-    def test_wind_and_swell_take_the_eight_points_filipino_prints(self):
-        # DepEd's H, HS, S, TS, T, TK, K, HK; no source joins them into
-        # sixteen, so NNE is HS, not HHS
-        from linecast.tides.marine import _compass_direction
-        assert [_compass_direction(d, "tl") for d in (0, 30, 90, 225)] == ["H", "HS", "S", "TK"]
-
 
 class TestMixedDays:
     def test_a_freezing_day_s_chance_is_named_in_words(self):
