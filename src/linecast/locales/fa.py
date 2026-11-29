@@ -651,11 +651,14 @@ MOON = {
 }
 
 
-# The solar terms have no standard Persian names; these render the
-# Chinese, with the equinoxes and solstices as MOON names them.
+# The solar terms have no standard Persian names.  The one Persian has
+# is چینگ\u200cمینگ for 清明, as fa.wikipedia's جشنواره چینگ\u200cمینگ names
+# the term.  The others are linecast's own glosses of the Chinese, with
+# no published Persian source.  The equinoxes and solstices as MOON
+# names them.
 SOLAR_TERMS = {
     "spring_equinox": "اعتدال بهاری",
-    "clear_and_bright": "پاکی و روشنی",
+    "clear_and_bright": "چینگ\u200cمینگ",
     "grain_rain": "باران غله",
     "start_of_summer": "آغاز تابستان",
     "grain_buds": "پر شدن دانه",
