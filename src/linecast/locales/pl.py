@@ -997,7 +997,7 @@ CLI = {
     "sky_at_help": ("otwiera obiekt na niebie według nazwy lub numeru katalogowego (Wega, Jowisz, "
                     "Orion, M31), przybliżony tak, by go objąć"),
     "sky_fov_help": ("ile stopni nieba mieści się na szerokości ekranu, od 6 do 236 (domyślnie "
-                     "110; na żywo + i -)"),
+                     "110; na żywo zmieniają je + i -)"),
     "sky_culture_help": ("{choices}\nRysuje gwiazdozbiory i nazwy gwiazd innej tradycji zamiast "
                          "IAU; t przełącza je na żywo. Domyślnie: niebo twojego języka, jeśli ma "
                          "własne; 'linecast culture' zapisuje wybór"),
@@ -1081,7 +1081,9 @@ CLI = {
     "radar_unknown_source": "Nieznane źródło radaru. Źródła: librewxr, rainviewer, iem.",
     "sky_not_a_direction": "to nie jest kierunek: {text}",
     "sky_not_found": "na niebie nie ma niczego o nazwie {name}",
-    "sky_not_found_near": "na niebie nie ma niczego o nazwie {name}; czy chodziło o {near}?",
+    # {near} quoted, as did_you_mean has it, so it need not take the
+    # accusative after "o"
+    "sky_not_found_near": "na niebie nie ma niczego o nazwie {name}; czy chodziło o '{near}'?",
     "tides_no_station_matching": ("Brak stacji pasujących do „{query}”. `linecast tides --nearby` "
                                   "wypisze najbliższe stacje."),
     "tides_location_unknown": "Nie udało się ustalić lokalizacji do wyszukania stacji pływowej.",
@@ -1309,7 +1311,7 @@ CLI = {
                            "od alot do tzeit"),
     "hours_set_halachic_mga": ("Ustawiono godziny {choice}: sunshine odmierza dzień według zmanim "
                                "Magen Awraham: dwanaście godzin od alot do tzeit, siedemdziesiąt "
-                               "dwie minuty przed wschodem i po zachodzie Słońca"),
+                               "dwie minuty przed wschodem i po zachodzie słońca"),
     "hours_set_roman": ("Ustawiono godziny {choice}: sunshine odmierza dzień dwunastoma horae dnia "
                         "i czterema vigiliae nocy"),
     "hours_set_japanese": ("Ustawiono godziny {choice}: sunshine odmierza dzień sześcioma koku "
@@ -1392,6 +1394,8 @@ DOCTOR = {
                      "zostanie usunięta"),
     "size_unknown": "nieznany (to nie terminal)",
     "unset": "nieustawiona",
+    # Agrees with the row's "lokalizacja"
+    "set": "ustawiona",
     "not_tty": "stdout nie jest tty",
     "theme_classic": "stała paleta (--classic-colors)",
     "theme_probed": "paleta terminala (odczytana)",
