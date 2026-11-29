@@ -981,7 +981,7 @@ CLI = {
                     "állomás"),
     "blurb_radar": "Időjárási radar térképen, az elmúlt és a következő óra",
     "blurb_maps": "Utcatérképek, árnyékolt domborzat és útvonalak",
-    "blurb_link": "A weather, moon, … rövid parancsok létrehozása a linecast mellé",
+    "blurb_link": "A weather, moon, … rövid parancsok létrehozása",
     "blurb_doctor": "Hol vannak a fájlok, mit tud a terminál, mely szolgáltatók válaszolnak",
     "blurb_completion": "Parancskiegészítés: bash, zsh, fish vagy nushell",
     "blurb_location": "Rögzített hely az IP-cím alapján becsült helyett",
@@ -1108,7 +1108,7 @@ CLI = {
     "sky_at_help": ("megnyitás egy égitesten név vagy katalógusszám alapján (Vega, Jupiter, "
                     "Orion, M31), úgy nagyítva, hogy beférjen"),
     "sky_fov_help": ("hány fok égbolt látszik a képernyőn keresztben, 6 és 236 között "
-                     "(alapértelmezés 110; nagyítás közben a + és a - billentyűvel)"),
+                     "(alapértelmezés 110; nagyítás menet közben a + és a - billentyűvel)"),
     "sky_culture_help": ("{choices}\nEgy másik hagyomány csillagképei és csillagnevei az IAU-é "
                          "helyett; a t lépteti őket. Alapértelmezés: a nyelv saját égboltja, ha "
                          "van; a 'linecast culture' elmenti a választást"),
@@ -1458,7 +1458,8 @@ DOCTOR = {
     "version": "verzió",
     "platform": "platform",
     "install": "telepítés",
-    "settings": "beállítások",
+    # The file, so it does not read as the beállítások section below
+    "settings": "beállításfájl",
     "cache": "gyorsítótár",
     "map_tiles": "térképcsempék",
     "color": "színek",
