@@ -874,11 +874,11 @@ CLI = {
     "blurb_sunshine": "قوس الشمس عبر السماء من الفجر إلى الغسق، أو السنة كلها",
     "blurb_moon": "القمر كما يبدو الليلة، وشروقه وغروبه، وتقويم للشهر",
     "blurb_sky": "النجوم والكواكب ودرب التبانة فوقك، كما تراها",
-    "blurb_tides": "مخطط المد والجزر من أقرب محطة، أو نموذج عالمي حيث لا محطة",
+    "blurb_tides": "المد والجزر من أقرب محطة، أو نموذج عالمي حيث لا محطة",
     "blurb_radar": "رادار الطقس فوق خريطة، للساعة الماضية والساعة القادمة",
     "blurb_maps": "خرائط الشوارع، والتضاريس المظللة، والمسارات",
     "blurb_link": "إنشاء أوامر قصيرة بجانب linecast: weather، moon، …",
-    "blurb_doctor": "أين تُحفظ الملفات، وما تدعمه الطرفية، وأي المزودين يستجيب",
+    "blurb_doctor": "مكان الملفات، وما تدعمه الطرفية، وأي المزودين يستجيب",
     "blurb_completion": "نص إكمال الأوامر للصدفة: bash أو zsh أو fish أو nushell",
     "blurb_location": "مكان ثابت، بدلا من المكان الذي يوحي به عنوان IP",
     "blurb_units": "{choices}",
@@ -890,9 +890,9 @@ CLI = {
                      "الفارسية)"),
     "blurb_icons": "{choices}",
     "blurb_calendar": "{choices}: التقويم التقليدي الذي يتبعه القمر",
-    "blurb_culture": ("chinese، hawaiian، norse، maori، boorong وسبعة عشر غيرها، أو none: "
+    "blurb_culture": ("chinese, hawaiian, norse, maori, boorong وسبعة عشر غيرها، أو none: "
                       "كوكبات أي ثقافة ترسمها السماء"),
-    "blurb_hours": ("halachic، halachic-mga، roman، japanese، islamic، swahili، أو none: "
+    "blurb_hours": ("halachic, halachic-mga, roman, japanese, islamic, swahili أو none: "
                     "الساعات التي يُقرأ بها اليوم في sunshine"),
 
     # argparse
