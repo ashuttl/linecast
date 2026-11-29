@@ -397,7 +397,7 @@ MAPS = {
     "credit_terrain": "Mandhari: {source}",
     "credit_lights": "Taa: {source}",
     "credit_clouds": "Mawingu: {source}",
-    "credit_lake_depths": "Kina cha maziwa: {source}",
+    "credit_lake_depths": "Kina: {source}",
     "credit_directions": "Maelekezo: {source}",
     "unavailable": "mandhari haipatikani ({err})",
     "streets_unavailable": "ramani za mitaa hazipatikani ({err})",
@@ -803,8 +803,10 @@ SKY = {
     "overhead": "juu ya kichwa",
     "planets_none": "hakuna sayari juu ya upeo",
     "star": "nyota",
-    # mwangaza, the brightness the Swahili Wikipedia's star articles give
-    "magnitude": "mwangaza {mag}",
+    # mag, the unit's symbol, as Swahili writes km: the Swahili
+    # Wikipedia's "mwangaza unaoonekana" has no short form, and the chip
+    # has about six cells
+    "magnitude": "mag {mag}",
     "search_prompt": "jina au namba ya katalogi",
     "search_none": "hakuna chenye jina hilo",
     "rises_at": "{name} huchomoza saa {time} upande wa {dir}",
@@ -907,11 +909,11 @@ CLI = {
     "blurb_sky": "Nyota, sayari na Njia Nyeupe juu yako, kama ungeziona",
     "blurb_tides": ("Chati ya kujaa na kupwa kutoka kituo kilicho karibu, au modeli ya dunia "
                     "pasipo kituo"),
-    "blurb_radar": "Rada ya hali ya hewa juu ya ramani, saa iliyopita na ijayo",
+    "blurb_radar": "Rada ya hali ya hewa ramanini, saa iliyopita na ijayo",
     "blurb_maps": "Ramani za mitaa, mandhari yenye vivuli, na njia",
     "blurb_link": "Tengeneza amri fupi weather, moon, … kando ya linecast",
     "blurb_doctor": "Mahali faili zilipo, kile terminali inachoweza, watoa huduma wanaojibu",
-    "blurb_completion": "Hati ya ukamilishaji wa amri kwa bash, zsh, fish au nushell",
+    "blurb_completion": "Hati ya ukamilishaji kwa bash, zsh, fish au nushell",
     "blurb_location": "Mahali pa kudumu, badala ya pale anwani yako ya IP inapoonyesha",
     "blurb_units": "{choices}",
     "blurb_wind": "{choices}: kipimo cha kasi ya upepo, bila kujali vipimo vingine",
@@ -1058,7 +1060,7 @@ CLI = {
                           "Chaguomsingi: hakuna"),
     "radar_source_help": ("librewxr, rainviewer au iem (NEXRAD, Marekani pekee): chanzo kimoja cha "
                           "picha, badala ya kile kilichochaguliwa kwa mahali hapo, ili kulinganisha "
-                          "kila kimoja kinachoonyesha"),
+                          "kile kila kimoja kinachoonyesha"),
 
     "maps_metric_help": "vipimo vya kimetriki: kilomita na mita",
     "maps_imperial_help": "vipimo vya kiingereza: maili na futi",
@@ -1273,7 +1275,9 @@ CLI = {
     "calendar_help_thai": "จันทรคติไทย — hesabu ya Suriyayart, pamoja na วันพระ na sikukuu",
     "calendar_help_hawaiian": ("Kaulana Mahina — usiku huhesabiwa kuanzia hilali ya kwanza "
                                "inayoonekana juu ya Hawaiʻi"),
-    "calendar_help_samoan": ("American Samoa — usiku huhesabiwa kuanzia hilali ya kwanza "
+    # Samoa ya Marekani, the Swahili Wikipedia's title; Guam and Hawaii
+    # are its titles too
+    "calendar_help_samoan": ("Samoa ya Marekani — usiku huhesabiwa kuanzia hilali ya kwanza "
                              "inayoonekana juu ya Pago Pago"),
     "calendar_help_chamorro": ("Guam — usiku huhesabiwa kuanzia hilali ya kwanza inayoonekana juu "
                                "ya Hagåtña"),
@@ -1299,7 +1303,7 @@ CLI = {
     "calendar_set_hawaiian": ("Kalenda imewekwa kuwa {choice}: mwezi hutaja kila usiku — pō "
                               "mahina, anahulu yake na ushauri wake — katika kila lugha"),
     "calendar_set_samoan": ("Kalenda imewekwa kuwa {choice}: mwezi hutaja kila usiku kwa kalenda ya "
-                            "mwezi ya American Samoa — Masina Fou hadi Masina Maunā — katika kila "
+                            "mwezi ya Samoa ya Marekani — Masina Fou hadi Masina Maunā — katika kila "
                             "lugha"),
     "calendar_set_chamorro": ("Kalenda imewekwa kuwa {choice}: mwezi hutaja kila usiku kwa kalenda "
                               "ya mwezi ya Guam — Sinahen Håcha hadi Sinahi — katika kila lugha"),
