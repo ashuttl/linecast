@@ -1388,6 +1388,19 @@ class TestRelativeDays:
         for diff, text in expected.items():
             assert relative_day(diff, runtime) == text, diff
 
+    def test_the_lithuanian_rule_sets_the_teens_with_the_tens(self):
+        # 1 and 21 one, 2 to 9 and 22 to 29 few, 0 and 10 to 20 other,
+        # a fraction many, as CLDR draws the lines
+        from linecast._i18n import _SETTINGS, plural_category
+        _SETTINGS["xx"] = {"plural": "lithuanian"}
+        try:
+            counts = (1, 21, 101, 2, 9, 22, 29, 0, 10, 11, 12, 19, 20, 30, 111, 1.5)
+            assert [plural_category("xx", n) for n in counts] == [
+                "one", "one", "one", "few", "few", "few", "few", "other", "other",
+                "other", "other", "other", "other", "other", "other", "many"]
+        finally:
+            del _SETTINGS["xx"]
+
     def test_the_moon_counts_romanian_days_the_same_way(self):
         from linecast.moon.i18n import _ms
         runtime = SimpleNamespace(lang="ro")

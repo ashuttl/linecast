@@ -351,15 +351,18 @@ def plural_category(lang, n):
     the same but with only 1 as one; Czech 1, 2–4, and the rest;
     Romanian 1, then few to 19 and again from 101 to 119, with "de"
     before the noun beyond ("21 de zile", "101 zile"); Icelandic one for
-    every whole number ending in 1 but 11 ("21 dagur"). A fraction is
-    many in the Slavic languages and Icelandic and few in Romanian.
+    every whole number ending in 1 but 11 ("21 dagur"); Lithuanian 1, 21,
+    31 as one and 2–9, 22–29 as few, but the teens as other with the
+    tens and zero, which take the genitive plural ("2 dienos", "12
+    dienų"). A fraction is many in the Slavic languages, Icelandic and
+    Lithuanian, and few in Romanian.
     Every other language has one and many, except Hebrew (one, two,
     other) and Arabic (zero, one, two, few, many, other). Welsh has a
     form each for 0, 1, 2, 3, and 6, and one for the rest; what it
     writes differently is mostly the two, whose noun takes the soft
     mutation ("2 ddiwrnod"). A language
     names its rule in its "plural" setting: east_slavic, polish, czech,
-    romanian, icelandic, welsh, or the default one_many."""
+    romanian, icelandic, lithuanian, welsh, or the default one_many."""
     whole = float(n) == int(n)
     n = abs(int(n)) if whole else n
     rule = setting(lang, "plural")
@@ -404,6 +407,12 @@ def plural_category(lang, n):
         return "one" if n == 1 else "few" if n in (2, 3, 4) else "many"
     if rule == "icelandic":
         return "one" if whole and n % 10 == 1 and n % 100 != 11 else "many"
+    if rule == "lithuanian":
+        if not whole:
+            return "many"
+        if 11 <= n % 100 <= 19 or n % 10 == 0:
+            return "other"
+        return "one" if n % 10 == 1 else "few"
     if rule == "romanian":
         if whole and n == 1:
             return "one"
