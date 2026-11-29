@@ -865,7 +865,8 @@ class TestTablesComplete:
                                             "fajr_after_imsak"}}
     # Variants of an English key: Greek's one o'clock, the precipitation
     # noun classes (Swahili ma- and ki-vi, the Romance, Finnish, Czech and
-    # Polish plurals),
+    # Polish plurals, and a feminine plural where a participle agrees with
+    # the noun in gender as well as number),
     # the dative "by" a time of day in Russian and Ukrainian, the
     # reference day with Korean's "and" (어제와, 오늘과), the Korean
     # templates whose noun ends in a consonant (눈은, 눈이), midday by its
@@ -880,7 +881,8 @@ class TestTablesComplete:
                 "linecast._i18n": ("_in_date",),
                 # a count's plural forms, cli_i18n.counted
                 "linecast.cli_i18n": ("_zero", "_one", "_two", "_few", "_many", "_other"),
-                "linecast.weather.i18n": ("_one", "_ma", "_vi", "_pl", "_by", "_few", "_many",
+                "linecast.weather.i18n": ("_one", "_ma", "_vi", "_pl", "_fpl", "_by", "_few",
+                                           "_many",
                                            "_diff", "_diff_one", "_diff_few", "_then",
                                            "_heavier", "_with", "_noon", "_prose", "_span",
                                            "_span_becoming", "_span_heavier", "_heavier_pl",
