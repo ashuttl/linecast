@@ -480,15 +480,20 @@ def year_turn_label(year, lang):
 
 # ---------------------------------------------------------------------------
 # The Hebrew calendar's names (see astro/calendars/hebrew.py for the calendar itself).
-# Hebrew readers get Hebrew names; other languages keep the transliteration.
+# Hebrew writes the date in Hebrew letters, built here; the month and
+# holiday names read from the tables, Hebrew's own in Hebrew and the
+# customary transliterations where a language has none of its own.
 # ---------------------------------------------------------------------------
 
-_HEBREW_MONTHS = ("Nisan", "Iyar", "Sivan", "Tammuz", "Av", "Elul",
-                  "Tishrei", "Cheshvan", "Kislev", "Tevet", "Shevat",
-                  "Adar", "Adar II")
-_HEBREW_MONTHS_HE = ("ניסן", "אייר", "סיון", "תמוז", "אב", "אלול",
-                     "תשרי", "חשון", "כסלו", "טבת", "שבט",
-                     "אדר", "אדר ב׳")
+HEBREW_MONTHS = LocaleTable("HEBREW_MONTHS")
+# By the numbers hebrew.py gives the months, Nisan first. The twelfth is
+# Adar I in a year with two Adars, and the thirteenth is Adar II.
+_HEBREW_MONTH_KEYS = ("nisan", "iyar", "sivan", "tammuz", "av", "elul",
+                      "tishrei", "cheshvan", "kislev", "tevet", "shevat",
+                      "adar", "adar_2")
+
+# Holiday names by the keys hebrew's next_holiday returns.
+HEBREW_HOLIDAYS = LocaleTable("HEBREW_HOLIDAYS")
 
 # The letter numerals: units, tens, and hundreds each have a letter,
 # read by adding them up; 15 and 16 are written ט״ו and ט״ז rather
@@ -505,20 +510,20 @@ _GERESH, _GERSHAYIM = "׳", "״"
 def hebrew_month_name(year, month, lang="en"):
     """The month's name; the twelfth is Adar I in a year with two Adars."""
     from linecast.astro.calendars.hebrew import is_leap_year
-    if month == 12 and is_leap_year(year):
-        return "אדר א׳" if lang == "he" else "Adar I"
-    return (_HEBREW_MONTHS_HE if lang == "he" else _HEBREW_MONTHS)[month - 1]
+    key = "adar_1" if month == 12 and is_leap_year(year) else _HEBREW_MONTH_KEYS[month - 1]
+    return lookup(HEBREW_MONTHS, key, lang)
 
 
 def hebrew_date_label(year, month, day, lang="en"):
     """23 Tishrei 5787 — the Hebrew date as it is customarily written."""
     if lang == "he":
         return hebrew_date_hebrew(year, month, day)
-    return f"{day} {hebrew_month_name(year, month)} {year}"
+    return lookup(_MOON_STRINGS, "hebrew_date", lang, day=day,
+                  month=hebrew_month_name(year, month, lang), year=year)
 
 
 def hebrew_holiday_name(key, lang="en"):
-    return lookup(LocaleTable("HEBREW_HOLIDAYS"), key, lang)
+    return lookup(HEBREW_HOLIDAYS, key, lang)
 
 
 def hebrew_numeral(n):
@@ -548,17 +553,13 @@ def hebrew_year_numeral(year):
 
 def hebrew_date_hebrew(year, month, day):
     """כ״ג תשרי תשפ״ז — the date in Hebrew letters, for --json."""
-    from linecast.astro.calendars.hebrew import is_leap_year
-    name = _HEBREW_MONTHS_HE[month - 1]
-    if month == 12 and is_leap_year(year):
-        name = "אדר א׳"
+    name = hebrew_month_name(year, month, "he")
     return f"{hebrew_numeral(day)} {name} {hebrew_year_numeral(year)}"
 
 
 def rosh_chodesh_label(year, month, lang="en"):
-    if lang == "he":
-        return f"ראש חודש {hebrew_month_name(year, month, lang)}"
-    return f"Rosh Chodesh {hebrew_month_name(year, month)}"
+    return lookup(_MOON_STRINGS, "rosh_chodesh", lang,
+                  month=hebrew_month_name(year, month, lang))
 
 
 # ---------------------------------------------------------------------------

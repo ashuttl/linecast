@@ -763,6 +763,14 @@ MOON = {
     # panel counts down to in the month before Nowruz where the dates are
     # Solar Hijri; {year} is the Solar Hijri year it begins: "Nowruz 1406"
     "year_turn": "Nowruz {year}",
+    # The Hebrew date, beside the phase and in the month grid's hover
+    # chip; {day} and {year} are numbers and {month} is one of
+    # HEBREW_MONTHS: "20 Elul 5786".  Hebrew writes its own date in
+    # Hebrew letters, which the code builds, so its file leaves it out.
+    "hebrew_date": "{day} {month} {year}",
+    # The first day of a Hebrew month, before the date in the grid's
+    # hover chip; {month} is one of HEBREW_MONTHS: "Rosh Chodesh Elul"
+    "rosh_chodesh": "Rosh Chodesh {month}",
 }
 
 
@@ -984,7 +992,31 @@ SKY_CULTURES = {
 }
 
 
-# Holiday names by the keys hebrew's next_holiday returns.
+# The months of the Hebrew calendar: in the date beside the phase, the
+# panel's coming month, the month grid's title, and the corner of each
+# day's cell.  These are the customary transliterations, Nisan to Adar;
+# a year that adds a month has two Adars, Adar I and Adar II.
+HEBREW_MONTHS = {
+    "nisan": "Nisan",
+    "iyar": "Iyar",
+    "sivan": "Sivan",
+    "tammuz": "Tammuz",
+    "av": "Av",
+    "elul": "Elul",
+    "tishrei": "Tishrei",
+    "cheshvan": "Cheshvan",
+    "kislev": "Kislev",
+    "tevet": "Tevet",
+    "shevat": "Shevat",
+    "adar": "Adar",
+    "adar_2": "Adar II",
+    "adar_1": "Adar I",
+}
+
+
+# The holidays of the Hebrew calendar, counted down to in the moon panel
+# and named on each of their days in the month grid, by the keys
+# hebrew's next_holiday returns.
 HEBREW_HOLIDAYS = {
     "rosh_hashanah": "Rosh Hashanah",
     "yom_kippur": "Yom Kippur",

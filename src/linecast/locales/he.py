@@ -514,6 +514,7 @@ MOON = {
     "summer_solstice": "יום היפוך הקיץ",
     "autumn_equinox": "יום השוויון הסתווי",
     "winter_solstice": "יום היפוך החורף",
+    "rosh_chodesh": "ראש חודש {month}",
 }
 
 SKY = {
@@ -629,6 +630,24 @@ ON_DAY = {
     4: "ביום שישי",
     5: "בשבת",
     6: "ביום ראשון",
+}
+
+
+HEBREW_MONTHS = {
+    "nisan": "ניסן",
+    "iyar": "אייר",
+    "sivan": "סיון",
+    "tammuz": "תמוז",
+    "av": "אב",
+    "elul": "אלול",
+    "tishrei": "תשרי",
+    "cheshvan": "חשון",
+    "kislev": "כסלו",
+    "tevet": "טבת",
+    "shevat": "שבט",
+    "adar": "אדר",
+    "adar_2": "אדר ב׳",
+    "adar_1": "אדר א׳",
 }
 
 

@@ -50,7 +50,7 @@ The date is shown beside the phase (20 Elul 5786) and changes at sunset where yo
 
 The holidays follow the place shown, the way a calendar printed in Jerusalem differs from one printed in Brooklyn. Outside Israel there is a second day of Sukkot and Shavuot and of Pesach's first and last days, and Simchat Torah falls the day after Shemini Atzeret. In Israel each is one day, with Simchat Torah on Shemini Atzeret itself.
 
-In Hebrew the date is written in Hebrew letters, כ׳ אלול תשפ״ו, and the months and holidays in Hebrew. Other languages transliterate them. The month grid names each holiday's days, and the hover chip notes each Rosh Chodesh. `--json` gives the date in Hebrew letters in every language.
+In Hebrew the date is written in Hebrew letters, כ׳ אלול תשפ״ו, and the months and holidays in Hebrew. Other languages use their own names where the translation has them and the transliterations where it does not. The month grid names each holiday's days, and the hover chip notes each Rosh Chodesh. `--json` gives the date in Hebrew letters in every language.
 
 ## Icelandic
 
