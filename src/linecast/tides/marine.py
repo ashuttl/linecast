@@ -20,7 +20,7 @@ MARINE_CACHE_MAX_AGE = 3600  # 1 hour
 
 # Languages that do not write the sixteen points by joining a cardinal to
 # its neighbour ("N" + "NE"): their points are words, not initials.
-_EIGHT_POINT_LANGS = ("fi", "th", "sw", "uk", "fa")
+_EIGHT_POINT_LANGS = ("fi", "th", "sw", "uk", "fa", "ur")
 
 
 def _compass_direction(degrees, lang="en"):

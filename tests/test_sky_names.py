@@ -19,6 +19,8 @@ ACCEPTED = {
         "sw": "No Swahili source names an asterism.",
         "la": "No Latin asterism name has been sourced yet (Vicipaedia, or Plaustrum and "
               "Septentriones for the Big Dipper from the classical authors).",
+        "ur": "Urdu Wikipedia has no article on an asterism; its دب اکبر describes the "
+              "Big Dipper's seven stars but gives them no name of their own.",
     },
     "constellations": {
         "id": "Indonesian astronomers write the Latin names (langitselatan.com), and "
@@ -26,6 +28,8 @@ ACCEPTED = {
         "la": "The IAU names are Latin already.",
         "ca": "The catalogue was baked before Catalan was a display language; Wikidata has "
               "Catalan labels (Ossa Major, Orió, Cigne) for the next bake to read.",
+        "ur": "The catalogue was baked before Urdu was a display language; Urdu Wikipedia "
+              "has the constellations (دب اکبر، جبار، اسد) for the next bake to read.",
     },
     "stars": {
         "id": "Indonesian Wikipedia titles the stars by their IAU names or Bayer letters.",
@@ -34,11 +38,13 @@ ACCEPTED = {
               "baked with Latin labels.",
         "ca": "The catalogue was baked before Catalan was a display language (Wikidata has "
               "Sírius).",
+        "ur": "The catalogue was baked before Urdu was a display language.",
     },
     "deep_sky": {
         "sw": "Swahili takes only sourced names, and none is sourced for a Messier object.",
         "ca": "The deep-sky objects were baked before Catalan was a display language (Wikidata "
               "has Gran galàxia d'Andròmeda).",
+        "ur": "The deep-sky objects were baked before Urdu was a display language.",
     },
 }
 

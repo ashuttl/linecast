@@ -9,7 +9,7 @@ Usage: linecast calendar [show]
        linecast calendar auto
 
 Precedence: moon's --calendar flag > this setting > the calendar
-native to the UI language (--lang zh, ja, ko, vi, th, fa, ar, he, or is) >
+native to the UI language (--lang zh, ja, ko, vi, th, fa, ar, ur, he, or is) >
 none.
 """
 

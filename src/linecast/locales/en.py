@@ -1815,7 +1815,7 @@ CLI = {
     # The tag when the language decides: which calendar comes with which
     # --lang.  The codes and the choices stay as they are.
     "calendar_natural": ("chinese with --lang zh, japanese with ja, korean with ko, vietnamese "
-                         "with vi, thai with th, islamic with fa or ar, hebrew with he, "
+                         "with vi, thai with th, islamic with fa, ar, or ur, hebrew with he, "
                          "icelandic with is; none otherwise"),
     "calendar_set_none": "Calendar turned off; the moon panel keeps the phase lines only",
     # What the moon shows once a calendar is set; {choice} is the
@@ -1848,8 +1848,8 @@ CLI = {
     "calendar_set_almanac": ("Calendar set to {choice}: the moon shows the Old Farmer's "
                              "gardening rule and the day's solunar periods in every language"),
     "calendar_auto": ("Calendar set to auto (chinese with --lang zh, japanese with ja, korean "
-                      "with ko, vietnamese with vi, thai with th, islamic with fa or ar, hebrew "
-                      "with he, icelandic with is; none otherwise)"),
+                      "with ko, vietnamese with vi, thai with th, islamic with fa, ar, or ur, "
+                      "hebrew with he, icelandic with is; none otherwise)"),
 
     # `linecast hours`: the system of hours sunshine reads the day in.
     # The choices are typed as they are.  The zmanim are the halachic

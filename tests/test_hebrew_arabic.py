@@ -15,6 +15,7 @@ from linecast.terminal.textwidth import visible_len
 
 @pytest.mark.parametrize("code,expected", [
     ("he_IL.UTF-8", "he"), ("iw_IL", "he"), ("ar_EG.UTF-8", "ar"), ("ar_MA", "ar"),
+    ("ur_PK.UTF-8", "ur"), ("ur_IN", "ur"),
 ])
 def test_locale_selection(code, expected):
     assert canonical_language(code) == expected

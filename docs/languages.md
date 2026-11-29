@@ -28,14 +28,15 @@ The command line speaks it too: `linecast --help`, each command's `--help`, the 
 | `sk` | Slovak | `he` | Hebrew (experimental) |
 | `ar` | Arabic (experimental) | `cy` | Welsh |
 | `la` | Latin | `ca` | Catalan |
+| `ur` | Urdu (experimental) | | |
 
 A regional variant changes only the words that differ in its country, and Hong Kong Chinese also uses the Hong Kong Observatory's words for the weather. The terminal's locale chooses the variant, so `fr_CA` reads Canadian French and `pt_BR` reads Portuguese. Macau's `zh_MO` reads Hong Kong Chinese, Singapore's `zh_SG` reads simplified Chinese, and Norway's `nb_NO` and `nn_NO` both read Norwegian.
 
 ## What follows the language
 
 - **Units.** With metric units, wind speeds are in meters per second in Japanese, Korean, Danish, Norwegian, Swedish, Icelandic, Finnish, Russian, Ukrainian, Czech, and Slovak, as those countries' forecasts give them, and in km/h elsewhere. `linecast wind` chooses km/h, m/s, mph, or knots (`kn`) in any language, and `--wind-units` chooses one for a single run.
-- **The moon's calendar.** In Chinese, Japanese, Korean, Vietnamese, and Thai, `moon` shows that language's traditional calendar; in Persian and Arabic, the Islamic; in Hebrew, the Hebrew calendar; and in Icelandic, the old Icelandic calendar. See [calendars.md](calendars.md).
-- **The sky.** In Chinese, `sky` draws the Chinese sky; in every other language, the IAU constellations. Star, constellation, and Messier object names come from Wikidata and d3-celestial where the language has them, and asterism names from the language's own Wikipedia. Indonesian keeps the Latin constellation names and the IAU star names, as Indonesian astronomers write them. Swahili names Crux, Scorpius, Leo, and Gemini; other stars and constellations keep their catalogue names. Welsh names 26 constellations in Welsh, among them Yr Arth Fawr, Llys Dôn, Y Ci Mawr, and the twelve of the zodiac, where Welsh Wikipedia, the Welsh dictionaries, or a Welsh-language star guide give them, and keeps the Latin for the rest. In Latin the IAU names are the language's own. Catalan names the asterisms, such as the Carro Gros and the Triangle d'estiu, and shows the constellations and stars by their Latin and IAU names.
+- **The moon's calendar.** In Chinese, Japanese, Korean, Vietnamese, and Thai, `moon` shows that language's traditional calendar; in Persian, Arabic, and Urdu, the Islamic; in Hebrew, the Hebrew calendar; and in Icelandic, the old Icelandic calendar. See [calendars.md](calendars.md).
+- **The sky.** In Chinese, `sky` draws the Chinese sky; in every other language, the IAU constellations. Star, constellation, and Messier object names come from Wikidata and d3-celestial where the language has them, and asterism names from the language's own Wikipedia. Indonesian keeps the Latin constellation names and the IAU star names, as Indonesian astronomers write them. Swahili names Crux, Scorpius, Leo, and Gemini; other stars and constellations keep their catalogue names. Welsh names 26 constellations in Welsh, among them Yr Arth Fawr, Llys Dôn, Y Ci Mawr, and the twelve of the zodiac, where Welsh Wikipedia, the Welsh dictionaries, or a Welsh-language star guide give them, and keeps the Latin for the rest. In Latin the IAU names are the language's own. Catalan names the asterisms, such as the Carro Gros and the Triangle d'estiu, and shows the constellations and stars by their Latin and IAU names. Urdu names the planets (مریخ، مشتری، زحل) and shows the constellations and stars by their Latin and IAU names until the star catalogue is rebuilt with Urdu.
 - **The hours.** In Swahili, `sunshine` reads the day in Swahili time. See [hours.md](hours.md).
 - **Place names on maps.** On the radar, the globe, and the terrain map, cities, seas, and lakes are named in the language where Natural Earth or Wikidata has a name for them, so London is ロンドン in Japanese, ลอนดอน in Thai, Lontoo in Finnish, and Llundain in Welsh. A place with no name in the language keeps its usual one, and so does a sea or lake whose only name in the language would not say it is water. The street map takes its names from the map tiles, which carry a name in the language where OpenStreetMap's mappers have given one. See [sources.md](sources.md).
 
@@ -56,6 +57,12 @@ Some text is not linecast's to translate, and some has no form in a language.
 ## Catalan
 
 Catalan (`ca`) is central Catalan, as written in Barcelona, and its weather words are those of the Servei Meteorològic de Catalunya: cel serè to cobert, plugim, ruixats, xàfecs. Every Catalan locale reads it, from Andorra and Roussillon to Alghero, and so does a Valencian one (`ca_ES@valencia`). Times in a sentence are written as the Institut d'Estudis Catalans sets them, "cap a les 15 h"; numbers take the decimal comma, and the percent sign is spaced, "40 %".
+
+## Urdu
+
+Urdu (`ur`) is experimental, with the same right-to-left layout as Persian, and no native speaker has read it yet. It is the Urdu of Pakistan's newspapers, and its weather words are the Pakistan Meteorological Department's as the papers carry its forecasts: مطلع صاف, جزوی ابر آلود, ابر آلود, بوندا باندی, بارش, برف باری, گرج چمک کے ساتھ بارش, دھند. Pakistan's and India's locales (`ur_PK`, `ur_IN`) both read it.
+
+As the Urdu press, BBC Urdu, and Urdu Wikipedia print them, numbers are in the digits 0 to 9, and dates are Gregorian with the months in Urdu (29 نومبر). The Islamic date is the moon's calendar by default, as every Urdu newspaper prints it beside the Gregorian one on its masthead, in the same form: 18 جمادی الثانی 1448ھ. A time in a sentence is written as the forecasts write it, with the part of the day before it, "شام 5 بجے", on the 12-hour clock, and on the 24-hour one when `linecast clock 24` or `--24h` asks for it ("17 بجے"). Compass points are words, شمال to شمال مغرب, as Urdu has no letters for them.
 
 ## Latin
 
