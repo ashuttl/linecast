@@ -18,12 +18,14 @@ from datetime import date, timedelta
 import pytest
 
 from linecast.moon.i18n import (
+    PACIFIC_COUNSEL,
     _ANAHULU,
     _MASINA,
     _PO_MAHINA,
     _PULAN,
     _REFALUWASCH,
     anahulu_name,
+    pacific_counsel,
     pacific_night_label,
     pacific_night_name,
     po_mahina_name,
@@ -483,15 +485,23 @@ class TestCounsel:
     def test_every_note_names_a_real_night(self):
         assert set(_NIGHT_NOTES) <= set(_PO_MAHINA)
 
+    def test_every_key_has_its_words(self):
+        keys = set(ANAHULU_COUNSEL.values()) | set(_NIGHT_NOTES.values()) | {"source"}
+        assert keys == set(PACIFIC_COUNSEL["en"])
+
     def test_the_kapu_nights_as_the_display_draws_them(self):
         # Kapu Kū over Hilo..Kūlua, Hua over Mōhalu..Hua, Kāloa over
         # the first two Kāloa nights, Kāne over Kāne and Lono.
-        assert night_note("Hilo").startswith("Kapu Kū")
-        assert night_note("Kūlua").startswith("Kapu Kū")
-        assert night_note("Kūkolu") is None
-        assert night_note("Hua").startswith("Kapu Hua")
-        assert night_note("Kāloakūlua").startswith("Kapu Kāloa")
-        assert night_note("Kāloapau") is None
-        assert night_note("Lono").startswith("Kapu Kāne")
-        assert night_note("Mauli") is None
-        assert night_note("ʻOlepau").startswith("ʻOle night")
+        def note(name):
+            key = night_note(name)
+            return key and pacific_counsel(key, "en")
+
+        assert note("Hilo").startswith("Kapu Kū")
+        assert note("Kūlua").startswith("Kapu Kū")
+        assert note("Kūkolu") is None
+        assert note("Hua").startswith("Kapu Hua")
+        assert note("Kāloakūlua").startswith("Kapu Kāloa")
+        assert note("Kāloapau") is None
+        assert note("Lono").startswith("Kapu Kāne")
+        assert note("Mauli") is None
+        assert note("ʻOlepau").startswith("ʻOle night")

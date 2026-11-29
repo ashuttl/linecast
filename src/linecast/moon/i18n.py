@@ -411,6 +411,16 @@ def anahulu_name(night):
     return _ANAHULU[min((night - 1) // 10, 2)]
 
 
+# The Kaulana Mahina's counsel, by the keys astro/calendars/pacific.py
+# gives each anahulu and each night it notes, and the line that credits
+# it ("source"). The Hawaiian names stay Hawaiian in every language.
+PACIFIC_COUNSEL = LocaleTable("PACIFIC_COUNSEL")
+
+
+def pacific_counsel(key, lang, **kwargs):
+    return lookup(PACIFIC_COUNSEL, key, lang, **kwargs)
+
+
 # ---------------------------------------------------------------------------
 # The Islamic calendar's names (see astro/calendars/hijri.py for the calendar itself).
 # Arabic writes the months in Arabic, Persian as Iranian calendars print

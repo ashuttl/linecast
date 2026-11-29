@@ -859,6 +859,43 @@ THAI_FESTIVALS = {
 }
 
 
+# The Hawaiian calendar's counsel, set under the phase in the moon panel
+# with `--calendar hawaiian`: the fishing outlook for the anahulu, the
+# ten-night span the night falls in, and a note on the nights the
+# calendar marks, the four monthly kapu (sacred) periods and the
+# unproductive ʻOle nights.  These are the Western Pacific Regional
+# Fishery Management Council's words, lightly compressed, from its
+# display "Hawaiian Moon Phases and Traditional Natural Resource
+# Management": translate them, but add nothing.  The Hawaiian words are
+# names and stay as they are: the anahulu (Hoʻonui, Poepoe, Hōʻemi), the
+# nights (Kū, ʻOle, Hua, Kāloa, Kāne, Lono), kapu, and lamalama, fishing
+# by torchlight.
+PACIFIC_COUNSEL = {
+    # The waxing span, nights 1 to 10
+    "anahulu_hoonui": ("Hoʻonui nights — good lamalama (torching) and net "
+                       "fishing in the first half; poor fishing the rest"),
+    # The round span, nights 11 to 20
+    "anahulu_poepoe": "Poepoe nights — fair to good fishing, near shore and deep sea",
+    # The waning span, nights 21 to 30
+    "anahulu_hoemi": ("Hōʻemi nights — poor fishing in the first half; the "
+                      "second half good at night and in the deep sea"),
+    # Hilo to Kūlua, the first four nights
+    "kapu_ku": "Kapu Kū — spent at temple; no planting or fishing",
+    # The four waxing ʻOle nights and the three waning ones
+    "ole": "ʻOle night — low fishing productivity",
+    # Mōhalu and Hua
+    "kapu_hua": "Kapu Hua — a sacred period",
+    # Kāloakūkahi and Kāloakūlua
+    "kapu_kaloa": "Kapu Kāloa — certain crops planted, certain kinds of fishing",
+    # Kāne, and Lono after it
+    "kapu_kane": "Kapu Kāne — fishing and planting restricted",
+    "kapu_kane_lono": "Kapu Kāne — prayers and offerings to Lono",
+    # The line under the counsel that credits it; {site} is the
+    # Council's web address, wpcouncil.org
+    "source": "Source: {site}",
+}
+
+
 # The twelve animals of the cycle that names the Thai lunar year, in the
 # Thai year's animal_year.  Each is the word as it reads in that
 # template's {animal}.

@@ -191,39 +191,37 @@ COUNSEL_ATTRIBUTION = "Western Pacific Regional Fishery Management Council"
 # mouse for scrubbing, so no terminal can offer link hover or click
 # there — the text carries the address on its own. The URL itself
 # goes out only in the JSON, as data.
-COUNSEL_SOURCE_LINE = "Source: wpcouncil.org"
+COUNSEL_SITE = "wpcouncil.org"
 COUNSEL_URL = "https://www.wpcouncil.org/educational-resources/lunar-calendars/"
+
+# The counsel's words are in the locale files' PACIFIC_COUNSEL tables,
+# read by moon.i18n.pacific_counsel; these say which goes where, by its
+# key there.
 
 # Per-anahulu fishing counsel, keyed by the anahulu names in
 # moon.i18n. Each line leads with the anahulu it speaks for, so it
 # reads as the tradition's counsel and not as a weather forecast.
 ANAHULU_COUNSEL = {
-    "hoʻonui": ("Hoʻonui nights — good lamalama (torching) and net "
-                "fishing in the first half; poor fishing the rest"),
-    "poepoe": ("Poepoe nights — fair to good fishing, near shore "
-               "and deep sea"),
-    "hōʻemi": ("Hōʻemi nights — poor fishing in the first half; the "
-               "second half good at night and in the deep sea"),
+    "hoʻonui": "anahulu_hoonui",
+    "poepoe": "anahulu_poepoe",
+    "hōʻemi": "anahulu_hoemi",
 }
 
 # Nights the display marks specially: the four monthly kapu (sacred)
 # periods, drawn there over these exact nights, and the unproductive
 # ʻOle runs — both runs, so the repeated names collapse to one entry.
-_KU = "Kapu Kū — spent at temple; no planting or fishing"
-_OLE = "ʻOle night — low fishing productivity"
-_HUA = "Kapu Hua — a sacred period"
-_KALOA = "Kapu Kāloa — certain crops planted, certain kinds of fishing"
 _NIGHT_NOTES = {
-    "Hilo": _KU, "Hoaka": _KU, "Kūkahi": _KU, "Kūlua": _KU,
-    "ʻOlekūkahi": _OLE, "ʻOlekūlua": _OLE,
-    "ʻOlekūkolu": _OLE, "ʻOlepau": _OLE,
-    "Mōhalu": _HUA, "Hua": _HUA,
-    "Kāloakūkahi": _KALOA, "Kāloakūlua": _KALOA,
-    "Kāne": "Kapu Kāne — fishing and planting restricted",
-    "Lono": "Kapu Kāne — prayers and offerings to Lono",
+    "Hilo": "kapu_ku", "Hoaka": "kapu_ku", "Kūkahi": "kapu_ku", "Kūlua": "kapu_ku",
+    "ʻOlekūkahi": "ole", "ʻOlekūlua": "ole",
+    "ʻOlekūkolu": "ole", "ʻOlepau": "ole",
+    "Mōhalu": "kapu_hua", "Hua": "kapu_hua",
+    "Kāloakūkahi": "kapu_kaloa", "Kāloakūlua": "kapu_kaloa",
+    "Kāne": "kapu_kane",
+    "Lono": "kapu_kane_lono",
 }
 
 
 def night_note(po_name):
-    """The display's kapu or ʻole note for a named night, or None."""
+    """The key of the display's kapu or ʻole note for a named night, or
+    None."""
     return _NIGHT_NOTES.get(po_name)

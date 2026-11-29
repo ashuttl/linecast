@@ -10,11 +10,11 @@ the CHamoru one where it has one.
 """
 
 from linecast.astro.calendars.pacific import (
-    ANAHULU_COUNSEL, COUNSEL_ATTRIBUTION, COUNSEL_SOURCE_LINE, COUNSEL_URL, night_note,
+    ANAHULU_COUNSEL, COUNSEL_ATTRIBUTION, COUNSEL_SITE, COUNSEL_URL, night_note,
     pacific_night,
 )
 from linecast.moon.i18n import (
-    anahulu_name, pacific_night_label, pacific_night_name, refaluwasch_name,
+    anahulu_name, pacific_counsel, pacific_night_label, pacific_night_name, refaluwasch_name,
 )
 from linecast.moon.readings import Panel, Reading
 
@@ -37,9 +37,9 @@ class Pacific(Reading):
             return Panel()
         night, nights = pacific_night(self.name, ctx.today)
         note = night_note(pacific_night_label(self.name, night, nights))
-        counsel = ANAHULU_COUNSEL[anahulu_name(night)]
-        return Panel(counsel=(note, counsel) if note else (counsel,),
-                     source=COUNSEL_SOURCE_LINE)
+        counsel = pacific_counsel(ANAHULU_COUNSEL[anahulu_name(night)], ctx.lang)
+        lines = (pacific_counsel(note, ctx.lang), counsel) if note else (counsel,)
+        return Panel(counsel=lines, source=pacific_counsel("source", ctx.lang, site=COUNSEL_SITE))
 
     def json_block(self, ctx):
         night, nights = pacific_night(self.name, ctx.today)
@@ -51,10 +51,11 @@ class Pacific(Reading):
             "night_name": name,
         }
         if self.name == "hawaiian":
+            note = night_note(name)
             block["anahulu"] = anahulu_name(night)
             block["counsel"] = {
-                "night_note": night_note(name),
-                "anahulu": ANAHULU_COUNSEL[anahulu_name(night)],
+                "night_note": pacific_counsel(note, ctx.lang) if note else None,
+                "anahulu": pacific_counsel(ANAHULU_COUNSEL[anahulu_name(night)], ctx.lang),
                 "source": COUNSEL_ATTRIBUTION,
                 "url": COUNSEL_URL,
             }
