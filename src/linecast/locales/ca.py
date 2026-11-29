@@ -91,7 +91,7 @@ HELP = {
     "year": "vista dia / any",
     "bar_colors": "colors de les barres",
     "sun_times": "hores de sortida i posta del sol",
-    "turn_moon": "fa girar la Lluna",
+    "turn_moon": "fes girar la Lluna",
     "hide_text": "amaga / mostra el text",
     "calendar": "vista disc / calendari",
     "months": "canvia de mes",
@@ -105,11 +105,11 @@ HELP = {
     "target": "ves a l'objecte; de nou, a la seva sortida",
     "figures": "figures / noms de les constel·lacions",
     "cultures": "tradicions del cel",
-    "play_time": "fa córrer el temps: hora / dia / setmana per segon",
+    "play_time": "fes córrer el temps: hora / dia / setmana per segon",
     "compass": "mira cap a N, NE, E, SE, S, SO, O, NO",
     "zenith": "mira al zenit",
     "moon": "mira cap a la Lluna quan és sobre l'horitzó",
-    "frames": "avança fotogrames i fa una pausa",
+    "frames": "avança fotogrames i posa en pausa",
     "play": "reprodueix / pausa (la pausa torna al present)",
     "temperature": "capa de temperatura",
     "wind": "capa de vent",
@@ -140,7 +140,8 @@ WEATHER = {
     "month_partial": "Una part de l'historial horari no està disponible.",
     "month_average": "Mitjana: la mateixa hora, dates a menys de set dies, deu anys.",
     "month_rows": "En terminals baixos, dos dies comparteixen fila; el punter els llegeix tots dos.",
-    "month_missing": "Les hores que falten queden en blanc; les hores repetides es promedien.",
+    "month_missing": ("Les hores que falten queden en blanc; de les hores repetides se'n fa la "
+                      "mitjana."),
     "month_extremes": "Columna dreta: lectures horàries mínima i màxima de cada fila.",
     "day_of_month": "{d}",
     "today": "avui",
@@ -158,9 +159,11 @@ WEATHER = {
                      "n'hi ha de nous."),
     "retry_run": "Executeu-ho de nou per tornar-ho a provar.",
     "retry_key": "Premeu r per tornar-ho a provar.",
-    "credit_forecast": "Dades meteorològiques de {source}",
-    "credit_alerts": "Avisos de {source}",
-    "credit_current": "Condicions actuals de {source}",
+    # A colon, as the map credits have: "de" would have to elide before
+    # Open-Meteo, Environment Canada and Aviation Weather Center
+    "credit_forecast": "Dades meteorològiques: {source}",
+    "credit_alerts": "Avisos: {source}",
+    "credit_current": "Condicions actuals: {source}",
     "credit_observed": "Observat a les {time} a {place}, a {distance}",
     "credit_observed_one": "Observat a la {time} a {place}, a {distance}",
     "metric_unit_sep": " ",
@@ -279,8 +282,8 @@ WEATHER = {
                                    "intensificar-se {peak_time}"),
     "starting_sure_heavier": "{desc_def} començarà {time} i s'intensificarà {peak_time}",
     "starting_sure_heavier_pl": "{desc_def} començaran {time} i s'intensificaran {peak_time}",
-    "more_later": "{desc_def} tornarà {time}",
-    "more_later_pl": "{desc_def} tornaran {time}",
+    # More of whatever falls, which need not be what fell before it
+    "more_later": "Tornarà a haver-hi {desc} {time}",
     # "Aproximadament" rather than "uns", which would be plural before
     # 1 cm, or "prop de", which would elide before 1 and 11
     "snow_total": "Aproximadament {amt} de neu fins {time}",
@@ -291,7 +294,7 @@ WEATHER = {
     "fog_starting": "Boira {time}",
     "fog_starting_ending": "Boira {time}, que s'esvairà {end}",
     "shortly": "aviat",
-    "in_about_an_hour": "d'aquí a una hora, més o menys",
+    "in_about_an_hour": "d'aquí a més o menys una hora",
     "in_a_couple_hours": "d'aquí a un parell d'hores",
     "around": "cap a les {time}",
     "around_one": "cap a la {time}",
@@ -336,7 +339,8 @@ WEATHER = {
     "rain_run_heaviest_with": "{sentence}, sobretot {day}, amb {with}",
     "gusts_to": "Ratxes de fins a {speed} {time}",
     "with_gusts": "{sentence}, amb ratxes de fins a {speed}",
-    "freeze_tonight": "Glaçada {time}, amb una mínima de {temp}",
+    # The temperature before "de mínima", so no "de" meets 1° or 11°
+    "freeze_tonight": "Glaçada {time}, amb {temp} de mínima",
     "feels_ahead_hot": "La sensació tèrmica pujarà fins a {temp} {time}",
     "feels_ahead_hot_humid": "La humitat farà pujar la sensació tèrmica fins a {temp} {time}",
     "feels_ahead_hot_sun": "El sol farà pujar la sensació tèrmica fins a {temp} {time}",
@@ -449,7 +453,7 @@ RADAR = {
     "echo_pct": "{pct} % d'eco",
     "cloud_pct": "{pct} % de núvols",
     "radar_unavailable": "radar no disponible ({err})",
-    "credit_model": "Model de precipitació de {source} (aquí no hi ha radar)",
+    "credit_model": "Model de precipitació: {source} (aquí no hi ha radar)",
     "no_frames": "no hi ha imatges de radar",
 }
 
@@ -492,7 +496,7 @@ MAPS = {
     "help_sky": "llum del dia · núvols",
     "sky_daylight": "llum del dia",
     "sky_clouds": "núvols",
-    "help_spin": "fa girar el globus",
+    "help_spin": "fes girar el globus",
     "help_directions": "ruta",
     "help_origin": "fixa l'origen",
     "help_profile": "mitjà de transport",
@@ -546,7 +550,8 @@ TIDES = {
     "low": "Baixamar",
     "no_data": "Sense dades de marea",
     "flood_stage": "nivell d'inundació",
-    "highest_on": "màxim {h} el {date}",
+    # The date in brackets: "el 1 gen." would want "l'1"
+    "highest_on": "màxim {h} ({date})",
     "predicted": "previst",
     "measured": "mesurat",
     "modeled": "modelitzat",
@@ -1059,9 +1064,9 @@ CLI = {
                          "les vistes)"),
     "tides_year_help": ("obre a la vista anual: amplituds diàries previstes i extrems mesurats, on "
                         "n'hi hagi; requereix una font amb prediccions per a tot l'any"),
-    "tides_makeup_help": ("obre a què mou la marea: les seves causes al llarg del mes, de l'any i "
-                          "del llarg cicle de la Lluna; requereix una font amb prediccions per a "
-                          "tot l'any"),
+    "tides_makeup_help": ("obre a la vista de composició: què mou la marea al llarg del mes, de "
+                          "l'any i del llarg cicle de la Lluna; requereix una font amb prediccions "
+                          "per a tot l'any"),
 
     # sunshine --help
     "sunshine_no_text_help": ("amaga el text de suport i manté la ubicació i el rellotge (t "
@@ -1218,11 +1223,13 @@ CLI = {
     "setting_fixed": "fixat",
     "setting_overridden": "{source} substitueix la configuració desada ({saved}).",
     "setting_run_to_fix": "Executeu {commands} per fixar-la.",
-    "setting_run_to_fix_one": "Executeu {commands} per fixar-ne una.",
+    # Only the calendar's line reads this one: un calendari
+    "setting_run_to_fix_one": "Executeu {commands} per fixar-ne un.",
     "setting_run_auto_default": "Executeu '{command}' per tornar al valor per defecte.",
     "setting_run_auto_again": "Executeu '{command}' perquè torni a decidir-ho la llengua.",
     "setting_run_auto_instead": "Executeu '{command}' perquè ho decideixi la llengua.",
-    "setting_help_show": "mostra la configuració actual de {name} (per defecte)",
+    # In apposition to "l'ordre", since "de" would elide before icons
+    "setting_help_show": "mostra la configuració actual de l'ordre {name} (per defecte)",
     "setting_help_auto_language": "esborra la configuració desada i segueix la llengua",
     "config_unsaved": "No s'ha pogut desar la configuració a {path}: {reason}",
     "config_unreadable": ("no s'ha pogut llegir ({error}); corregiu-lo o elimineu-lo i torneu-ho "
