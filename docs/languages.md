@@ -41,6 +41,18 @@ A regional variant changes only the words that differ in its country, and Hong K
 
 In India, many weather alerts are published in the state language. `weather --lang hi`, `--lang te`, `--lang mr`, or another Indian language code shows them in that language where it exists; the rest of the app stays in English.
 
+## What stays as it is
+
+Some text is not linecast's to translate, and some has no form in a language.
+
+- **What a source publishes.** Weather alerts, station names, and street and place names from map tiles arrive in the language their source wrote them in.
+- **Names with no form in your language.** A festival, a month, a constellation, or a city is named as your language's own sources name it. Where they have no name for it, it keeps the name it has: the old Icelandic months stay Icelandic, the Pacific calendars' nights keep their own names, and a star with no Welsh name keeps its catalogue name.
+- **The Hawaiian calendar's fishing counsel** is the Western Pacific Regional Fishery Management Council's own wording, and stays in English.
+- **Credits.** A credit's label is translated; the source's name and its licence are not.
+- **Air-quality categories** that a country defines in its own words, Canada's in English and French and India's in English, are shown as published.
+- **What you type.** Command names, flags, and their choices are the same in every language, and so is the detail of an error about a mistyped flag, which comes from Python.
+- **`linecast doctor`'s providers section and its `--json`**, which are for reporting a problem.
+
 ## Latin
 
 Latin (`la`) has no native speakers, and no Latinist has read this translation yet. If you read Latin and find something wrong or clumsy, please open an [issue](https://github.com/ashuttl/linecast/issues).
