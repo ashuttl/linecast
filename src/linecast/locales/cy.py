@@ -461,8 +461,11 @@ MAPS = {
     "offline": "dim teils",
     "mode_terrain": "tirwedd",
     "mode_street": "strydoedd",
-    # "Uwchben" leaves the place name as it is
-    "sun_over": "haul uwchben {place}",
+    # The place after a colon, as the other languages set it: it may be a
+    # sea with its article (Y Cefnfor Tawel), or RADAR.near's "Lewiston:
+    # 28 km i'r DDdw", which straight after "uwchben" read as "over
+    # Lewiston"
+    "sun_over": "haul yn union uwchben: {place}",
     "search_prompt": "chwilio am leoedd",
     "search_dest_prompt": "chwilio am gyrchfan",
     "search_origin_prompt": "chwilio am fan cychwyn",
