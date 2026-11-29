@@ -311,7 +311,7 @@ WEATHER = {
     "this_afternoon_by": "do večera",
     "this_evening_by": "počas večera",
     "tonight_by": "do polnoci",
-    "tomorrow_morning_by": "do zajtrajšieho poludnia",
+    "tomorrow_morning_by": "do zajtrajšieho rána",
     "tomorrow_afternoon_by": "do zajtrajšieho večera",
     "tomorrow_evening_by": "zajtra do polnoci",
     "sky_clearing": "{time} sa vyjasní",
@@ -712,7 +712,7 @@ SOLAR_TERMS = {
     "white_dew": "Biela rosa",
     "autumn_equinox": "Jesenná rovnodennosť",
     "cold_dew": "Studená rosa",
-    "frosts_descent": "Príchod inovati",
+    "frosts_descent": "Príchod inovate",
     "start_of_winter": "Začiatok zimy",
     "minor_snow": "Malý sneh",
     "major_snow": "Veľký sneh",
@@ -808,7 +808,8 @@ HIJRI_MONTHS = {
 
 
 # Slovak Wikipedia's Sviatok prerušenia pôstu and Sviatok obetovania; the
-# rest in the same transcription
+# rest in the same transcription, and Arafát as its "Hadždž" spells the
+# valley, in the genitive
 HIJRI_OBSERVANCES = {
     "new_year": "Islamský nový rok",
     "ashura": "Ášúrá",
@@ -816,7 +817,7 @@ HIJRI_OBSERVANCES = {
     "ramadan": "Začiatok ramadánu",
     "qadr": "Lajlat al-kadr",
     "eid_fitr": "Sviatok prerušenia pôstu",
-    "arafah": "Deň Arafat",
+    "arafah": "Deň Arafátu",
     "eid_adha": "Sviatok obetovania",
 }
 
@@ -942,7 +943,7 @@ CLI = {
     "blurb_moon": "Mesiac, ako dnes vyzerá, jeho východ, západ a kalendár fáz",
     "blurb_sky": "Hviezdy, planéty a Mliečna cesta nad vami, ako ich uvidíte",
     "blurb_tides": "Príliv a odliv z najbližšej stanice, inde z globálneho modelu",
-    "blurb_radar": "Meteorologický radar nad mapou, posledná hodina a ďalšia",
+    "blurb_radar": "Meteorologický radar nad mapou, minulá hodina a ďalšia",
     "blurb_maps": "Mapy ulíc, tieňovaný reliéf a trasy",
     "blurb_link": "Vytvorí krátke príkazy weather, moon, … vedľa linecast",
     "blurb_doctor": "Súbory, schopnosti terminálu a dostupnosť poskytovateľov",
@@ -1156,7 +1157,9 @@ CLI = {
     "radar_unknown_source": "Neznámy zdroj radaru. Zdroje: librewxr, rainviewer, iem.",
     "sky_not_a_direction": "nie je to smer: {text}",
     "sky_not_found": "na oblohe nie je nič s názvom {name}",
-    "sky_not_found_near": "na oblohe nie je nič s názvom {name}; nemysleli ste {near}?",
+    # {near} quoted, as did_you_mean has it, so it need not take the
+    # accusative
+    "sky_not_found_near": "na oblohe nie je nič s názvom {name}; nemysleli ste '{near}'?",
     "tides_no_station_matching": ("Žiadne stanice nezodpovedajú „{query}“. Najbližšie stanice "
                                   "vypíše `linecast tides --nearby`."),
     "tides_location_unknown": "Polohu na vyhľadanie slapovej stanice sa nepodarilo zistiť.",
@@ -1380,7 +1383,7 @@ CLI = {
                            "tzeit"),
     "hours_set_halachic_mga": ("Hodiny nastavené na {choice}: sunshine počíta deň podľa zmanim "
                                "Magen Avraham: dvanásť hodín od alot po tzeit, sedemdesiatdva "
-                               "minút pred východom a po západe Slnka"),
+                               "minút pred východom a po západe slnka"),
     "hours_set_roman": ("Hodiny nastavené na {choice}: sunshine počíta deň podľa dvanástich horae "
                         "dňa a štyroch vigiliae noci"),
     "hours_set_japanese": ("Hodiny nastavené na {choice}: sunshine počíta deň podľa šiestich koku "
