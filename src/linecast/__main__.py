@@ -170,8 +170,12 @@ def _main():
         try:
             print(render_completion(completion_args[0]), end="")
         except ValueError:
-            print(f"linecast completion: unknown shell '{completion_args[0]}'", file=sys.stderr)
-            print(f"Expected one of: {', '.join(available_shells())}", file=sys.stderr)
+            from linecast._runtime import cli_lang
+            from linecast.cli_i18n import cs, say
+            lang = cli_lang()
+            say(cs("completion_unknown_shell", lang, shell=completion_args[0]), lang, sys.stderr)
+            say(cs("completion_shells", lang, shells=", ".join(available_shells())), lang,
+                sys.stderr)
             sys.exit(2)
         sys.exit(0)
 

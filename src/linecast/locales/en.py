@@ -1433,6 +1433,50 @@ CLI = {
     # default.
     "maps_profile_help": "{choices}: how to travel the route (default car)",
 
+    # `linecast completion --help`.  The commands in the last paragraph
+    # are typed as they are; nushell's `use` is a command too.  The
+    # scripts themselves are the same in every language.
+    "completion_description": ("Print a completion script for the shell, covering every "
+                               "command, flag, and the short names"),
+    "completion_epilog": ("Bash and zsh: source <(linecast completion bash). Fish: linecast "
+                          "completion fish | source. Nushell: save the script under "
+                          "~/.config/nushell/completions and `use` it from config.nu; it covers "
+                          "the short names `linecast link` has made by then."),
+    "completion_shell_help": "bash, zsh, fish, or nu (nushell)",
+    # A shell linecast has no script for: {shell} as typed, {shells}
+    # the ones it has.
+    "completion_unknown_shell": "linecast completion: unknown shell '{shell}'",
+    "completion_shells": "Expected one of: {shells}",
+
+    # `linecast link`, which makes the short commands (weather, moon, …)
+    # as links to linecast.  {name} is a command's name, {names} several,
+    # {directory} a directory's path; the alias line and the commands
+    # are typed as they are.  PATH is the variable that lists where the
+    # shell looks for commands.
+    "link_description": "Make (or remove) the short commands as links to linecast",
+    "link_dir_help": "where to put the links (default: beside linecast)",
+    "link_remove_help": "remove the links this command made",
+    # Over the commands it made: "in /usr/local/bin:".
+    "link_in": "in {directory}:",
+    "link_linked": "{name}: linked to linecast",
+    # Where links are not allowed (Windows), a copy is made instead.
+    "link_copied": "{name}: copied to linecast",
+    "link_kept": "already linked: {names}",
+    "link_refused": ("{name}: something else is installed here, left alone (alias "
+                     "{name}='linecast {name}' instead)"),
+    "link_not_on_path": "{directory} is not on your PATH.",
+    "link_removed": "removed: {names}",
+    "link_none_removed": "nothing to remove",
+    "link_not_ours": "{name}: not a link to linecast, left alone",
+    # Run as `python -m linecast link`, there is no binary to link to.
+    "link_no_binary": ("linecast link needs the installed linecast binary; run it as `linecast "
+                       "link`, not through python -m."),
+    "link_not_a_directory": "{directory} is not a directory.",
+    # {reason} is the system's, in English; --dir is the flag and
+    # ~/.local/bin an example of a directory.
+    "link_cannot_write": ("Cannot write in {directory}: {reason}. --dir puts the links in a "
+                          "directory of your own on your PATH, such as ~/.local/bin."),
+
     # doctor --help.
     "doctor_description": ("Show where linecast keeps its files, what it sees of the terminal, "
                            "and which providers answer"),

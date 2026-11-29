@@ -49,21 +49,16 @@ def available_shells():
 
 
 def completion_help():
-    """The --help page.  argparse is imported here, at the call, so a run
-    of `linecast` that asks for no parser does not load it."""
-    import argparse
-    from linecast._commands import formatter_class
-    parser = argparse.ArgumentParser(
+    """The --help page, in the command line's language; the scripts are
+    the same in every language, so one made before a change of language
+    still serves.  argparse is imported at the call, so a run of
+    `linecast` that asks for no parser does not load it."""
+    from linecast._commands import formatter_class, parser_class
+    parser = parser_class()(
         prog="linecast completion", usage="%(prog)s <shell>",
-        description="Print a completion script for the shell, covering every "
-                    "command, flag, and the short names",
-        epilog="Bash and zsh: source <(linecast completion bash). Fish: "
-               "linecast completion fish | source. Nushell: save the script "
-               "under ~/.config/nushell/completions and `use` it from config.nu; "
-               "it covers the short names `linecast link` has made by then.",
+        description="completion_description", epilog="completion_epilog",
         formatter_class=formatter_class())
-    parser.add_argument("shell", metavar="<shell>", choices=SHELLS,
-                        help="bash, zsh, fish, or nu (nushell)")
+    parser.add_argument("shell", metavar="<shell>", choices=SHELLS, help="completion_shell_help")
     return parser.format_help().rstrip()
 
 
