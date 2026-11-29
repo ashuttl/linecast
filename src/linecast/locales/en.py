@@ -215,6 +215,11 @@ WEATHER = {
     "alerts_stale": "Alerts as of {when}; could not check for newer ones.",
     "retry_run": "Run again to retry.",
     "retry_key": "Press r to retry.",
+    # A data credit, {source} the provider's own name: the weather view's
+    # help panel credits the forecast's ("Weather data by Open-Meteo"),
+    # and the radar's footer its tiles' ("Weather data by RainViewer",
+    # "Weather data by LibreWXR · CC BY 4.0"), so it says weather data
+    # in general, not the forecast.
     "credit_forecast": "Weather data by {source}",
     "credit_alerts": "Alerts by {source}",
     "credit_current": "Current conditions by {source}",
@@ -462,6 +467,15 @@ RADAR = {
     "echo_pct": "{pct}% echo",
     "cloud_pct": "{pct}% cloud",
     "radar_unavailable": "radar unavailable ({err})",
+    # The footer's credit where LibreWXR fills the map with its
+    # precipitation model, having no radar there: {source} is its name,
+    # and " · CC BY 4.0" follows. The parenthesis is a warning, not part
+    # of the credit: the rain on the map is computed, not observed.
+    # Elsewhere the footer reads WEATHER's credit_forecast. The footer
+    # shares the row with the timeline (about 28 columns) and the help
+    # hint; at 80 columns the whole credit has about 70, and a credit
+    # too long for the row gives way to "LibreWXR · CC BY 4.0" alone.
+    "credit_model": "Precipitation model by {source} (no radar here)",
     "no_frames": "no radar frames available",
 }
 

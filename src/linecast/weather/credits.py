@@ -16,9 +16,15 @@ ATTRIBUTION = "Weather data by Open-Meteo"
 
 def forecast_attribution(lang: str = "en") -> str:
     """The forecast credit in the display language."""
+    return data_attribution(FORECAST_SOURCE, lang)
+
+
+def data_attribution(source: str, lang: str = "en") -> str:
+    """"Weather data by {source}" in the display language, the source by
+    its own name: the forecast's, and the radar tiles' in radar's footer."""
     from linecast.weather.i18n import _STRINGS
     from linecast._i18n import lookup
-    return lookup(_STRINGS, "credit_forecast", lang, source=FORECAST_SOURCE)
+    return lookup(_STRINGS, "credit_forecast", lang, source=source)
 
 
 def observation_source(station: str = "") -> str:

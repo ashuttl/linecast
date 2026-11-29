@@ -1,8 +1,14 @@
 """Pluggable radar sources behind one small contract.
 
 A source exposes:
-  .label / .attribution   — footer text (.model_attribution, if present,
-                            replaces it where has_radar() is false)
+  .label                  — its name in the debug log
+  .credit or .attribution — the footer's credit (radar/view.py credit_rungs).
+                            .credit is a name the footer sets in the
+                            reader's language, "Weather data by …", with
+                            .licence after it; where .models is true and
+                            has_radar() is false, "Precipitation model
+                            by … (no radar here)".  .attribution is a
+                            credit shown as it is.
   .current_frames()       — ordered Frame list, oldest → newest (may include
                             forecast frames flagged .future)
   .frame_rgba(bbox, gw, hc, frame) → (pw, ph, rgba)  at gw × hc*2, EPSG:4326
@@ -276,7 +282,9 @@ class _TileSource:
 
 class RainViewerSource(_TileSource):
     label = "RainViewer"
-    attribution = "Weather data by RainViewer"
+    # "Weather data by RainViewer", the phrase in the reader's language:
+    # RainViewer asks for "credit such as" that, naming it.
+    credit = "RainViewer"
     kind = "rv"
     tag = "radar/rainviewer"
     themes = RV_THEMES  # advertises the in-radar theme picker
@@ -299,8 +307,13 @@ class RainViewerSource(_TileSource):
 
 class LibreWXRSource(_TileSource):
     label = "LibreWXR"
-    attribution = "Weather data by LibreWXR · CC BY 4.0"
-    model_attribution = "Precipitation model by LibreWXR (no radar here) · CC BY 4.0"
+    # "Weather data by LibreWXR · CC BY 4.0", or "Precipitation model by
+    # LibreWXR (no radar here) · CC BY 4.0" where the model stands in for
+    # radar: the phrases in the reader's language, the name and the
+    # licence the CC BY terms ask for as they are.
+    credit = "LibreWXR"
+    licence = "CC BY 4.0"
+    models = True
     kind = "lwxr"
     tag = "radar/librewxr"
     themes = THEMES  # advertises the in-radar theme picker

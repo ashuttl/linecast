@@ -106,6 +106,31 @@ def _temp_buffer(field, t_idx, bbox, graph_w, height_cells):
                                                graph_w, height_cells))
 
 
+def credit_rungs(source, lang, radar=True):
+    """(credit, owed): the footer's credit for *source* in *lang*, and
+    the least of it a narrow footer keeps, cut to fit if it must be.
+
+    A source with a `credit` name gets the forecast credit's phrase in
+    the reader's language, "Weather data by RainViewer", or where it
+    draws a model rather than radar (`models`, and *radar* false),
+    radar's own, "Precipitation model by LibreWXR (no radar here)".
+    Its licence follows, and what is owed is the name and the licence.
+    A source without one (IEM's, a test's) shows its attribution as it
+    is."""
+    name = getattr(source, "credit", None)
+    if name is None:
+        return source.attribution, source.attribution
+    if radar or not getattr(source, "models", False):
+        from linecast.weather.credits import data_attribution
+        text = data_attribution(name, lang)
+    else:
+        text = rs("credit_model", lang, source=name)
+    licence = getattr(source, "licence", "")
+    if not licence:
+        return text, name
+    return f"{text} · {licence}", f"{name} · {licence}"
+
+
 def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
                  marker=None, runtime=None, block=True, pan_offset=(0, 0),
                  theme_menu=None, mouse_pos=None, layer="radar",
@@ -333,15 +358,15 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
     if err:
         foot = f"{fg(*DIM)}{rs('radar_unavailable', lang, err=err[:40])}{RESET}"
     else:
-        credit = source.attribution
-        if not has_radar(lat, lon):  # model-derived here; say so
-            credit = getattr(source, "model_attribution", credit)
+        credit, owed = credit_rungs(source, lang, has_radar(lat, lon))
         left = f"{fg(*DIM)}{credit}{RESET}"
         bar = _timeline_bar(idx, len(frames), min(28, max(10, cols // 3)),
                             present=present_idx, loaded=mask)
         for foot in (f"{left}  {bar}", left):
             if visible_len(foot) <= foot_width:
                 break
+        else:
+            foot = f"{fg(*DIM)}{fit(owed, foot_width)}{RESET}"
     if live:
         foot = _help.footer(foot, cols, lang)
     foot = pad(foot, cols)
