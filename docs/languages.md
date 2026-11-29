@@ -2,6 +2,8 @@
 
 linecast speaks your terminal's language if it knows it, and English otherwise. `linecast language es` saves a choice, `linecast language auto` follows the terminal again, and `--lang es` on any command sets it for one run. `LINECAST_LANG` overrides the saved setting and the terminal's locale.
 
+The command line speaks it too: `linecast --help`, each command's `--help`, the settings commands, `linecast doctor`, and the errors a command ends with. `--lang` may come before the command's name, `linecast --lang ja --help`, or after it. Command names, flags, their choices, and the placeholders in capitals stay as they are in every language, and so does argparse's own account of a mistyped command line ("unrecognized arguments"). The shell completion scripts are the same in every language. `linecast doctor --json` is always in English; for a bug report, paste that or the output of `linecast doctor --lang en`. `linecast language` lists each language under its own name.
+
 ## The languages
 
 | Code | Language | Code | Language |
