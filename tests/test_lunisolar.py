@@ -144,7 +144,7 @@ class TestFestivals:
         assert got == (date(2026, 2, 10), "Ông Táo về trời")
         got = next_lunar_event(date(2026, 2, 11), 7,
                                festival_table("vietnamese", "vi"))
-        assert got == (date(2026, 2, 17), "Tết Nguyên Đán")
+        assert got == (date(2026, 2, 17), "Tết Nguyên đán")
         got = next_lunar_event(date(2026, 4, 1), 7,
                                festival_table("vietnamese", "en"))
         assert got == (date(2026, 4, 26), "Hùng Kings' Day")

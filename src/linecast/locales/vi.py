@@ -592,30 +592,32 @@ SOLAR_TERMS = {
 }
 
 
-# The festivals' names take a capital on their first syllable, as
-# Vietnamese writes them (Tết Nguyên đán, Tết Trung thu); a proper name
-# inside keeps its own (Vu Lan, Hùng Vương).  China's are Vietnam's
-# names for the same days (vi.wikipedia); Japan's and Korea's stay
-# under their own names, as vi.wikipedia titles them.
+# A festival's name capitalises only the first syllable of the name
+# itself (Tết Nguyên đán, Tết Trung thu, Thất tịch), as the government's
+# rule writes them (Nghị định 30/2020: "tết Đoan ngọ, tết Trung thu")
+# and VnExpress, Tuổi Trẻ and most vi.wikipedia titles print them; a
+# proper name inside keeps its own (Vu Lan, Hùng Vương, tháng Giêng).  China's are Vietnam's names for the same days
+# (vi.wikipedia); Japan's and Korea's stay under their own names, as
+# vi.wikipedia titles them.
 LUNAR_FESTIVALS = {
-    "chinese_new_year": "Tết Nguyên Đán",
-    "lantern_festival": "Tết Nguyên Tiêu",
-    "dragon_boat": "Tết Đoan Ngọ",
+    "chinese_new_year": "Tết Nguyên đán",
+    "lantern_festival": "Tết Nguyên tiêu",
+    "dragon_boat": "Tết Đoan ngọ",
     "qixi": "Thất tịch",
-    "mid_autumn": "Tết Trung Thu",
-    "double_ninth": "Tết Trùng Cửu",
+    "mid_autumn": "Tết Trung thu",
+    "double_ninth": "Tết Trùng cửu",
     "tsukimi": "Tsukimi",
     "jusanya": "Jūsan'ya",
     "seollal": "Seollal",
     "daeboreum": "Daeboreum",
     "dano": "Dano",
     "chuseok": "Chuseok",
-    "tet": "Tết Nguyên Đán",
+    "tet": "Tết Nguyên đán",
     "tet_nguyen_tieu": "Rằm tháng Giêng",
     "hung_kings": "Giỗ Tổ Hùng Vương",
-    "tet_doan_ngo": "Tết Đoan Ngọ",
+    "tet_doan_ngo": "Tết Đoan ngọ",
     "vu_lan": "Lễ Vu Lan",
-    "tet_trung_thu": "Tết Trung Thu",
+    "tet_trung_thu": "Tết Trung thu",
     "kitchen_gods": "Ông Táo về trời",
 }
 
@@ -708,8 +710,9 @@ SKY = {
     "overhead": "trên đỉnh đầu",
     "planets_none": "không có hành tinh nào trên bầu trời",
     "star": "sao",
-    # Cấp sao, the magnitude
-    "magnitude": "cấp sao {mag}",
+    # Cấp sao, the magnitude, by its unit as vi.wikipedia counts it ("6
+    # cấp"); the full term overran the chip
+    "magnitude": "cấp {mag}",
     "search_prompt": "tên hoặc mã danh mục",
     "search_none": "không có gì mang tên đó",
     "rises_at": "{name} mọc lúc {time} ở hướng {dir}",
@@ -809,7 +812,7 @@ CLI = {
     "blurb_link": "Tạo weather, moon, … thành lệnh ngắn bên cạnh linecast",
     "blurb_doctor": "Tệp nằm ở đâu, terminal hỗ trợ gì, nhà cung cấp nào phản hồi",
     "blurb_completion": "Tập lệnh tự hoàn thành cho bash, zsh, fish hoặc nushell",
-    "blurb_location": "Một địa điểm cố định, thay cho nơi mà địa chỉ IP của bạn gợi ý",
+    "blurb_location": "Địa điểm cố định, thay cho nơi địa chỉ IP của bạn gợi ý",
     "blurb_units": "{choices}",
     "blurb_wind": "{choices}: đơn vị tốc độ gió, bất kể các đơn vị khác",
     "blurb_clock": "12 giờ hoặc 24 giờ",
@@ -1149,7 +1152,7 @@ CLI = {
     "calendar_help_thai": "จันทรคติไทย — phép tính Suriyayart, với วันพระ và các ngày lễ",
     "calendar_help_hawaiian": ("Kaulana Mahina — các đêm tính từ trăng lưỡi liềm đầu tiên nhìn "
                                "thấy trên Hawaiʻi"),
-    "calendar_help_samoan": ("American Samoa — các đêm tính từ trăng lưỡi liềm đầu tiên nhìn thấy "
+    "calendar_help_samoan": ("Samoa thuộc Mỹ — các đêm tính từ trăng lưỡi liềm đầu tiên nhìn thấy "
                              "trên Pago Pago"),
     "calendar_help_chamorro": ("Guam — các đêm tính từ trăng lưỡi liềm đầu tiên nhìn thấy trên "
                                "Hagåtña"),
@@ -1173,7 +1176,7 @@ CLI = {
     "calendar_set_hawaiian": ("Đã đặt lịch thành {choice}: chế độ xem mặt trăng gọi tên từng đêm — "
                               "pō mahina, anahulu của đêm đó và lời khuyên — ở mọi ngôn ngữ"),
     "calendar_set_samoan": ("Đã đặt lịch thành {choice}: chế độ xem mặt trăng gọi tên từng đêm theo "
-                            "lịch trăng của American Samoa — từ Masina Fou đến Masina Maunā — ở "
+                            "lịch trăng của Samoa thuộc Mỹ — từ Masina Fou đến Masina Maunā — ở "
                             "mọi ngôn ngữ"),
     "calendar_set_chamorro": ("Đã đặt lịch thành {choice}: chế độ xem mặt trăng gọi tên từng đêm "
                               "theo lịch trăng của Guam — từ Sinahen Håcha đến Sinahi — ở mọi ngôn "
