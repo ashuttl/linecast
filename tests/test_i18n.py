@@ -621,6 +621,78 @@ class TestCatalanWeather:
         assert DAY_NAMES["ca"] == ["dl.", "dt.", "dc.", "dj.", "dv.", "ds.", "dg."]
 
 
+class TestCroatianWeather:
+    def test_the_comparison_agrees_with_the_temperature(self):
+        # The subject is najviša temperatura, and "nego" takes the
+        # nominative, so the reference day stands as it is
+        runtime = SimpleNamespace(lang="hr", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == "Sutrašnja najviša temperatura bit će za 4° viša nego današnja"
+        assert same == "Sutrašnja najviša temperatura bit će približno ista kao današnja"
+
+    def test_the_future_takes_one_auxiliary_for_either_number(self):
+        # "će" is the same after the singular rain and the plural showers,
+        # and what may fall is in the accusative after "za"
+        runtime = SimpleNamespace(lang="hr", use_24h=True)
+        now = datetime(2026, 8, 24, 12, 10)
+
+        def hourly(code, chance):
+            return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                    "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                    "weather_code": [0, 0, 0, 0, 0, code]}
+        assert "Kiša će vjerojatno početi oko 17 h" in (
+            _precipitation_line(hourly(63, 70), now, runtime))
+        assert "Pljuskovi će vjerojatno početi oko 17 h" in (
+            _precipitation_line(hourly(81, 70), now, runtime))
+        assert "Oko 17 h mogućnost za grmljavinu" in (
+            _precipitation_line(hourly(95, 40), now, runtime))
+
+    def test_counts_take_the_singular_the_paucal_and_the_plural(self):
+        from linecast._i18n import plural_category
+        from linecast.sunshine.i18n import relative_day
+        assert [plural_category("hr", n) for n in (1, 2, 4, 5, 11, 21, 22, 25)] == [
+            "one", "few", "few", "many", "many", "one", "few", "many"]
+        runtime = SimpleNamespace(lang="hr")
+        assert [relative_day(n, runtime) for n in (1, 2, 5, 21, -1, -3)] == [
+            "za 1 dan", "za 2 dana", "za 5 dana", "za 21 dan", "prije 1 dana", "prije 3 dana"]
+
+    def test_days_take_their_preposition_and_case(self):
+        from linecast.weather.narrative import _day_span, _time_phrase
+        runtime = SimpleNamespace(lang="hr", use_24h=True)
+        now = datetime(2026, 8, 24, 12)     # a Monday
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        assert _day_span([wednesday, thursday], now, runtime) == "u srijedu i u četvrtak"
+        assert _day_span([thursday, friday, saturday], now, runtime) == "od četvrtka do subote"
+        assert _day_span([tuesday, wednesday, thursday], now, runtime) == "od sutra do četvrtka"
+        # The weekday in full in the prose, not its abbreviation "sri"
+        assert _time_phrase(datetime(2026, 8, 26, 15), now, runtime) == "u srijedu"
+
+    def test_past_precipitation_takes_the_genitive(self):
+        runtime = SimpleNamespace(lang="hr", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "palo je 4,0 mm kiše" in _past_precip_line(hourly, now, runtime)
+
+    def test_dates_and_hours_take_their_full_stops_and_symbols(self):
+        from linecast._i18n import fmt_percent
+        from linecast._timefmt import fmt_hour_phrase
+        from linecast.moon.calendar import month_title
+        from linecast.moon.i18n import gregorian_date_label, gregorian_month_day
+        day = datetime(2026, 11, 29)
+        assert gregorian_month_day(day, "hr") == "29. 11."
+        assert gregorian_date_label(day, "hr") == "29. 11. 2026."
+        assert month_title(2026, 11, "hr", full=True) == "studeni 2026."
+        assert fmt_hour_phrase(15, True, "hr") == "15 h"
+        assert fmt_percent(40, SimpleNamespace(lang="hr")) == "40 %"
+
+    def test_weekdays_use_the_locale_abbreviations(self):
+        assert DAY_NAMES["hr"] == ["pon", "uto", "sri", "čet", "pet", "sub", "ned"]
+
+
 class TestMixedDays:
     def test_a_freezing_day_s_chance_is_named_in_words(self):
         """The hover names the kind as the past day's total does, not by

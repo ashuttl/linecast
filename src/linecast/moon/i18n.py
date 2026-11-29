@@ -82,6 +82,9 @@ def gregorian_date_label(dt, lang):
         return f"{md}, {dt.year}"
     if base == "hu":
         return f"{dt.year}. {md}"
+    if base == "hr":
+        # Croatian writes the year as an ordinal too: "29. 11. 2026."
+        return f"{md} {dt.year}."
     return f"{md} {dt.year}"
 
 

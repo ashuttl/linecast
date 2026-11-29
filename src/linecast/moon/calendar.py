@@ -89,6 +89,10 @@ def month_title(year, month, lang, full=False):
     if lang == "th":
         # Thai calendars year themselves in the Buddhist Era.
         return f"{months[month - 1]} {year + 543}"
+    if lang == "hr":
+        # Croatian writes the year as an ordinal, with its full stop:
+        # "studeni 2026."
+        return f"{months[month - 1]} {year}."
     return f"{months[month - 1]} {year}"
 
 

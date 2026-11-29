@@ -25,7 +25,8 @@ LANGUAGES = (
     ("de", "German"), ("nl", "Dutch"),
     ("da", "Danish"), ("no", "Norwegian"), ("sv", "Swedish"),
     ("is", "Icelandic"), ("fi", "Finnish"),
-    ("cs", "Czech"), ("sk", "Slovak"), ("pl", "Polish"), ("hu", "Hungarian"),
+    ("cs", "Czech"), ("sk", "Slovak"), ("pl", "Polish"), ("hr", "Croatian"),
+    ("hu", "Hungarian"),
     ("ru", "Russian"), ("uk", "Ukrainian"),
     ("el", "Greek"), ("tr", "Turkish"), ("fa", "Persian"),
     ("he", "Hebrew"), ("ar", "Arabic"), ("sw", "Swahili"),
@@ -347,7 +348,8 @@ def fmt_duration_parts(lang, *parts, sign=""):
 def plural_category(lang, n):
     """Which form a count takes in `lang`, as
     CLDR draws the lines. Russian and Ukrainian count 1, 21, 31 as one,
-    2–4 and 22–24 as few, the rest (11–14 among them) as many; Polish
+    2–4 and 22–24 as few, the rest (11–14 among them) as many, and so
+    does Croatian, whose file names the same rule; Polish
     the same but with only 1 as one; Czech 1, 2–4, and the rest;
     Romanian 1, then few to 19 and again from 101 to 119, with "de"
     before the noun beyond ("21 de zile", "101 zile"); Icelandic one for
