@@ -520,6 +520,51 @@ class TestWelshWeather:
         assert DAY_NAMES["cy"] == ["Llun", "Maw", "Mer", "Iau", "Gwe", "Sad", "Sul"]
 
 
+class TestLatinWeather:
+    def test_the_comparison_agrees_with_the_temperature(self):
+        runtime = SimpleNamespace(lang="la", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == "Temperatura maxima crastina erit 4° altior quam hodierna"
+        assert same == "Temperatura maxima crastina erit fere eadem atque hodierna"
+
+    def test_the_verb_takes_the_number_of_what_falls(self):
+        runtime = SimpleNamespace(lang="la", use_24h=True)
+        now = datetime(2026, 8, 24, 12, 10)
+
+        def hourly(code, chance):
+            return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                    "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                    "weather_code": [0, 0, 0, 0, 0, code]}
+        assert "Pluvia probabiliter circa 17:00 incipiet" in (
+            _precipitation_line(hourly(63, 70), now, runtime))
+        assert "Imbres probabiliter circa 17:00 incipient" in (
+            _precipitation_line(hourly(81, 70), now, runtime))
+        assert "Fortasse tonitrua circa 17:00 erunt" in (
+            _precipitation_line(hourly(95, 40), now, runtime))
+
+    def test_days_take_their_case(self):
+        from linecast.weather.narrative import _day_span
+        runtime = SimpleNamespace(lang="la")
+        now = datetime(2026, 8, 24, 12)     # a Monday
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        assert _day_span([wednesday, thursday], now, runtime) == "die Mercurii et die Iovis"
+        assert _day_span([thursday, friday, saturday], now, runtime) == (
+            "a die Iovis ad diem Saturni")
+        assert _day_span([tuesday, wednesday, thursday], now, runtime) == (
+            "a crastino die ad diem Iovis")
+
+    def test_past_precipitation_takes_the_genitive(self):
+        runtime = SimpleNamespace(lang="la", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "Proximis 24 horis ceciderunt 4.0\u00a0mm pluviae" in (
+            _past_precip_line(hourly, now, runtime))
+
+
 class TestMixedDays:
     def test_a_freezing_day_s_chance_is_named_in_words(self):
         """The hover names the kind as the past day's total does, not by

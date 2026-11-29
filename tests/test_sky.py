@@ -678,7 +678,8 @@ class TestCatalogue:
         for code in LANGUAGE_CODES:
             # Indonesian charts print the Latin names, as the IAU does.
             # Swahili keeps Latin where a local name has not been verified.
-            if code not in ("en", "id", "sw"):
+            # In Latin the IAU's names are the language's own.
+            if code not in ("en", "id", "sw", "la"):
                 assert sky.record_name(ursa, code) != ursa["name"], code
         assert sky.record_name(ursa, "pl") == "Wielka Niedźwiedzica"
         assert sky.record_name(ursa, "cy") == "Yr Arth Fawr"

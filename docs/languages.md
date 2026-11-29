@@ -25,6 +25,7 @@ linecast speaks your terminal's language if it knows it, and English otherwise. 
 | `cs` | Czech | `eo` | Esperanto |
 | `sk` | Slovak | `he` | Hebrew (experimental) |
 | `ar` | Arabic (experimental) | `cy` | Welsh |
+| `la` | Latin | | |
 
 A regional variant changes only the words that differ in its country, and Hong Kong Chinese also uses the Hong Kong Observatory's words for the weather. The terminal's locale chooses the variant, so `fr_CA` reads Canadian French and `pt_BR` reads Portuguese. Macau's `zh_MO` reads Hong Kong Chinese, Singapore's `zh_SG` reads simplified Chinese, and Norway's `nb_NO` and `nn_NO` both read Norwegian.
 
@@ -32,10 +33,18 @@ A regional variant changes only the words that differ in its country, and Hong K
 
 - **Units.** With metric units, wind speeds are in meters per second in Japanese, Korean, Danish, Norwegian, Swedish, Icelandic, Finnish, Russian, Ukrainian, Czech, and Slovak, as those countries' forecasts give them, and in km/h elsewhere. `linecast wind` chooses km/h, m/s, mph, or knots (`kn`) in any language, and `--wind-units` chooses one for a single run.
 - **The moon's calendar.** In Chinese, Japanese, Korean, Vietnamese, and Thai, `moon` shows that language's traditional calendar; in Persian and Arabic, the Islamic; in Hebrew, the Hebrew calendar; and in Icelandic, the old Icelandic calendar. See [calendars.md](calendars.md).
-- **The sky.** In Chinese, `sky` draws the Chinese sky; in every other language, the IAU constellations. Star and constellation names come from Wikidata where the language has them. Swahili names Crux and Scorpius; other stars and constellations keep their catalogue names. Welsh names the eleven constellations Welsh Wikipedia gives a Welsh name, such as Yr Arth Fawr and Llys Dôn, and keeps the Latin for the rest.
+- **The sky.** In Chinese, `sky` draws the Chinese sky; in every other language, the IAU constellations. Star and constellation names come from Wikidata where the language has them. Swahili names Crux and Scorpius; other stars and constellations keep their catalogue names. Welsh names the eleven constellations Welsh Wikipedia gives a Welsh name, such as Yr Arth Fawr and Llys Dôn, and keeps the Latin for the rest. In Latin the IAU names are the language's own.
 - **The hours.** In Swahili, `sunshine` reads the day in Swahili time. See [hours.md](hours.md).
 
 In India, many weather alerts are published in the state language. `weather --lang hi`, `--lang te`, `--lang mr`, or another Indian language code shows them in that language where it exists; the rest of the app stays in English.
+
+## Latin
+
+Latin (`la`) has no native speakers, and no Latinist has read this translation yet. If you read Latin and find something wrong or clumsy, please open an [issue](https://github.com/ashuttl/linecast/issues).
+
+The grammar follows classical prose. The words are the ones the language kept using for weather, tides, and the sky after Rome: Pliny's and Virgil's where they fit (pluvia, imber, nix, nebula, serenum), and otherwise those of later scientific Latin, the Vatican's Lexicon Recentis Latinitatis, and Vicipaedia, the Latin Wikipedia (temperatura, humiditas, probabilitas, declinatio). Words are spelled without macrons, with u and v kept apart, and with i for the consonant (Ianuarius).
+
+Dates are Gregorian, with the month abbreviations Latin calendars use (24 Nov.), and the days of the week are the planetary ones, dies Lunae to dies Solis. Times use the 24-hour clock and numbers use the digits 0 to 9. Compass points are the international letters N, E, S, and W, as Vicipaedia writes coordinates. `linecast hours roman` reads the day in the Roman horae and vigiliae in any language.
 
 ## Persian and right-to-left text
 
