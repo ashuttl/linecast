@@ -598,24 +598,24 @@ SOLAR_TERMS = {
 # names for the same days (vi.wikipedia); Japan's and Korea's stay
 # under their own names, as vi.wikipedia titles them.
 LUNAR_FESTIVALS = {
-    "chinese_new_year": "Tết Nguyên đán",
-    "lantern_festival": "Tết Nguyên tiêu",
-    "dragon_boat": "Tết Đoan ngọ",
+    "chinese_new_year": "Tết Nguyên Đán",
+    "lantern_festival": "Tết Nguyên Tiêu",
+    "dragon_boat": "Tết Đoan Ngọ",
     "qixi": "Thất tịch",
-    "mid_autumn": "Tết Trung thu",
-    "double_ninth": "Tết Trùng cửu",
+    "mid_autumn": "Tết Trung Thu",
+    "double_ninth": "Tết Trùng Cửu",
     "tsukimi": "Tsukimi",
     "jusanya": "Jūsan'ya",
     "seollal": "Seollal",
     "daeboreum": "Daeboreum",
     "dano": "Dano",
     "chuseok": "Chuseok",
-    "tet": "Tết Nguyên đán",
+    "tet": "Tết Nguyên Đán",
     "tet_nguyen_tieu": "Rằm tháng Giêng",
     "hung_kings": "Giỗ Tổ Hùng Vương",
-    "tet_doan_ngo": "Tết Đoan ngọ",
+    "tet_doan_ngo": "Tết Đoan Ngọ",
     "vu_lan": "Lễ Vu Lan",
-    "tet_trung_thu": "Tết Trung thu",
+    "tet_trung_thu": "Tết Trung Thu",
     "kitchen_gods": "Ông Táo về trời",
 }
 
