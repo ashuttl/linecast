@@ -116,7 +116,7 @@ WEATHER = {
     "month_at_average": "medie",
     "month_estimate": "Estimare recentă a modelului",
     "month_repeat": "Oră repetată: media celor două valori",
-    "month_small": "Această vedere necesită cel puțin {cols} coloane și {rows} rânduri.",
+    "month_small": "Această vedere necesită cel puțin {cols} de coloane și {rows} de rânduri.",
     "month_loading": "Se încarcă istoricul orar…",
     "month_unavailable": "Istoricul orar nu este disponibil.",
     "month_partial": "O parte din istoricul orar nu este disponibilă.",
@@ -812,7 +812,7 @@ CLI = {
     "blurb_tides": "Graficul mareelor de la cea mai apropiată stație sau, unde nu există, dintr-un model global",
     "blurb_radar": "Radarul meteo pe hartă: ultima oră și următoarea",
     "blurb_maps": "Hărți stradale, relief umbrit și trasee",
-    "blurb_link": "Creează comenzile scurte weather, moon, … alături de linecast",
+    "blurb_link": "Comenzile scurte weather, moon, … alături de linecast",
     "blurb_doctor": "Unde stau fișierele, ce suportă terminalul, ce furnizori răspund",
     "blurb_completion": "Script de completare pentru bash, zsh, fish sau nushell",
     "blurb_location": "Un loc fix, în locul celui sugerat de adresa IP",
@@ -1147,10 +1147,10 @@ CLI = {
     "digits_help_latin": "0-9 în toate limbile",
     "digits_help_native": ("cifrele proprii ale limbii (۰-۹ în persană); limbile fără cifre proprii "
                            "nu sunt afectate"),
-    "digits_auto_tag": "auto: cifrele proprii ale limbii, unde are, altfel 0-9",
+    "digits_auto_tag": "auto: cifrele proprii ale limbii, unde există, altfel 0-9",
     "digits_set_latin": "Cifrele au fost setate la 0-9 în toate limbile",
-    "digits_set_native": "Cifrele au fost setate la cele proprii fiecărei limbi, unde are",
-    "digits_auto": ("Cifrele au fost setate la auto (cifrele proprii ale limbii, unde are, altfel "
+    "digits_set_native": "Cifrele au fost setate la cele proprii fiecărei limbi, unde există",
+    "digits_auto": ("Cifrele au fost setate la auto (cifrele proprii ale limbii, unde există, altfel "
                     "0-9)"),
 
     "icons_description": "Arată sau setează setul de pictograme preferat",
