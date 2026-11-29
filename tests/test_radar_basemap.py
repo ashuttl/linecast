@@ -413,8 +413,17 @@ class TestVendoredDataLookups:
         assert nearest_city(51.5, -0.12, "th")[0] == "ลอนดอน"
         # less the municipality's designation (เทศบาลนครเชียงใหม่)
         assert nearest_city(18.79, 98.98, "th")[0] == "เชียงใหม่"
-        # a language with neither keeps the default name
-        assert nearest_city(51.5, -0.12, "cy")[0] == "London"
+        # a language whose name is the default stores nothing
+        assert nearest_city(51.5, -0.12, "hu")[0] == "London"
+
+    def test_latin_script_exonyms_from_wikidata(self):
+        assert nearest_city(55.68, 12.57, "cs")[0] == "Kodaň"
+        assert nearest_city(55.68, 12.57, "is")[0] == "Kaupmannahöfn"
+        assert nearest_city(51.5, -0.12, "fi")[0] == "Lontoo"
+        assert nearest_city(51.5, -0.12, "cy")[0] == "Llundain"
+        # Norway's towns are joined to their municipalities ("Hamar
+        # Kommune"), whose word for the kind of division comes off
+        assert nearest_city(60.8, 11.07, "da")[0] == "Hamar"
 
     def test_land_is_not_water(self):
         assert marine_region(42.36, -71.06) is None  # Boston

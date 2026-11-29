@@ -45,7 +45,11 @@ OUT = os.path.join(os.path.dirname(__file__), "..", "src", "linecast",
 # and the Wikidata label languages behind each, in order, as
 # scripts/build_sky_catalogue.py asks for them: Norwegian is filed as
 # Bokmål.
-CITY_WIKIDATA = {"th": ("th",)}
+CITY_WIKIDATA = {
+    "th": ("th",), "ro": ("ro",), "da": ("da",), "no": ("nb",), "fi": ("fi",),
+    "cs": ("cs",), "sk": ("sk",), "is": ("is",), "cy": ("cy",), "sw": ("sw",),
+    "eo": ("eo",),
+}
 CITY_TITLES = ()
 
 # Natural Earth's own name columns on the water layers, by its suffixes.
@@ -199,32 +203,57 @@ def wikipedia_titles(city_qids, water_qids):
     return _cached(TITLES_CACHE, ("wiki", "title"), ask_all)
 
 
-# Words Thai Wikipedia puts before a place's name to say what kind of
-# division it is, which a map leaves off, as the sky's build drops
-# Hungarian's "csillagkép": เทศบาลนครเชียงใหม่ is the city municipality of
-# เชียงใหม่, ประเทศสิงคโปร์ the country of สิงคโปร์, อำเภอ a district.
-# The longest first, so เทศบาลนคร comes off whole.
-TH_DIVISIONS = ("เทศบาลนคร", "เทศบาลเมือง", "เทศบาลตำบล", "ประเทศ", "จังหวัด",
-                "อำเภอ", "มณฑล", "เขต")
+# Words a language's labels put before or after a place's name to say
+# what kind of division it is, which a map leaves off, as the sky's build
+# drops Hungarian's "csillagkép": (prefixes, suffixes), the longest first.
+# Thai Wikipedia's เทศบาลนครเชียงใหม่ is the city municipality of เชียงใหม่,
+# ประเทศสิงคโปร์ the country of สิงคโปร์, อำเภอ a district; Natural Earth
+# joins Norway's towns to their municipalities ("Comuna Hamar", "Hamar
+# Kommune"), some Chinese cities to a district (Welsh "Ardal Fuyang"),
+# and some Tanzanian towns to their district ("Wilaya ya Tanga").  A word
+# that tells a city from a country or state of the same name stays, as
+# "City" does in English: Welsh "Dinas Kansas", Norwegian "Mexico by".
+DIVISIONS = {
+    "th": (("เทศบาลนคร", "เทศบาลเมือง", "เทศบาลตำบล", "ประเทศ", "จังหวัด",
+            "อำเภอ", "มณฑล", "เขต"), ()),
+    "ro": (("Comuna ",), ()),
+    "da": ((), (" Kommune",)),
+    "no": ((), (" kommune",)),
+    "cy": (("Bwrdeistref ", "Ardal ", "Sir "), ()),
+    "sw": (("Wilaya ya ", "Tarafa ya ", "Jimbo ya ", "Jimbo la ", "Mkoa wa "), ()),
+}
+
+# The script each language's names are written in; a label with a letter
+# from another is not the language's name for the place ("panama city fl"
+# in Thai, a Greek omicron in an Esperanto "Tripolο").
+SCRIPTS = {"th": "THAI", **{lang: "LATIN" for lang in (
+    "ro", "da", "no", "fi", "cs", "sk", "is", "cy", "sw", "eo")}}
 
 
 def place_label(label, lang, default):
     """A Wikidata label as a map would print it, or None.  A trailing
     parenthesis disambiguates the article and is not part of the name
     ("พอร์ตแลนด์ (รัฐเมน)" is พอร์ตแลนด์), nor is a trailing ", country"
-    where the default name has no comma ("กอมบี, ไนจีเรีย" is กอมบี).  A
-    label with a digit in it is not a name, and neither is a Thai label
-    with Latin letters in it ("panama city fl")."""
+    where the default name has no comma ("กอมบี, ไนจีเรีย" is กอมบี), nor
+    a word for the kind of division (DIVISIONS).  A label with a digit in
+    it is not a name, and neither is one with a letter outside the
+    language's script (SCRIPTS)."""
     text = re.sub(r"\s*\(.*?\)\s*$", "", label).strip()
     if "," in text and "," not in default:
         text = text.split(",")[0].strip()
-    if lang == "th":
-        if re.search(r"[A-Za-z]", text):
-            return None
-        for word in TH_DIVISIONS:
-            if text.startswith(word) and len(text) > len(word):
-                text = text[len(word):]
-                break
+    script = SCRIPTS.get(lang)
+    if script and any(ch.isalpha() and not unicodedata.name(ch, "").startswith(script)
+                      for ch in text):
+        return None
+    prefixes, suffixes = DIVISIONS.get(lang, ((), ()))
+    for word in prefixes:
+        if text.startswith(word) and len(text) > len(word):
+            text = text[len(word):]
+            break
+    for word in suffixes:
+        if text.endswith(word) and len(text) > len(word):
+            text = text[:-len(word)]
+            break
     if not text or any(ch.isdigit() for ch in text):
         return None
     return text
@@ -232,29 +261,25 @@ def place_label(label, lang, default):
 
 def wikidata_names(qid, default, labels, ne_id=None):
     """{lang: name} from Wikidata's labels for the item, only where the
-    name differs from the default one; OVERRIDES, by the feature's
-    ne_id, have the last word."""
-    found = labels.get(qid or "", {})
+    name differs from the default one; none for a feature MISJOINED."""
+    found = {} if ne_id in MISJOINED else labels.get(qid or "", {})
     out = {}
     for lang, codes in CITY_WIKIDATA.items():
         label = next((found[code] for code in codes if found.get(code)), "")
         text = place_label(label, lang, default)
-        text = OVERRIDES.get(lang, {}).get(ne_id, text)
         if text and text != default:
             out[lang] = text
     return out
 
 
-# Wikidata labels that are not the place's name, by language and the
-# feature's ne_id; an empty string drops the label, so the default name
-# shows.  Natural Earth joins these four places to another place's item,
-# and the label names that other place: Pyongsan (38.3°N) to Pyongyang's,
-# Bose (Baise) to Baicheng's, "Jianmen" (Tianmen, by its coordinates) to
-# Jingmen's, and Jalal-Abad to an item now labelled Manas.  Natural Earth's
-# own name columns carry the same mistakes (平壌 for Pyongsan in Japanese).
-OVERRIDES = {
-    "th": {1159139161: "", 1159149783: "", 1159146993: "", 1159136459: ""},
-}
+# Features Natural Earth joins to another place's Wikidata item, so that
+# every label names that other place, by ne_id: Pyongsan (38.3°N) to
+# Pyongyang's, Bose (Baise) to Baicheng's, "Jianmen" (Tianmen, by its
+# coordinates) to Jingmen's, and Jalal-Abad to an item now labelled
+# Manas.  No Wikidata name is taken for them, so the default name shows.
+# Natural Earth's own name columns carry the same mistakes (平壌 for
+# Pyongsan in Japanese).
+MISJOINED = {1159139161, 1159149783, 1159146993, 1159136459}
 
 
 def _bbox_hit(coords):
@@ -443,6 +468,31 @@ WATER_WORDS = {
     "th": ("start", "คลอง ช่องทาง ช่องแคบ ทะเล ทะเลสาบ ทางผ่าน ปากแม่น้ำ "
                     "ฟยอร์ด มหาสมุทร ลากูน อ่างเก็บน้ำ อ่าว แนวปะการัง แม่น้ำ "
                     "แอ่ง"),
+    "ro": ("word", "bariera barieră bazinul canalul fiordul fluviul golf "
+                   "golful golfulețul lac lacul lacurile laguna mare marea "
+                   "mării ocean oceanul pasajul reciful rezervor rezervorul "
+                   "râul strâmtoare strâmtoarea"),
+    "da": ("tail", "bassin bugt bugten fjord fjorden flod floden golf golfen "
+                   "hav havet kanal kanalen lagune reservoiret rev revet "
+                   "stræde strædet sund sundet sø søen vig vigen"),
+    "no": ("tail", "basseng bassenget bukt bukta bukten elv elva elven fjord "
+                   "fjorden golf golfen hav havet kanal kanalen lagune "
+                   "reservoar reservoaret rev revet sjø sjøen stred stredet "
+                   "sund sundet vik vika viken"),
+    "fi": ("tail", "allas joki järvi kanaali kanava laguuni lahti meri rauma "
+                   "riutta salmi selkä vuono väylä"),
+    "cs": ("word", "fjord jezera jezero kanál laguna moře nádrž oceán průliv "
+                   "průplav pánev záliv zátoka útes úžina řeka"),
+    "sk": ("word", "fjord jazero jazerá kanál lagúna more nádrž oceán panva "
+                   "prieliv prieplav rieka záliv zátoka útes úžina"),
+    "is": ("tail", "fjörður fjörðurinn flói flóinn haf hafið lón rif salt "
+                   "sjór sjórinn skurður sund sundið vatn vatnið vogur vík"),
+    "cy": ("word", "afon bae camlas cefnfor chefnfor cronfa culfor fae ffiord "
+                   "forlyn fôr gamlas gefnfor gulfor gwlff llyn lyn mor "
+                   "morlyn môr riff sianel swnt"),
+    "sw": ("word", "bahari bwawa ghuba maziwa mfereji mlango mto ziwa"),
+    "eo": ("word", "baseno fjordo golfeto golfo kanalo lago lagoj laguno "
+                   "markolo maro maroj oceano rifo rivero"),
 }
 WATER_WORDS["zht"] = WATER_WORDS["zh"]
 # Hebrew's sea is a two-letter word, matched whole.
@@ -463,7 +513,8 @@ NAME_WATER_WORDS = {
     "sund", "sundet", "teluk", "tonle", "tonlé", "tso", "vann", "vatn",
     "zaliv",
 }
-LATIN_SCRIPT = {"de", "es", "fr", "hu", "id", "it", "nl", "pl", "pt", "sv", "tr", "vi"}
+LATIN_SCRIPT = {"cs", "cy", "da", "de", "eo", "es", "fi", "fr", "hu", "id", "is", "it",
+                "nl", "no", "pl", "pt", "ro", "sk", "sv", "sw", "tr", "vi"}
 
 
 def _fold(text):
