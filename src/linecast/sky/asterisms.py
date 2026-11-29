@@ -47,7 +47,9 @@ ASTERISMS = [
                "lv": "Lielie Greizie Rati",
                # et: et.wikipedia "Suur Vanker": "Suure Vankri asterism", known
                # in Estonian folk astronomy.
-               "et": "Suur Vanker"}},
+               "et": "Suur Vanker",
+               # ga: ga.wikipedia "Camchéachta", and "An Béar Mór", lead.
+               "ga": "An Camchéachta"}},
     {"name": "Little Dipper",
      "stars": ["α UMi", "β UMi", "γ UMi", "δ UMi", "ε UMi", "ζ UMi", "η UMi"],
      "aliases": [],
@@ -72,7 +74,9 @@ ASTERISMS = [
                "lv": "Mazie Greizie Rati",
                # et: et.wikipedia "Väike Vanker", a name "from Estonian folk
                # astronomy".
-               "et": "Väike Vanker"}},
+               "et": "Väike Vanker",
+               # ga: ga.wikipedia "An Béar Beag", "an Liach Bheag".
+               "ga": "An Liach Bheag"}},
     {"name": "Summer Triangle",
      "stars": ["α Lyr", "α Cyg", "α Aql"],
      "aliases": [],
@@ -97,7 +101,10 @@ ASTERISMS = [
                # lv: lv.wikipedia "Asterisms", its list.
                "lv": "Vasaras trijstūris",
                # et: the article title.
-               "et": "Suvekolmnurk"}},
+               "et": "Suvekolmnurk",
+               # ga: ga.wikipedia "An Lir" and "An tIolar", "Thriantán an
+               # tSamhraidh".
+               "ga": "Triantán an tSamhraidh"}},
     {"name": "Winter Triangle",
      "stars": ["α CMa", "α CMi", "α Ori"],
      "aliases": [],
@@ -119,7 +126,10 @@ ASTERISMS = [
                # hr: the article title.
                "hr": "Zimski trokut",
                # lv: lv.wikipedia "Asterisms", its list.
-               "lv": "Ziemas trijstūris"}},
+               "lv": "Ziemas trijstūris",
+               # ga: ga.wikipedia "An Madra Mór" and "An Bodach", "Thriantán
+               # an Gheimhridh".
+               "ga": "Triantán an Gheimhridh"}},
     {"name": "Winter Hexagon",
      "stars": ["α CMa", "α CMi", "β Gem", "α Aur", "α Tau", "β Ori"],
      "aliases": ["Winter Circle"],
@@ -139,7 +149,10 @@ ASTERISMS = [
                # ca: the article title.
                "ca": "Hexàgon hivernal",
                # hr: the article title.
-               "hr": "Zimski šesterokut"}},
+               "hr": "Zimski šesterokut",
+               # ga: ga.wikipedia "Betelgeuse", "lár an Heicseagáin
+               # Gheimhridh".
+               "ga": "An Heicseagán Geimhridh"}},
     {"name": "Spring Triangle",
      "stars": ["α Boo", "α Vir", "α Leo"],
      "aliases": [],
@@ -161,7 +174,9 @@ ASTERISMS = [
                # hr: the article title.
                "hr": "Proljetni trokut",
                # lv: lv.wikipedia "Asterisms", its list.
-               "lv": "Pavasara trijstūris"}},
+               "lv": "Pavasara trijstūris",
+               # ga: ga.wikipedia "An tAoire", "Thriantán an Earraigh".
+               "ga": "Triantán an Earraigh"}},
     {"name": "Great Square of Pegasus",
      "stars": ["α Peg", "β Peg", "γ Peg", "α And"],
      "aliases": ["Great Square", "Square of Pegasus"],
@@ -186,7 +201,10 @@ ASTERISMS = [
                "ca": "Quadrat del Pegàs",
                # lv: lv.wikipedia "Pegazs (zvaigznājs)", which writes
                # "Pegasa kvadrātu"; the constellation's spelling there.
-               "lv": "Pegaza kvadrāts"}},
+               "lv": "Pegaza kvadrāts",
+               # ga: ga.wikipedia "Peigeasas (réaltbhuíon)" and "Andraiméide
+               # (réaltbhuíon)".
+               "ga": "Cearnóg Mhór Pheigeasais"}},
     {"name": "Northern Cross",
      "stars": ["α Cyg", "β Cyg", "γ Cyg", "δ Cyg", "ε Cyg"],
      "aliases": [],
@@ -209,7 +227,9 @@ ASTERISMS = [
                # hr: the article title.
                "hr": "Sjeverni križ",
                # lv: lv.wikipedia "Gulbis (zvaigznājs)", lead.
-               "lv": "Ziemeļu krusts"}},
+               "lv": "Ziemeļu krusts",
+               # ga: ga.wikipedia "An Eala" and "An Chros".
+               "ga": "Cros an Tuaiscirt"}},
     {"name": "Orion's Belt",
      "stars": ["δ Ori", "ε Ori", "ζ Ori"],
      "aliases": ["Belt of Orion", "Three Kings", "Three Sisters", "Tres Marías",
@@ -237,7 +257,11 @@ ASTERISMS = [
                # lv: the article title.
                "lv": "Oriona josta",
                # et: the article title.
-               "et": "Orioni vöö"}},
+               "et": "Orioni vöö",
+               # ga: Ó Dónaill's dictionary, s.v. slat and rí ("Slat an Rí,
+               # Belt of Orion"); ga.wikipedia "An Bodach" lists it among
+               # the asterism's Irish names.
+               "ga": "Slat an Rí"}},
     {"name": "Teapot",
      "stars": ["λ Sgr", "φ Sgr", "δ Sgr", "ε Sgr", "ζ Sgr", "σ Sgr", "τ Sgr", "γ Sgr"],
      "aliases": [],
@@ -252,7 +276,9 @@ ASTERISMS = [
                # Sagittarius".
                "pl": "Imbryk", "sv": "Tekannan", "da": "Tepotten", "id": "Teko Teh",
                # ca: ca.wikipedia "Constel·lació del Sagitari", "la tetera".
-               "ca": "Tetera"}},
+               "ca": "Tetera",
+               # ga: ga.wikipedia "An Saighdeoir (réaltbhuíon)", "an Taephota".
+               "ga": "An Taephota"}},
     {"name": "Sickle of Leo",
      "stars": ["α Leo", "η Leo", "γ Leo", "ζ Leo", "μ Leo", "ε Leo"],
      "aliases": ["Sickle"],
@@ -264,7 +290,9 @@ ASTERISMS = [
                "sv": "Skäran", "is": "Sigðin", "el": "Δρεπάνι", "pl": "Sierp",
                "vi": "Lưỡi Liềm", "fa": "داس",
                # ca: ca.wikipedia "Constel·lació del Lleó", a caption, "la Falç".
-               "ca": "Falç"}},
+               "ca": "Falç",
+               # ga: ga.wikipedia "An Leon".
+               "ga": "Corrán an Leoin"}},
     {"name": "Keystone",
      "stars": ["ε Her", "ζ Her", "η Her", "π Her"],
      "aliases": ["Keystone of Hercules"],
@@ -293,7 +321,9 @@ ASTERISMS = [
     {"name": "Job's Coffin",
      "stars": ["α Del", "β Del", "γ Del", "δ Del"],
      "aliases": [],
-     "names": {"sk": "Jóbova truhla", "hu": "Jób koporsója"}},
+     "names": {"sk": "Jóbova truhla", "hu": "Jób koporsója",
+               # ga: ga.wikipedia "An Deilf".
+               "ga": "Cónra Iób"}},
 ]
 
 _SUPERSCRIPTS = str.maketrans("", "", "¹²³⁴⁵⁶⁷⁸⁹")

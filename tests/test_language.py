@@ -224,6 +224,16 @@ class ResolveLangTests(ConfigDirMixin):
             self.assertEqual(resolve_lang(None, {"LANG": value}), ("et", "LANG"), value)
         self.assertEqual(resolve_lang(None, {"LINECAST_LANG": "et-EE"}), ("et", "LINECAST_LANG"))
 
+    def test_every_irish_locale_reads_irish(self):
+        # Ireland's locale, and Northern Ireland's under the United
+        # Kingdom, read the one Irish file, as the flag does
+        for value in ("ga_IE.UTF-8", "ga_GB", "ga_GB.UTF-8", "ga"):
+            self.assertEqual(resolve_lang(None, {"LANG": value}), ("ga", "LANG"), value)
+        self.assertEqual(resolve_lang(None, {"LINECAST_LANG": "ga-IE"}), ("ga", "LINECAST_LANG"))
+        self.assertEqual(resolve_lang(weather_parser().parse_args(["--lang", "ga"]),
+                                      {"LANG": "en_IE.UTF-8"}),
+                         ("ga", "flag"))
+
     def test_chinese_locales_name_their_script(self):
         # Taiwan, Hong Kong, and Macau write the traditional characters,
         # Hong Kong and Macau with their own words; the mainland and
@@ -302,6 +312,7 @@ class ResolveLangTests(ConfigDirMixin):
         for value, code in (("eu:es:en", "es"), ("eu_ES.UTF-8:es_ES", "es-ES"),
                             ("ca:es:en", "ca"), ("bs:hr:en", "hr"),
                             ("ca:es:en", "ca"), ("et:fi:en", "et"),
+                            ("ca:es:en", "ca"), ("ga_IE:en_IE", "ga"),
                             ("kk:ru", "ru"), ("en_GB:de", "en"), ("sk:cs", "sk")):
             with self.subTest(value=value):
                 self.assertEqual(resolve_lang(None, {"LANGUAGE": value, "LANG": "de_DE.UTF-8"}),

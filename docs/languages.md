@@ -29,7 +29,7 @@ The command line speaks it too: `linecast --help`, each command's `--help`, the 
 | `ar` | Arabic (experimental) | `cy` | Welsh |
 | `la` | Latin | `ca` | Catalan |
 | `hr` | Croatian | `lv` | Latvian |
-| `et` | Estonian | | |
+| `et` | Estonian | `ga` | Irish |
 
 A regional variant changes only the words that differ in its country, and Hong Kong Chinese also uses the Hong Kong Observatory's words for the weather. The terminal's locale chooses the variant, so `fr_CA` reads Canadian French and `pt_BR` reads Portuguese. Macau's `zh_MO` reads Hong Kong Chinese, Singapore's `zh_SG` reads simplified Chinese, and Norway's `nb_NO` and `nn_NO` both read Norwegian.
 
@@ -37,7 +37,7 @@ A regional variant changes only the words that differ in its country, and Hong K
 
 - **Units.** With metric units, wind speeds are in meters per second in Japanese, Korean, Danish, Norwegian, Swedish, Icelandic, Finnish, Estonian, Latvian, Russian, Ukrainian, Czech, and Slovak, as those countries' forecasts give them, and in km/h elsewhere. `linecast wind` chooses km/h, m/s, mph, or knots (`kn`) in any language, and `--wind-units` chooses one for a single run.
 - **The moon's calendar.** In Chinese, Japanese, Korean, Vietnamese, and Thai, `moon` shows that language's traditional calendar; in Persian and Arabic, the Islamic; in Hebrew, the Hebrew calendar; and in Icelandic, the old Icelandic calendar. See [calendars.md](calendars.md).
-- **The sky.** In Chinese, `sky` draws the Chinese sky; in every other language, the IAU constellations. Star, constellation, and Messier object names come from Wikidata and d3-celestial where the language has them, and asterism names from the language's own Wikipedia. Indonesian keeps the Latin constellation names and the IAU star names, as Indonesian astronomers write them. Swahili names Crux, Scorpius, Leo, and Gemini; other stars and constellations keep their catalogue names. Welsh names 26 constellations in Welsh, among them Yr Arth Fawr, Llys Dôn, Y Ci Mawr, and the twelve of the zodiac, where Welsh Wikipedia, the Welsh dictionaries, or a Welsh-language star guide give them, and keeps the Latin for the rest. In Latin the IAU names are the language's own. Catalan, Croatian, and Latvian name the asterisms, such as the Carro Gros, the Velika kola, and the Lielie Greizie Rati, and show the constellations and stars by their Latin and IAU names. Estonian names the four asterisms Estonian Wikipedia does, Suur Vanker, Väike Vanker, Suvekolmnurk, and Orioni vöö, and shows the constellations and stars by their Latin and IAU names.
+- **The sky.** In Chinese, `sky` draws the Chinese sky; in every other language, the IAU constellations. Star, constellation, and Messier object names come from Wikidata and d3-celestial where the language has them, and asterism names from the language's own Wikipedia. Indonesian keeps the Latin constellation names and the IAU star names, as Indonesian astronomers write them. Swahili names Crux, Scorpius, Leo, and Gemini; other stars and constellations keep their catalogue names. Welsh names 26 constellations in Welsh, among them Yr Arth Fawr, Llys Dôn, Y Ci Mawr, and the twelve of the zodiac, where Welsh Wikipedia, the Welsh dictionaries, or a Welsh-language star guide give them, and keeps the Latin for the rest. In Latin the IAU names are the language's own. Catalan, Croatian, and Latvian name the asterisms, such as the Carro Gros, the Velika kola, and the Lielie Greizie Rati, and show the constellations and stars by their Latin and IAU names. Estonian names the four asterisms Estonian Wikipedia does, Suur Vanker, Väike Vanker, Suvekolmnurk, and Orioni vöö, and shows the constellations and stars by their Latin and IAU names. Irish does the same, with An Camchéachta, Slat an Rí, and Triantán an tSamhraidh.
 - **The hours.** In Swahili, `sunshine` reads the day in Swahili time. See [hours.md](hours.md).
 - **Place names on maps.** On the radar, the globe, and the terrain map, cities, seas, and lakes are named in the language where Natural Earth or Wikidata has a name for them, so London is ロンドン in Japanese, ลอนดอน in Thai, Lontoo in Finnish, and Llundain in Welsh. A place with no name in the language keeps its usual one, and so does a sea or lake whose only name in the language would not say it is water. The street map takes its names from the map tiles, which carry a name in the language where OpenStreetMap's mappers have given one. See [sources.md](sources.md).
 
@@ -70,6 +70,10 @@ Latvian (`lv`) takes its weather words from the forecasts of the Latvian Environ
 ## Estonian
 
 Estonian (`et`) takes its weather words from the Estonian Environment Agency, ilmateenistus.ee: selge to pilves, nõrk, mõõdukas, and tugev, hoogvihm, hooglumi, and äikesevihm, with wind in meters per second. Any Estonian locale, such as `et_EE.UTF-8`, reads it. Times in a sentence are written "umbes kell 15", dates in figures, "29.11.2026", numbers with the decimal comma, and a percentage without a space, "40%", as the Institute of the Estonian Language sets them.
+
+## Irish
+
+Irish (`ga`) is the standard written language, An Caighdeán Oifigiúil, rather than any one dialect. Its weather words are Met Éireann's and those of téarma.ie, the national terminology database: ceobhrán, ceathanna, modartha, ceo seaca. Ireland's locale `ga_IE` reads it, and so does Northern Ireland's `ga_GB`. Times in a sentence are on the 24-hour clock, "thart ar 15:00", and numbers take the decimal point. After a number the noun changes its first letter as Irish counts, "3 chomhad", "7 gcomhad", "20 comhad".
 
 ## Latin
 

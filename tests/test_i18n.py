@@ -846,6 +846,92 @@ class TestEstonianWeather:
         assert DAY_NAMES["et"] == ["E", "T", "K", "N", "R", "L", "P"]
 
 
+class TestIrishWeather:
+    def test_the_comparison_is_of_the_day_itself(self):
+        # The day is the subject, and the reference day carries its
+        # article, so "le" reads "leis an" before it
+        runtime = SimpleNamespace(lang="ga", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == "Beidh an lá amárach 4° níos teo ná an lá inniu"
+        assert same == "Beidh an lá amárach mórán mar an gcéanna leis an lá inniu"
+
+    def test_what_falls_keeps_its_form_after_the_verb(self):
+        # The noun follows "beidh … ann" or a verb, where nothing mutates
+        # it; with the article the feminine báisteach is lenited
+        runtime = SimpleNamespace(lang="ga", use_24h=True)
+        now = datetime(2026, 8, 24, 12, 10)
+
+        def hourly(code, chance):
+            return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                    "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                    "weather_code": [0, 0, 0, 0, 0, code]}
+        assert "Is dócha go dtosóidh báisteach thart ar 17:00" in (
+            _precipitation_line(hourly(63, 70), now, runtime))
+        assert "Seans go mbeidh ceathanna ann thart ar 17:00" in (
+            _precipitation_line(hourly(81, 40), now, runtime))
+        assert "Tosóidh sneachta thart ar 17:00" in (
+            _precipitation_line(hourly(73, 90), now, runtime))
+        from linecast.weather.i18n import _precip_s
+        assert _precip_s("ending", 63, runtime, desc="báisteach",
+                         time="thart ar 17:00") == "Stopfaidh an bháisteach thart ar 17:00"
+        assert _precip_s("ending", 81, runtime, desc="ceathanna",
+                         time="thart ar 17:00") == "Stopfaidh na ceathanna thart ar 17:00"
+
+    def test_noon_and_the_days_take_their_mutations(self):
+        from linecast.weather.narrative import _day_span, _time_phrase
+        runtime = SimpleNamespace(lang="ga", use_24h=True)
+        now = datetime(2026, 8, 24, 7)     # a Monday
+        assert _time_phrase(datetime(2026, 8, 24, 12), now, runtime) == "thart ar mheán lae"
+        assert _time_phrase(datetime(2026, 8, 24, 15), now, runtime) == "thart ar 15:00"
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        # The weekday with its "Dé" in the prose, not its abbreviation
+        assert _time_phrase(datetime(2026, 8, 28, 15), now, runtime) == "Dé hAoine"
+        assert _day_span([wednesday, thursday], now, runtime) == "Dé Céadaoin agus Déardaoin"
+        # Lenited after "ó", with "h" before a vowel after "go"
+        assert _day_span([wednesday, thursday, friday], now, runtime) == "ó Chéadaoin go hAoine"
+        assert _day_span([tuesday, wednesday, thursday], now, runtime) == "ó amárach go Déardaoin"
+        assert _day_span([thursday, friday, saturday], now, runtime) == "ó Dhéardaoin go Satharn"
+
+    def test_past_precipitation_takes_the_genitive(self):
+        runtime = SimpleNamespace(lang="ga", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "Thit 4.0\u00a0mm báistí le 24 uair an chloig anuas" in (
+            _past_precip_line(hourly, now, runtime))
+
+    def test_the_days_stay_singular_at_every_count(self):
+        # "Lá" after a number has no form to change, whatever the count
+        from linecast.sunshine.i18n import relative_day
+        runtime = SimpleNamespace(lang="ga")
+        expected = {1: "i gceann lae", 2: "i gceann 2 lá", 3: "i gceann 3 lá",
+                    7: "i gceann 7 lá", 11: "i gceann 11 lá", 20: "i gceann 20 lá",
+                    -1: "lá ó shin", -2: "2 lá ó shin", -7: "7 lá ó shin", -20: "20 lá ó shin"}
+        for diff, text in expected.items():
+            assert relative_day(diff, runtime) == text, diff
+        assert _ms("in_days", SimpleNamespace(lang="ga"), days="7") == "7 lá eile"
+
+    def test_files_and_requests_take_the_number_s_mutation(self):
+        # Lenition from 1 to 6, eclipsis from 7 to 10, neither from 11
+        from linecast.cli_i18n import CLI, DOCTOR, counted
+        files = {n: counted(DOCTOR, "cache_exists", "ga", n, count=str(n), size="3.1 MB")
+                 for n in (1, 2, 3, 7, 11, 20)}
+        assert files == {1: "ann; 1 chomhad, 3.1 MB", 2: "ann; 2 chomhad, 3.1 MB",
+                         3: "ann; 3 chomhad, 3.1 MB", 7: "ann; 7 gcomhad, 3.1 MB",
+                         11: "ann; 11 comhad, 3.1 MB", 20: "ann; 20 comhad, 3.1 MB"}
+        sent = {n: counted(CLI, "tidecheck_sent", "ga", n, used=n) for n in (1, 2, 3, 7, 11, 20)}
+        assert sent[3] == "TideCheck: 3 iarratas seolta inniu (UTC)"
+        assert sent[7] == "TideCheck: 7 n-iarratas seolta inniu (UTC)"
+        assert sent[11] == "TideCheck: 11 iarratas seolta inniu (UTC)"
+        assert sent[20] == "TideCheck: 20 iarratas seolta inniu (UTC)"
+
+    def test_weekdays_use_the_cldr_abbreviations(self):
+        assert DAY_NAMES["ga"] == ["Luan", "Máirt", "Céad", "Déar", "Aoine", "Sath", "Domh"]
+
+
 class TestMixedDays:
     def test_a_freezing_day_s_chance_is_named_in_words(self):
         """The hover names the kind as the past day's total does, not by
@@ -1614,6 +1700,19 @@ class TestRelativeDays:
                     -21: "fyrir 21 degi", -3: "fyrir 3 dögum"}
         for diff, text in expected.items():
             assert relative_day(diff, runtime) == text, diff
+
+    def test_the_irish_rule_sets_three_to_six_and_seven_to_ten_apart(self):
+        # 1 one, 2 two, 3 to 6 few, 7 to 10 many, the rest and a fraction
+        # other, as CLDR draws the lines: "3 chomhad", "7 gcomhad", "20 comhad"
+        from linecast._i18n import _SETTINGS, plural_category
+        _SETTINGS["xx"] = {"plural": "irish"}
+        try:
+            counts = (1, 2, 3, 6, 7, 10, 11, 20, 21, 102, 0, 1.5)
+            assert [plural_category("xx", n) for n in counts] == [
+                "one", "two", "few", "few", "many", "many", "other", "other", "other",
+                "other", "other", "other"]
+        finally:
+            del _SETTINGS["xx"]
 
     def test_the_moon_counts_romanian_days_the_same_way(self):
         from linecast.moon.i18n import _ms

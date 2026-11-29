@@ -12,14 +12,14 @@ import unicodedata
 from collections.abc import MutableMapping
 
 # The display order shared by help, `linecast language`, and completions;
-# keep both READMEs in step. English first, with Welsh beside it, then
+# keep both READMEs in step. English first, with Welsh and Irish beside it, then
 # loose regional clusters:
 # Romance, German/Dutch, Nordic and Baltic, Central European, East Slavic, Greek,
 # Turkish, Persian, Hebrew, Arabic, Swahili, East Asian, Southeast Asian, and
 # Esperanto and Latin, the two that belong to no country, last. Keep both
 # Chinese scripts together.
 LANGUAGES = (
-    ("en", "English"), ("cy", "Welsh"),
+    ("en", "English"), ("cy", "Welsh"), ("ga", "Irish"),
     ("fr", "French"), ("es", "Spanish"), ("ca", "Catalan"), ("pt", "Portuguese"),
     ("it", "Italian"), ("ro", "Romanian"),
     ("de", "German"), ("nl", "Dutch"),
@@ -359,9 +359,13 @@ def plural_category(lang, n):
     other) and Arabic (zero, one, two, few, many, other). Welsh has a
     form each for 0, 1, 2, 3, and 6, and one for the rest; what it
     writes differently is mostly the two, whose noun takes the soft
-    mutation ("2 ddiwrnod"). A language
+    mutation ("2 ddiwrnod"). Irish has a form each for 1 and 2, one for
+    3 to 6, one for 7 to 10, and one for the rest and fractions: after a
+    number the noun stays singular, and the number's mutation is what
+    changes, lenition to 6 and eclipsis from 7 to 10 ("3 chomhad", "7
+    gcomhad", "20 comhad"). A language
     names its rule in its "plural" setting: east_slavic, polish, czech,
-    romanian, icelandic, welsh, or the default one_many."""
+    romanian, icelandic, welsh, irish, or the default one_many."""
     whole = float(n) == int(n)
     n = abs(int(n)) if whole else n
     rule = setting(lang, "plural")
@@ -381,6 +385,12 @@ def plural_category(lang, n):
     if rule == "welsh":
         return {0: "zero", 1: "one", 2: "two", 3: "few", 6: "many"}.get(
             n if whole else None, "other")
+    if rule == "irish":
+        if not whole:
+            return "other"
+        if n in (1, 2):
+            return "one" if n == 1 else "two"
+        return "few" if 3 <= n <= 6 else "many" if 7 <= n <= 10 else "other"
     if rule == "hebrew":
         n = abs(n)
         if (whole and n == 1) or (not whole and 0 < n < 1):

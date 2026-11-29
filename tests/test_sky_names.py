@@ -32,6 +32,8 @@ ACCEPTED = {
               "Latvian labels (Lielais Lācis, Orions, Gulbis) for the next bake to read.",
         "et": "The catalogue was baked before Estonian was a display language; Wikidata has "
               "Estonian labels (Suur Vanker, Kiil, Väike Lõvi) for the next bake to read.",
+        "ga": "The catalogue was baked before Irish was a display language; Wikidata has "
+              "Irish labels (an Béar Mór, An Reithe, an Cúpla) for the next bake to read.",
     },
     "stars": {
         "id": "Indonesian Wikipedia titles the stars by their IAU names or Bayer letters.",
@@ -46,6 +48,8 @@ ACCEPTED = {
               "Sīriuss).",
         "et": "The catalogue was baked before Estonian was a display language (Wikidata has "
               "Siirius).",
+        "ga": "The catalogue was baked before Irish was a display language (Wikidata has "
+              "Sirius as it stands).",
     },
     "deep_sky": {
         "sw": "Swahili takes only sourced names, and none is sourced for a Messier object.",
@@ -57,6 +61,8 @@ ACCEPTED = {
               "has Andromedas galaktika).",
         "et": "The deep-sky objects were baked before Estonian was a display language "
               "(Wikidata has Andromeeda galaktika).",
+        "ga": "The deep-sky objects were baked before Irish was a display language (Wikidata "
+              "has Réaltra Andraiméide).",
     },
 }
 
