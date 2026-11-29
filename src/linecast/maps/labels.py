@@ -282,8 +282,10 @@ def water_claims(index, regions, seeds, graph_w, height_cells):
     return claims
 
 
-def marine_backdrop(regions, bbox, graph_w, height_cells, camera=None):
-    """{region: vendored marine name} for the largest bodies on screen.
+def marine_backdrop(regions, bbox, graph_w, height_cells, camera=None,
+                    lang="en"):
+    """{region: vendored marine name} for the largest bodies on screen,
+    in `lang` where the list has the name in it.
 
     The sea a view opens into, asked once per body at the cell
     `water_regions` found most central to it.
@@ -313,7 +315,7 @@ def marine_backdrop(regions, bbox, graph_w, height_cells, camera=None):
         else:
             lon = minlon + (col + 0.5) / graph_w * (maxlon - minlon)
             lat = maxlat - (row + 0.5) / height_cells * (maxlat - minlat)
-        name = marine_region(lat, lon)
+        name = marine_region(lat, lon, lang)
         if name:
             out[region] = name
     return out
@@ -631,7 +633,8 @@ def water_park_candidates(view, bbox, graph_w, height_cells, band, lang,
         elif region not in best or choice < best[region][0]:
             best[region] = (choice, candidate)
 
-    backdrop = (marine_backdrop(regions, bbox, graph_w, height_cells, camera)
+    backdrop = (marine_backdrop(regions, bbox, graph_w, height_cells, camera,
+                                lang)
                 if index is not None else {})
     if index is not None and band < style.MARINE_SOURCE_BAND:
         for region, name in backdrop.items():

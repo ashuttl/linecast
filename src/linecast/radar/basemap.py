@@ -55,15 +55,21 @@ _DATA = None
 _NAME_KEYS = {"zh-Hant": ("zht", "zh"), "zh-HK": ("zht", "zh")}
 
 
+def _local_name(default, names, lang):
+    """``default`` as ``lang`` writes it, where ``names`` ({key: name},
+    holding only the names that differ) has one."""
+    if names:
+        for key in _NAME_KEYS.get(lang, (base_language(lang),)):
+            localized = names.get(key)
+            if localized:
+                return localized
+    return default
+
+
 def city_name(entry, lang):
     """Resolve a city entry's display name for ``lang``, falling back to the
     default Latin name when no translation is stored."""
-    if len(entry) > 4 and entry[4]:
-        for key in _NAME_KEYS.get(lang, (base_language(lang),)):
-            localized = entry[4].get(key)
-            if localized:
-                return localized
-    return entry[3]
+    return _local_name(entry[3], entry[4] if len(entry) > 4 else None, lang)
 
 
 _VENDORED_DATA = None  # what load_data read from disk, as distinct from
@@ -166,7 +172,8 @@ def _marine_bboxes():
     marine = load_data().get("marine", ())
     if _MARINE_BBOXES[0] is not marine:
         boxes = []
-        for _name, _area, rings in marine:
+        for entry in marine:
+            rings = entry[2]
             xs = [x for ring in rings for x, _ in ring]
             ys = [y for ring in rings for _, y in ring]
             boxes.append((min(xs), min(ys), max(xs), max(ys)))
@@ -174,22 +181,24 @@ def _marine_bboxes():
     return _MARINE_BBOXES[1]
 
 
-def marine_region(lat, lon):
+def marine_region(lat, lon, lang="en"):
     """Name of the most specific vendored water body containing the point.
 
     The vendored list is sorted smallest-area-first at build time, so the
     first containing feature is the most specific ("Gulf of Maine" wins over
     "North Atlantic Ocean").  Even-odd ray casting across all of a feature's
     rings (exteriors and holes alike) decides containment.  Returns None on
-    land or in unnamed water.
+    land or in unnamed water.  ``lang`` localizes the name as `city_name`
+    does a city's, from the entry's optional 4th element.
     """
     bboxes = _marine_bboxes()
-    for idx, (name, _area, rings) in enumerate(load_data().get("marine", ())):
+    for idx, entry in enumerate(load_data().get("marine", ())):
         x0, y0, x1, y1 = bboxes[idx]
         if not (x0 <= lon <= x1 and y0 <= lat <= y1):
             continue
-        if _point_in_rings(lon, lat, rings):
-            return name
+        if _point_in_rings(lon, lat, entry[2]):
+            return _local_name(entry[0], entry[3] if len(entry) > 3 else None,
+                               lang)
     return None
 
 

@@ -348,7 +348,8 @@ class TestMarineRegion:
             "marine": [
                 ["Little Gulf", 4.0, [square(0, 0, 2, 2)]],
                 ["Big Sea", 100.0, [square(-5, -5, 5, 5),
-                                    square(3, 3, 4, 4)]],
+                                    square(3, 3, 4, 4)],
+                 {"ja": "大きな海", "zht": "大海", "zh": "大海洋"}],
             ],
         }
 
@@ -358,6 +359,16 @@ class TestMarineRegion:
     def test_most_specific_name_wins(self):
         # (1, 1) is inside both; Little Gulf is listed first (smaller)
         assert marine_region(1.0, 1.0) == "Little Gulf"
+
+    def test_name_in_the_language(self):
+        # the optional 4th element is read as a city's names are
+        assert marine_region(-4.0, -4.0, "ja") == "大きな海"
+        assert marine_region(-4.0, -4.0, "zh-HK") == "大海"
+        assert marine_region(-4.0, -4.0, "zh") == "大海洋"
+
+    def test_default_name_without_one(self):
+        assert marine_region(-4.0, -4.0, "de") == "Big Sea"
+        assert marine_region(1.0, 1.0, "ja") == "Little Gulf"
 
     def test_enclosing_feature_outside_the_small_one(self):
         assert marine_region(-4.0, -4.0) == "Big Sea"

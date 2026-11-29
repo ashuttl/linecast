@@ -96,7 +96,7 @@ def panned_place(lat, lon, lang):
     if city and city[1] < 100:  # coastal waters still read by the city
         place = city_phrase(*city)
     else:
-        water = marine_region(lat, lon)
+        water = marine_region(lat, lon, lang)
         if water:
             place = water
         elif city and city[1] <= 1000:
