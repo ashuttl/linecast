@@ -22,7 +22,9 @@ from the title of its article in that language's Wikipedia (water_names).
 The labels and titles are asked for a thousand items at a time and kept
 in NE_DIR as wikidata_labels.csv and wikipedia_titles.csv, so a rerun is
 offline; delete them to ask again.  The same seven files and the same two
-CSV files rebuild the file byte for byte.
+CSV files rebuild the file byte for byte.  The query service sometimes
+cuts an answer short; one cut mid-row is refused, but one cut at a row's
+end is not, so a fresh ask is worth making twice and comparing.
 """
 
 import csv
@@ -52,17 +54,20 @@ CITY_WIKIDATA = {
     "th": ("th",), "ro": ("ro",), "da": ("da",), "no": ("nb",), "fi": ("fi",),
     "cs": ("cs",), "sk": ("sk",), "is": ("is",), "cy": ("cy",), "sw": ("sw",),
     "eo": ("eo",), "la": ("la",),
+    "ca": ("ca",), "hr": ("hr",), "lv": ("lv",), "et": ("et",), "ga": ("ga",),
+    "am": ("am",), "lt": ("lt",), "tl": ("tl",),
 }
 CITY_TITLES = ("la",)
 
 # Natural Earth's own name columns on the water layers, by its suffixes.
 # English is left out: the default name is already the English one, and
 # name_en drops the hemisphere ("Pacific Ocean" for both halves).  So are
-# Bengali, Hindi, and Urdu, which the cities carry but linecast does not
-# speak.
+# Bengali and Hindi, which the cities carry but linecast does not speak.
+# Urdu's cities are Natural Earth's too, so it is here and not among the
+# languages whose places come from Wikidata.
 NE_WATER_LANGS = (
     "ar", "de", "el", "es", "fa", "fr", "he", "hu", "id", "it", "ja", "ko",
-    "nl", "pl", "pt", "ru", "sv", "tr", "uk", "vi", "zh", "zht",
+    "nl", "pl", "pt", "ru", "sv", "tr", "uk", "ur", "vi", "zh", "zht",
 )
 
 # Every language a water is named in, and the Wikidata label languages
@@ -116,7 +121,13 @@ def _ask_wikidata(query):
         WIKIDATA, data=urllib.parse.urlencode({"query": query}).encode(),
         headers={"Accept": "text/csv", "User-Agent": USER_AGENT})
     text = urllib.request.urlopen(request, timeout=300).read().decode("utf-8")
-    return list(csv.DictReader(io.StringIO(text)))
+    rows = list(csv.DictReader(io.StringIO(text)))
+    # The service can cut a long answer short, mid-row ("http://www."),
+    # which would lose the batch's last names without a word.
+    if any(not re.fullmatch(r"http://www\.wikidata\.org/entity/Q\d+", row.get("item") or "")
+           for row in rows):
+        raise RuntimeError("Wikidata's answer was cut short; ask again")
+    return rows
 
 
 def _ask_items(ids, select, body, in_order=False):
@@ -225,6 +236,18 @@ DIVISIONS = {
     "cy": (("Bwrdeistref ", "Ardal ", "Sir "), ()),
     "sw": (("Wilaya ya ", "Tarafa ya ", "Jimbo ya ", "Jimbo la ", "Mkoa wa "), ()),
     "la": (("Municipium ",), ()),
+    # Estonian labels some Chinese cities by the romanised 市 ("Putian Shi"),
+    # the Finnish towns as towns ("Oulu linn"), and Tokyo as its prefecture;
+    # Catalan labels two places by their municipality or district
+    # ("municipi de Cuauhtémoc"), Irish Taoyuan by its district ("Ceantar
+    # Taoyuan"), and Tagalog Chlef by its province ("Lalawigan ng Chlef").
+    # Tagalog's Lungsod ng, Irish Cathair, Catalan Ciutat de, and Amharic
+    # ከተማ stay: nearly every one tells a city from a province, state, or
+    # country of its name (Lungsod ng Okayama, Cathair Mheicsiceo).
+    "ca": (("municipi de ", "Districte de "), ()),
+    "et": ((), (" Shi", " linn", " prefektuur")),
+    "ga": (("Ceantar ",), ()),
+    "tl": (("Lalawigan ng ",), ()),
 }
 
 # A Latin title that is a state's style rather than the place's name, with
@@ -232,25 +255,42 @@ DIVISIONS = {
 # label (Monoecus) is.
 STATE_STYLES = {"la": ("Principatus ", "Regnum ", "Res publica ")}
 
+# Nor is a label that names the division a town gives its name to, with
+# the town's name in the genitive: Latvian "Ārendāles komūna", the
+# municipality of Arendal (Natural Earth joins Norway's towns to their
+# municipalities), Estonian "Hamari vald", Lithuanian "Jumeno miestas",
+# the city of Yumen, and "Turfano prefektūra".  Taking the word off would
+# leave the genitive, not the name, so the default name shows.
+GENITIVE_DIVISIONS = {
+    "lv": (" komūna", " pilsēta"),
+    "et": (" vald", " suurvald"),
+    "lt": (" miestas", " apskritis", " prefektūra"),
+}
+
 # The script each language's names are written in; a label with a letter
 # from another is not the language's name for the place ("panama city fl"
 # in Thai, a Greek omicron in an Esperanto "Tripolο").
-SCRIPTS = {"th": "THAI", **{lang: "LATIN" for lang in (
-    "ro", "da", "no", "fi", "cs", "sk", "is", "cy", "sw", "eo", "la")}}
+SCRIPTS = {"th": "THAI", "am": "ETHIOPIC", **{lang: "LATIN" for lang in (
+    "ro", "da", "no", "fi", "cs", "sk", "is", "cy", "sw", "eo", "la",
+    "ca", "hr", "lv", "et", "ga", "lt", "tl")}}
 
 
 def place_label(label, lang, default):
     """A Wikidata label as a map would print it, or None.  A trailing
     parenthesis disambiguates the article and is not part of the name
     ("พอร์ตแลนด์ (รัฐเมน)" is พอร์ตแลนด์), nor is a trailing ", country"
-    where the default name has no comma ("กอมบี, ไนจีเรีย" is กอมบี), nor
-    a word for the kind of division (DIVISIONS).  A label with a digit in
-    it is not a name, and neither is one with a letter outside the
-    language's script (SCRIPTS)."""
+    where the default name has no comma ("กอมบี, ไนจีเรีย" is กอมบี, and
+    Amharic "ሜሪዳ፣ እስፓንያ", with its own comma, is ሜሪዳ), nor a word for the
+    kind of division (DIVISIONS).  A label with a digit in it is not a
+    name, and neither is one with a letter outside the language's script
+    (SCRIPTS)."""
     text = re.sub(r"\s*\(.*?\)\s*$", "", label).strip()
-    if "," in text and "," not in default:
-        text = text.split(",")[0].strip()
+    comma = next((mark for mark in ",፣፥" if mark in text), None)
+    if comma and "," not in default:
+        text = text.split(comma)[0].strip()
     if text.startswith(STATE_STYLES.get(lang, ())):
+        return None
+    if text.endswith(GENITIVE_DIVISIONS.get(lang, ())):
         return None
     script = SCRIPTS.get(lang)
     if script and any(ch.isalpha() and not unicodedata.name(ch, "").startswith(script)
@@ -511,6 +551,25 @@ WATER_WORDS = {
                    "markolo maro maroj oceano rifo rivero"),
     "la": ("word", "aestuarium canalis fauces flumen fluvius freta fretum "
                    "lacus maria mare oceanus palus sinus stagnum"),
+    # The languages added in November 2026, each list the words for a kind
+    # of water in that language's Wikipedia titles for the seas, lakes,
+    # gulfs, and straits Natural Earth names.  Irish takes the word's end,
+    # so its mutated forms count ("An tAigéan", "An Mheánmhuir").
+    "ca": ("word", "ansa badia barrera canal conca embassament estret fiord golf "
+                   "llac llacuna mar oceà pas riu"),
+    "hr": ("word", "greben jezero kanal more ocean prolaz rijeka tjesnac vrata "
+                   "zaljev"),
+    "lv": ("tail", "baseins ezers fjords jūra jūrasceļš lagūna līcis okeāns rifs "
+                   "šaurums ūdenskrātuve"),
+    "et": ("tail", "fjord järv jõgi laht meri ookean rahu veehoidla väil väin"),
+    "ga": ("tail", "aigéan bá caolas loch muir mhuir murascaill pasáiste sceir"),
+    "lt": ("word", "ežerai ežeras fjordas įlanka jūra lagūna nuras rifas sąsiauris "
+                   "tvenkinys upė užutėkis vandenynas"),
+    "tl": ("word", "bahura bambang dagat golpo golpong ilog karagatan karagatang "
+                   "kipot lagusan lawa look"),
+    "ur": ("word", "آبنائے بحر بحیرہ جھیل جھیلیں خلیج دریا دریائے رودبار شعب "
+                   "کھاڑی گزرگاہ لیک"),
+    "am": ("word", "ሀይቅ ሃይቅ ሐይቅ ባህረስላጤ ባህር ባሕር ሥላጤ ውቅያኖስ ወሽመጥ ወንዝ"),
 }
 WATER_WORDS["zht"] = WATER_WORDS["zh"]
 # Hebrew's sea is a two-letter word, matched whole.
@@ -531,8 +590,9 @@ NAME_WATER_WORDS = {
     "sund", "sundet", "teluk", "tonle", "tonlé", "tso", "vann", "vatn",
     "zaliv",
 }
-LATIN_SCRIPT = {"cs", "cy", "da", "de", "eo", "es", "fi", "fr", "hu", "id", "is", "it",
-                "la", "nl", "no", "pl", "pt", "ro", "sk", "sv", "sw", "tr", "vi"}
+LATIN_SCRIPT = {"ca", "cs", "cy", "da", "de", "eo", "es", "et", "fi", "fr", "ga", "hr",
+                "hu", "id", "is", "it", "la", "lt", "lv", "nl", "no", "pl", "pt", "ro",
+                "sk", "sv", "sw", "tl", "tr", "vi"}
 
 
 def _fold(text):
