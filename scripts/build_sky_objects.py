@@ -52,6 +52,9 @@ OVERRIDES = {
     # Wikipedia's article opens "Hmlovina Orión alebo Veľká hmlovina v
     # Orióne".
     'sk': {'M42': 'Hmlovina Orión'},
+    # Irish Wikidata gives the Little Dumbbell M27's name, Réaltnéal an
+    # Tromáin Lúith, and Irish Wikipedia has no article on it.
+    'ga': {'M76': ''},
 }
 
 
