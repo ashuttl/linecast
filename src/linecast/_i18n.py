@@ -471,6 +471,10 @@ _GREEK_ACCENTS = frozenset("\u0300\u0301\u0313\u0314\u0342\u0343\u0344")
 # the accent, which in capitals only a diaeresis on the second can say.
 _GREEK_DIPHTHONGS = frozenset(("αι", "ει", "οι", "υι", "αυ", "ευ", "ου",
                                "ηυ"))
+# The letters an Irish mutation puts before a word's capital: t before a
+# vowel or s, h and n before a vowel (an tIolar, an tSín, na hÉisc, na
+# nÉan), and the eclipsing letters (bPéist, gCúpla, dTuath, mBéal, bhFear).
+_IRISH_PREFIX = re.compile(r"\b(bh|[bdghmnt])(?=[A-ZÁÉÍÓÚ])")
 
 
 def upper(text, lang="en"):
@@ -482,8 +486,12 @@ def upper(text, lang="en"):
     second takes a diaeresis instead: ΚΑΪΡΟ.  Which Greek letters to
     unaccent is a matter of the letters, not of the reader's language,
     since a name reaches the map or the sky in Greek only because it
-    is Greek.
+    is Greek.  Irish keeps the letter a mutation puts before a capital
+    in lower case: AN tIOLAR, NA hÉISC, FEAR NA bPÉISTEANNA.
     """
+    if base_language(lang) == "ga":
+        parts = _IRISH_PREFIX.split(text)
+        return "".join(part if i % 2 else part.upper() for i, part in enumerate(parts))
     if base_language(lang) == "tr":
         text = text.replace("i", "İ")
     if not any("\u0370" <= ch <= "\u03ff" or "\u1f00" <= ch <= "\u1fff"

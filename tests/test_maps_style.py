@@ -475,6 +475,19 @@ def test_turkish_capitalises_a_dotted_i():
     assert ms.upper("Beşiktaş", "en") == "BEŞIKTAŞ"
 
 
+def test_irish_capitals_keep_a_mutation_in_lower_case():
+    # as Irish prints its capitals: BUNREACHT NA hÉIREANN
+    assert ms.upper("Bunreacht na hÉireann", "ga") == "BUNREACHT NA hÉIREANN"
+    assert ms.upper("An tIolar", "ga") == "AN tIOLAR"
+    assert ms.upper("Triantán an tSamhraidh", "ga") == "TRIANTÁN AN tSAMHRAIDH"
+    assert ms.upper("Fear na bPéisteanna", "ga") == "FEAR NA bPÉISTEANNA"
+    assert ms.spaced("An tAra", "ga") == "A N   t A R A"
+    # a word that only starts with one of the letters is upper-cased whole
+    assert ms.upper("An Tráigh Mhór", "ga") == "AN TRÁIGH MHÓR"
+    assert ms.upper("Baile Átha Cliath", "ga") == "BAILE ÁTHA CLIATH"
+    assert ms.upper("An tIolar", "en") == "AN TIOLAR"
+
+
 def test_label_styles_use_only_palette_inks():
     for cls, (ink_key, case, bold) in ms.LABEL_STYLES.items():
         assert ink_key in ms.PALETTE_DARK, cls
