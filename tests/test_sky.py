@@ -681,13 +681,21 @@ class TestCatalogue:
             # Indonesian charts print the Latin names, as the IAU does.
             # Swahili keeps Latin where a local name has not been verified.
             # In Latin the IAU's names are the language's own.
-            # The languages after Latin came after the catalogue was baked
+            # Wikidata has no Amharic label for a constellation
             # (test_sky_names).
-            if code not in ("en", "id", "sw", "la", "ca", "hr", "lv", "et", "ga", "ur",
-                            "am", "lt", "tl"):
+            if code not in ("en", "id", "sw", "la", "am"):
                 assert sky.record_name(ursa, code) != ursa["name"], code
         assert sky.record_name(ursa, "pl") == "Wielka Niedźwiedzica"
         assert sky.record_name(ursa, "cy") == "Yr Arth Fawr"
+        assert sky.record_name(ursa, "lt") == "Didieji Grįžulo Ratai"
+        assert sky.record_name(ursa, "tl") == "Ursa Mayor"
+        # Catalan Wikipedia titles its articles "Constel·lació del Burí",
+        # and the bake keeps the name; Irish Wikidata writes "an tIolar"
+        # as mid-sentence, and the chart starts it with a capital.
+        by_id = {r["id"]: r for r in sky.constellations()}
+        assert sky.record_name(by_id["Cae"], "ca") == "Burí"
+        assert sky.record_name(by_id["Aql"], "ga") == "An tIolar"
+        assert sky.record_name(by_id["Car"], "ga") == "An Chíle"
         # Welsh names the zodiac and a few others in Welsh, and keeps the
         # Latin where its sources do.
         records = {r["id"]: r for r in sky.constellations()}

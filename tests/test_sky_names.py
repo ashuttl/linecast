@@ -28,68 +28,25 @@ ACCEPTED = {
         "id": "Indonesian astronomers write the Latin names (langitselatan.com), and "
               "Indonesian Wikipedia's list of the constellations gives them in Latin.",
         "la": "The IAU names are Latin already.",
-        "ca": "The catalogue was baked before Catalan was a display language; Wikidata has "
-              "Catalan labels (Ossa Major, Orió, Cigne) for the next bake to read.",
-        "hr": "The catalogue was baked before Croatian was a display language; Wikidata has "
-              "Croatian labels (Veliki medvjed, Labud, Škorpion) for the next bake to read.",
-        "lv": "The catalogue was baked before Latvian was a display language; Wikidata has "
-              "Latvian labels (Lielais Lācis, Orions, Gulbis) for the next bake to read.",
-        "et": "The catalogue was baked before Estonian was a display language; Wikidata has "
-              "Estonian labels (Suur Vanker, Kiil, Väike Lõvi) for the next bake to read.",
-        "ga": "The catalogue was baked before Irish was a display language; Wikidata has "
-              "Irish labels (an Béar Mór, An Reithe, an Cúpla) for the next bake to read.",
-        "ur": "The catalogue was baked before Urdu was a display language; Urdu Wikipedia "
-              "has the constellations (دب اکبر، جبار، اسد) for the next bake to read.",
-        "am": "The catalogue was baked before Amharic was a display language; am.wikipedia "
-              "has no article on Ursa Major, Orion or Crux, so a bake may find few labels.",
-        "lt": "The catalogue was baked before Lithuanian was a display language; Lithuanian "
-              "Wikipedia names the constellations (Didieji Grįžulo Ratai, Orionas, Gulbė) for "
-              "the next bake to read.",
-        "tl": "The catalogue was baked before Filipino was a display language; Wikidata's "
-              "Tagalog labels are few (Ursa Mayor, Orion) and mostly the Latin names.",
+        "am": "Wikidata has no Amharic label for any constellation, and Amharic Wikipedia has "
+              "no article on one.",
     },
     "stars": {
         "id": "Indonesian Wikipedia titles the stars by their IAU names or Bayer letters.",
         "sw": "Swahili keeps the IAU star names until a source names one (STARS.md).",
         "la": "The IAU star names are the ones Latin astronomy writes; the catalogue was not "
               "baked with Latin labels.",
-        "ca": "The catalogue was baked before Catalan was a display language (Wikidata has "
-              "Sírius).",
-        "hr": "The catalogue was baked before Croatian was a display language; Wikidata's "
-              "Croatian labels are mostly the IAU names (Sirius, Betelgeuse).",
-        "lv": "The catalogue was baked before Latvian was a display language (Wikidata has "
-              "Sīriuss).",
-        "et": "The catalogue was baked before Estonian was a display language (Wikidata has "
-              "Siirius).",
-        "ga": "The catalogue was baked before Irish was a display language (Wikidata has "
-              "Sirius as it stands).",
-        "ur": "The catalogue was baked before Urdu was a display language.",
-        "am": "The catalogue was baked before Amharic was a display language; am.wikipedia "
-              "has no article on Sirius or Polaris.",
-        "lt": "The catalogue was baked before Lithuanian was a display language (Lithuanian "
-              "Wikipedia has Sirijus, Denebas, Altayras).",
-        "tl": "The catalogue was baked before Filipino was a display language; Wikidata's "
-              "Tagalog labels are the IAU names (Sirius).",
+        "am": "Wikidata has no Amharic label for any star.",
+        "tl": "Wikidata's few Tagalog star labels are Bayer letters (Beta Ceti) or the IAU "
+              "name (Altair).",
     },
     "deep_sky": {
         "sw": "Swahili takes only sourced names, and none is sourced for a Messier object.",
-        "ca": "The deep-sky objects were baked before Catalan was a display language (Wikidata "
-              "has Gran galàxia d'Andròmeda).",
-        "hr": "The deep-sky objects were baked before Croatian was a display language "
-              "(Wikidata's label for M31 is Messier 31, which the bake would not take as a name).",
-        "lv": "The deep-sky objects were baked before Latvian was a display language (Wikidata "
-              "has Andromedas galaktika).",
-        "et": "The deep-sky objects were baked before Estonian was a display language "
-              "(Wikidata has Andromeeda galaktika).",
-        "ga": "The deep-sky objects were baked before Irish was a display language (Wikidata "
-              "has Réaltra Andraiméide).",
-        "ur": "The deep-sky objects were baked before Urdu was a display language.",
-        "am": "The deep-sky objects were baked before Amharic was a display language; "
-              "am.wikipedia names the Milky Way (ሚልኪ ዌይ) but no Messier object.",
-        "lt": "The deep-sky objects were baked before Lithuanian was a display language "
-              "(Lithuanian Wikipedia has Sietynas, Andromedos ūkas).",
-        "tl": "The deep-sky objects were baked before Filipino was a display language "
-              "(Wikidata has Galaksiyang Andromeda).",
+        "hr": "Wikidata's Croatian labels for the Messier objects are their numbers (Messier "
+              "31), and Croatian Wikipedia titles the few it names by the constellation, "
+              "Andromeda (galaktika), which would read as the constellation's label.",
+        "am": "Wikidata has no Amharic label for a Messier object, and Amharic Wikipedia has no "
+              "article on one; it names the Milky Way (ሚልኪ ዌይ).",
     },
 }
 
