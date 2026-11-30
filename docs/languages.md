@@ -9,29 +9,29 @@ The command line speaks it too: `linecast --help`, each command's `--help`, the 
 | Code | Language | Code | Language |
 | --- | --- | --- | --- |
 | `en` | English | `pl` | Polish |
-| `fr` | French (France) | `hu` | Hungarian |
-| `fr-CA` | French (Canada) | `ru` | Russian |
-| `es` | Spanish (Latin America) | `uk` | Ukrainian |
-| `es-ES` | Spanish (Spain) | `el` | Greek |
-| `pt` | Portuguese (Brazil) | `tr` | Turkish |
-| `pt-PT` | Portuguese (Portugal) | `fa` | Persian (experimental) |
-| `it` | Italian | `sw` | Swahili |
-| `ro` | Romanian | `zh` | Chinese, simplified script |
-| `de` | German | `zh-Hant` | Chinese, traditional script (Taiwan) |
-| `nl` | Dutch | `zh-HK` | Chinese, traditional script (Hong Kong) |
-| `da` | Danish | `ja` | Japanese |
-| `no` | Norwegian | `ko` | Korean |
-| `sv` | Swedish | `th` | Thai |
-| `is` | Icelandic | `vi` | Vietnamese |
-| `fi` | Finnish | `id` | Indonesian |
-| `cs` | Czech | `eo` | Esperanto |
-| `sk` | Slovak | `he` | Hebrew (experimental) |
-| `ar` | Arabic (experimental) | `cy` | Welsh |
-| `la` | Latin | `ca` | Catalan |
-| `hr` | Croatian | `lv` | Latvian |
-| `et` | Estonian | `ga` | Irish |
-| `ur` | Urdu (experimental) | `am` | Amharic (experimental) |
+| `cy` | Welsh | `hr` | Croatian |
+| `ga` | Irish | `hu` | Hungarian |
+| `fr` | French (France) | `ru` | Russian |
+| `fr-CA` | French (Canada) | `uk` | Ukrainian |
+| `es` | Spanish (Latin America) | `el` | Greek |
+| `es-ES` | Spanish (Spain) | `tr` | Turkish |
+| `ca` | Catalan | `fa` | Persian (experimental) |
+| `pt` | Portuguese (Brazil) | `ur` | Urdu (experimental) |
+| `pt-PT` | Portuguese (Portugal) | `he` | Hebrew (experimental) |
+| `it` | Italian | `ar` | Arabic (experimental) |
+| `ro` | Romanian | `sw` | Swahili |
+| `de` | German | `am` | Amharic (experimental) |
+| `nl` | Dutch | `zh` | Chinese, simplified script |
+| `da` | Danish | `zh-Hant` | Chinese, traditional script (Taiwan) |
+| `no` | Norwegian | `zh-HK` | Chinese, traditional script (Hong Kong) |
+| `sv` | Swedish | `ja` | Japanese |
+| `is` | Icelandic | `ko` | Korean |
+| `fi` | Finnish | `th` | Thai |
+| `et` | Estonian | `vi` | Vietnamese |
+| `lv` | Latvian | `id` | Indonesian |
 | `lt` | Lithuanian | `tl` | Filipino |
+| `cs` | Czech | `eo` | Esperanto |
+| `sk` | Slovak | `la` | Latin |
 
 A regional variant changes only the words that differ in its country, and Hong Kong Chinese also uses the Hong Kong Observatory's words for the weather. The terminal's locale chooses the variant, so `fr_CA` reads Canadian French and `pt_BR` reads Portuguese. Macau's `zh_MO` reads Hong Kong Chinese, Singapore's `zh_SG` reads simplified Chinese, Norway's `nb_NO` and `nn_NO` both read Norwegian, and the Philippines' `fil_PH` and `tl_PH` both read Filipino.
 
@@ -39,7 +39,11 @@ A regional variant changes only the words that differ in its country, and Hong K
 
 - **Units.** With metric units, wind speeds are in meters per second in Japanese, Korean, Danish, Norwegian, Swedish, Icelandic, Finnish, Estonian, Latvian, Lithuanian, Russian, Ukrainian, Czech, and Slovak, as those countries' forecasts give them, and in km/h elsewhere. `linecast wind` chooses km/h, m/s, mph, or knots (`kn`) in any language, and `--wind-units` chooses one for a single run.
 - **The moon's calendar.** In Chinese, Japanese, Korean, Vietnamese, and Thai, `moon` shows that language's traditional calendar; in Persian, Arabic, and Urdu, the Islamic; in Hebrew, the Hebrew calendar; and in Icelandic, the old Icelandic calendar. See [calendars.md](calendars.md).
-- **The sky.** In Chinese, `sky` draws the Chinese sky; in every other language, the IAU constellations. Star, constellation, and Messier object names come from Wikidata and d3-celestial where the language has them, and asterism names from the language's own Wikipedia. Indonesian keeps the Latin constellation names and the IAU star names, as Indonesian astronomers write them. Swahili names Crux, Scorpius, Leo, and Gemini; other stars and constellations keep their catalogue names. Welsh names 26 constellations in Welsh, among them Yr Arth Fawr, Llys Dôn, Y Ci Mawr, and the twelve of the zodiac, where Welsh Wikipedia, the Welsh dictionaries, or a Welsh-language star guide give them, and keeps the Latin for the rest. In Latin the IAU names are the language's own. Catalan, Croatian, and Latvian name the asterisms, such as the Carro Gros, the Velika kola, and the Lielie Greizie Rati, and show the constellations and stars by their Latin and IAU names. Estonian names the four asterisms Estonian Wikipedia does, Suur Vanker, Väike Vanker, Suvekolmnurk, and Orioni vöö, and shows the constellations and stars by their Latin and IAU names. Irish does the same, with An Camchéachta, Slat an Rí, and Triantán an tSamhraidh. Urdu names the planets (مریخ، مشتری، زحل) and shows the constellations and stars by their Latin and IAU names until the star catalogue is rebuilt with Urdu. Lithuanian names the three seasonal triangles and the Oriono juosta, as Lithuanian Wikipedia does, and shows the constellations and stars by their Latin and IAU names for now. Filipino names the Malaking Pangsawsaw and the Balatik, as Tagalog Wikipedia does, and shows the rest by their Latin and IAU names.
+- **The sky.** In Chinese, `sky` draws the Chinese sky; in every other language, the IAU constellations. The names of the constellations, the stars, and the Messier objects come from d3-celestial and Wikidata where the language has them, and the names of the asterisms, such as the Big Dipper and the Summer Triangle, come from the language's own Wikipedia. Most languages have a name for nearly every constellation but only for some of the brighter stars and the best-known Messier objects. Anything without a name in the language keeps its Latin or IAU name, and a Messier object keeps its English one.
+
+  Catalan, Croatian, Latvian, Estonian, Irish, Urdu, and Lithuanian name nearly every constellation, such as Ossa Major, Veliki medvjed, Lielais Lācis, Suur Vanker, An Béar Mór, دب اکبر, and Didieji Grįžulo Ratai, and some of the brightest stars, from three in Irish to thirty-two in Lithuanian, the Pole Star among them in every one. All of them but Croatian also name some Messier objects; Croatian sources name the Messier objects only by their numbers. In Estonian, Suur Vanker and Väike Vanker are the names of the constellations Ursa Major and Ursa Minor as well as of the two asterisms. Filipino names Ursa Major and Ursa Minor as Ursa Mayor and Ursa Menor, the Pleiades as Moroporo, and the Andromeda and Triangulum galaxies, and keeps the Latin and IAU names for the rest, as Tagalog Wikipedia does. Amharic shows every constellation, star, and Messier object by its Latin, IAU, or English name, because no Amharic source names them yet. Urdu and Amharic name no asterisms, since no source in either language does.
+
+  Indonesian keeps the Latin constellation names and the IAU star names, as Indonesian astronomers write them. Swahili names Crux, Scorpius, Leo, and Gemini, and the other stars and constellations keep their catalogue names. Welsh names 26 constellations in Welsh, among them Yr Arth Fawr, Llys Dôn, Y Ci Mawr, and the twelve of the zodiac, where Welsh Wikipedia, the Welsh dictionaries, or a Welsh-language star guide give them, and keeps the Latin for the rest. In Latin the IAU names are the language's own.
 - **The hours.** In Swahili, `sunshine` reads the day in Swahili time. See [hours.md](hours.md).
 - **Place names on maps.** On the radar, the globe, and the terrain map, cities, seas, and lakes are named in the language where Natural Earth or Wikidata has a name for them, so London is ロンドン in Japanese, ลอนดอน in Thai, Lontoo in Finnish, and Llundain in Welsh. A place with no name in the language keeps its usual one, and so does a sea or lake whose only name in the language would not say it is water. The street map takes its names from the map tiles, which carry a name in the language where OpenStreetMap's mappers have given one. See [sources.md](sources.md).
 
