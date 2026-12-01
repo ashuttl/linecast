@@ -46,6 +46,7 @@ Fixes:
 - Doctor: Separators, file sizes, and counts are written as the language writes them, so Greek no longer joins phrases with its question mark and French gives sizes in octets.
 - Radar: In a narrow window the credit shortens to the source's name and licence instead of running off the edge.
 - Tides: A data source's name too long for a narrow window's footer is cut to fit.
+- Tides: Queensland's high and low waters no longer read five minutes early when the water stands level across two readings.
 
 ## 2.13.1 — 2026-11-25
 
