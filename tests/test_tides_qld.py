@@ -499,3 +499,13 @@ class FindExtremaTest(unittest.TestCase):
         self.assertEqual(kinds, ["L", "H", "L"])
         # a run of equal readings is reported at its middle
         self.assertEqual(found[0][0], t0 + timedelta(minutes=40))
+
+    def test_an_even_run_is_reported_between_its_middle_readings(self):
+        """Two equal readings at the top of a symmetric peak put the high
+        water halfway between them, not on the first of the two."""
+        from datetime import datetime, timedelta
+        from linecast.tides.qld import _find_extrema
+        t0 = datetime(2026, 9, 3, 22, 0)
+        heights = [1.50, 1.62, 1.68, 1.68, 1.62, 1.50]
+        points = [(t0 + timedelta(minutes=10 * i), h) for i, h in enumerate(heights)]
+        self.assertEqual(_find_extrema(points), [(t0 + timedelta(minutes=25), 1.68)])
