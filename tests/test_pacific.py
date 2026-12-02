@@ -1,9 +1,9 @@
 """The Pacific calendars against the Council's printed tables.
 
 The ground truth is the WPRFMC's printed month spans: every month of
-the 2025 and 2026 Hawaiʻi editions (their pages run Nov 2024 - Feb
-2027), and every month of the 2021–2026 American Samoa, Guam, and
-CNMI editions (Jan 2021 - Feb 2027). The engine derives each first
+the 2025–2027 Hawaiʻi editions (their pages run Nov 2024 - Jan
+2028), and every month of the 2021–2027 American Samoa, Guam, and
+CNMI editions (Jan 2021 - Jan 2028). The engine derives each first
 night from crescent visibility at the calendar's own place, so these
 are end-to-end checks that the ephemeris and the calibrated Yallop
 cutoff land every month where the printed calendar does — including
@@ -44,9 +44,9 @@ from linecast.astro.calendars.pacific import (
 # The newest edition whose months are pinned below. The scheduled
 # edition watch (scripts/edition_watch.sh) opens an issue when the
 # council's page lists a later year than this.
-LATEST_EDITION = 2026
+LATEST_EDITION = 2027
 
-# (Hilo, Muku) of every month in the 2025 and 2026 printed editions.
+# (Hilo, Muku) of every month in the 2025–2027 printed editions.
 PUBLISHED_MONTHS = [
     (date(2024, 11, 2), date(2024, 12, 1)),
     (date(2024, 12, 2), date(2024, 12, 30)),
@@ -76,6 +76,18 @@ PUBLISHED_MONTHS = [
     (date(2026, 11, 10), date(2026, 12, 9)),
     (date(2026, 12, 10), date(2027, 1, 7)),
     (date(2027, 1, 8), date(2027, 2, 6)),
+    (date(2027, 2, 7), date(2027, 3, 8)),
+    (date(2027, 3, 9), date(2027, 4, 6)),
+    (date(2027, 4, 7), date(2027, 5, 6)),
+    (date(2027, 5, 7), date(2027, 6, 4)),
+    (date(2027, 6, 5), date(2027, 7, 3)),
+    (date(2027, 7, 4), date(2027, 8, 2)),
+    (date(2027, 8, 3), date(2027, 8, 31)),
+    (date(2027, 9, 1), date(2027, 9, 30)),
+    (date(2027, 10, 1), date(2027, 10, 29)),
+    (date(2027, 10, 30), date(2027, 11, 28)),
+    (date(2027, 11, 29), date(2027, 12, 27)),
+    (date(2027, 12, 28), date(2028, 1, 26)),
 ]
 
 
@@ -89,8 +101,9 @@ class TestPublishedMonths:
         assert hawaiian_night(muku) == (nights, nights)
 
     def test_latest_edition_is_the_one_pinned(self):
-        # An edition's pages run from the November before its year to
-        # the February after it, so its last month ends the next year.
+        # An edition's pages run past the end of its year (to February
+        # through 2026, to January in 2027), so its last month ends the
+        # next year.
         assert PUBLISHED_MONTHS[-1][1].year == LATEST_EDITION + 1
         assert SAMOAN_MONTHS[-1][1].year == LATEST_EDITION + 1
         assert MARIANAS_MONTHS[-1][1].year == LATEST_EDITION + 1
@@ -107,7 +120,7 @@ class TestPublishedMonths:
             prev = cur
 
 
-# (first night, last night) of every month in the 2021–2026 American
+# (first night, last night) of every month in the 2021–2027 American
 # Samoa editions, as their pages title them.
 SAMOAN_MONTHS = [
     (date(2021, 1, 13), date(2021, 2, 11)),
@@ -185,6 +198,18 @@ SAMOAN_MONTHS = [
     (date(2026, 11, 9), date(2026, 12, 8)),
     (date(2026, 12, 9), date(2027, 1, 7)),
     (date(2027, 1, 8), date(2027, 2, 6)),
+    (date(2027, 2, 7), date(2027, 3, 8)),
+    (date(2027, 3, 9), date(2027, 4, 7)),
+    (date(2027, 4, 8), date(2027, 5, 6)),
+    (date(2027, 5, 7), date(2027, 6, 4)),
+    (date(2027, 6, 5), date(2027, 7, 3)),
+    (date(2027, 7, 4), date(2027, 8, 2)),
+    (date(2027, 8, 3), date(2027, 8, 31)),
+    (date(2027, 9, 1), date(2027, 9, 29)),
+    (date(2027, 9, 30), date(2027, 10, 29)),
+    (date(2027, 10, 30), date(2027, 11, 27)),
+    (date(2027, 11, 28), date(2027, 12, 27)),
+    (date(2027, 12, 28), date(2028, 1, 26)),
 ]
 
 # The same for the Guam and CNMI editions, which print identical
@@ -265,17 +290,33 @@ MARIANAS_MONTHS = [
     (date(2026, 11, 11), date(2026, 12, 9)),
     (date(2026, 12, 10), date(2027, 1, 8)),
     (date(2027, 1, 9), date(2027, 2, 7)),
+    (date(2027, 2, 8), date(2027, 3, 9)),
+    (date(2027, 3, 10), date(2027, 4, 7)),
+    (date(2027, 4, 8), date(2027, 5, 6)),
+    (date(2027, 5, 7), date(2027, 6, 5)),
+    (date(2027, 6, 6), date(2027, 7, 4)),
+    (date(2027, 7, 5), date(2027, 8, 3)),
+    (date(2027, 8, 4), date(2027, 9, 1)),
+    (date(2027, 9, 2), date(2027, 9, 30)),
+    (date(2027, 10, 1), date(2027, 10, 30)),
+    (date(2027, 10, 31), date(2027, 11, 28)),
+    (date(2027, 11, 29), date(2027, 12, 28)),
+    (date(2027, 12, 29), date(2028, 1, 27)),
 ]
 
 # Months whose printed start no visibility cutoff reproduces (the
 # module docstring in astro.calendars.pacific has the numbers):
 # printed first night -> the first night the engine finds, a day to
-# either side. The 2026 editions have none.
+# either side. The 2026 editions have none; the 2027 ones have three,
+# each a month the print starts a day after a crescent it has taken
+# in other years.
 PRINT_DEPARTS = {
     "samoan": {
         date(2024, 3, 11): date(2024, 3, 10),
         date(2025, 6, 25): date(2025, 6, 26),
         date(2025, 11, 21): date(2025, 11, 20),
+        date(2027, 4, 8): date(2027, 4, 7),
+        date(2027, 8, 3): date(2027, 8, 2),
     },
     "chamorro": {
         date(2021, 10, 8): date(2021, 10, 7),
@@ -283,6 +324,7 @@ PRINT_DEPARTS = {
         date(2024, 1, 13): date(2024, 1, 12),
         date(2024, 6, 8): date(2024, 6, 7),
         date(2024, 12, 2): date(2024, 12, 3),
+        date(2027, 8, 4): date(2027, 8, 3),
     },
 }
 

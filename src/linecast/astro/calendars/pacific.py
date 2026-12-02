@@ -29,22 +29,26 @@ cutoff is calibrated per calendar, not taken from Yallop's visibility
 codes: it is the q that best separates the evenings the printed
 tables accept from the ones they pass over.
 
-- Hawaiʻi: 28 months of the 2025 and 2026 editions (Nov 2024 – Feb
-  2027). Accepted evenings all score q ≥ −0.060, rejected ones
+- Hawaiʻi: 40 months of the 2025–2027 editions (Nov 2024 – Jan
+  2028). Accepted evenings all score q ≥ −0.060, rejected ones
   q ≤ −0.110; the line sits midway, and every month fits.
-- American Samoa: 75 months of the 2021–2026 editions (Jan 2021 – Feb
-  2027). The line sits between −0.072 and −0.037, and 72 months fit.
-  Three fit no cutoff at all: the printed table passes over the
-  evenings of 10 Mar 2024 (q −0.005) and 20 Nov 2025 (−0.009) yet
-  accepts 25 Jun 2025 (−0.139), the poorest crescent it ever took.
-- Mariana Islands: 75 months of the 2021–2026 Guam and CNMI editions,
+- American Samoa: 87 months of the 2021–2027 editions (Jan 2021 – Jan
+  2028). The line sits between −0.072 and −0.037, and 82 months fit.
+  Five fit no cutoff at all: the printed table passes over the
+  evenings of 10 Mar 2024 (q −0.005), 20 Nov 2025 (−0.009), 7 Apr
+  2027 (0.044), and 2 Aug 2027 (0.063) yet accepts 25 Jun 2025
+  (−0.139), the poorest crescent it ever took.
+- Mariana Islands: 87 months of the 2021–2027 Guam and CNMI editions,
   which print the same dates. The line sits between 0.010 and 0.048,
-  and 70 months fit. Five fit no cutoff: evenings passed over at
-  q 0.092–0.103 (Oct 2021, Jan and Jun 2024) and accepted at 0.003
-  and −0.041 (Aug 2023, Dec 2024).
+  and 81 months fit. Six fit no cutoff: evenings passed over at
+  q 0.089–0.103 (Oct 2021, Jan and Jun 2024, Aug 2027) and accepted
+  at 0.003 and −0.041 (Aug 2023, Dec 2024).
 
-Every month of the 2026 editions fits, so the calendar shown agrees
-with the one on the wall now. A new edition's months belong in
+Every month of the 2026 editions fits, and every Hawaiian month of
+2027. The 2027 American Samoa edition starts two months (8 Apr and
+3 Aug) and the Marianas editions one (4 Aug) a day after the first
+night found here, so for those months the calendar shown runs a day
+ahead of the one on the wall. A new edition's months belong in
 tests/test_pacific.py; if one disagrees, the cutoff is what to
 recalibrate, and the departures listed there are what to check first.
 A scheduled workflow watches the council's page and opens an issue
