@@ -50,9 +50,10 @@ def _uv_label_value(uv):
 
 
 def _wind_threshold(runtime):
-    """The wind speed, in the runtime's unit, above which the chart
-    labels the wind: 25 km/h."""
-    return 25 / runtime.wind_kmh(1)
+    """The gust speed, in the runtime's unit, above which the chart
+    labels the wind: 40 km/h, where Beaufort's strong breeze begins.
+    The labels give the gust, as the strip under them draws it."""
+    return 40 / runtime.wind_kmh(1)
 
 
 def _daylight_factor(col_dt, sun_events):
@@ -275,6 +276,44 @@ def _render_cloud_row(window_cloud, graph_w, indicator_cols=None, through_col=No
     return f"{''.join(parts)}{RESET}"
 
 
+# The speed, in km/h, that fills the gust strip.  The scale is fixed, not
+# fitted to the forecast, so a calm week is a low ripple and only a gale
+# fills the row.  The ink is one muted grey: height alone says how hard
+# it blows, and wind is neutral everywhere in the view.
+GUST_FULL_KMH = 80
+
+
+def _render_gust_rows(window_gusts, graph_w, runtime, n_rows=1, indicator_cols=None,
+                      through_col=None):
+    """The wind gusts as eighth-blocks, n_rows high, top row first; []
+    without data.
+
+    Height is the gust's share of GUST_FULL_KMH, straight, so the strip
+    reads the same from one forecast to the next; a second row halves
+    the step and leaves the scale alone.  An hour too calm for an eighth
+    leaves its cell to the vertical time lines."""
+    if not window_gusts or n_rows < 1:
+        return []
+    indicators = _as_indicators(indicator_cols)
+    total = n_rows * 8
+    columns = []
+    for gust in interpolate(window_gusts, graph_w):
+        kmh = runtime.wind_kmh(max(0.0, gust))
+        columns.append(min(total, int(kmh / GUST_FULL_KMH * total + 0.5)))
+    result = []
+    for r in range(n_rows):
+        floor = (n_rows - 1 - r) * 8
+        parts = []
+        for x, height in enumerate(columns):
+            if height <= floor:
+                parts.append(f"{fg(*indicators[x])}\u2502" if x in indicators else " ")
+                continue
+            ink = fg(*_through_line(MUTED_RGB, indicators, x, through_col))
+            parts.append(f"{ink}{SPARKLINE[min(8, height - floor) - 1]}")
+        result.append(f"{''.join(parts)}{RESET}")
+    return result
+
+
 def _interpolate_columns(values, graph_w):
     """Linearly interpolate values to one sample per terminal column."""
     return interpolate(values, graph_w)
@@ -447,7 +486,7 @@ def _prepare_hourly_window(hourly, now, graph_w, offset_minutes=0, cols_per_hour
     # Global stats across all available data for stable layout while scrolling
     all_temp_lo = min(temps) if temps else 0
     all_temp_hi = max(temps) if temps else 0
-    all_wind_max = max(wind_speeds) if wind_speeds else 0
+    all_wind_max = max(wind_gusts) if wind_gusts else 0
     all_uv_max = max(uv_indices) if uv_indices else 0
     all_precip_max = max(precip_amount) if precip_amount else 0
 
@@ -473,7 +512,7 @@ def _prepare_hourly_window(hourly, now, graph_w, offset_minutes=0, cols_per_hour
         "hours_shown": hours_shown,
         "offset_minutes": (window_start_dt - current_hour_dt).total_seconds() / 60,
         "all_temps": temps,
-        "all_winds": wind_speeds,
+        "all_winds": wind_gusts,
         "all_wind_dirs": wind_directions,
         "all_uv": uv_indices,
         "start_idx": start_idx,
@@ -1124,7 +1163,8 @@ def _sample_columns(graph_w, total_hours):
 
 
 def _place_wind_labels(winds, wind_dirs, total_hours, graph_w, runtime):
-    """Place wind arrows and speeds at the windy parts of the chart.
+    """Place wind arrows and gust speeds at the gusty parts of the chart.
+    `winds` is the gusts; the arrow is the wind's direction.
 
     Placement is separate from rendering so it can run over the whole dataset,
     which keeps labels still while the chart scrolls under them.
@@ -1297,7 +1337,7 @@ def _place_week_labels(window, graph_w, runtime, show_wind=True, show_uv=True):
     Returns (wind, uv, shared, in_window): the two placed sets, whether
     they fit on one row, and a function that moves a placed set into the
     visible window.  With show_wind or show_uv off that kind has no labels."""
-    window_winds = window["winds"] if show_wind else []
+    window_winds = window["gusts"] if show_wind else []
     window_wind_dirs = window["wind_dirs"]
     window_uv = window.get("uv", []) if show_uv else []
     canvas = _full_canvas(window, graph_w)
@@ -1354,15 +1394,27 @@ def label_rows(window, graph_w, runtime):
 
 def render_hourly(data, width, n_braille_rows=2, n_precip_rows=0, now=None, runtime=None,
                   hover_col=None, offset_minutes=0, show_cloud=True, historical=None,
-                  show_wind=True, show_uv=True):
+                  show_wind=True, show_uv=True, n_gust_rows=1, strips=None):
     """Hourly forecast: braille temperature curve + precipitation graph.
 
     show_cloud, show_wind and show_uv: draw the cloud strip, the wind row
     and the UV labels when the data calls for them.  The dashboard turns
     them off in a window too short for their rows, UV first, then the
     wind, then the cloud strip.
+    n_gust_rows: the gust strip's height, 0 for none.
     historical: the location's HistoricalAverages, which set the graph's
-    scale under --temp-range climate or auto."""
+    scale under --temp-range climate or auto.
+    strips: a dict to fill with the lines each strip under the curve
+    holds, as "wind" (the wind labels' row), "gusts", "cloud" and
+    "precip" -> range of line indices, so
+    the hover chip can tell which one the pointer is on."""
+    if strips is not None:
+        strips.clear()
+
+    def holds(kind, n=1):
+        if strips is not None and n:
+            strips[kind] = range(len(lines), len(lines) + n)
+
     if runtime is None:
         runtime = current_runtime(WeatherRuntime)
     daily = data.get("daily", {})
@@ -1481,6 +1533,9 @@ def render_hourly(data, width, n_braille_rows=2, n_precip_rows=0, now=None, runt
     # reserved row with nothing in it still carries the vertical time
     # lines, so they run unbroken down the whole section.
     indicators = _indicator_colors(graph_w, midnight_cols, hover_col, now_col)
+    if wind_line or has_global_wind or (shared and has_global_uv):
+        if has_global_wind:
+            holds("wind")
     if wind_line:
         lines.append(wind_line)
     elif has_global_wind or (shared and has_global_uv):
@@ -1491,10 +1546,18 @@ def render_hourly(data, width, n_braille_rows=2, n_precip_rows=0, now=None, runt
         elif has_global_uv:
             lines.append(_indicator_row(graph_w, indicators))
 
+    # The gust strip sits under the wind labels, which then read as its
+    # captions, and above the cloud.
+    gust_lines = _render_gust_rows(window.get("gusts", []), graph_w, runtime, n_gust_rows,
+                                   indicator_cols=indicators, through_col=hover_col)
+    holds("gusts", len(gust_lines))
+    lines.extend(gust_lines)
+
     cloud_line = (_render_cloud_row(window.get("cloud", []), graph_w, indicator_cols=indicators,
                                     through_col=hover_col)
                   if show_cloud else None)
     if cloud_line:
+        holds("cloud")
         lines.append(cloud_line)
 
     precip_lines = _render_precip_rows(window_amount, window_precip, window_codes, graph_w,
@@ -1502,8 +1565,10 @@ def render_hourly(data, width, n_braille_rows=2, n_precip_rows=0, now=None, runt
                                        full=_precip_bar_full(data, runtime),
                                        through_col=hover_col)
     if precip_lines:
+        holds("precip", len(precip_lines))
         lines.extend(precip_lines)
     elif has_global_precip and n_precip_rows >= 1:
+        holds("precip", n_precip_rows)
         lines.extend([_indicator_row(graph_w, indicators)] * n_precip_rows)
     return lines
 

@@ -6,6 +6,10 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 
 - Weather: A dotted line marks the freezing point across the hourly chart when the forecast comes within a few degrees of it.
 - Weather: The hourly chart shows more hours when there is room for them. A wide terminal shows more days instead of stretching two across it, and in the seasons when sunrise is late and sunset early the chart closes up a little, never so far that a day's name or sun times are dropped.
+- Weather: A strip of grey blocks under the hourly chart shows the wind gusts hour by hour. Its scale is the same everywhere, full at 80 km/h (50 mph), and a tall window gives it a second row. Hover over it for the wind and gusts at any speed; in a window too short for the strip, the chart's own pop-up gives them. Suggested by [@nkh](https://github.com/nkh) in [#156](https://github.com/ashuttl/linecast/issues/156).
+- Weather: The wind labels on the hourly chart give the gust speed, and appear where gusts pass 40 km/h (25 mph).
+- Weather: Hovering over the cloud strip gives the hour's cloud cover, and over the rain bar its amount and chance of rain, however small. With the cloud strip on screen, the chart's pop-up leaves the cloud cover to it.
+- Weather: The rain bar keeps its height when only light rain is forecast, so the empty space above a shower shows how light it is.
 - Weather: After half an inch of rain or 5 cm of snow, the prose gives the last day's total even on a day with a lot else to say.
 - Maps: The shading for built-up areas is downloaded from `linecast-tiles.ashuttleworth.com`, behind Cloudflare's cache, instead of an address meant for development.
 - Language: Latin. `linecast language la`, or `--lang la` on any command, puts every view in Latin: classical grammar with the vocabulary later scientific Latin and Vicipaedia use, ordinary dates and digits, and place names as Vicipaedia has them (Londinium, Novum Eboracum). The Moon's panel numbers the day of the Moon as the Martyrology does, luna I to luna XXX. No Latinist has read it yet; corrections are welcome in an [issue](https://github.com/ashuttl/linecast/issues).

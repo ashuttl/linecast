@@ -21,7 +21,6 @@ Usage: weather [--print] [--oneline] [--prose] [--json] [--location LAT,LNG | PL
 """
 
 import functools
-import math
 from datetime import datetime
 from typing import NamedTuple
 
@@ -40,7 +39,7 @@ from linecast.weather.daily import (
 )
 from linecast.weather.day_chart import temperature_chip
 from linecast.weather.hourly import (
-    _precip_bar_full, _prepare_hourly_window, _present, label_rows, render_hourly, time_scale,
+    _prepare_hourly_window, _present, label_rows, render_hourly, time_scale,
 )
 from linecast.weather.header import render_header
 from linecast.weather.narrative import narrative_lines
@@ -64,6 +63,7 @@ MIN_HOURLY_ROWS = 4
 MIN_DAILY_ROWS = 3
 MIN_CURVE_ROWS_WITH_CLOUD = 4  # the rows under the curve take from it only above this
 CURVE_ROWS_COMFORTABLE = 5     # the spacing rows stay while the curve keeps this many
+CURVE_ROWS_ROOMY = 12          # the gust strip's second row comes only above this
 MAX_PRECIP_ROWS = 3            # the precipitation bar at its tallest
 
 
@@ -106,8 +106,18 @@ def credit_row(cols, lang, country_code="", observed=None, runtime=None, tz_name
 
 
 def _build_hover_tooltip(data, mouse_col, mouse_row, hourly_start, hourly_end, cols, rows,
-                         runtime, offset_minutes=0, now=None):
+                         runtime, offset_minutes=0, now=None, strips=None):
     """Build a tooltip overlay for mouse hover on the hourly chart.
+
+    The chip speaks for the row under the pointer, as a daily row's
+    does for the part of the row.  Over the curve it gives the hour's
+    temperature and weather; over the gust strip, or the wind labels
+    above it, the wind, however light; over the cloud strip the cover; over the rain bar the amount
+    and the chance, which the curve's chip gives too.  `strips` names
+    the rows each strip holds (render_hourly's), counted from the
+    section's first.  Without a cloud strip, for want of room, the
+    cover is on the curve's chip instead, and without a gust strip so
+    is the wind at any speed.
 
     Returns cursor-positioned escape sequences to draw the tooltip, or "".
     mouse_col/mouse_row are 1-based terminal coordinates.
@@ -156,6 +166,12 @@ def _build_hover_tooltip(data, mouse_col, mouse_row, hourly_start, hourly_end, c
     TBG = bg(*TOOLTIP_BG_RGB)
     TFG = fg(*TOOLTIP_TEXT_RGB)
 
+    strips = strips or {}
+    over = next((kind for kind, held in strips.items() if line_idx - hourly_start in held), None)
+    if over == "wind":
+        over = "gusts"   # the wind labels' row answers as the strip under it does
+    on_curve = over is None
+
     lines = []
 
     # Time
@@ -163,34 +179,36 @@ def _build_hover_tooltip(data, mouse_col, mouse_row, hourly_start, hourly_end, c
         time_str = fmt_time_dt(dt, use_24h=runtime.use_24h)
         lines.append(f"{TBG}{TFG} {time_str} ")
 
-    # Temperature + feels like
     deg = "°"
-    temp_line = f"{TBG} {_colored_temp(temp, runtime, deg)}"
-    index = felt_index(window, runtime, idx)
-    if index:
-        key, value = index
-        temp_line += f" {TFG}{_s(key, runtime)} {_colored_temp(value, runtime)}"
-    elif index is False and apparent is not None and abs(apparent - temp) >= 3:
-        temp_line += f" {TFG}{_s('feels', runtime)} {_colored_temp(apparent, runtime, deg)}"
-    temp_line += " "
-    lines.append(temp_line)
+    if on_curve:
+        # Temperature + feels like
+        temp_line = f"{TBG} {_colored_temp(temp, runtime, deg)}"
+        index = felt_index(window, runtime, idx)
+        if index:
+            key, value = index
+            temp_line += f" {TFG}{_s(key, runtime)} {_colored_temp(value, runtime)}"
+        elif index is False and apparent is not None and abs(apparent - temp) >= 3:
+            temp_line += f" {TFG}{_s('feels', runtime)} {_colored_temp(apparent, runtime, deg)}"
+        temp_line += " "
+        lines.append(temp_line)
 
-    # Weather description
-    condition = sky_condition(code, cloud)
-    wmo_name = wmo_label(condition, runtime.lang)
-    if wmo_name:
-        lines.append(f"{TBG}{_conditions_ink(condition, TFG)} {wmo_name} ")
+        # Weather description
+        condition = sky_condition(code, cloud)
+        wmo_name = wmo_label(condition, runtime.lang)
+        if wmo_name:
+            lines.append(f"{TBG}{_conditions_ink(condition, TFG)} {wmo_name} ")
 
-    # Humidity / dew point (when notable)
-    moisture = notable_moisture(humidity, dew, runtime, deg)
-    if moisture:
-        key, shown = moisture
-        lines.append(f"{TBG}{TFG} {_s(key, runtime)} {shown} ")
+        # Humidity / dew point (when notable)
+        moisture = notable_moisture(humidity, dew, runtime, deg)
+        if moisture:
+            key, shown = moisture
+            lines.append(f"{TBG}{TFG} {_s(key, runtime)} {shown} ")
 
     # Precipitation: the hour's amount, and its chance in the very shade
     # the bar below is drawn in, so the chip teaches what the fade means.
     precip_parts = []
-    if amount and amount > 0:
+    show_precip = over == "precip" or on_curve
+    if show_precip and amount and amount > 0:
         # A snowy hour's amount is its snow, as the daily rows give a
         # snowy day's: "0.8″" of snow, not the 0.12″ of water it melts to
         shown = (fmt_snow_amount(snow, runtime)
@@ -199,24 +217,32 @@ def _build_hover_tooltip(data, mouse_col, mouse_row, hourly_start, hourly_end, c
         precip_parts.append(f"{fg(*_precip_rgb(code))}{shown}{TFG}")
     # Under 20% the shaded figure is hard to read and says nothing worth
     # reading; the bar below is a ghost of one anyway.
-    if prob and prob >= 20:
+    if show_precip and prob and prob >= 20:
         shaded = f"{_precip_shade(code, prob)}{fmt_percent(prob, runtime)}{TFG}"
         precip_parts.append(_s("chance", runtime, p=shaded))
+    elif over == "precip":
+        # On the bar itself the chance is given however slight, in plain ink
+        precip_parts.append(_s("chance", runtime, p=fmt_percent(prob or 0, runtime)))
     if precip_parts:
         lines.append(f"{TBG}{TFG} {'  '.join(precip_parts)} ")
 
     # Cloud cover, in the shade of the strip
-    if cloud is not None and cloud >= 10:
+    show_cloud = over == "cloud" or (on_curve and "cloud" not in strips)
+    if show_cloud and cloud is not None and (cloud >= 10 or over == "cloud"):
         shaded = f"{_cloud_shade(cloud)}{fmt_percent(cloud, runtime)}{TFG}"
         lines.append(f"{TBG}{TFG} {_s('cloud', runtime, p=shaded)} ")
 
     # Wind, by the header's rule: lower than the chart's labels need,
-    # as a line here crowds nothing
+    # as a line here crowds nothing.  On the gust strip the wind and its
+    # gusts are given whatever they are, and on the curve too in a window
+    # with no room for the strip: the lightest air is someone's to read
+    # (issue #156), so there is always somewhere to read it.
     windy, gusty = notable_wind(wind, gusts, runtime)
-    if windy:
+    every_wind = over == "gusts" or (on_curve and "gusts" not in strips)
+    if every_wind or (on_curve and windy):
         arrow = arrow_toward(wind_dir + 180)
         wind_parts = [f"{arrow} {fmt_wind(wind, runtime)}"]
-        if gusty:
+        if gusty or (every_wind and window.get("gusts")):
             wind_parts.append(f"{_s('gusts', runtime)} {fmt_wind(gusts, runtime)}")
         lines.append(f"{TBG}{TFG} {'  '.join(wind_parts)} ")
 
@@ -444,6 +470,7 @@ class _Layout(NamedTuple):
     cloud: bool                 # the rows under the curve that keep their row
     wind: bool
     uv: bool
+    gusts: int                  # the gust strip's rows
 
 
 def _budget(data, runtime, rows, fixed, narrative, daily, chart_labels):
@@ -461,6 +488,7 @@ def _budget(data, runtime, rows, fixed, narrative, daily, chart_labels):
     precip_peak = max(_present(hourly.get("precipitation")), default=0)
     has_precip_graph = precip_peak > 0
     has_cloud_data = bool(_present(hourly.get("cloud_cover")))
+    has_gust_data = bool(_present(hourly.get("wind_gusts_10m")))
     live = getattr(runtime, 'live', False)
     non_hourly = fixed + narrative + daily
 
@@ -471,7 +499,7 @@ def _budget(data, runtime, rows, fixed, narrative, daily, chart_labels):
     hourly_floor = MIN_HOURLY_ROWS
     if has_precip_graph:
         hourly_floor += 1
-    optional_rows = wind_rows + uv_rows + int(has_cloud_data)
+    optional_rows = wind_rows + uv_rows + int(has_cloud_data) + int(has_gust_data)
 
     # The spacing rows -- under the header, and between the prose and the
     # daily rows -- are the first to go: they stay only while the curve
@@ -505,13 +533,10 @@ def _budget(data, runtime, rows, fixed, narrative, daily, chart_labels):
     graph_budget = hourly_budget - 2  # today_line + tick_labels
 
     if has_precip_graph:
-        # The bar fills at a fixed hourly amount, so a forecast whose wettest
-        # hour comes nowhere near it would leave most of a tall bar empty.
-        # The bar takes only the rows its peak can reach, one per third of
-        # the scale, and the temperature curve has the rest.
-        peak = precip_peak / _precip_bar_full(data, runtime)
-        reach = max(1, math.ceil(peak * MAX_PRECIP_ROWS))
-        n_precip_braille = min(MAX_PRECIP_ROWS, max(1, graph_budget // 6), reach)
+        # The bar fills at a fixed hourly amount, and keeps the rows the
+        # window gives it however little is forecast: the empty height
+        # over a light shower is the scale, and says how light it is.
+        n_precip_braille = min(MAX_PRECIP_ROWS, max(1, graph_budget // 6))
         remaining_for_temp = graph_budget - n_precip_braille
     else:
         n_precip_braille = 0
@@ -537,10 +562,17 @@ def _budget(data, runtime, rows, fixed, narrative, daily, chart_labels):
         show_uv = spare_row()
     else:
         show_uv = True
+    # The gust strip is the last to be given a row, so the first to go.
+    # Its second row, the same fixed scale at twice the resolution, is a
+    # luxury: it waits until the curve is tall with everything else in.
+    gust_rows = int(has_gust_data and spare_row())
+    if gust_rows and remaining_for_temp > CURVE_ROWS_ROOMY:
+        remaining_for_temp -= 1
+        gust_rows = 2
 
     return _Layout(narrative, daily, spacing >= 2, spacing >= 1, blank_before_credit,
                    hourly_budget, max(2, remaining_for_temp), n_precip_braille,
-                   has_cloud_row, has_wind_row, show_uv)
+                   has_cloud_row, has_wind_row, show_uv, gust_rows)
 
 
 def _hover_column(mouse_pos, hourly_start, hourly_end, graph_w, window):
@@ -628,9 +660,12 @@ def render_from_data(data, alerts, runtime, location_name="", offset_minutes=0, 
     chart = functools.partial(
         render_hourly, data, cols, n_precip_rows=layout.precip, now=now_local,
         runtime=runtime, offset_minutes=offset_minutes, show_cloud=layout.cloud,
-        show_wind=layout.wind, show_uv=layout.uv, historical=historical,
+        show_wind=layout.wind, show_uv=layout.uv, n_gust_rows=layout.gusts,
+        historical=historical,
     )
     n_braille = layout.braille
+    strips = {}   # the rows each strip under the curve holds, for the hover chip
+    chart = functools.partial(chart, strips=strips)
     hourly_lines = chart(n_braille_rows=n_braille)
 
     # Adjust if hourly used more/fewer lines than budgeted, giving the
@@ -699,7 +734,7 @@ def render_from_data(data, alerts, runtime, location_name="", offset_minutes=0, 
             data, mouse_col, mouse_row,
             hourly_start, hourly_end,
             cols, rows, runtime,
-            offset_minutes=offset_minutes, now=now_local,
+            offset_minutes=offset_minutes, now=now_local, strips=strips,
         ) or _build_daily_tooltip(
             data, mouse_col, mouse_row, daily_start, daily_spans, cols, rows, runtime,
             now=now_local,

@@ -27,7 +27,8 @@ def _forecast(night_wind_only=False, afternoon_gust_on_day=None):
 
     With night_wind_only the wind drops calm from 5am to 8pm, so no wind
     label can land beside a UV label; afternoon_gust_on_day adds one
-    windy 3pm back on that day."""
+    windy 3pm back on that day.  The labels give the gust, which blows
+    here at 1.6 times the wind."""
     times = [(_T0 + timedelta(hours=i)).isoformat() for i in range(_HOURS)]
     temps = [10 + 8 * math.sin(i / 24 * 2 * math.pi) for i in range(_HOURS)]
     winds = [18 + 12 * math.sin(i / 17 * 2 * math.pi) + 4 * math.sin(i / 5)
@@ -48,6 +49,7 @@ def _forecast(night_wind_only=False, afternoon_gust_on_day=None):
             "precipitation_probability": [20] * _HOURS,
             "weather_code": [61] * _HOURS,
             "wind_speed_10m": winds,
+            "wind_gusts_10m": [w * 1.6 for w in winds],
             "wind_direction_10m": [(i * 37) % 360 for i in range(_HOURS)],
             "uv_index": uv,
         },
@@ -106,7 +108,7 @@ def _assert_labels_creep(pattern, row_index):
 class TestWindLabels:
     def test_every_label_is_an_arrow_and_a_plausible_speed(self):
         data = _forecast()
-        fastest = max(data["hourly"]["wind_speed_10m"])
+        fastest = max(data["hourly"]["wind_gusts_10m"])
         for offset in _offsets():
             wind, _ = _rows(offset)
             for _, text in _labels(wind, _WIND_LABEL):
