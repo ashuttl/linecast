@@ -50,10 +50,14 @@ class TestActions:
         lat, lon = app.home
         assert app.intercept('key:' + key) is False
         assert app.on_action(key)
-        assert app.lat == pytest.approx(lat + dlat * app.zoom * 0.1)
+        # a tenth of the window, on the sphere: the plane measures the
+        # sine of an arc, and a step east follows a great circle, so
+        # the centre lands within a hair of the flat grid's answer
+        assert app.lat == pytest.approx(lat + dlat * app.zoom * 0.1, abs=0.05)
         span = app.zoom * (80 / (24 * 2)) / math.cos(math.radians(lat))
-        assert app.lon == pytest.approx(lon + dlon * span * 0.1)
+        assert app.lon == pytest.approx(lon + dlon * span * 0.1, abs=0.02)
         assert app.home == (lat, lon) and app.pan_preview == (0, 0)
+        assert app.moving is False
         assert app.layers == set() and app.layer == 'radar'
 
     def test_c_and_shift_w_toggle_the_condition_layers(self, app):
@@ -91,7 +95,7 @@ class TestActions:
         assert app.zoom == 15.0
         while app.on_action('-'):
             pass
-        assert app.zoom == 60.0
+        assert app.zoom == _radar_live.MAX_ZOOM
         assert app.on_action('-') is False
         while app.on_action('+'):
             pass
@@ -183,7 +187,23 @@ class TestThemePicker:
 
 
 class TestDrag:
-    def test_a_preview_repaints_only_when_the_offset_changes(self, app):
+    def test_a_drag_moves_the_centre_with_every_motion(self, app):
+        lat0, lon0 = app.lat, app.lon
+        assert app.on_drag(3, 1, False) is True
+        assert app.moving and app.pan_preview == (0, 0)
+        assert app.lat > lat0 and app.lon < lon0
+        at = (app.lat, app.lon)
+        assert app.on_drag(3, 1, False) is False  # the hand has not moved
+        # each motion is measured from the press, not from the last one
+        assert app.on_drag(6, 2, False) is True
+        assert app.on_drag(3, 1, False) is True
+        assert (app.lat, app.lon) == at
+        assert app.on_drag(0, 0, True) is True    # back where it began
+        assert not app.moving and (app.lat, app.lon) == (lat0, lon0)
+        assert app.on_drag(0, 0, True) is False   # a plain click
+
+    def test_the_flat_grid_slides_a_preview(self, app, monkeypatch):
+        monkeypatch.setenv("LINECAST_RADAR_FLAT", "1")
         assert app.on_drag(3, 1, False) is True
         assert app.pan_preview == (3, 1)
         assert app.on_drag(3, 1, False) is False

@@ -1295,6 +1295,15 @@ def shade_buffer(buf, shade, atmo, bg):
                           int(bg[2] + (_ATMOSPHERE[2] - bg[2]) * a))
 
 
+def rim_tint(bg, alpha):
+    """The rim's glow over `bg` at an `atmosphere` alpha, as
+    `shade_buffer` paints it: for a view that draws its own space."""
+    a = alpha * 0.6
+    return (int(bg[0] + (_ATMOSPHERE[0] - bg[0]) * a),
+            int(bg[1] + (_ATMOSPHERE[1] - bg[1]) * a),
+            int(bg[2] + (_ATMOSPHERE[2] - bg[2]) * a))
+
+
 # atmosphere() memo, keyed by the rhos grid itself: a disk's rhos are
 # one shared list for as long as the disk is memoised, and every frame
 # of a drag asks for the same rim over it.  Identity is checked as

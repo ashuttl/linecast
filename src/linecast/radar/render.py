@@ -67,7 +67,7 @@ def echo_over(echo, beneath):
 
 
 def compose(basemap, radar, overlays, graph_w, height_cells, warnings=None,
-            under=None):
+            under=None, space=None):
     """Composite geography + radar + overlays into a list of ANSI line strings.
 
     `under` is an optional sub-pixel RGB buffer (same shape as `radar`)
@@ -79,6 +79,23 @@ def compose(basemap, radar, overlays, graph_w, height_cells, warnings=None,
     """
     sea = getattr(basemap, "sea", None)
     lines = []
+    if space is not None:
+        # off the planet nothing is drawn but the rim's glow: the
+        # layers are blanked there first, and the sub-pixels painted
+        # as a tint, which is the path every layer already yields to
+        from linecast.maps.globe import rim_tint
+        tint = [[None if not a else rim_tint(BG_PRIMARY, a)
+                 for a in row] for row in space]
+        radar = [[None if a else px for px, a in zip(row, off)]
+                 for row, off in zip(radar, space)]
+        if under is None:
+            under = tint
+        else:
+            under = [[t if t is not None else u for u, t in zip(urow, trow)]
+                     for urow, trow in zip(under, tint)]
+        overlays = {at: v for at, v in overlays.items()
+                    if not (space[at[1] * 2][at[0]]
+                            and space[at[1] * 2 + 1][at[0]])}
     for cy in range(height_cells):
         top_row = radar[cy * 2]
         bot_row = radar[cy * 2 + 1]

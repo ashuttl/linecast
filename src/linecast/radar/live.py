@@ -29,6 +29,11 @@ from linecast.terminal.spinner import Spinner
 from linecast.radar.view import LAYERS, parse_layers, render_radar
 
 
+# The widest view: the whole disk with a little space round it.  (The
+# flat grid stopped at 60, where its stretch was already past bearing.)
+MAX_ZOOM = 120.0
+
+
 def view_lat(lat):
     """The latitude a view may centre on.
 
@@ -70,6 +75,8 @@ class RadarApp(LiveApp):
         self.layer = layer
         self.theme = theme             # active theme id (the picker updates it)
         self.pan_preview = (0, 0)      # live cell offset while a drag is in progress
+        self._press = None             # the view centre a drag began at
+        self.moving = False            # a drag is in progress
         self.picker = ThemePicker()
 
     def title(self):
@@ -99,7 +106,7 @@ class RadarApp(LiveApp):
         if key == '+':
             new_zoom = max(1.0, self.zoom / 1.5)
         elif key == '-':
-            new_zoom = min(60.0, self.zoom * 1.5)
+            new_zoom = min(MAX_ZOOM, self.zoom * 1.5)
         else:
             return False
         if new_zoom == self.zoom:
@@ -128,23 +135,51 @@ class RadarApp(LiveApp):
         return self.intercept('fwd' if direction > 0 else 'back')
 
     def on_drag(self, dcol, drow, done):
-        if not done:
-            # mid-drag: update the screen-space preview offset only
-            changed = self.pan_preview != (dcol, drow)
-            self.pan_preview = (dcol, drow)
-            return changed
-        had_preview = self.pan_preview[0] or self.pan_preview[1]
-        self.pan_preview = (0, 0)
-        if not (dcol or drow):
-            return bool(had_preview)  # zero-delta release = plain click
-        # commit: dragging pulls the map, so the view centre moves the
-        # opposite way; the release re-render re-projects for real
+        """The ground follows the hand.
+
+        On the camera the drag is the pan: every motion puts the
+        ground that was under the hand at the press back under it,
+        measured on the view the press began on, and the frame is
+        drawn there, from what is in hand turned on the sphere and the
+        geography built behind it (`ui.live_basemap`).  The flat view
+        slides its last frame and takes its centre at the release.
+        """
         cols, rows = get_terminal_size()
         gw, hc = max(20, cols), max(8, rows - 2)
-        minlon, _, maxlon, _ = bbox_for(self.lat, self.lon, self.zoom, gw, hc)
-        lon_span = maxlon - minlon
-        self.lat = view_lat(self.lat + drow * self.zoom / hc)
-        self.lon = wrap_lon(self.lon + -dcol * lon_span / gw)
+        from linecast.radar import window
+        press = self._press or (self.lat, self.lon)
+        bbox = bbox_for(press[0], press[1], self.zoom, gw, hc)
+        cam = window.camera(bbox, gw, hc)
+        if cam is not None:
+            was = (self.lat, self.lon, self.moving)
+            self._press = None if done else press
+            self.moving = not done
+            if dcol or drow:
+                # the ground that was under the cell now at the centre
+                at = cam.ground(gw / 2.0 - dcol - 0.5, hc / 2.0 - drow - 0.5)
+                if at is not None:   # else the centre is in space: stay
+                    self.lat, self.lon = view_lat(at[0]), at[1]
+            else:
+                self.lat, self.lon = press   # the hand came back
+            if not done:
+                return (self.lat, self.lon, self.moving) != was
+            if (self.lat, self.lon) == press and not was[2]:
+                return False         # a plain click
+        else:
+            if not done:
+                # mid-drag: update the screen-space preview offset only
+                changed = self.pan_preview != (dcol, drow)
+                self.pan_preview = (dcol, drow)
+                return changed
+            had_preview = self.pan_preview[0] or self.pan_preview[1]
+            self.pan_preview = (0, 0)
+            if not (dcol or drow):
+                return bool(had_preview)  # zero-delta release = plain click
+            # commit: dragging pulls the map, so the view centre moves the
+            # opposite way; the release re-render re-projects for real
+            lon_span = bbox[2] - bbox[0]
+            self.lat = view_lat(self.lat + drow * self.zoom / hc)
+            self.lon = wrap_lon(self.lon + -dcol * lon_span / gw)
         # crossing the CONUS boundary re-picks the source when the one in
         # hand isn't LibreWXR: the natural moment to retry it after a
         # fallback (a themed RainViewer is still a fallback).  The pick
@@ -167,6 +202,7 @@ class RadarApp(LiveApp):
             marker=self.home,
             runtime=self.runtime, block=False, mouse_pos=mouse_pos,
             pan_offset=self.pan_preview,
+            moving=self.moving,
             layers=frozenset(self.layers),
             alerts=self.alerts,
             layer=self.layer,
