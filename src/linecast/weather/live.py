@@ -22,7 +22,7 @@ from linecast._runtime import WeatherRuntime, install_banner, place_for, set_cur
 from linecast._parsers import refuse_view_flag, weather_parser
 from linecast._log import log_failure
 from linecast._geocode import reverse_geocode, print_search, without_country
-from linecast.weather.hourly import _prepare_hourly_window
+from linecast.weather.hourly import _prepare_hourly_window, time_scale
 from linecast.weather.historical import fetch_historical
 from linecast.weather.alert_feeds import ALERTS_UNAVAILABLE, AlertList, fetch_alerts
 from linecast.weather.credits import (
@@ -429,7 +429,8 @@ class WeatherApp(LocationMenu, _live.LiveApp):
             cols, _ = get_terminal_size()
             window = _prepare_hourly_window(
                 self.data.get("hourly", {}), local_now(self.data),
-                max(10, cols), offset_minutes=offset_minutes)
+                max(10, cols), offset_minutes=offset_minutes,
+                cols_per_hour=time_scale(self.data, self.runtime))
             return window["offset_minutes"] if window else 0
 
     def on_action(self, key):

@@ -4,6 +4,8 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 
 ## Unreleased
 
+- Weather: A dotted line marks the freezing point across the hourly chart when the forecast comes within a few degrees of it.
+- Weather: The hourly chart shows more hours when there is room for them. A wide terminal shows more days instead of stretching two across it, and in the seasons when sunrise is late and sunset early the chart closes up a little, never so far that a day's name or sun times are dropped.
 - Weather: After half an inch of rain or 5 cm of snow, the prose gives the last day's total even on a day with a lot else to say.
 - Maps: The shading for built-up areas is downloaded from `linecast-tiles.ashuttleworth.com`, behind Cloudflare's cache, instead of an address meant for development.
 - Language: Latin. `linecast language la`, or `--lang la` on any command, puts every view in Latin: classical grammar with the vocabulary later scientific Latin and Vicipaedia use, ordinary dates and digits, and place names as Vicipaedia has them (Londinium, Novum Eboracum). The Moon's panel numbers the day of the Moon as the Martyrology does, luna I to luna XXX. No Latinist has read it yet; corrections are welcome in an [issue](https://github.com/ashuttl/linecast/issues).

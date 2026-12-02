@@ -142,7 +142,7 @@ class TestNowMarker:
         now = _T0 + timedelta(hours=20)
         tick = self._tick_line(now, offset_minutes=-600)
         graph_w = _WIDTH
-        col = int(10 / 48 * (graph_w - 1))
+        col = int(10 / 50 * (graph_w - 1))   # two columns to the hour: 50 hours
         assert tick[col] == "│", f"no now marker at column {col}: {tick!r}"
         assert tick[col + 1] == " "  # not a midnight "│00" label
 

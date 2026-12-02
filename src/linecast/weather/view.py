@@ -40,7 +40,7 @@ from linecast.weather.daily import (
 )
 from linecast.weather.day_chart import temperature_chip
 from linecast.weather.hourly import (
-    _precip_bar_full, _prepare_hourly_window, _present, label_rows, render_hourly,
+    _precip_bar_full, _prepare_hourly_window, _present, label_rows, render_hourly, time_scale,
 )
 from linecast.weather.header import render_header
 from linecast.weather.narrative import narrative_lines
@@ -128,7 +128,8 @@ def _build_hover_tooltip(data, mouse_col, mouse_row, hourly_start, hourly_end, c
     hourly = data.get("hourly", {})
     if now is None:
         now = local_now(data)
-    window = _prepare_hourly_window(hourly, now, graph_w, offset_minutes=offset_minutes)
+    window = _prepare_hourly_window(hourly, now, graph_w, offset_minutes=offset_minutes,
+                                    cols_per_hour=time_scale(data, runtime))
     if window is None:
         return ""
 
@@ -595,7 +596,8 @@ def render_from_data(data, alerts, runtime, location_name="", offset_minutes=0, 
     # UV adds no row when its labels can share the wind's.
     graph_w = max(10, cols)
     window = _prepare_hourly_window(data.get("hourly", {}), now_local, graph_w,
-                                    offset_minutes=offset_minutes)
+                                    offset_minutes=offset_minutes,
+                                    cols_per_hour=time_scale(data, runtime))
     fixed = 1  # header
     if notice:
         fixed += 1

@@ -22,6 +22,7 @@ from linecast.weather.hourly import (
     _compute_sun_labels,
     _compute_time_markers,
     _prepare_hourly_window,
+    time_scale,
     render_hourly,
 )
 from linecast.weather.forecast import wall_clock
@@ -185,14 +186,18 @@ class TestPolarNight:
 class TestMarkersFollowTheSamples:
     """Every marker sits on the column of the sample it names."""
 
-    def _window(self, dts, now):
-        window = _prepare_hourly_window(_forecast(dts)["hourly"], now, WIDTH,
-                                        offset_minutes=-12 * 60)
+    def _window(self, dts, now, sun=()):
+        # At the time scale the chart would draw this forecast at
+        data = _forecast(dts, sun=sun)
+        window = _prepare_hourly_window(data["hourly"], now, WIDTH,
+                                        offset_minutes=-12 * 60,
+                                        cols_per_hour=time_scale(data, _runtime()))
         assert window is not None
         return window
 
     def _check(self, dts, now, sunrise, skipped_hour=None, tick_hour=3):
-        window = self._window(dts, now)
+        sun = [(sunrise.isoformat(timespec="minutes"), None)]
+        window = self._window(dts, now, sun=sun)
         wdts = window["dts"]
         n = len(wdts)
         assert window["total_hours"] == n - 1
@@ -215,8 +220,7 @@ class TestMarkersFollowTheSamples:
         assert list(labels) == [int((i + sunrise.minute / 60) / (n - 1) * (WIDTH - 1))]
 
         # The tick labels, read off the rendered line
-        lines = render_hourly(_forecast(dts, sun=[(sunrise.isoformat(timespec="minutes"),
-                                                   None)]),
+        lines = render_hourly(_forecast(dts, sun=sun),
                               WIDTH, now=now, runtime=_runtime(), offset_minutes=-12 * 60)
         import re
         tick = re.sub(r"\x1b\[[0-9;]*m", "", lines[1])
@@ -245,7 +249,8 @@ class TestMarkersFollowTheSamples:
     def test_an_ordinary_night_is_laid_out_as_before(self):
         # No change in the span: the sample axis and the clock agree, and
         # the now line sits where the old clock-hour formula put it.
-        dts = _wall_clock_series(datetime(2026, 9, 14, 4, tzinfo=timezone.utc), 96)
+        # (Enough hours after now that the window is not cut short.)
+        dts = _wall_clock_series(datetime(2026, 9, 14, 4, tzinfo=timezone.utc), 120)
         now = datetime(2026, 9, 16, 5, 0)
         window = self._window(dts, now)
         assert int(_column_of(now, window["dts"], WIDTH)) == int(12 / 48 * (WIDTH - 1))

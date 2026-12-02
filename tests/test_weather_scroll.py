@@ -52,7 +52,7 @@ def test_reverse_after_overscrolling(monkeypatch, direction, keyboard, coalesce)
         assert len(frames) == 2
 
 
-@pytest.mark.parametrize("width, last_start", [(40, 95), (80, 79), (120, 71)])
+@pytest.mark.parametrize("width, last_start", [(40, 95), (80, 79), (120, 59)])
 def test_bounds_follow_chart_width(monkeypatch, width, last_start):
     app, _, _ = make_app(monkeypatch, width=width)
     assert app.clamp_offset(-100000) == -12 * 60
@@ -73,7 +73,7 @@ def test_resize_reclamps_before_reversing(monkeypatch):
     script = [(0, 'fwd')] * 150 + [(0.01, 'back'), (0.01, 'quit')]
     run_loop(monkeypatch, script, render_fn=render, coalesce=True,
              scroll_step=app.scroll_step, **app.hooks())
-    assert frames == [12, 95, 70]
+    assert frames == [12, 95, 58]
 
 
 @pytest.mark.parametrize("count", [0, 1, 12])

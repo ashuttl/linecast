@@ -310,7 +310,48 @@ def _filled(values, fill=None):
     return out
 
 
-def _prepare_hourly_window(hourly, now, graph_w, offset_minutes=0):
+# The hourly chart's time scale, in columns to the hour.  Two is roomy:
+# a day name, a sunrise and a sunset fit in the header whatever the
+# season.  When the days in the forecast leave those labels more room --
+# a late winter sunrise, an early sunset -- the chart closes up toward
+# the tighter figure and shows more hours, stopping where the labels
+# would start to crowd each other out.
+COLS_PER_HOUR = 2
+COLS_PER_HOUR_TIGHT = 1.25
+
+
+def time_scale(data, runtime):
+    """Columns to the hour for this forecast's hourly chart: the tightest
+    scale, down to COLS_PER_HOUR_TIGHT, at which every day's name clears
+    its sunrise, the sunrise its sunset, and the sunset the next day's
+    name.  The whole forecast and the language's longest day name decide
+    it, so the scale holds still while the chart scrolls.  A forecast
+    with no sun times in it keeps the roomy scale: there is nothing to
+    say it has room to spare."""
+    name_w = max(visible_len(name) for name in table_for(FULL_DAY_NAMES, lang_of(runtime)))
+
+    def label_w(moment):
+        return 1 + len(fmt_time_dt(moment, runtime.use_24h))
+
+    def hour_of(moment):
+        return moment.hour + moment.minute / 60
+
+    # Each label needs its own width, a blank after it, and a column for
+    # the rounding of where it starts
+    need = None
+    for rise, sset in _parse_sun_events(data.get("daily", {}), sun_crossings):
+        if rise and hour_of(rise) > 0:
+            need = max(need or 0, (name_w + 2) / hour_of(rise))
+        if sset:
+            need = max(need or 0, (label_w(sset) + 2) / (24 - hour_of(sset)))
+        if rise and sset and sset > rise:
+            need = max(need or 0, (label_w(rise) + 2) / ((sset - rise).total_seconds() / 3600))
+    if need is None:
+        return COLS_PER_HOUR
+    return max(COLS_PER_HOUR_TIGHT, min(COLS_PER_HOUR, need))
+
+
+def _prepare_hourly_window(hourly, now, graph_w, offset_minutes=0, cols_per_hour=COLS_PER_HOUR):
     """Slice hourly arrays to the visible window.
 
     offset_minutes shifts the window start forward (positive) or backward
@@ -346,7 +387,13 @@ def _prepare_hourly_window(hourly, now, graph_w, offset_minutes=0):
             continue
 
     current_hour_dt = now.replace(minute=0, second=0, microsecond=0)
-    hours_shown = max(24, min(48, graph_w // 2))
+    # No more hours than the forecast has from now on, so the curve is
+    # not stretched over columns meant for the rest and now stays at the
+    # edge until the chart is scrolled
+    hours_shown = max(24, int(graph_w / cols_per_hour))
+    if parsed:
+        ahead = int((parsed[-1][1] - current_hour_dt).total_seconds() // 3600)
+        hours_shown = max(2, min(hours_shown, max(24, ahead), len(parsed) - 1))
 
     window_start_dt = current_hour_dt + timedelta(minutes=offset_minutes)
 
@@ -739,7 +786,9 @@ def _render_today_line(width, chart_lo, chart_hi, midnight_day_names, sun_labels
         lbl_w = visible_len(lbl)
         if pos + lbl_w > fit_w:
             continue
-        if all(mid_canvas[pos + j] == " " for j in range(lbl_w)):
+        # clear of a day name or another sun time on both sides, too
+        if all(mid_canvas[j] == " "
+               for j in range(max(0, pos - 1), min(mid_w, pos + lbl_w + 1))):
             color = SUNRISE_LABEL_RGB if is_rise else SUNSET_LABEL_RGB
             for c, glyph in text_cells(lbl)[0]:
                 mid_canvas[pos + c] = glyph
@@ -837,9 +886,64 @@ def _compute_axis_overlays(value_range, braille_rows, n_rows, graph_w, overlays,
             break
 
 
+# Within this many degrees Celsius of freezing, a forecast gets the
+# freezing line: close enough that which side of it an hour falls on is
+# worth reading off the chart.
+FREEZING_NEAR_C = 5
+
+
+def _freezing_rule(value_range, forecast_range, n_rows, runtime):
+    """Where the freezing point runs across the temperature rows, as
+    (row, braille char, dot row, degrees), or None when it is off the
+    scale or the forecast stays well clear of it.
+
+    It is ruled paper under the curve: one dot to a cell, on the same
+    dot grid, so the curve crosses it where the temperature does.  The
+    whole forecast decides whether it is drawn, not the window, so it
+    does not come and go while the chart scrolls."""
+    if n_rows < 1 or not value_range or not forecast_range:
+        return None
+    lo, hi = value_range
+    freezing = 0 if runtime.celsius else 32
+    near = FREEZING_NEAR_C * (1 if runtime.celsius else 1.8)
+    if not lo < freezing < hi:
+        return None
+    if not forecast_range[0] - near <= freezing <= forecast_range[1] + near:
+        return None
+    total_dots = n_rows * 4
+    y = int(round((total_dots - 1) * (1 - (freezing - lo) / (hi - lo))))
+    y = max(0, min(total_dots - 1, y))
+    # The left dot of the cell, in dot row y % 4
+    return y // 4, chr(0x2800 + (0x01, 0x02, 0x04, 0x40)[y % 4]), freezing
+
+
+def _label_freezing_rule(rule, braille_rows, graph_w, overlays, now_col=None):
+    """The freezing line's value at its left end, or its right when the
+    curve or a label is in the way there.  Adds to `overlays` in place."""
+    row, _char, freezing = rule
+    label = f"{freezing}°"
+    taken = set()
+    for start, text, _color in overlays.get(row, []):
+        taken.update(range(start - 1, start + len(text) + 1))
+    left = 1
+    if now_col is not None and now_col < left + len(label):
+        left = now_col + 1
+    for start in (left, graph_w - len(label) - 1):
+        cols = range(start, start + len(label))
+        if start < 0 or cols[-1] >= len(braille_rows[row]):
+            continue
+        if taken.intersection(cols) or any(braille_rows[row][c][0] != BLANK for c in cols):
+            continue
+        overlays.setdefault(row, []).append((start, label, MUTED_RGB))
+        return
+
+
 def _render_braille_rows(braille_rows, col_daylight, midnight_cols, runtime,
-                         overlays=None, hover_col=None, now_col=None):
-    """Render braille temperature rows with optional day/night shading."""
+                         overlays=None, hover_col=None, now_col=None, rule=None):
+    """Render braille temperature rows with optional day/night shading.
+
+    rule: the freezing line (_freezing_rule), drawn dim in the cells of
+    its row that the curve, the labels and the time lines leave empty."""
     if overlays is None:
         overlays = {}
     shading = runtime.shading
@@ -849,9 +953,11 @@ def _render_braille_rows(braille_rows, col_daylight, midnight_cols, runtime,
     now_fg = fg(*CHART_NOW_RGB)
     bg_night = CHART_BG_NIGHT_RGB
     bg_day = CHART_BG_DAY_RGB
+    rule_fg = DIM
 
     lines = []
     for row_idx, row in enumerate(braille_rows):
+        rule_ch = rule[1] if rule and rule[0] == row_idx else None
         # Build overlay char map for this row
         overlay_chars = {}
         for start_col, label, color in overlays.get(row_idx, []):
@@ -885,6 +991,7 @@ def _render_braille_rows(braille_rows, col_daylight, midnight_cols, runtime,
                     indicator = now_fg
                 elif ci in midnight_cols:
                     indicator = midnight_fg
+            ruled = rule_ch is not None and ch == BLANK and not indicator
 
             if shading:
                 br = int(bg_night[0] + (bg_day[0] - bg_night[0]) * dl)
@@ -894,12 +1001,16 @@ def _render_braille_rows(braille_rows, col_daylight, midnight_cols, runtime,
 
                 if indicator:
                     line += f"{bg_str}{indicator}\u2502{RESET}"
+                elif ruled:
+                    line += f"{bg_str}{rule_fg}{rule_ch}{RESET}"
                 else:
                     r, g, b = _temp_color(temp, runtime)
                     line += f"{bg_str}{fg(r, g, b)}{ch}{RESET}"
             else:
                 if indicator:
                     line += f"{indicator}\u2502"
+                elif ruled:
+                    line += f"{rule_fg}{rule_ch}"
                 else:
                     r, g, b = _temp_color(temp, runtime)
                     brightness = night_dim + (1.0 - night_dim) * dl
@@ -919,6 +1030,14 @@ def _render_tick_labels(window_dts, graph_w, runtime=None, hover_col=None, now_c
         return None
     use_24h = runtime.use_24h if runtime else False
     interval = tick_interval(graph_w)
+    # At a tighter time scale, the first interval whose labels have room
+    n = len(window_dts)
+    cols_per_hour = (graph_w - 1) / max(1, n - 1)
+    label_w = (3 if use_24h else 4) + 1
+    for wider in (3, 4, 6, 12, 24):
+        if interval * cols_per_hour >= label_w:
+            break
+        interval = max(interval, wider)
 
     # Each label is one of the samples, at the column the curve draws
     # it: the hour the clocks skip has no label, the hour they repeat
@@ -936,7 +1055,8 @@ def _render_tick_labels(window_dts, graph_w, runtime=None, hover_col=None, now_c
 
 
 def _place_labels(items, graph_w):
-    """Lay out (column, text) labels left to right, dropping any that collide.
+    """Lay out (column, text) labels left to right, dropping any that collide
+    or would touch: two readings with no blank between them read as one.
 
     Each label is anchored on its column and kept whole; the return value is a
     list of (start_column, text) pairs.
@@ -949,7 +1069,8 @@ def _place_labels(items, graph_w):
             start = graph_w - len(text)
         if start < 0:
             continue
-        if any(occupied[start + j] for j in range(len(text))):
+        if any(occupied[j] for j in range(max(0, start - 1),
+                                          min(graph_w, start + len(text) + 1))):
             continue
         for j in range(len(text)):
             occupied[start + j] = True
@@ -989,7 +1110,7 @@ def _labels_in_window(placed, win_start_col, win_span, graph_w):
     kept = []
     last_end = -1
     for start, text in moved:
-        if start <= last_end:
+        if start <= last_end + 1:
             continue
         kept.append((start, text))
         last_end = start + len(text) - 1
@@ -1251,7 +1372,8 @@ def render_hourly(data, width, n_braille_rows=2, n_precip_rows=0, now=None, runt
 
     graph_w = max(10, width)
     window = _prepare_hourly_window(data.get("hourly", {}), now, graph_w,
-                                    offset_minutes=offset_minutes)
+                                    offset_minutes=offset_minutes,
+                                    cols_per_hour=time_scale(data, runtime))
     if window is None:
         return []
 
@@ -1327,8 +1449,11 @@ def render_hourly(data, width, n_braille_rows=2, n_precip_rows=0, now=None, runt
                                           value_range=value_range)
     _compute_axis_overlays(value_range, braille_rows, n_braille_rows, graph_w, overlays,
                            now_col=now_col)
+    rule = _freezing_rule(value_range, window.get("all_temp_range"), n_braille_rows, runtime)
+    if rule:
+        _label_freezing_rule(rule, braille_rows, graph_w, overlays, now_col=now_col)
     lines.extend(_render_braille_rows(braille_rows, col_daylight, midnight_cols, runtime, overlays,
-                                       hover_col=hover_col, now_col=now_col))
+                                       hover_col=hover_col, now_col=now_col, rule=rule))
 
     has_global_wind = show_wind and _has_week_wind(window, runtime)
     has_global_uv = show_uv and _has_week_uv(window)
