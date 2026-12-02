@@ -278,9 +278,16 @@ def _render_cloud_row(window_cloud, graph_w, indicator_cols=None, through_col=No
 
 # The speed, in km/h, that fills the gust strip.  The scale is fixed, not
 # fitted to the forecast, so a calm week is a low ripple and only a gale
-# fills the row.  The ink is one muted grey: height alone says how hard
-# it blows, and wind is neutral everywhere in the view.
+# fills the row.  The ink is one muted grey, wind being neutral everywhere
+# in the view, and it fades into the background as the wind drops: full
+# at GUST_INK_KMH, nothing at GUST_CALM_KMH or under, and eased between
+# (GUST_INK_EASE above 1 holds the light and middling breezes fainter),
+# so a light air of 5 km/h is invisible and a still week leaves the row
+# empty to the eye.
 GUST_FULL_KMH = 80
+GUST_INK_KMH = 32
+GUST_CALM_KMH = 3
+GUST_INK_EASE = 1.5
 
 
 def _render_gust_rows(window_gusts, graph_w, runtime, n_rows=1, indicator_cols=None,
@@ -290,8 +297,9 @@ def _render_gust_rows(window_gusts, graph_w, runtime, n_rows=1, indicator_cols=N
 
     Height is the gust's share of GUST_FULL_KMH, straight, so the strip
     reads the same from one forecast to the next; a second row halves
-    the step and leaves the scale alone.  An hour too calm for an eighth
-    leaves its cell to the vertical time lines."""
+    the step and leaves the scale alone.  Each column's ink is faded from
+    the background by its own speed, from GUST_CALM_KMH to GUST_INK_KMH.  An hour too
+    calm for an eighth leaves its cell to the vertical time lines."""
     if not window_gusts or n_rows < 1:
         return []
     indicators = _as_indicators(indicator_cols)
@@ -299,16 +307,20 @@ def _render_gust_rows(window_gusts, graph_w, runtime, n_rows=1, indicator_cols=N
     columns = []
     for gust in interpolate(window_gusts, graph_w):
         kmh = runtime.wind_kmh(max(0.0, gust))
-        columns.append(min(total, int(kmh / GUST_FULL_KMH * total + 0.5)))
+        height = min(total, int(kmh / GUST_FULL_KMH * total + 0.5))
+        share = (kmh - GUST_CALM_KMH) / (GUST_INK_KMH - GUST_CALM_KMH)
+        ink_share = max(0.0, min(1.0, share)) ** GUST_INK_EASE
+        rgb = _theme.lerp_rgb(_theme.theme_bg, MUTED_RGB, ink_share)
+        columns.append((height, rgb))
     result = []
     for r in range(n_rows):
         floor = (n_rows - 1 - r) * 8
         parts = []
-        for x, height in enumerate(columns):
+        for x, (height, rgb) in enumerate(columns):
             if height <= floor:
                 parts.append(f"{fg(*indicators[x])}\u2502" if x in indicators else " ")
                 continue
-            ink = fg(*_through_line(MUTED_RGB, indicators, x, through_col))
+            ink = fg(*_through_line(rgb, indicators, x, through_col))
             parts.append(f"{ink}{SPARKLINE[min(8, height - floor) - 1]}")
         result.append(f"{''.join(parts)}{RESET}")
     return result

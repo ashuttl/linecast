@@ -10,7 +10,7 @@ Weather's hourly chart has a strip for the wind gusts and a line at the freezing
 
 Changes you may notice:
 
-- Weather: A strip of grey blocks under the hourly chart shows the wind gusts hour by hour, on a scale that is the same everywhere and full at 80 km/h (50 mph). Hover over it for the wind and gusts; in a window too short for the strip, the chart's own pop-up gives them. Suggested by [@nkh](https://github.com/nkh) in [#156](https://github.com/ashuttl/linecast/issues/156).
+- Weather: A strip of grey blocks under the hourly chart shows the wind gusts hour by hour, on a scale that is the same everywhere and full at 80 km/h (50 mph). The blocks fade as the wind drops, so a calm stretch leaves the row empty. Hover over it for the wind and gusts; in a window too short for the strip, the chart's own pop-up gives them. Suggested by [@nkh](https://github.com/nkh) in [#156](https://github.com/ashuttl/linecast/issues/156).
 - Weather: The wind labels on the hourly chart give the gust speed, and appear where gusts pass 40 km/h (25 mph).
 - Weather: A dotted line marks the freezing point across the hourly chart when the forecast comes within a few degrees of it.
 - Weather: The hourly chart shows more hours when there is room for them, so a wide terminal shows more days instead of stretching two across it. In the seasons when sunrise is late and sunset early, the hours sit a little closer together.

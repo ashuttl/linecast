@@ -12,8 +12,8 @@ from linecast.terminal.textwidth import visible_len
 from linecast._runtime import WeatherRuntime
 from linecast.weather.daily import render_daily_mapped
 from linecast.weather.hourly import (
-    GUST_FULL_KMH, _build_precip_blocks, _indicator_row, _render_cloud_row, _render_gust_rows,
-    render_hourly,
+    GUST_CALM_KMH, GUST_FULL_KMH, GUST_INK_KMH, _build_precip_blocks, _indicator_row,
+    _render_cloud_row, _render_gust_rows, render_hourly,
 )
 from linecast.weather.narrative import _prose
 from linecast.weather.style import CLOUD_RGB, MUTED_RGB, PRECIP_RAIN_RGB, TEXT
@@ -117,10 +117,27 @@ def test_gust_strip_is_drawn_on_a_fixed_scale():
     assert _plain(calm) == "▁▁▁▁▁"
 
 
-def test_gust_strip_is_one_muted_grey():
+def test_gust_strip_fades_out_as_the_wind_drops():
+    # One grey, full from GUST_INK_KMH up and fainter below it, down to
+    # the background itself at GUST_CALM_KMH; the height is not touched.
+    assert (GUST_CALM_KMH, GUST_INK_KMH) == (3, 32)
     with patch.object(_color, "_COLOR_MODE", "truecolor"):
-        [row] = _render_gust_rows(_gusts(10, 40, 80), 3, _runtime())
-    assert set(_colors(row)) == {tuple(MUTED_RGB)}
+        [row] = _render_gust_rows(_gusts(5, 8, 16, 24, 32, 80), 6, _runtime())
+    assert _plain(row) == "▁▁▂▂▃█"
+    inks = _colors(row)
+    assert inks[-2:] == [tuple(MUTED_RGB)] * 2
+    gaps = [_distance(ink, _theme.theme_bg) for ink in inks[:5]]
+    assert gaps == sorted(gaps) and len(set(gaps)) == 5
+    # A light air is within a twentieth of the way to the grey.
+    assert gaps[0] < _distance(MUTED_RGB, _theme.theme_bg) * 0.05 ** 2
+
+
+def test_gust_strip_keeps_the_grey_hue_while_it_fades():
+    with patch.object(_color, "_COLOR_MODE", "truecolor"):
+        [row] = _render_gust_rows(_gusts(16), 1, _runtime())
+    [ink] = _colors(row)
+    for got, bg, grey in zip(ink, _theme.theme_bg, MUTED_RGB):
+        assert min(bg, grey) <= got <= max(bg, grey)
 
 
 def test_gust_strip_keeps_its_scale_over_two_rows():
