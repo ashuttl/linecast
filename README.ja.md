@@ -160,7 +160,7 @@ export LINECAST_LANG=ja         # 環境変数で。保存した設定より優�
 
 場所を保存しないと、linecastはIPアドレスから場所を推定します。VPNやSSH越しでは大きくずれることがあります。
 
-ペルシア語（`fa`）、ヘブライ語（`he`）、アラビア語（`ar`）は試験的で、母語話者による確認を待っています。ペルシア語はGhostty、Alacritty、footで確認済みですが、macOSのターミナルとiTerm2ではうまく表示されません。ヘブライ語とアラビア語は、各ターミナルでの確認も必要です。詳しくは[言語の説明](docs/languages.md#persian-and-right-to-left-text)（英語）をご覧ください。
+ペルシア語（`fa`）、ウルドゥー語（`ur`）、ヘブライ語（`he`）、アラビア語（`ar`）、アムハラ語（`am`）は試験的で、母語話者による確認を待っています。ペルシア語はGhostty、Alacritty、footで確認済みですが、macOSのターミナルとiTerm2ではうまく表示されません。ウルドゥー語、ヘブライ語、アラビア語は、各ターミナルでの確認も必要です。詳しくは[言語の説明](docs/languages.md#persian-and-right-to-left-text)（英語）をご覧ください。
 
 暦は[docs/calendars.md](docs/calendars.md)、時刻法は[docs/hours.md](docs/hours.md)、星空の伝統は[docs/cultures.md](docs/cultures.md)、環境変数は[docs/configuration.md](docs/configuration.md)、データの出典とクレジットは[docs/sources.md](docs/sources.md)にあります（いずれも英語）。
 

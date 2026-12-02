@@ -223,7 +223,7 @@ The same apps in other languages and traditions: the weather in Montréal in Can
 
 Without a saved location, linecast guesses from your IP address, which can be far off on a VPN or over SSH.
 
-Persian (`fa`), Hebrew (`he`), and Arabic (`ar`) are experimental and need native-speaker review. Persian has been tested in Ghostty, Alacritty, and foot, but does not display well in the Mac's Terminal or iTerm2. Hebrew and Arabic still need testing across terminals. See [languages](docs/languages.md#persian-and-right-to-left-text) for details.
+Persian (`fa`), Urdu (`ur`), Hebrew (`he`), Arabic (`ar`), and Amharic (`am`) are experimental and need native-speaker review. Persian has been tested in Ghostty, Alacritty, and foot, but does not display well in the Mac's Terminal or iTerm2. Urdu, Hebrew, and Arabic still need testing across terminals. See [languages](docs/languages.md#persian-and-right-to-left-text) for details.
 
 Environment variables, and the optional TideCheck key for more tide stations, are in [docs/configuration.md](docs/configuration.md), and data sources and credits in [docs/sources.md](docs/sources.md).
 
