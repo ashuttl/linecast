@@ -18,6 +18,7 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 - Maps, Sky: The nine new languages name cities and waters on the map, and all but Amharic and Filipino name nearly every constellation, such as Ossa Major, Veliki medvjed, and An Béar Mór.
 - Moon: In Pakistan and Ethiopia, the month view opens the week on Sunday.
 - Moon: The Chinese calendar's solar terms follow a published source in the language where one names them, in French, Italian, Portuguese, Romanian, Arabic, Polish, Greek, Hungarian, Norwegian, Ukrainian, Indonesian, and Finnish. Swahili, which has no names of its own for them, gives them in pinyin.
+- Moon: The Hawaiian, Samoan, CHamoru, and Refaluwasch calendars are checked against the Western Pacific Regional Fishery Management Council's 2027 lunar calendars, through January 2028.
 - Languages: The command line follows the language: `linecast --help`, every command's `--help`, the settings commands, `doctor`, `link`, and the errors a command ends with before a view opens.
 - Languages: `--lang` works on every command, before or after its name: `linecast --lang ja --help`, `linecast wind --lang ja`.
 - Languages: `linecast language` lists each language under its own name (日本語, Français, فارسی).
