@@ -8,30 +8,30 @@ The command line speaks it too: `linecast --help`, each command's `--help`, the 
 
 | Code | Language | Code | Language |
 | --- | --- | --- | --- |
-| `en` | English | `pl` | Polish |
-| `cy` | Welsh | `hr` | Croatian |
-| `ga` | Irish | `hu` | Hungarian |
-| `fr` | French (France) | `ru` | Russian |
-| `fr-CA` | French (Canada) | `uk` | Ukrainian |
-| `es` | Spanish (Latin America) | `el` | Greek |
-| `es-ES` | Spanish (Spain) | `tr` | Turkish |
-| `ca` | Catalan | `fa` | Persian (experimental) |
-| `pt` | Portuguese (Brazil) | `ur` | Urdu (experimental) |
-| `pt-PT` | Portuguese (Portugal) | `he` | Hebrew (experimental) |
-| `it` | Italian | `ar` | Arabic (experimental) |
-| `ro` | Romanian | `sw` | Swahili |
-| `de` | German | `am` | Amharic (experimental) |
-| `nl` | Dutch | `zh` | Chinese, simplified script |
-| `da` | Danish | `zh-Hant` | Chinese, traditional script (Taiwan) |
-| `no` | Norwegian | `zh-HK` | Chinese, traditional script (Hong Kong) |
-| `sv` | Swedish | `ja` | Japanese |
-| `is` | Icelandic | `ko` | Korean |
-| `fi` | Finnish | `th` | Thai |
-| `et` | Estonian | `vi` | Vietnamese |
-| `lv` | Latvian | `id` | Indonesian |
-| `lt` | Lithuanian | `tl` | Filipino |
-| `cs` | Czech | `eo` | Esperanto |
-| `sk` | Slovak | `la` | Latin |
+| `en` | English | `el` | Greek |
+| `fr` | French (France) | `et` | Estonian |
+| `fr-CA` | French (Canada) | `lv` | Latvian |
+| `es` | Spanish (Latin America) | `lt` | Lithuanian |
+| `es-ES` | Spanish (Spain) | `cy` | Welsh |
+| `ca` | Catalan | `ga` | Irish |
+| `pt` | Portuguese (Brazil) | `tr` | Turkish |
+| `pt-PT` | Portuguese (Portugal) | `fa` | Persian (experimental) |
+| `it` | Italian | `ur` | Urdu (experimental) |
+| `ro` | Romanian | `he` | Hebrew (experimental) |
+| `de` | German | `ar` | Arabic (experimental) |
+| `nl` | Dutch | `sw` | Swahili |
+| `da` | Danish | `am` | Amharic (experimental) |
+| `no` | Norwegian | `zh` | Chinese, simplified script |
+| `sv` | Swedish | `zh-Hant` | Chinese, traditional script (Taiwan) |
+| `is` | Icelandic | `zh-HK` | Chinese, traditional script (Hong Kong) |
+| `fi` | Finnish | `ja` | Japanese |
+| `pl` | Polish | `ko` | Korean |
+| `cs` | Czech | `th` | Thai |
+| `sk` | Slovak | `vi` | Vietnamese |
+| `hu` | Hungarian | `id` | Indonesian |
+| `hr` | Croatian | `tl` | Filipino |
+| `ru` | Russian | `eo` | Esperanto |
+| `uk` | Ukrainian | `la` | Latin |
 
 A regional variant changes only the words that differ in its country, and Hong Kong Chinese also uses the Hong Kong Observatory's words for the weather. The terminal's locale chooses the variant, so `fr_CA` reads Canadian French and `pt_BR` reads Portuguese. Macau's `zh_MO` reads Hong Kong Chinese, Singapore's `zh_SG` reads simplified Chinese, Norway's `nb_NO` and `nn_NO` both read Norwegian, and the Philippines' `fil_PH` and `tl_PH` both read Filipino.
 

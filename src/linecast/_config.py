@@ -184,9 +184,12 @@ class Setting(namedtuple("Setting", "name choices env blurb spell", defaults=(_c
 SETTINGS = (
     Setting("location", None, "WEATHER_LOCATION",
             "blurb_location", _place),
-    # the codes linecast has words in; the command takes any code
+    # the codes linecast has words in; the command takes any code. The
+    # help page's line lists each regional variant after its base.
     Setting("language", (*LANGUAGE_CODES, *VARIANTS), "LINECAST_LANG",
-            ", ".join(LANGUAGE_CODES), _language),
+            ", ".join(c for code in LANGUAGE_CODES
+                      for c in (code, *(v for v, base in VARIANTS.items() if base == code))),
+            _language),
     Setting("units", ("metric", "imperial"), "LINECAST_UNITS", "blurb_units"),
     Setting("wind", ("km/h", "m/s", "mph", "kn"), "LINECAST_WIND_UNITS",
             "blurb_wind", _wind),

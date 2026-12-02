@@ -12,24 +12,26 @@ import unicodedata
 from collections.abc import MutableMapping
 
 # The display order shared by help, `linecast language`, and completions;
-# keep both READMEs in step. English first, with Welsh and Irish beside it, then
-# loose regional clusters:
-# Romance, German/Dutch, Nordic and Baltic, Central European, East Slavic, Greek,
+# keep docs/languages.md in step. English first, then loose regional
+# clusters, running east from western Europe:
+# Romance, German/Dutch, Nordic, Central European, East Slavic, Greek,
+# then Europe's smaller languages (Baltic, then Welsh and Irish),
 # Turkish, Persian, Urdu, Hebrew, Arabic, Swahili and Amharic, East Asian,
 # Southeast Asian, and Esperanto and Latin, the two that belong to no
 # country, last. Keep both Chinese scripts together.
 LANGUAGES = (
-    ("en", "English"), ("cy", "Welsh"), ("ga", "Irish"),
+    ("en", "English"),
     ("fr", "French"), ("es", "Spanish"), ("ca", "Catalan"), ("pt", "Portuguese"),
     ("it", "Italian"), ("ro", "Romanian"),
     ("de", "German"), ("nl", "Dutch"),
     ("da", "Danish"), ("no", "Norwegian"), ("sv", "Swedish"),
     ("is", "Icelandic"), ("fi", "Finnish"),
+    ("pl", "Polish"), ("cs", "Czech"), ("sk", "Slovak"), ("hu", "Hungarian"),
+    ("hr", "Croatian"),
+    ("ru", "Russian"), ("uk", "Ukrainian"), ("el", "Greek"),
     ("et", "Estonian"), ("lv", "Latvian"), ("lt", "Lithuanian"),
-    ("cs", "Czech"), ("sk", "Slovak"), ("pl", "Polish"), ("hr", "Croatian"),
-    ("hu", "Hungarian"),
-    ("ru", "Russian"), ("uk", "Ukrainian"),
-    ("el", "Greek"), ("tr", "Turkish"), ("fa", "Persian"), ("ur", "Urdu"),
+    ("cy", "Welsh"), ("ga", "Irish"),
+    ("tr", "Turkish"), ("fa", "Persian"), ("ur", "Urdu"),
     ("he", "Hebrew"), ("ar", "Arabic"), ("sw", "Swahili"), ("am", "Amharic"),
     ("zh", "Simplified Chinese"), ("zh-Hant", "Traditional Chinese"),
     ("ja", "Japanese"), ("ko", "Korean"),
