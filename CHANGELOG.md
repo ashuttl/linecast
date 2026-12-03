@@ -47,6 +47,7 @@ Fixes:
 - Radar: In a narrow window the credit shortens to the source's name and licence instead of running off the edge.
 - Tides: A data source's name too long for a narrow window's footer is cut to fit.
 - Tides: Queensland's high and low waters no longer read five minutes early when the water stands level across two readings.
+- Tides: Around a change of clock, `tides --json` gives the water every half hour as it passes: the hour the clocks repeat is no longer left out, and the hour they skip no longer appears.
 
 ## 2.13.1 — 2026-11-25
 
