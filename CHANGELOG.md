@@ -47,6 +47,7 @@ Fixes:
 - Radar: In a narrow window the credit shortens to the source's name and licence instead of running off the edge.
 - Tides: A data source's name too long for a narrow window's footer is cut to fit.
 - Tides: Queensland's high and low waters no longer read five minutes early when the water stands level across two readings.
+- Sky: On the night the clocks change, searching for something below the horizon gives the time it rises on the new clock, instead of up to an hour off or a time the clocks skip.
 
 ## 2.13.1 — 2026-11-25
 
