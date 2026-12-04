@@ -15,6 +15,7 @@ at thirty frames a second (`maps.reproject`, `maps.overscan`).
 """
 
 from itertools import chain
+from math import ceil
 
 # The bit for the dot at (column 0-1, row 0-3) within a cell.
 DOT_BITS = ((0x01, 0x02, 0x04, 0x40), (0x08, 0x10, 0x20, 0x80))
@@ -56,15 +57,35 @@ def fill_spans(rings, dw, dh):
         return
     y0 = max(0, int(min(ys)))
     y1 = min(dh - 1, int(max(ys)) + 1)
-    for y in range(y0, y1 + 1):
-        yc = y + 0.5
-        xs = []
-        for ring in rings:
-            for i in range(len(ring) - 1):
-                ax, ay = ring[i]
-                bx, by = ring[i + 1]
-                if (ay <= yc < by) or (by <= yc < ay):
-                    xs.append(ax + (yc - ay) / (by - ay) * (bx - ax))
+    if y1 < y0:
+        return
+    # Each edge is handed to the rows whose centres it crosses, rather
+    # than every row asking every edge: a coastline's edges are mostly
+    # shorter than a dot, and cross no row's centre at all.
+    rows = [None] * (y1 - y0 + 1)
+    for ring in rings:
+        ax, ay = ring[0] if ring else (0.0, 0.0)
+        for bx, by in ring[1:]:
+            if ay < by:
+                lo, hi = ceil(ay - 0.5), ceil(by - 0.5)
+            else:
+                lo, hi = ceil(by - 0.5), ceil(ay - 0.5)
+            if lo < hi:
+                if lo < y0:
+                    lo = y0
+                if hi > y1 + 1:
+                    hi = y1 + 1
+                for y in range(lo, hi):
+                    x = ax + (y + 0.5 - ay) / (by - ay) * (bx - ax)
+                    xs = rows[y - y0]
+                    if xs is None:
+                        rows[y - y0] = [x]
+                    else:
+                        xs.append(x)
+            ax, ay = bx, by
+    for y, xs in enumerate(rows, y0):
+        if xs is None:
+            continue
         xs.sort()
         for i in range(0, len(xs) - 1, 2):
             xa = max(0, int(xs[i] + 0.5))
