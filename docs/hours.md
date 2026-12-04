@@ -18,7 +18,7 @@ Every one of these systems is the same shape. A day has two edges set by the Sun
 
 The marks are fractions of that day: the latest Shema at three hours, the latest Tefillah at four, chatzot at six, mincha gedola at six and a half, mincha ketana at nine and a half, plag hamincha at ten and three quarters. Around them sit the moments read off the Sun's depression: alot hashachar at 16.1°, misheyakir at 11.5°, tzeit at 8.5°, the three small stars, and candle lighting eighteen minutes before sunset on Friday, forty in Jerusalem, whose custom it is. Chatzot halayla, the middle of the night, is listed on the date it falls on. Where the Sun never gets 16.1° down, as at 60° north in June, alot, misheyakir, and tzeit are left out and the day's fractions stand.
 
-The angles are the ones [Hebcal](https://www.hebcal.com/) and the [KosherJava](https://kosherjava.com/) library publish. The tests pin four places on four dates of 2026 against Hebcal's zmanim API, read to the second: Jerusalem, Brooklyn, Helsinki, and Melbourne on the March equinox week, both solstices, and mid-September. Every zman lands within half a minute, most within five seconds. Hebcal's output is licensed CC BY 4.0. The names are transliterated in every language, as the Hebrew months are in the moon's calendar, and `--json` adds each in Hebrew letters.
+The angles are the ones [Hebcal](https://www.hebcal.com/) and the [KosherJava](https://kosherjava.com/) library publish. The tests pin four places on four dates of 2026 against Hebcal's zmanim API, read to the second: Jerusalem, Brooklyn, Helsinki, and Melbourne on the March equinox week, both solstices, and mid-September. Every zman lands within half a minute, most within five seconds. Hebcal's output is licensed CC BY 4.0. The names are transliterated in every language, and `--json` adds each in Hebrew letters; candle lighting, which is described rather than named, reads in each language's own words.
 
 Customs differ in the angles and the minutes, and a community's own luach is the authority. This is the common reckoning, offered as the printed tables offer it.
 
@@ -34,7 +34,7 @@ The marks are the ones a Roman named: sunrise, hora tertia, hora sexta, hora non
 
 The day's edges are not sunrise and sunset but 明六つ and 暮六つ, dawn and dusk. The Jōkyō calendar fixed them at two and a half koku, thirty-six minutes, either side of sunrise and sunset; the Kansei calendar of 1798 replaced that with the Sun's centre 7°21′40″ below the horizon, the depression reached at Kyoto thirty-six minutes before sunrise at the equinoxes, and the Tenpō calendar kept it. The [National Astronomical Observatory](https://eco.mtk.nao.ac.jp/koyomi/wiki/C7F6CCC02FCCEBCCC0A4C8C6FCCAEB.html) still prints 夜明 and 日暮 by that angle, with a note that they answer to the old 明六つ and 暮六つ, and the tests check Tokyo's dawn and dusk on the equinox and both solstices against its calculator, which prints whole minutes; every one is within a minute.
 
-Japanese keeps its own words. The other languages get the count and the time of day, "morning four", with the animal's hour in the full name, and `--json` carries the kanji beside them.
+Japanese keeps its own words. The other languages get the count and the time of day in their own words, or in English ("morning four") where the translation has none, with the animal's hour in the full name, and `--json` carries the kanji beside them.
 
 ## Islamic
 

@@ -46,6 +46,7 @@ import math
 from linecast.maps import globe as _globe
 from linecast.maps import places, style
 from linecast.radar.basemap import marine_region
+from linecast.terminal import bidi as _bidi
 from linecast.terminal.braille import line_dots
 from linecast.terminal.textwidth import cells as text_cells, visible_len
 from linecast.maps.vtiles import iter_layer
@@ -282,8 +283,10 @@ def water_claims(index, regions, seeds, graph_w, height_cells):
     return claims
 
 
-def marine_backdrop(regions, bbox, graph_w, height_cells, camera=None):
-    """{region: vendored marine name} for the largest bodies on screen.
+def marine_backdrop(regions, bbox, graph_w, height_cells, camera=None,
+                    lang="en"):
+    """{region: vendored marine name} for the largest bodies on screen,
+    in `lang` where the list has the name in it.
 
     The sea a view opens into, asked once per body at the cell
     `water_regions` found most central to it.
@@ -313,7 +316,7 @@ def marine_backdrop(regions, bbox, graph_w, height_cells, camera=None):
         else:
             lon = minlon + (col + 0.5) / graph_w * (maxlon - minlon)
             lat = maxlat - (row + 0.5) / height_cells * (maxlat - minlat)
-        name = marine_region(lat, lon)
+        name = marine_region(lat, lon, lang)
         if name:
             out[region] = name
     return out
@@ -631,7 +634,8 @@ def water_park_candidates(view, bbox, graph_w, height_cells, band, lang,
         elif region not in best or choice < best[region][0]:
             best[region] = (choice, candidate)
 
-    backdrop = (marine_backdrop(regions, bbox, graph_w, height_cells, camera)
+    backdrop = (marine_backdrop(regions, bbox, graph_w, height_cells, camera,
+                                lang)
                 if index is not None else {})
     if index is not None and band < style.MARINE_SOURCE_BAND:
         for region, name in backdrop.items():
@@ -907,7 +911,9 @@ def _place_point(overlays, occ, cell, text, ink, bold, anchor=None,
     if anchor is not None:
         if not occ.free(row, col, n + 1):
             return False
-        overlays[(col, row)] = (anchor[0], anchor[1], anchor[2])
+        # the mark stays on its point where the name reads from the right
+        overlays[(col, row)] = (_bidi.anchor(anchor[0], text), anchor[1],
+                                anchor[2])
         if mark is not None:
             mark[0][(col, row)] = mark[1]
         occ.claim(row, col, 1)

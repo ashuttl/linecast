@@ -5,7 +5,7 @@ views; this module holds the strings specific to the ``moon`` command
 and the way each language writes a month and day.
 """
 
-from linecast._i18n import DAY_NAMES, MONTHS, LocaleTable, base_language, has_text, lang_of, lookup, plural_category, setting, table_for
+from linecast._i18n import DAY_NAMES, MONTHS, LocaleTable, base_language, has_text, lang_of, lookup, name_in_date, plural_category, setting, table_for
 
 _MOON_STRINGS = LocaleTable("MOON")
 
@@ -71,17 +71,30 @@ def gregorian_month_day(dt, lang):
 
 def gregorian_date_label(dt, lang):
     """The Gregorian date with its year, for the hovers that set it beside
-    a Solar Hijri one: `Sep 23, 2026`, `23 سپتامبر 2026`, `2026年9月23日`."""
+    a Solar Hijri one: `Sep 23, 2026`, `Set 23, 2026`, `23 سپتامبر 2026`,
+    `2026年9月23日`."""
     md = gregorian_month_day(dt, lang)
     base = base_language(lang)
     if base in ("ja", "zh", "zh-Hant"):
         return f"{dt.year}年{md}"
     if base == "ko":
         return f"{dt.year}년 {md}"
-    if base == "en":
+    if base in ("en", "tl"):
         return f"{md}, {dt.year}"
     if base == "hu":
         return f"{dt.year}. {md}"
+    if base == "hr":
+        # Croatian writes the year as an ordinal too: "29. 11. 2026."
+        return f"{md} {dt.year}."
+    if base == "lv":
+        # Latvian dates run from the year too, with its word: "2026. gada
+        # 23. sept."
+        return f"{dt.year}. gada {md}"
+    if base == "et":
+        # Estonian writes the date in figures, "23.9.2026"
+        return f"{md}.{dt.year}"
+    if base == "lt":
+        return f"{dt.year} m. {md}"
     return f"{md} {dt.year}"
 
 
@@ -91,60 +104,104 @@ def _day_abbrev(dt, runtime):
 
 
 # ---------------------------------------------------------------------------
+# The Moon's age numbered as the computus numbers the days of the Moon,
+# luna I to luna XXX, as Bede's tables and the Roman Martyrology do. The
+# computus counts from its tabular new moon, which falls about a day
+# after the conjunction, near the evening the crescent first shows; so
+# the count here begins a day after the astronomical new moon, and the
+# day of the conjunction is the old Moon's last, luna XXX. The full
+# moon then falls on luna XIV or XV, as the Paschal one does in the
+# tables. A language that counts so carries the "luna" key
+# (Latin's "luna {n}"); English and the rest have none, and show the
+# age in days alone.
+# ---------------------------------------------------------------------------
+
+_ROMAN = ((1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"),
+          (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I"))
+
+
+def to_roman(n):
+    """*n*, 1 to 3999, in Roman numerals: XIV for 14, XXIX for 29."""
+    if not 0 < n < 4000:
+        raise ValueError(f"no Roman numeral for {n}")
+    out = ""
+    for value, letters in _ROMAN:
+        while n >= value:
+            out += letters
+            n -= value
+    return out
+
+
+def luna_day(age):
+    """The day of the Moon *age* days after the new moon, as the
+    computus counts it: the whole days the Moon has, so luna I begins a
+    day after the new moon and the Moon is in luna XVII from seventeen
+    days on. The first twenty-four hours from the new moon are still
+    the old Moon's, luna XXX. The days are the age's own, not the
+    calendar's, so the label agrees with the age in days printed beside
+    it whatever the hour of the new moon; a lunation runs 29.3 to 29.8
+    days, so luna XXIX is its last before the new moon."""
+    return min(29, int(age)) if age >= 1 else 30
+
+
+def has_luna(runtime):
+    """Whether the display language numbers the days of the Moon."""
+    return has_text(_MOON_STRINGS, "luna", lang_of(runtime))
+
+
+def luna_label(age, runtime):
+    """"luna XVII" for the Moon *age* days old, in a language that
+    numbers the days of the Moon (has_luna)."""
+    return _ms("luna", runtime, n=to_roman(luna_day(age)))
+
+
+# ---------------------------------------------------------------------------
 # The lunisolar calendar's names (see astro/calendars/lunisolar.py for the calendar
-# itself). Each calendar reads in its own script for its own language;
-# every other UI language gets the customary English renderings, the
-# same fallback the string tables use.
+# itself). Each reads in the UI language by the tables, in the language's
+# own words where it has them and in the customary English where it does
+# not. Chinese and Vietnamese write the date in code below, since their
+# day names (初一, mùng 1, rằm) are words, not numbers in a template.
 # ---------------------------------------------------------------------------
 
 # Solar terms in longitude order, index 0 at the March equinox — the
 # indexing current_term() and next_term() use. The terms are common to
 # all four calendars; only the writing differs.
 SOLAR_TERMS_I18N = LocaleTable("SOLAR_TERMS")
+_TERM_KEYS = (
+    "spring_equinox", "clear_and_bright", "grain_rain",
+    "start_of_summer", "grain_buds", "grain_in_ear",
+    "summer_solstice", "minor_heat", "major_heat",
+    "start_of_autumn", "end_of_heat", "white_dew",
+    "autumn_equinox", "cold_dew", "frosts_descent",
+    "start_of_winter", "minor_snow", "major_snow",
+    "winter_solstice", "minor_cold", "major_cold",
+    "start_of_spring", "rain_water", "awakening_of_insects",
+)
 
-# Festivals dated by the lunar calendar, (month, day) → {lang: name}, per
-# calendar: the name in the calendar's own language (Chinese in both its
-# scripts) and the customary English one. Japan moved its festivals to
+# Festivals dated by the lunar calendar, (month, day) → their key in the
+# LUNAR_FESTIVALS table, per calendar. Japan moved its festivals to
 # Gregorian dates in 1873; the two moon-viewing nights are what remains
 # on the old calendar. Vietnam's are the public holidays and the days
 # every household keeps: the Hùng Kings' day is a holiday by law, and the
 # Kitchen Gods' departure a week before Tết opens the new year's rites.
-_FESTIVALS = {
-    "chinese": {
-        (1, 1): {"zh": "春节", "zh-Hant": "春節", "zh-HK": "農曆新年", "en": "Chinese New Year"},
-        (1, 15): {"zh": "元宵节", "zh-Hant": "元宵節", "en": "Lantern Festival"},
-        (5, 5): {"zh": "端午节", "zh-Hant": "端午節", "en": "Dragon Boat Festival"},
-        (7, 7): {"zh": "七夕", "zh-Hant": "七夕", "en": "Qixi"},
-        (8, 15): {"zh": "中秋节", "zh-Hant": "中秋節", "en": "Mid-Autumn Festival"},
-        (9, 9): {"zh": "重阳节", "zh-Hant": "重陽節", "en": "Double Ninth"},
-    },
-    "japanese": {
-        (8, 15): {"ja": "十五夜", "en": "Tsukimi"},
-        (9, 13): {"ja": "十三夜", "en": "Jūsan'ya"},
-    },
-    "korean": {
-        (1, 1): {"ko": "설날", "en": "Seollal"},
-        (1, 15): {"ko": "정월대보름", "en": "Daeboreum"},
-        (5, 5): {"ko": "단오", "en": "Dano"},
-        (8, 15): {"ko": "추석", "en": "Chuseok"},
-    },
-    "vietnamese": {
-        (1, 1): {"vi": "Tết Nguyên Đán", "en": "Tết"},
-        (1, 15): {"vi": "Rằm tháng Giêng", "en": "Tết Nguyên Tiêu"},
-        (3, 10): {"vi": "Giỗ Tổ Hùng Vương", "en": "Hùng Kings' Day"},
-        (5, 5): {"vi": "Tết Đoan Ngọ", "en": "Tết Đoan Ngọ"},
-        (7, 15): {"vi": "Lễ Vu Lan", "en": "Vu Lan"},
-        (8, 15): {"vi": "Tết Trung Thu", "en": "Mid-Autumn Festival"},
-        (12, 23): {"vi": "Ông Táo về trời", "en": "Kitchen Gods' Day"},
-    },
+LUNAR_FESTIVALS = LocaleTable("LUNAR_FESTIVALS")
+_FESTIVAL_DAYS = {
+    "chinese": {(1, 1): "chinese_new_year", (1, 15): "lantern_festival",
+                (5, 5): "dragon_boat", (7, 7): "qixi", (8, 15): "mid_autumn",
+                (9, 9): "double_ninth"},
+    "japanese": {(8, 15): "tsukimi", (9, 13): "jusanya"},
+    "korean": {(1, 1): "seollal", (1, 15): "daeboreum", (5, 5): "dano",
+               (8, 15): "chuseok"},
+    "vietnamese": {(1, 1): "tet", (1, 15): "tet_nguyen_tieu", (3, 10): "hung_kings",
+                   (5, 5): "tet_doan_ngo", (7, 15): "vu_lan", (8, 15): "tet_trung_thu",
+                   (12, 23): "kitchen_gods"},
 }
 
 
 def festival_table(calendar, lang):
-    """(month, day) → name for a calendar's festivals, in *lang* where
-    that is the calendar's own language, else the customary English."""
-    return {md: names.get(lang) or names.get(base_language(lang), names["en"])
-            for md, names in _FESTIVALS[calendar].items()}
+    """(month, day) → name for a calendar's festivals, in *lang*."""
+    return {md: lookup(LUNAR_FESTIVALS, key, lang)
+            for md, key in _FESTIVAL_DAYS[calendar].items()}
 
 # Chinese months and days have names, not numbers: the eleventh and
 # twelfth months are 冬月 and 腊月, the first ten days take 初, the
@@ -190,7 +247,8 @@ def vi_month_label(month, leap, short=False):
 
 
 def lunar_date_label(month, day, leap, lang):
-    """The lunar date as its own calendar writes it, English otherwise."""
+    """The lunar date as *lang* writes it: rằm tháng 8 âm lịch,
+    农历八月十五, 旧暦8月15日, month 8 day 15."""
     if lang == "vi":
         if day <= 10:
             day_name = f"mùng {day}"
@@ -203,19 +261,22 @@ def lunar_date_label(month, day, leap, lang):
         return f"农历{zh_month_label(month, leap, lang)}{_zh_day_name(day)}"
     if base_language(lang) == "zh-Hant":
         return f"農曆{zh_month_label(month, leap, lang)}{_zh_day_name(day)}"
-    if lang == "ja":
-        leap_mark = "閏" if leap else ""
-        return f"旧暦{leap_mark}{month}月{day}日"
-    if lang == "ko":
-        leap_mark = "윤" if leap else ""
-        return f"음력 {leap_mark}{month}월 {day}일"
-    leap_mark = "leap " if leap else ""
-    return f"{leap_mark}month {month} day {day}"
+    return lookup(_MOON_STRINGS, "lunar_date_leap" if leap else "lunar_date", lang,
+                  month=month, day=day)
+
+
+def lunar_month_start_label(month, leap, lang):
+    """A lunar month's first day in its grid cell: 八月, thg 8, 8月, m8."""
+    if lang == "zh" or base_language(lang) == "zh-Hant":
+        return zh_month_label(month, leap, lang)
+    if lang == "vi":
+        return vi_month_label(month, leap, short=True)
+    return lookup(_MOON_STRINGS, "lunar_month_start", lang, month=month)
 
 
 def term_label(index, lang):
     """The name of solar term *index* (0 = March equinox)."""
-    return table_for(SOLAR_TERMS_I18N, lang)[index]
+    return lookup(SOLAR_TERMS_I18N, _TERM_KEYS[index], lang)
 
 
 # Japan names the nights, not just the phases: after the full moon the
@@ -240,8 +301,9 @@ def ja_night_name(day):
 # ---------------------------------------------------------------------------
 # The Thai calendar's names (see astro/calendars/thai_lunar.py for the calendar
 # itself). Thai lunar dates are traditionally printed in Thai numerals
-# — ขึ้น ๘ ค่ำ เดือน ๓ — so the native labels keep them; the rest of
-# the UI stays with Arabic digits, as modern Thai print does.
+# — ขึ้น ๘ ค่ำ เดือน ๓ — so the Thai labels keep them, built here; the rest
+# of the UI stays with Arabic digits, as modern Thai print does. Every
+# other language reads the date from its MOON templates.
 # ---------------------------------------------------------------------------
 
 _TH_DIGITS = "๐๑๒๓๔๕๖๗๘๙"
@@ -254,7 +316,7 @@ def _th_num(n):
 def thai_month_label(month, doubled, lang):
     """เดือนอ้าย, เดือนยี่, เดือน ๓ … เดือน ๘๘ — the months as the
     printed calendars name them: the first two by their archaic names,
-    the doubled eighth by its doubled numeral."""
+    the doubled eighth by its doubled numeral. Elsewhere, month 8/8."""
     if lang == "th":
         if doubled:
             return "เดือน ๘๘"
@@ -263,7 +325,7 @@ def thai_month_label(month, doubled, lang):
         if month == 2:
             return "เดือนยี่"
         return f"เดือน {_th_num(month)}"
-    return f"month {'8/8' if doubled else month}"
+    return lookup(_MOON_STRINGS, "thai_month", lang, month="8/8" if doubled else month)
 
 
 def thai_lunar_label(month, day, doubled, lang):
@@ -271,48 +333,34 @@ def thai_lunar_label(month, day, doubled, lang):
     if lang == "th":
         phase, d = ("ขึ้น", day) if day <= 15 else ("แรม", day - 15)
         return f"{phase} {_th_num(d)} ค่ำ {thai_month_label(month, doubled, lang)}"
-    phase, d = ("waxing", day) if day <= 15 else ("waning", day - 15)
-    return f"{thai_month_label(month, doubled, lang)} · {phase} {d}"
+    key, d = ("thai_waxing", day) if day <= 15 else ("thai_waning", day - 15)
+    return lookup(_MOON_STRINGS, key, lang, month=thai_month_label(month, doubled, lang), day=d)
 
 
-# The twelve-animal cycle, indexed as year_animal_index counts it
-# (0 = ชวด, the rat).
-_TH_ANIMALS = ("ชวด", "ฉลู", "ขาล", "เถาะ", "มะโรง", "มะเส็ง",
-               "มะเมีย", "มะแม", "วอก", "ระกา", "จอ", "กุน")
-_TH_ANIMALS_EN = ("Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake",
-                  "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig")
+# The twelve-animal cycle, by its keys in the ZODIAC table, indexed as
+# year_animal_index counts it (0 = ชวด, the rat).
+ZODIAC = LocaleTable("ZODIAC")
+_ANIMAL_KEYS = ("rat", "ox", "tiger", "rabbit", "dragon", "snake",
+                "horse", "goat", "monkey", "rooster", "dog", "pig")
 
 
 def thai_year_label(animal_index, lang):
     """ปีมะเมีย — the lunar year named by its animal."""
-    if lang == "th":
-        return "ปี" + _TH_ANIMALS[animal_index]
-    return f"Year of the {_TH_ANIMALS_EN[animal_index]}"
+    animal = lookup(ZODIAC, _ANIMAL_KEYS[animal_index], lang)
+    return lookup(_MOON_STRINGS, "animal_year", lang, animal=animal)
 
 
 def wan_phra_label(today, lang):
     """The Buddhist holy day, named — today's, or the coming one's."""
-    if lang == "th":
-        return "วันนี้วันพระ" if today else "วันพระ"
-    return "Wan Phra today" if today else "Wan Phra"
+    return lookup(_MOON_STRINGS, "wan_phra_today" if today else "wan_phra", lang)
 
 
-# Festival names by the keys thai_lunar's next_thai_festival returns,
-# (native, customary English).
-_TH_FESTIVALS = {
-    "makha": ("มาฆบูชา", "Makha Bucha"),
-    "visakha": ("วิสาขบูชา", "Visakha Bucha"),
-    "asalha": ("อาสาฬหบูชา", "Asalha Bucha"),
-    "khao_phansa": ("เข้าพรรษา", "Khao Phansa"),
-    "ok_phansa": ("ออกพรรษา", "Ok Phansa"),
-    "loy_krathong": ("ลอยกระทง", "Loy Krathong"),
-    "songkran": ("สงกรานต์", "Songkran"),
-}
+# Festival names by the keys thai_lunar's next_thai_festival returns.
+THAI_FESTIVALS = LocaleTable("THAI_FESTIVALS")
 
 
 def thai_festival_name(key, lang):
-    native, english = _TH_FESTIVALS[key]
-    return native if lang == "th" else english
+    return lookup(THAI_FESTIVALS, key, lang)
 
 
 # Hawaiʻi names the nights too — the pō mahina, as the WPRFMC's annual
@@ -428,53 +476,61 @@ def anahulu_name(night):
     return _ANAHULU[min((night - 1) // 10, 2)]
 
 
+# The Kaulana Mahina's counsel, by the keys astro/calendars/pacific.py
+# gives each anahulu and each night it notes, and the line that credits
+# it ("source"). The Hawaiian names stay Hawaiian in every language.
+PACIFIC_COUNSEL = LocaleTable("PACIFIC_COUNSEL")
+
+
+def pacific_counsel(key, lang, **kwargs):
+    return lookup(PACIFIC_COUNSEL, key, lang, **kwargs)
+
+
 # ---------------------------------------------------------------------------
 # The Islamic calendar's names (see astro/calendars/hijri.py for the calendar itself).
-# Arabic is not a UI language, so the months are transliterated for
-# most readers; Indonesian gets the spellings its dictionary
-# standardizes, and Persian the names Iranian calendars print, with the
-# era as ق (qamari, lunar).
+# Arabic writes the months in Arabic, Persian as Iranian calendars print
+# them with the era ق (qamari, lunar), and Indonesian with the spellings
+# its dictionary standardizes; a language without its own names reads
+# the customary English transliterations.
 # ---------------------------------------------------------------------------
 
 _HIJRI_MONTHS = LocaleTable("HIJRI_MONTHS")
-
-_HIJRI_ERA = LocaleTable("HIJRI_ERA")
+_HIJRI_MONTH_KEYS = ("muharram", "safar", "rabi_al_awwal", "rabi_al_thani",
+                     "jumada_al_ula", "jumada_al_thani", "rajab", "shaban",
+                     "ramadan", "shawwal", "dhu_al_qadah", "dhu_al_hijjah")
 
 # Observance names by the keys hijri's next_observance returns.
-_HIJRI_OBSERVANCES = {
-    "new_year": {"ar": "رأس السنة الهجرية", "en": "Islamic New Year", "id": "Tahun Baru Islam", "fa": "آغاز سال قمری"},
-    "ashura": {"ar": "عاشوراء", "en": "Ashura", "id": "Asyura", "fa": "عاشورا"},
-    "mawlid": {"ar": "المولد النبوي", "en": "Mawlid", "id": "Maulid Nabi", "fa": "میلاد پیامبر"},
-    "ramadan": {"ar": "بداية رمضان", "en": "Ramadan begins", "id": "Awal Ramadan", "fa": "آغاز ماه رمضان"},
-    "qadr": {"ar": "ليلة القدر", "en": "Laylat al-Qadr", "id": "Lailatulqadar", "fa": "شب قدر"},
-    "eid_fitr": {"ar": "عيد الفطر", "en": "Eid al-Fitr", "id": "Idulfitri", "fa": "عید فطر"},
-    "arafah": {"ar": "يوم عرفة", "en": "Day of Arafah", "id": "Hari Arafah", "fa": "روز عرفه"},
-    "eid_adha": {"ar": "عيد الأضحى", "en": "Eid al-Adha", "id": "Iduladha", "fa": "عید قربان"},
-}
-
-
-def hijri_lang(lang):
-    """The language the Islamic calendar's names are written in."""
-    base = base_language(lang)
-    return base if base in _HIJRI_MONTHS else "en"
+HIJRI_OBSERVANCES = LocaleTable("HIJRI_OBSERVANCES")
 
 
 def hijri_era(lang):
     """The era the Hijri year is written with: AH, H, ق."""
-    return _HIJRI_ERA[hijri_lang(lang)]
+    return lookup(_MOON_STRINGS, "hijri_era", lang)
 
 
 def hijri_month_name(month, lang):
-    return _HIJRI_MONTHS[hijri_lang(lang)][month - 1]
+    return lookup(_HIJRI_MONTHS, _HIJRI_MONTH_KEYS[month - 1], lang)
 
 
 def hijri_date_label(year, month, day, lang):
-    """23 Ramadan 1447 AH — the Hijri date as it is customarily written."""
-    return f"{day} {hijri_month_name(month, lang)} {year} {hijri_era(lang)}"
+    """23 Ramadan 1447 AH — the Hijri date as it is customarily written,
+    the month in the form a date takes (23 рамадана)."""
+    month_name = name_in_date(_HIJRI_MONTHS, _HIJRI_MONTH_KEYS[month - 1], lang)
+    return lookup(_MOON_STRINGS, "hijri_date", lang, day=day, month=month_name,
+                  year=year, era=hijri_era(lang))
 
 
 def hijri_observance_name(key, lang):
-    return _HIJRI_OBSERVANCES[key][hijri_lang(lang)]
+    return lookup(HIJRI_OBSERVANCES, key, lang)
+
+
+def month_titles(cal, lang):
+    """How the month grid's title names *cal*'s months ("hijri" or
+    "hebrew") in *lang*: the template for one month and for two of one
+    year (readings.month_span fills them), `Ramadan 1447 AH`,
+    `1447年ラマダーン月`."""
+    return (lookup(_MOON_STRINGS, f"{cal}_title", lang),
+            lookup(_MOON_STRINGS, f"{cal}_title_span", lang))
 
 
 # Iran fixes the lunar months by its own sighting of the crescent, so its
@@ -491,47 +547,39 @@ def hijri_sighting_note(lang):
 # ---------------------------------------------------------------------------
 # The Solar Hijri observances (see astro/calendars/solar_hijri.py), by the keys
 # its next_observance returns: Persian names for Persian, the customary
-# English transliterations for everyone else. Nowruz is also counted
-# down to the moment of the equinox, تحویل سال, the turn of the year.
+# English transliterations where a language has none of its own. Nowruz
+# is also counted down to the moment of the equinox, تحویل سال, the
+# turn of the year.
 # ---------------------------------------------------------------------------
 
-_SOLAR_HIJRI_OBSERVANCES = {
-    "nowruz": {"fa": "نوروز", "en": "Nowruz"},
-    "sizdah_bedar": {"fa": "سیزده‌بدر", "en": "Sizdah Bedar"},
-    "tirgan": {"fa": "جشن تیرگان", "en": "Tirgan"},
-    "mehregan": {"fa": "جشن مهرگان", "en": "Mehregan"},
-    "yalda": {"fa": "شب یلدا", "en": "Yalda Night"},
-    "sadeh": {"fa": "جشن سده", "en": "Sadeh"},
-    "chaharshanbe_suri": {"fa": "چهارشنبه‌سوری", "en": "Chaharshanbe Suri"},
-}
-
-_YEAR_TURN = LocaleTable("YEAR_TURN")
-
-
-def _solar_hijri_lang(lang):
-    return "fa" if base_language(lang) == "fa" else "en"
+SOLAR_HIJRI_OBSERVANCES = LocaleTable("SOLAR_HIJRI_OBSERVANCES")
 
 
 def solar_hijri_observance_name(key, lang):
-    return _SOLAR_HIJRI_OBSERVANCES[key][_solar_hijri_lang(lang)]
+    return lookup(SOLAR_HIJRI_OBSERVANCES, key, lang)
 
 
 def year_turn_label(year, lang):
     """`تحویل سال 1406`: the moment Nowruz is counted down to."""
-    return _YEAR_TURN[_solar_hijri_lang(lang)].format(year=year)
+    return lookup(_MOON_STRINGS, "year_turn", lang, year=year)
 
 
 # ---------------------------------------------------------------------------
 # The Hebrew calendar's names (see astro/calendars/hebrew.py for the calendar itself).
-# Hebrew readers get Hebrew names; other languages keep the transliteration.
+# Hebrew writes the date in Hebrew letters, built here; the month and
+# holiday names read from the tables, Hebrew's own in Hebrew and the
+# customary transliterations where a language has none of its own.
 # ---------------------------------------------------------------------------
 
-_HEBREW_MONTHS = ("Nisan", "Iyar", "Sivan", "Tammuz", "Av", "Elul",
-                  "Tishrei", "Cheshvan", "Kislev", "Tevet", "Shevat",
-                  "Adar", "Adar II")
-_HEBREW_MONTHS_HE = ("ניסן", "אייר", "סיון", "תמוז", "אב", "אלול",
-                     "תשרי", "חשון", "כסלו", "טבת", "שבט",
-                     "אדר", "אדר ב׳")
+HEBREW_MONTHS = LocaleTable("HEBREW_MONTHS")
+# By the numbers hebrew.py gives the months, Nisan first. The twelfth is
+# Adar I in a year with two Adars, and the thirteenth is Adar II.
+_HEBREW_MONTH_KEYS = ("nisan", "iyar", "sivan", "tammuz", "av", "elul",
+                      "tishrei", "cheshvan", "kislev", "tevet", "shevat",
+                      "adar", "adar_2")
+
+# Holiday names by the keys hebrew's next_holiday returns.
+HEBREW_HOLIDAYS = LocaleTable("HEBREW_HOLIDAYS")
 
 # The letter numerals: units, tens, and hundreds each have a letter,
 # read by adding them up; 15 and 16 are written ט״ו and ט״ז rather
@@ -545,23 +593,27 @@ _GERESH, _GERSHAYIM = "׳", "״"
 
 
 
+def _hebrew_month_key(year, month):
+    from linecast.astro.calendars.hebrew import is_leap_year
+    return "adar_1" if month == 12 and is_leap_year(year) else _HEBREW_MONTH_KEYS[month - 1]
+
+
 def hebrew_month_name(year, month, lang="en"):
     """The month's name; the twelfth is Adar I in a year with two Adars."""
-    from linecast.astro.calendars.hebrew import is_leap_year
-    if month == 12 and is_leap_year(year):
-        return "אדר א׳" if lang == "he" else "Adar I"
-    return (_HEBREW_MONTHS_HE if lang == "he" else _HEBREW_MONTHS)[month - 1]
+    return lookup(HEBREW_MONTHS, _hebrew_month_key(year, month), lang)
 
 
 def hebrew_date_label(year, month, day, lang="en"):
-    """23 Tishrei 5787 — the Hebrew date as it is customarily written."""
+    """23 Tishrei 5787 — the Hebrew date as it is customarily written,
+    the month in the form a date takes (23 тишрея)."""
     if lang == "he":
         return hebrew_date_hebrew(year, month, day)
-    return f"{day} {hebrew_month_name(year, month)} {year}"
+    month_name = name_in_date(HEBREW_MONTHS, _hebrew_month_key(year, month), lang)
+    return lookup(_MOON_STRINGS, "hebrew_date", lang, day=day, month=month_name, year=year)
 
 
 def hebrew_holiday_name(key, lang="en"):
-    return lookup(LocaleTable("HEBREW_HOLIDAYS"), key, lang)
+    return lookup(HEBREW_HOLIDAYS, key, lang)
 
 
 def hebrew_numeral(n):
@@ -591,17 +643,13 @@ def hebrew_year_numeral(year):
 
 def hebrew_date_hebrew(year, month, day):
     """כ״ג תשרי תשפ״ז — the date in Hebrew letters, for --json."""
-    from linecast.astro.calendars.hebrew import is_leap_year
-    name = _HEBREW_MONTHS_HE[month - 1]
-    if month == 12 and is_leap_year(year):
-        name = "אדר א׳"
+    name = hebrew_month_name(year, month, "he")
     return f"{hebrew_numeral(day)} {name} {hebrew_year_numeral(year)}"
 
 
 def rosh_chodesh_label(year, month, lang="en"):
-    if lang == "he":
-        return f"ראש חודש {hebrew_month_name(year, month, lang)}"
-    return f"Rosh Chodesh {hebrew_month_name(year, month)}"
+    return lookup(_MOON_STRINGS, "rosh_chodesh", lang,
+                  month=hebrew_month_name(year, month, lang))
 
 
 # ---------------------------------------------------------------------------

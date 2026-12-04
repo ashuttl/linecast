@@ -12,7 +12,7 @@ from linecast.terminal import bidi as _bidi
 from linecast.terminal.bidi import FSI, LRI, PDI, RLI, display
 from linecast.terminal.shaping import joining_type
 from linecast.terminal.uba import bidi_class, bracket_info, resolve_levels, visual_order
-from linecast.terminal.textwidth import visible_len
+from linecast.terminal.textwidth import char_width, visible_len
 
 FIXTURE = Path(__file__).parent / "fixtures" / "bidi_character_test.txt"
 
@@ -111,6 +111,84 @@ class TestShaping:
         for letter in "ٹڈڑںےہھ":
             assert joining_type(letter) in ("D", "R"), letter
 
+
+class TestUrdu:
+    """Every letter of the Urdu alphabet in every position it takes, the
+    marks, and the widths textwidth gives them."""
+    # The Urdu alphabet with the hamza seats, in Urdu's own code points
+    # (ک U+06A9, ہ U+06C1, ی U+06CC, ے U+06D2, ھ U+06BE)
+    LETTERS = "اآبپتٹثجچحخدڈذرڑزژسشصضطظعغفقکگلمنںوؤہھءیئے"
+    # Joined to the letter before only.  Noon ghunna and bari ye end a
+    # word: their presentation forms are the final and isolated alone.
+    RIGHT_JOINING = set("اآدڈذرڑزژوؤںے")
+    MARKS = "َُِّٰٔ٘"   # zabar, zer, pesh, shadd, hamza, khari zabar, ghunna
+
+    _form = TestShaping._form
+
+    def test_every_urdu_letter_in_every_position(self):
+        for letter in self.LETTERS:
+            if letter == "ء":
+                assert joining_type(letter) == "U"
+                assert self._form("ب" + letter + "ب", 0) == "<isolated>"
+                continue
+            assert self._form(letter, 0) == "<isolated>", letter
+            assert self._form("ب" + letter, 1) == "<final>", letter
+            if letter in self.RIGHT_JOINING:
+                assert joining_type(letter) == "R", letter
+                assert self._form(letter + "ب", 0) == "<isolated>", letter
+                assert self._form("ب" + letter + "ب", 1) == "<final>", letter
+            else:
+                assert joining_type(letter) == "D", letter
+                assert self._form(letter + "ب", 0) == "<initial>", letter
+                assert self._form("ب" + letter + "ب", 1) == "<medial>", letter
+
+    def test_each_form_is_the_urdu_letters_own(self):
+        """Heh goal, do-chashmi he, keheh and Farsi yeh keep their own
+        forms, not the Arabic heh's, kaf's or yeh's: the final ی is the
+        dotless one."""
+        out = _plain(display(RLI + "بی" + PDI))[::-1]
+        assert unicodedata.decomposition(out[1]) == "<final> 06CC"
+        for letter in "ہھکی":
+            for word, i in ((letter, 0), ("ب" + letter, 1), (letter + "ب", 0),
+                            ("ب" + letter + "ب", 1)):
+                shaped = _plain(display(RLI + word + PDI))[::-1][i]
+                assert unicodedata.decomposition(shaped).split()[1] == f"{ord(letter):04X}"
+
+    def test_a_word_joins_as_urdu_writes_it(self):
+        # ہوائیں: heh goal, waw, alef, yeh with hamza, yeh, noon ghunna
+        forms = [self._form("ہوائیں", i) for i in range(6)]
+        assert forms == ["<initial>", "<final>", "<isolated>", "<initial>", "<medial>",
+                         "<final>"]
+        # ٹھنڈ: tteh, do-chashmi he, noon, ddal
+        assert [self._form("ٹھنڈ", i) for i in range(4)] == [
+            "<initial>", "<medial>", "<medial>", "<final>"]
+
+    def test_heh_goal_with_hamza_joins(self):
+        """ۂ has no presentation forms of its own: it is drawn as heh
+        goal's with the hamza riding on it, so قلعۂ joins to its end,
+        whether the hamza was typed apart or composed."""
+        for word in ("قلعۂ", "قلعۂ"):
+            cells = _cells(display(RLI + word + PDI))
+            assert len(cells) == 4
+            last = cells[0][0]
+            assert unicodedata.decomposition(last[0]) == "<final> 06C1"
+            assert last[1:] == "ٔ"
+            assert unicodedata.decomposition(cells[1][0]).split()[0] == "<medial>"   # ع
+        assert self._form("بۓ", 1) == "<final>"
+
+    def test_marks_ride_their_letter_and_take_no_cell(self):
+        word = "بَارِش" + "ّ" + "مُ"
+        out = display(RLI + word + PDI)
+        assert visible_len(out) == visible_len(word) == 5
+        for mark in self.MARKS:
+            assert char_width(mark) == 0, f"U+{ord(mark):04X}"
+            assert len(_plain(display("ب" + mark))) == 2
+
+    def test_every_letter_is_one_cell(self):
+        for letter in self.LETTERS + "ۂۓ۔":
+            assert char_width(letter) == 1, letter
+        assert visible_len("پاکستان کا موسم۔") == 16
+
     def test_zwnj_breaks_the_join_and_is_dropped(self):
         out = display("می\u200cشود")
         assert "\u200c" not in out
@@ -145,11 +223,48 @@ class TestRows:
         row = "אב ▁▂▃▄ גד"
         assert _plain(display(row)) == "בא ▁▂▃▄ דג"
 
+    def test_a_dot_before_a_name_goes_to_its_far_end(self, persian):
+        assert _plain(display("⠿•شکاگو⠿")) == "⠿ﻮﮔﺎﮑﺷ•⠿"
+
+    def test_an_anchored_dot_stays_on_its_city(self, persian):
+        dot = _bidi.anchor("•", "شکاگو")
+        assert visible_len(dot) == 1
+        assert _plain(display(f"⠿{dot}شکاگو⠿")) == "⠿•ﻮﮔﺎﮑﺷ⠿"
+
+    def test_an_anchored_dot_stays_where_the_name_is_cut_away(self, persian):
+        dot = _bidi.anchor("•", "شکاگو")
+        assert _plain(display(f"⠿{dot}⠿")) == "⠿•⠿"
+
+    def test_an_anchor_before_a_left_to_right_name_is_bare(self, persian):
+        assert _bidi.anchor("•", "Chicago") == "•"
+
+    def test_an_anchor_is_bare_where_nothing_is_ordered(self):
+        _bidi.configure("fa", {"LINECAST_BIDI": "off"})
+        try:
+            assert _bidi.anchor("•", "شکاگو") == "•"
+        finally:
+            _bidi.configure("en", {})
+
     def test_colours_travel_with_their_cells(self):
         row = "\033[31mאב\033[0m \033[32mגד\033[0m"
         cells = _cells(display(row))
         assert [(ch, state) for ch, state in cells] == [
             ("ד", ";32"), ("ג", ";32"), (" ", ""), ("ב", ";31"), ("א", ";31")]
+
+    def test_backgrounds_stay_in_their_columns(self):
+        row = "\033[41mא\033[42mב\033[43mג\033[0m"
+        assert _cells(display(row)) == [("ג", ";41"), ("ב", ";42"), ("א", ";43")]
+
+    def test_backgrounds_stay_where_the_terminal_orders_the_text(self):
+        _bidi.configure("en", {"LINECAST_BIDI": "terminal"})
+        try:
+            row = "\033[31;41mא\033[42mב\033[43mג\033[0m  x"
+            cells = [c for c in _cells(display(row)) if c[0] not in (RLI, PDI)]
+            assert [ch for ch, _s in cells] == ["א", "ב", "ג", " ", " ", "x"]
+            assert [s.split(";")[-1] for _ch, s in cells[:3]] == ["43", "42", "41"]
+            assert cells[3:] == [(" ", ""), (" ", ""), ("x", "")]
+        finally:
+            _bidi.configure("en", {})
 
     def test_the_row_ends_in_its_own_final_state(self):
         out = display("\033[1mאב")
@@ -181,7 +296,7 @@ class TestRows:
                   "بِ", "لا", "ـ"]
         for _ in range(500):
             row = "".join(rnd.choice(pieces) for _ in range(rnd.randint(1, 14)))
-            for lang in ("en", "fa", "he", "ar"):
+            for lang in ("en", "fa", "ur", "he", "ar"):
                 _bidi.configure(lang, {})
                 assert visible_len(display(row)) == visible_len(row), (lang, row)
         _bidi.configure("en", {})

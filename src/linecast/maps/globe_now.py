@@ -38,11 +38,20 @@ from linecast._xyz import mend_xyz, stitch_xyz
 from linecast.maps.globe import _MERCATOR_LAT, _aspect, _source_zoom, geometry
 from linecast._png import decode_rgba
 from linecast._log import log_failure
+from linecast.maps.i18n import ms
 from linecast.terminal.scenes import FAIL_HOLD, FAIL_HOLD_MAX, Memo
 from linecast.terminal.theme import themed
 from linecast.astro.ephemeris import subsolar_point
 
-ATTRIBUTION = "Clouds: LibreWXR · CC BY 4.0"
+# The clouds' credit: the source by its own name and its licence, after
+# the display language's label (MAPS credit_clouds, "Clouds: {source}").
+SOURCE = "LibreWXR · CC BY 4.0"
+
+
+def attribution(lang="en"):
+    """The clouds' credit in `lang`: "Clouds: LibreWXR · CC BY 4.0"."""
+    return ms("credit_clouds", lang, source=SOURCE)
+
 
 # the mosaic ends at the mercator tile edge, like the elevation canvas
 _CLOUD_BBOX = (-180.0, -85.05, 180.0, 85.05)

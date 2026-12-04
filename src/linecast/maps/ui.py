@@ -38,8 +38,8 @@ from linecast.maps.route import (
 from linecast.maps.search import (
     SearchUnavailable, nominatim_search, photon_search,
 )
-from linecast.maps.elevation import ATTRIBUTION as ELEV_ATTRIBUTION
-from linecast.maps.route import ATTRIBUTION as ROUTE_ATTRIBUTION
+from linecast.maps import elevation as _elevation
+from linecast.maps import route as _route
 from linecast.terminal import theme as _theme
 from linecast.terminal.theme import ensure_contrast, surface_bg
 from linecast.maps.vtiles import ATTRIBUTION as TILE_ATTRIBUTION
@@ -605,12 +605,13 @@ def _help_rows(lang, route, glyphs):
         rows.append(None)
         rows += [(g, ms(key, lang)) for g, key in HELP_GLYPHS]
     rows.append(None)
-    # Attribution is a proper name and a data credit: imported from the
-    # module that owns it, never retyped and never translated.
+    # A credit comes from the module that owns its data, never retyped:
+    # its label ("Terrain:") is in the reader's language, and the names
+    # and the licence after it are the sources' own.
     rows.append(("", TILE_ATTRIBUTION))
-    rows.append(("", ELEV_ATTRIBUTION))
+    rows.append(("", _elevation.attribution(lang)))
     if route:
-        rows.append(("", ROUTE_ATTRIBUTION))
+        rows.append(("", _route.attribution(lang)))
     return rows
 
 

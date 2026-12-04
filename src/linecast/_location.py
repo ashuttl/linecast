@@ -229,12 +229,13 @@ def resolve_location(
         try:
             hit = geocode_first(override, lang=lang)
         except GeocoderUnavailable as exc:
-            raise UserError(f"Search failed: {exc}") from exc
+            from linecast.cli_i18n import cs
+            raise UserError(cs("search_failed", lang, error=exc)) from exc
         if hit is None:
             # The main ends the run with it, after the caller's finally
             # blocks have run -- so a spinner on the same line is
             # cleared before the message lands.
-            raise UserError(not_found(override))
+            raise UserError(not_found(override, lang))
         lat, lng, label = hit
     return (lat, lng, "", label) if return_label else (lat, lng, "")
 
@@ -287,13 +288,13 @@ def parse_latlng(text: str) -> tuple[float, float] | None:
     return lat, lng
 
 
-def not_found(text: str) -> str:
+def not_found(text: str, lang: str = "en") -> str:
     """The line for a place no geocoder knows, which for a pair of
-    numbers off the planet ("100,200") says why."""
+    numbers off the planet ("100,200") says why, in *lang*."""
+    from linecast.cli_i18n import cs
     if re.fullmatch(r"\s*[-+]?[\d.]+\s*,\s*[-+]?[\d.]+\s*", text):
-        return (f'"{text}" is not on the planet: latitude runs from -90 to 90, '
-                "and longitude from -180 to 180.")
-    return f'No locations matching "{text}".'
+        return cs("place_off_planet", lang, query=text)
+    return cs("place_not_found", lang, query=text)
 
 
 def location_is_pinned(cli_location: str | None = None) -> bool:

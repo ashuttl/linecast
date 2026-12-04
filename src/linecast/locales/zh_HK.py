@@ -4,6 +4,9 @@ A key left out here reads as in Traditional Chinese, then English.
 """
 
 
+LANGUAGE_NAME = "中文（香港）"
+
+
 HELP = {
             "key_space": "空格鍵",
             "alert": "閱讀警告",
@@ -99,6 +102,43 @@ SUNSHINE = {
 }
 
 
+LUNAR_FESTIVALS = {
+    "chinese_new_year": "農曆新年",
+    "seollal": "農曆新年",
+    "tet": "農曆新年",
+}
+
+
 SKY_CULTURES = {
     "tongan": "湯加",
+}
+
+
+# Hong Kong's metre (米, not Taiwan's 公尺), nautical mile (海里, not 浬),
+# 地址 for an address, 沙特阿拉伯, 斯瓦希里, the map tiles as the maps
+# name them here (地圖圖塊), and the Observatory's 警告 for an alert
+CLI = {
+    "blurb_weather": "現時天氣、當天氣溫曲線、預報和警告",
+    "blurb_location": "固定地點，代替依 IP 地址推測的地點",
+    "tides_metric_help": "潮高以米為單位",
+    "maps_metric_help": "公制單位：公里和米",
+    "tides_no_station": "100 海里內沒有潮位站，全球潮汐模式也未涵蓋此處（是否在內陸？）。",
+    "language_epilog": ("語言：{codes}；地區變體：{variants}。其他兩字母的代碼留給以該語言發布內容的"
+                        "資料來源（例如印度的警告），其餘部分仍用英語。地區設定的名稱也可以用："
+                        "zh-TW 即 zh-Hant，pt_BR 即 pt。"),
+    "units_help_metric": "所有地方都用攝氏、km/h（部分語言為 m/s）、mm 和米",
+    "units_set_metric": "單位已設為 metric（攝氏、km/h 或 m/s、mm、米）",
+    "wind_help_ms": "米每秒，不受其他單位影響",
+    # Hagåtña as Hong Kong writes it, 阿加尼亞, where Taiwan has 亞加納
+    "calendar_help_chamorro": "關島 — 從阿加尼亞上空首次可見眉月時起數夜",
+    "calendar_help_islamic": ("烏姆古拉曆 — 依沙特阿拉伯官方規則推算的伊斯蘭曆日期，"
+                              "含齋戒月、開齋節、宰牲節及其他節日"),
+    "hours_help_swahili": "斯瓦希里時間：saa 1 asubuhi 為早上七點，saa 1 usiku 為晚上七點",
+    "hours_set_swahili": ("計時法已設為 {choice}：sunshine 依斯瓦希里時間解讀一天：從早上六點起"
+                          "十二小時，從晚上六點起十二小時，saa 1 asubuhi 為七點"),
+}
+
+
+DOCTOR = {
+    "map_tiles": "地圖圖塊",
 }

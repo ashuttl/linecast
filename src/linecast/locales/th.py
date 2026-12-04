@@ -5,6 +5,9 @@ left out here reads in English.
 """
 
 
+LANGUAGE_NAME = "ไทย"
+
+
 SETTINGS = {
     "script": "THAI",
     "capitals": False,
@@ -23,6 +26,24 @@ MONTHS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "ม
           "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."]
 FULL_MONTHS = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
                "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"]
+
+
+# th.wikipedia's ปฏิทินอิหร่าน writes ฟัรวะรดีน and บะห์มัน; the other ten
+# are transliterated the same way.
+SOLAR_HIJRI_MONTHS = {
+    "farvardin": "ฟัรวะรดีน",
+    "ordibehesht": "ออร์ดีเบเฮชต์",
+    "khordad": "โคร์ดาด",
+    "tir": "ตีร์",
+    "mordad": "มอร์ดาด",
+    "shahrivar": "ชะห์รีวัร",
+    "mehr": "เมห์ร",
+    "aban": "อาบาน",
+    "azar": "อาซัร",
+    "dey": "เดย์",
+    "bahman": "บะห์มัน",
+    "esfand": "เอสฟันด์",
+}
 
 
 MOON_PHASES = ["จันทร์ดับ", "จันทร์เสี้ยวข้างขึ้น", "จันทร์ครึ่งดวงข้างขึ้น", "จันทร์ค่อนดวงข้างขึ้น",
@@ -110,6 +131,7 @@ WEATHER = {
     "forecast_stale": "พยากรณ์นี้เป็นของ{day} ไม่สามารถดึงพยากรณ์ที่ใหม่กว่าได้",
     "forecast_stale_at": "พยากรณ์นี้เป็นของ{day} ไม่สามารถดึงพยากรณ์ที่ใหม่กว่าได้เมื่อ {time}",
     "forecast_fetching": "กำลังดึงพยากรณ์ที่ใหม่กว่า…",
+    "loading": "กำลังโหลด",
     "alerts_unavailable": "ไม่สามารถตรวจสอบการแจ้งเตือนได้",
     "alerts_stale": "การแจ้งเตือน ณ {when} ไม่สามารถตรวจสอบการแจ้งเตือนที่ใหม่กว่าได้",
     "retry_run": "เรียกใช้อีกครั้งเพื่อลองใหม่",
@@ -190,6 +212,7 @@ WEATHER = {
     "Snow": "หิมะ",
     "Rain": "ฝน",
     "Mix": "ผสม",
+    "alert_unnamed": "ไม่ทราบชื่อ",
     # Alert modal hints
     "q_to_close": "q ปิด",
     "o_to_open": "o เปิดในเบราว์เซอร์",
@@ -320,6 +343,7 @@ RADAR = {
     "echo_pct": "กลุ่มฝน {pct}%",
     "cloud_pct": "เมฆ {pct}%",
     "radar_unavailable": "เรดาร์ใช้งานไม่ได้ ({err})",
+    "credit_model": "แบบจำลองฝนจาก {source} (ที่นี่ไม่มีเรดาร์)",
     "no_frames": "ไม่มีภาพเรดาร์",
 }
 
@@ -330,12 +354,18 @@ MAPS = {
     "unit_ft": "ฟุต",
     "hint": "wasd · v มุมมอง · / ค้นหา · ? วิธีใช้",
     "hint_route": "D เส้นทาง · n ล้าง",
+    "credit_terrain": "ภูมิประเทศ: {source}",
+    "credit_lights": "แสงไฟ: {source}",
+    "credit_clouds": "เมฆ: {source}",
+    "credit_lake_depths": "ความลึกน้ำ: {source}",
+    "credit_directions": "เส้นทาง {source}",
     "unavailable": "ข้อมูลภูมิประเทศใช้งานไม่ได้ ({err})",
     "streets_unavailable": "ไทล์แผนที่ใช้งานไม่ได้ ({err})",
     "offline": "ไม่มีไทล์",
     "mode_terrain": "ภูมิประเทศ",
     "mode_street": "ถนน",
-    "sun_over": "ดวงอาทิตย์อยู่เหนือ{place}",
+    # The place may arrive in Latin letters, which Thai sets off with a space
+    "sun_over": "ดวงอาทิตย์อยู่เหนือ {place}",
     "search_prompt": "ค้นหาสถานที่",
     "search_dest_prompt": "ค้นหาปลายทาง",
     "search_origin_prompt": "ค้นหาจุดเริ่มต้น",
@@ -403,6 +433,9 @@ TIDES = {
     "waves": "คลื่น",
     "swell": "คลื่นใต้น้ำ",
     "tide_model": "แบบจำลองน้ำขึ้นน้ำลง Open-Meteo",
+    "model_point": "แบบจำลองน้ำขึ้นน้ำลง",
+    "station_id": "สถานี {id}",
+    "loading": "กำลังโหลด",
     "no_tides": "ไม่มีการพยากรณ์น้ำขึ้นน้ำลงสำหรับ {name}",
     "load_failed": "โหลดข้อมูลน้ำขึ้นน้ำลงสำหรับ {name} ไม่ได้ โปรดลองอีกครั้ง",
     "high": "น้ำขึ้น",
@@ -462,7 +495,38 @@ CHART_MONTHS = ["มค", "กพ", "มีค", "เมย", "พค", "มิ�
 
 
 HOURS = {"night": "กลางคืน", "in_time": "อีก {dur}", "koku": "1 โคกุ", "fast": "ถือศีลอด",
-         "midnight": "เที่ยงคืน", "iftar": "ละศีลอด"}
+         "midnight": "เที่ยงคืน", "iftar": "ละศีลอด",
+         "candles": "จุดเทียน", "candle_lighting": "เวลาจุดเทียน"}
+
+
+# The time of day, then the strokes of the bell; the full name adds the
+# animal's hour, ยาม as for the Thai watches of the night.
+EDO_HOURS = {
+    "ake_mutsu": "รุ่งหก",
+    "ake_mutsu_full": "รุ่งหก ยามกระต่าย",
+    "asa_itsutsu": "เช้าห้า",
+    "asa_itsutsu_full": "เช้าห้า ยามมังกร",
+    "asa_yotsu": "เช้าสี่",
+    "asa_yotsu_full": "เช้าสี่ ยามงู",
+    "hiru_kokonotsu": "เที่ยงเก้า",
+    "hiru_kokonotsu_full": "เที่ยงเก้า ยามม้า",
+    "hiru_yatsu": "กลางวันแปด",
+    "hiru_yatsu_full": "กลางวันแปด ยามแพะ",
+    "yuu_nanatsu": "เย็นเจ็ด",
+    "yuu_nanatsu_full": "เย็นเจ็ด ยามลิง",
+    "kure_mutsu": "ค่ำหก",
+    "kure_mutsu_full": "ค่ำหก ยามไก่",
+    "yoru_itsutsu": "คืนห้า",
+    "yoru_itsutsu_full": "คืนห้า ยามสุนัข",
+    "yoru_yotsu": "คืนสี่",
+    "yoru_yotsu_full": "คืนสี่ ยามหมู",
+    "yoru_kokonotsu": "เที่ยงคืนเก้า",
+    "yoru_kokonotsu_full": "เที่ยงคืนเก้า ยามหนู",
+    "yoru_yatsu": "คืนแปด",
+    "yoru_yatsu_full": "คืนแปด ยามวัว",
+    "akatsuki_nanatsu": "ใกล้รุ่งเจ็ด",
+    "akatsuki_nanatsu_full": "ใกล้รุ่งเจ็ด ยามเสือ",
+}
 
 
 MOON = {
@@ -494,6 +558,153 @@ MOON = {
     "summer_solstice": "ครีษมายัน",
     "autumn_equinox": "ศารทวิษุวัต",
     "winter_solstice": "เหมายัน",
+    "animal_year": "ปี{animal}",
+    "wan_phra": "วันพระ",
+    "wan_phra_today": "วันนี้วันพระ",
+    # The Chinese calendar's date, day before month as Thai writes a
+    # date; the leap month is the อธิกมาส
+    "lunar_date": "วันที่ {day} เดือน {month}",
+    "lunar_date_leap": "วันที่ {day} เดือน {month} (อธิกมาส)",
+    "lunar_month_start": "เดือน{month}",
+    # The era before the year, as Thai writes ฮ.ศ. and พ.ศ.
+    "hijri_date": "{day} {month} {era} {year}",
+    "hijri_era": "ฮ.ศ.",
+    "year_turn": "โนว์รูซ {year}",
+    "hebrew_date": "{day} {month} {year}",
+    "rosh_chodesh": "โรชโฮเดช {month}",
+}
+
+
+# The terms by their Mandarin names, as th.wikipedia's สารท (ปฏิทินจีน)
+# writes them, with 小 as เสี่ยว throughout; 清明 is เช็งเม้ง, the name
+# Thai knows it by.
+SOLAR_TERMS = {
+    "spring_equinox": "ชุนเฟิน",
+    "clear_and_bright": "เช็งเม้ง",
+    "grain_rain": "กู๋อวี่",
+    "start_of_summer": "ลี่เซี่ย",
+    "grain_buds": "เสี่ยวหม่าน",
+    "grain_in_ear": "หมางจ้ง",
+    "summer_solstice": "เซี่ยจื้อ",
+    "minor_heat": "เสี่ยวสู่",
+    "major_heat": "ต้าสู่",
+    "start_of_autumn": "ลี่ชิว",
+    "end_of_heat": "ฉูสู่",
+    "white_dew": "ไป๋ลู่",
+    "autumn_equinox": "ชิวเฟิน",
+    "cold_dew": "หานลู่",
+    "frosts_descent": "ซวางเจี้ยง",
+    "start_of_winter": "ลี่ตง",
+    "minor_snow": "เสี่ยวเสวี่ย",
+    "major_snow": "ต้าเสวี่ย",
+    "winter_solstice": "ตงจื้อ",
+    "minor_cold": "เสี่ยวหาน",
+    "major_cold": "ต้าหาน",
+    "start_of_spring": "ลี่ชุน",
+    "rain_water": "อวี๋สุ่ย",
+    "awakening_of_insects": "จิงเจ๋อ",
+}
+
+
+# China's festivals as Thailand keeps them (ตรุษจีน, ไหว้พระจันทร์);
+# Korea's and Japan's by the Royal Society's transcription; Vietnam's
+# new year is ตรุษญวน.  Three Vietnamese names have no Thai form and
+# stay in Vietnamese.
+LUNAR_FESTIVALS = {
+    "chinese_new_year": "ตรุษจีน",
+    "lantern_festival": "เทศกาลโคมไฟ",
+    "dragon_boat": "เทศกาลไหว้บ๊ะจ่าง",
+    "qixi": "เทศกาลชีซี",
+    "mid_autumn": "เทศกาลไหว้พระจันทร์",
+    "double_ninth": "เทศกาลฉงหยาง",
+    "tsukimi": "สึกิมิ",
+    "jusanya": "จูซันยะ",
+    "seollal": "ซ็อลลัล",
+    "daeboreum": "แทโบรึม",
+    "dano": "ทาโน",
+    "chuseok": "ชูซ็อก",
+    "tet": "ตรุษญวน",
+    "tet_nguyen_tieu": "Tết Nguyên Tiêu",
+    "hung_kings": "วันรำลึกกษัตริย์หุ่ง",
+    "tet_doan_ngo": "Tết Đoan Ngọ",
+    "vu_lan": "Vu Lan",
+    "tet_trung_thu": "เทศกาลไหว้พระจันทร์",
+    "kitchen_gods": "วันส่งเจ้าเตา",
+}
+
+
+THAI_FESTIVALS = {
+    "makha": "มาฆบูชา",
+    "visakha": "วิสาขบูชา",
+    "asalha": "อาสาฬหบูชา",
+    "khao_phansa": "เข้าพรรษา",
+    "ok_phansa": "ออกพรรษา",
+    "loy_krathong": "ลอยกระทง",
+    "songkran": "สงกรานต์",
+}
+
+
+PACIFIC_COUNSEL = {
+    "source": "ที่มา: {site}",
+}
+
+
+ZODIAC = {
+    "rat": "ชวด",
+    "ox": "ฉลู",
+    "tiger": "ขาล",
+    "rabbit": "เถาะ",
+    "dragon": "มะโรง",
+    "snake": "มะเส็ง",
+    "horse": "มะเมีย",
+    "goat": "มะแม",
+    "monkey": "วอก",
+    "rooster": "ระกา",
+    "dog": "จอ",
+    "pig": "กุน",
+}
+
+
+# As Thai Muslims and the Sheikhul Islam Office write them (รอมฎอน,
+# เชาวาล, ซุลฮิจญะฮ์), ญ for the jim throughout.
+HIJRI_MONTHS = {
+    "muharram": "มุฮัรรอม",
+    "safar": "ซอฟัร",
+    "rabi_al_awwal": "รอบีอุลเอาวัล",
+    "rabi_al_thani": "รอบีอุลอาคิร",
+    "jumada_al_ula": "ญะมาดิลอูลา",
+    "jumada_al_thani": "ญะมาดิลอาคิร",
+    "rajab": "รอญับ",
+    "shaban": "ชะอ์บาน",
+    "ramadan": "รอมฎอน",
+    "shawwal": "เชาวาล",
+    "dhu_al_qadah": "ซุลเกาะอ์ดะฮ์",
+    "dhu_al_hijjah": "ซุลฮิจญะฮ์",
+}
+
+
+HIJRI_OBSERVANCES = {
+    "new_year": "ปีใหม่อิสลาม",
+    "ashura": "วันอาชูรออ์",
+    "mawlid": "เมาลิดนบี",
+    "ramadan": "เริ่มเดือนรอมฎอน",
+    "qadr": "ลัยละตุลก็อดร์",
+    "eid_fitr": "อีดิลฟิฏรี",
+    "arafah": "วันอะรอฟะฮ์",
+    "eid_adha": "อีดิลอัฎฮา",
+}
+
+
+# โนว์รูซ and แชฮอร์แชมเบซูรี are th.wikipedia's titles; the rest
+# transliterated.
+SOLAR_HIJRI_OBSERVANCES = {
+    "nowruz": "โนว์รูซ",
+    "sizdah_bedar": "ซีซดะฮ์เบดาร์",
+    "tirgan": "ตีร์กาน",
+    "mehregan": "เมห์รกาน",
+    "yalda": "คืนยัลดา",
+    "sadeh": "ซาเดห์",
+    "chaharshanbe_suri": "แชฮอร์แชมเบซูรี",
 }
 
 
@@ -507,6 +718,9 @@ SKY = {
     "overhead": "กลางศีรษะ",
     "planets_none": "ไม่มีดาวเคราะห์บนท้องฟ้า",
     "star": "ดาวฤกษ์",
+    # NARIT writes แมกนิจูด (โชติมาตร), too long for the chip; star
+    # charts abbreviate it mag
+    "magnitude": "mag {mag}",
     "search_prompt": "ชื่อหรือหมายเลขแค็ตตาล็อก",
     "search_none": "ไม่พบชื่อนี้",
     "rises_at": "{name} ขึ้นเวลา {time} ทาง {dir}",
@@ -539,4 +753,588 @@ SKY_CULTURES = {
     "tukano": "ตูกาโน",
     "snt": "ตะวันตก (Sky & Telescope)",
     "rey": "ตะวันตก (H.A.Rey)",
+}
+
+
+# The months as the Thai Bible names them where it does (นิสาน, สีวัน,
+# เอลูล, คิสเลฟ, เทเบท, เชบัท, อาดาร์), the rest transliterated.
+HEBREW_MONTHS = {
+    "nisan": "นิสาน",
+    "iyar": "อิยาร์",
+    "sivan": "สีวัน",
+    "tammuz": "ทัมมุส",
+    "av": "อัฟ",
+    "elul": "เอลูล",
+    "tishrei": "ทิชรี",
+    "cheshvan": "เฮชวาน",
+    "kislev": "คิสเลฟ",
+    "tevet": "เทเบท",
+    "shevat": "เชบัท",
+    "adar": "อาดาร์",
+    "adar_2": "อาดาร์ 2",
+    "adar_1": "อาดาร์ 1",
+}
+
+
+# th.wikipedia's titles (โรชฮาชานาห์, โยมคิปูร์, ฮานุกกะห์, ปัสคา) and
+# the Thai Bible's ปูริม; the rest transliterated.
+HEBREW_HOLIDAYS = {
+    "rosh_hashanah": "โรชฮาชานาห์",
+    "yom_kippur": "โยมคิปูร์",
+    "sukkot": "ซุกโคต",
+    "shemini_atzeret": "เชมินีอัตเซเรต",
+    "simchat_torah": "ซิมฮัตโทราห์",
+    "shemini_atzeret_simchat_torah": "เชมินีอัตเซเรต / ซิมฮัตโทราห์",
+    "hanukkah": "ฮานุกกะห์",
+    "tu_bishvat": "ตูบิชวัต",
+    "purim": "ปูริม",
+    "pesach": "ปัสคา",
+    "shavuot": "ชาวูโอต",
+    "tisha_bav": "ทิชาบอัฟ",
+}
+
+
+# The command line, in the words Thai settings and command-line tools
+# use: คำสั่ง, ตัวเลือก, ค่าเริ่มต้น, การตั้งค่า, ภาษา; a live view is
+# มุมมองแบบโต้ตอบ.  Help wraps only at spaces, so the phrases are spaced
+# as th.py spaces its clauses, and a sentence ends at a space, not a
+# full stop.  Code (choices, flags, commands) keeps its commas.
+CLI = {
+    "or_two": "{first} หรือ {last}",
+    "or_more": "{rest} หรือ {last}",
+
+    "usage_description": ("linecast {version} — สภาพอากาศ แสงแดด ดวงจันทร์ ท้องฟ้า น้ำขึ้นน้ำลง "
+                          "เรดาร์ และแผนที่ สำหรับเทอร์มินัล"),
+    "section_commands": "คำสั่ง",
+    "section_settings": "การตั้งค่า (เรียกใช้เปล่า ๆ เพื่อดู ใส่ค่าเพื่อตั้ง)",
+    "section_housekeeping": "เครื่องมือดูแล",
+    "usage_epilog": ("สำหรับการเรียกใช้ครั้งเดียว ใส่ตัวเลือกแทนการตั้งค่าได้: --location "
+                     "\"เชียงใหม่\" หรือ 41.88,-87.63, --lang th, --imperial, --24h "
+                     "เรียกใช้คำสั่งใดก็ได้พร้อม --help เพื่อดูตัวเลือก"),
+    "moon_tonight": "{icon} {name} สว่าง {percent}",
+    "blurb_weather": "สภาพอากาศปัจจุบัน กราฟอุณหภูมิของวัน พยากรณ์ และคำเตือน",
+    "blurb_sunshine": "เส้นทางของดวงอาทิตย์บนท้องฟ้า ตั้งแต่รุ่งเช้าถึงพลบค่ำ หรือตลอดทั้งปี",
+    "blurb_moon": "ดวงจันทร์คืนนี้ เวลาขึ้นและตก และปฏิทินรายเดือน",
+    "blurb_sky": "ดาว ดาวเคราะห์ และทางช้างเผือกเหนือศีรษะ อย่างที่คุณจะเห็น",
+    "blurb_tides": "กราฟน้ำขึ้นน้ำลงจากสถานีที่ใกล้ที่สุด หรือแบบจำลองทั่วโลกในที่ที่ไม่มีสถานี",
+    "blurb_radar": "เรดาร์ตรวจอากาศบนแผนที่ หนึ่งชั่วโมงที่ผ่านมาและหนึ่งชั่วโมงข้างหน้า",
+    "blurb_maps": "แผนที่ถนน ภูมิประเทศแรเงา และเส้นทาง",
+    "blurb_link": "สร้าง weather, moon, … เป็นคำสั่งสั้นข้าง linecast",
+    "blurb_doctor": "ไฟล์อยู่ที่ไหน เทอร์มินัลรองรับอะไร ผู้ให้บริการใดตอบสนอง",
+    "blurb_completion": "สคริปต์เติมคำสั่งอัตโนมัติสำหรับ bash, zsh, fish หรือ nushell",
+    "blurb_location": "สถานที่คงที่ แทนที่ที่คาดเดาจากที่อยู่ IP ของคุณ",
+    "blurb_units": "{choices}",
+    "blurb_wind": "{choices}: หน่วยความเร็วลม ไม่ว่าหน่วยอื่นจะเป็นอะไร",
+    "blurb_clock": "แบบ 12 ชั่วโมง หรือ 24 ชั่วโมง",
+    "blurb_week": "{choices}: วันแรกของสัปดาห์ในมุมมองรายเดือนของ moon",
+    "blurb_dates": "{choices} สำหรับเขียนวันที่ (solar-hijri เป็นค่าเริ่มต้นในภาษาเปอร์เซีย)",
+    "blurb_digits": ("latin (0-9) หรือ native สำหรับเขียนตัวเลข (native คือ ۰-۹ "
+                     "เป็นค่าเริ่มต้นในภาษาเปอร์เซีย)"),
+    "blurb_icons": "{choices}",
+    "blurb_calendar": "{choices}: ปฏิทินดั้งเดิมที่มุมมองดวงจันทร์ใช้",
+    "blurb_culture": ("chinese, hawaiian, norse, maori, boorong และอีกสิบเจ็ดแบบ หรือ none: "
+                      "กลุ่มดาวตามวัฒนธรรมใดที่ sky วาด"),
+    "blurb_hours": ("halachic, halachic-mga, roman, japanese, islamic, swahili หรือ none: "
+                    "ระบบชั่วโมงที่ sunshine ใช้อ่านวัน"),
+
+    "argparse_usage": "วิธีใช้: ",
+    "argparse_options": "ตัวเลือก",
+    "argparse_positionals": "อาร์กิวเมนต์ตามตำแหน่ง",
+    "argparse_error": "{prog}: ข้อผิดพลาด: {message}",
+
+    "help_flag": "แสดงข้อความช่วยเหลือนี้แล้วออก",
+    "version_flag": "แสดงหมายเลขรุ่นของโปรแกรมแล้วออก",
+    "debug_flag": "แสดงข้อมูลวินิจฉัยทาง stderr",
+
+    "view_epilog": "ในมุมมองแบบโต้ตอบ กด ? เพื่อดูปุ่มควบคุม และกด Esc เพื่อปิดวิธีใช้",
+    "group_units_clock_language": "หน่วย นาฬิกา และภาษา",
+    "group_units_language": "หน่วยและภาษา",
+    "group_clock_language": "นาฬิกาและภาษา",
+    "group_language": "ภาษา",
+    "group_icons_colors": "ไอคอนและสี",
+    "group_output": "เอาต์พุต",
+    "group_other": "อื่น ๆ",
+
+    "location_help": "สถานที่ในรูป 'lat,lng' หรือชื่อสถานที่",
+    "celsius_help": "อุณหภูมิเป็นเซลเซียส ไม่ว่าหน่วยอื่นจะเป็นอะไร",
+    "fahrenheit_help": "อุณหภูมิเป็นฟาเรนไฮต์ ไม่ว่าหน่วยอื่นจะเป็นอะไร",
+    "kn_knots": "kn (นอต)",
+    "wind_units_help": ("{choices}\nความเร็วลมในหน่วยนี้ ไม่ว่าหน่วยอื่นจะเป็นอะไร ค่าเริ่มต้น: "
+                        "mph เมื่อใช้หน่วยอิมพีเรียล ส่วนหน่วยเมตริกใช้ m/s "
+                        "ในภาษาที่พยากรณ์ใช้หน่วยนี้ นอกนั้นใช้ km/h และ 'linecast wind' "
+                        "บันทึกค่าที่เลือกไว้"),
+    "clock_24_help": "นาฬิกาแบบ 24 ชั่วโมง",
+    "clock_12_help": "นาฬิกาแบบ 12 ชั่วโมง",
+    "lang_help": ("{codes} หรือภาษาตามภูมิภาค: {variants}\nภาษาที่ linecast ใช้ ค่าเริ่มต้น: "
+                  "ภาษาของเทอร์มินัล และ 'linecast language' บันทึกค่าที่เลือกไว้"),
+    "icons_help": ("สัญลักษณ์ Nerd Font อีโมจิมาตรฐาน หรือ Unicode ธรรมดา ค่าเริ่มต้น: "
+                   "สิ่งที่เทอร์มินัลแสดงได้ และ 'linecast icons' บันทึกค่าที่เลือกไว้"),
+    "classic_colors_help": "ชุดสีคงที่ แทนชุดสีที่เข้ากับสีของเทอร์มินัล",
+    "print_help": "พิมพ์ครั้งเดียว แทนมุมมองแบบโต้ตอบ",
+    "width_help": ("ความกว้างเป็นจำนวนช่อง หรือเปอร์เซ็นต์ของเทอร์มินัล เช่น 80 หรือ 50% "
+                   "(มีผลเป็น --print ด้วย)"),
+    "height_help": ("ความสูงเป็นจำนวนช่อง หรือเปอร์เซ็นต์ของเทอร์มินัล เช่น 24 หรือ 50% "
+                    "(มีผลเป็น --print ด้วย)"),
+    "oneline_help": "บรรทัดเดียว สำหรับแถบสถานะหรือพรอมต์",
+    "prose_help": "พิมพ์พยากรณ์แบบข้อความบรรยาย ต่อท้าย --oneline เมื่อใช้ร่วมกัน",
+    "json_help": "เอาต์พุต JSON ให้โปรแกรมอ่าน (มีผลเป็น --print ด้วย)",
+    "search_help": "ค้นหาสถานที่แล้วออก",
+
+    "zoom_invalid": "ต้องเป็นองศาที่มากกว่า 0 แต่ได้ {value}",
+    "dimension_invalid": "ต้องเป็นจำนวนช่องที่เป็นบวกหรือเปอร์เซ็นต์ (0 < % <= 100)",
+    "wind_units_invalid": "ต้องเป็น {choices} แต่ได้ {value}",
+    "flags_together": "ใช้ {first} ร่วมกับ {second} ไม่ได้",
+    "size_flags_together": "--width และ --height กำหนดขนาดของมุมมอง จึงใช้กับ {flags} ไม่ได้",
+    "view_flag_refused_today": ("{flag} ไม่มีเอาต์พุต {mode} ({flag} เป็นมุมมอง ส่วน {mode} "
+                                "บอกสภาพของวันนี้)"),
+    "view_flag_refused_now": ("{flag} ไม่มีเอาต์พุต {mode} ({flag} เป็นมุมมอง ส่วน {mode} "
+                              "บอกสภาพขณะนี้)"),
+
+    "weather_metric_help": "หน่วยเมตริก: เซลเซียส กม./ชม. (m/s ในภาษาที่ใช้หน่วยนี้) และมิลลิเมตร",
+    "weather_imperial_help": "หน่วยอิมพีเรียล: ฟาเรนไฮต์ mph และนิ้ว",
+    "weather_temp_range_help": ("สเกลของกราฟอุณหภูมิ: ปีปกติของที่นี่ (climate) เฉพาะพยากรณ์นี้ "
+                                "(forecast) หรือ -40 ถึง 50°C (world) ค่าเริ่มต้น: auto ซึ่งเป็น "
+                                "climate เมื่อหน้าต่างสูงพอ"),
+    "weather_no_shading_help": "ไม่แรเงากลางวันและกลางคืน หลังกราฟรายชั่วโมง",
+    "weather_year_help": ("เปิดที่มุมมองรายปี: อุณหภูมิสูงสุด ต่ำสุด และปริมาณฝน "
+                          "เทียบกับสิบปีที่ผ่านมา (v สลับ พยากรณ์ / เดือน / ปี)"),
+    "weather_month_help": ("เปิดที่อุณหภูมิรายชั่วโมงของเดือนนี้ (ลูกศรเลื่อนเดือน m สลับ "
+                           "อุณหภูมิ / ส่วนต่าง)"),
+    "weather_month_departure_help": "เปิดที่ส่วนต่างของเดือนนี้ จากค่าเฉลี่ยรายชั่วโมงสิบปี",
+
+    "tides_metric_help": "ความสูงเป็นเมตร",
+    "tides_imperial_help": "ความสูงเป็นฟุต",
+    "tides_location_help": "หาสถานีที่ใกล้ 'lat,lng' หรือชื่อสถานที่ที่สุด แทนตำแหน่งของคุณ",
+    "tides_station_help": "รหัสหรือชื่อสถานี (ผู้ให้บริการใดก็ได้)",
+    "tides_search_help": "ค้นหาสถานีแล้วออก ถ้าไม่ใส่คำค้นจะเหมือน --nearby",
+    "tides_nearby_help": "แสดงรายการสถานีน้ำขึ้นน้ำลงที่ใกล้ที่สุดแล้วออก",
+    "tides_month_help": "เปิดที่มุมมองรายเดือน: น้ำขึ้นน้ำลงแถวละหนึ่งวัน (v สลับมุมมอง)",
+    "tides_year_help": ("เปิดที่มุมมองรายปี: ช่วงน้ำขึ้นน้ำลงรายวันที่พยากรณ์ "
+                        "และค่าสูงต่ำสุดที่วัดได้ หากมี ต้องใช้แหล่งข้อมูลที่พยากรณ์ได้ตลอดปี"),
+    "tides_makeup_help": ("เปิดที่สิ่งที่ทำให้น้ำขึ้นน้ำลง: สาเหตุตลอดเดือน ปี "
+                          "และวัฏจักรยาวของดวงจันทร์ ต้องใช้แหล่งข้อมูลที่พยากรณ์ได้ตลอดปี"),
+
+    "sunshine_no_text_help": "ซ่อนข้อความประกอบ คงไว้เฉพาะสถานที่และนาฬิกา (t สลับ)",
+    "sunshine_year_help": ("เปิดที่มุมมองรายปี: แต่ละวันของปีเป็นคอลัมน์ท้องฟ้ากลางวันและกลางคืน "
+                           "(v สลับมุมมอง)"),
+    "sunshine_dst_help": ("ในมุมมองรายปี แสดงการปรับเวลาเป็นขั้น "
+                          "แต่ละวันตามเวลาต่างจาก UTC ของวันนั้น (ค่าเริ่มต้น: "
+                          "ใช้เวลาต่างจาก UTC ของวันนี้ทั้งปี)"),
+    "sunshine_hours_help": ("{choices}\nอ่านวันตามระบบชั่วโมงของธรรมเนียมหนึ่ง "
+                            "เวลาละหมาดตามแนวทางหรือมัซฮับที่ระบุ เช่น islamic-mwl มีรายการอยู่ใน "
+                            "'linecast hours --help' ค่าเริ่มต้น: ระบบของภาษาคุณเอง หากมี และ "
+                            "'linecast hours' บันทึกค่าที่เลือกไว้"),
+
+    "moon_no_text_help": "ซ่อนข้อความของมุมมองดวงจันทร์ (t สลับ ปฏิทินไม่เปลี่ยน)",
+    "moon_month_help": "เปิดที่มุมมองรายเดือน: ปฏิทินข้างขึ้นข้างแรมของเดือน (v สลับมุมมอง)",
+    "moon_calendar_help": ("{choices}\nเพิ่มปฏิทินดั้งเดิมพร้อมเทศกาล หรือ Old Farmer's "
+                           "Almanac ค่าเริ่มต้น: ปฏิทินของภาษาคุณเอง หากมี และ 'linecast "
+                           "calendar' บันทึกค่าที่เลือกไว้"),
+    "moon_week_start_help": ("วันแรกของสัปดาห์ในมุมมองรายเดือน ค่าเริ่มต้น: "
+                             "ตามปฏิทินของประเทศคุณ และ 'linecast week' บันทึกค่าที่เลือกไว้"),
+
+    "sky_facing_help": ("ทิศที่จะมอง: ทิศ (N, NE, E, …) หรือมุมทิศเป็นองศา (ค่าเริ่มต้น: "
+                        "ดวงจันทร์ถ้าอยู่เหนือขอบฟ้า ไม่เช่นนั้นดาวเคราะห์ที่สว่าง "
+                        "ไม่เช่นนั้นทิศใต้)"),
+    "sky_at_help": ("เปิดที่วัตถุบนท้องฟ้า ตามชื่อหรือหมายเลขแค็ตตาล็อก (Vega, Jupiter, Orion, M31) "
+                    "ซูมให้พอดีกรอบ"),
+    "sky_fov_help": ("ความกว้างของท้องฟ้าบนจอเป็นองศา 6 ถึง 236 (ค่าเริ่มต้น 110 ซูมขณะดูด้วย + "
+                     "และ -)"),
+    "sky_culture_help": ("{choices}\nวาดกลุ่มดาวและชื่อดาวของวัฒนธรรมอื่นแทนของ IAU และ t "
+                         "เปลี่ยนไปทีละแบบขณะดู ค่าเริ่มต้น: ท้องฟ้าของภาษาคุณเอง หากมี และ "
+                         "'linecast culture' บันทึกค่าที่เลือกไว้"),
+
+    "radar_metric_help": "หน่วยเมตริก: เซลเซียส กม./ชม. (m/s ในภาษาที่ใช้หน่วยนี้) และกิโลเมตร",
+    "radar_imperial_help": "หน่วยอิมพีเรียล: ฟาเรนไฮต์ mph และไมล์",
+    "radar_zoom_help": "จำนวนองศาละติจูดที่แสดงจากบนลงล่าง (ค่าเริ่มต้น 6)",
+    "radar_theme_help": ("{choices}\nสเกลสีที่ใช้วาดฝนและหิมะ t เลือกขณะดู ค่าเริ่มต้น: "
+                         "terminal สเกลที่สร้างจากชุดสีของเทอร์มินัลคุณเอง"),
+    "radar_layer_help": ("{choices}\nสิ่งที่แผนที่แสดง: ฝนและหิมะจากเรดาร์ "
+                         "หรือภาพรวมเมฆจากดาวเทียมรายชั่วโมง S สลับขณะดู ค่าเริ่มต้น: radar"),
+    "radar_layers_help": ("{choices}\nเพิ่มทับ: อุณหภูมิเป็นสีจาง ๆ และลมเป็นลูกศร c และ W "
+                          "เปิดปิดขณะดู ค่าเริ่มต้น: ไม่มีทั้งสองอย่าง"),
+    "radar_source_help": ("librewxr, rainviewer หรือ iem (NEXRAD เฉพาะสหรัฐฯ): ใช้แหล่งภาพเดียว "
+                          "แทนแหล่งที่เลือกให้ตามสถานที่ เพื่อเทียบสิ่งที่แต่ละแหล่งแสดง"),
+
+    "maps_metric_help": "หน่วยเมตริก: กิโลเมตรและเมตร",
+    "maps_imperial_help": "หน่วยอิมพีเรียล: ไมล์และฟุต",
+    "maps_no_text_help": "ซ่อนส่วนหัวและส่วนท้าย (t สลับ l ควบคุมป้ายชื่อ)",
+    "maps_zoom_help": ("จำนวนองศาละติจูดที่แสดงจากบนลงล่าง (ค่าเริ่มต้น 0.05 ในมุมมองถนน "
+                       "และ 4 ในมุมมองภูมิประเทศ)"),
+    "maps_view_help": ("แผนที่ถนน (street) ภาพนูนภูมิประเทศ (terrain) หรือ now: "
+                       "ลูกโลกภูมิประเทศพร้อมแสงกลางวันและเมฆ หมุนช้า ๆ "
+                       "โดยซ่อนข้อความและป้ายชื่อ (t, l, r สลับ) ค่าเริ่มต้น: street"),
+    "maps_to_help": "เส้นทางไปยังสถานที่หรือ 'lat,lng' จากจุดเริ่มต้น",
+    "maps_from_help": "เส้นทางจากสถานที่หรือ 'lat,lng' (ค่าเริ่มต้น: ตำแหน่งของคุณ)",
+    "maps_profile_help": "{choices}: วิธีเดินทางตามเส้นทาง (ค่าเริ่มต้น car)",
+
+    "completion_description": ("พิมพ์สคริปต์เติมคำสั่งอัตโนมัติสำหรับเชลล์ ครอบคลุมทุกคำสั่ง "
+                               "ตัวเลือก และชื่อสั้น"),
+    # Two spaces between the shells' instructions, where English has
+    # full stops after the commands
+    "completion_epilog": ("Bash และ zsh: source <(linecast completion bash)  Fish: linecast "
+                          "completion fish | source  Nushell: บันทึกสคริปต์ไว้ใน "
+                          "~/.config/nushell/completions แล้ว `use` จาก config.nu "
+                          "สคริปต์ครอบคลุมชื่อสั้นที่ `linecast link` สร้างไว้จนถึงตอนนั้น"),
+    "completion_shell_help": "bash, zsh, fish หรือ nu (nushell)",
+    "completion_unknown_shell": "linecast completion: ไม่รู้จักเชลล์ '{shell}'",
+    "completion_shells": "ต้องเป็นหนึ่งใน: {shells}",
+
+    "link_description": "สร้าง (หรือลบ) คำสั่งสั้นเป็นลิงก์ไปยัง linecast",
+    "link_dir_help": "ที่วางลิงก์ (ค่าเริ่มต้น: ข้าง linecast)",
+    "link_remove_help": "ลบลิงก์ที่คำสั่งนี้สร้างไว้",
+    "link_in": "ใน {directory}:",
+    "link_linked": "{name}: ลิงก์ไปยัง linecast แล้ว",
+    "link_copied": "{name}: คัดลอกจาก linecast แล้ว",
+    "link_kept": "ลิงก์ไว้แล้ว: {names}",
+    "link_refused": ("{name}: มีโปรแกรมอื่นติดตั้งอยู่ที่นี่ จึงไม่แตะต้อง (ใช้ alias "
+                     "{name}='linecast {name}' แทน)"),
+    "link_not_on_path": "{directory} ไม่อยู่ใน PATH ของคุณ",
+    "link_removed": "ลบแล้ว: {names}",
+    "link_none_removed": "ไม่มีอะไรให้ลบ",
+    "link_not_ours": "{name}: ไม่ใช่ลิงก์ไปยัง linecast จึงไม่แตะต้อง",
+    "link_no_binary": ("linecast link ต้องใช้ไฟล์โปรแกรม linecast ที่ติดตั้งแล้ว ให้เรียกเป็น "
+                       "`linecast link` ไม่ใช่ผ่าน python -m"),
+    "link_not_a_directory": "{directory} ไม่ใช่ไดเรกทอรี",
+    "link_cannot_write": ("เขียนใน {directory} ไม่ได้: {reason} ใช้ --dir เพื่อวางลิงก์ "
+                          "ในไดเรกทอรีของคุณเองที่อยู่ใน PATH เช่น ~/.local/bin"),
+
+    "unknown_command": "linecast: ไม่รู้จักคำสั่ง '{command}'",
+    "did_you_mean": "หมายถึง '{command}' ใช่ไหม",
+    "run_help": "เรียกใช้ 'linecast --help' เพื่อดูวิธีใช้",
+    "place_not_found": "ไม่พบสถานที่ที่ตรงกับ \"{query}\"",
+    "place_off_planet": ("\"{query}\" ไม่อยู่บนโลก: ละติจูดมีค่าตั้งแต่ -90 ถึง 90 "
+                         "และลองจิจูดตั้งแต่ -180 ถึง 180"),
+    "search_failed": "ค้นหาไม่สำเร็จ: {error}",
+    "location_unknown": "ระบุตำแหน่งไม่ได้",
+    "weather_unavailable": "ดึงข้อมูลสภาพอากาศไม่ได้",
+    # "หรือ:" is padded to the cells of "วิธีใช้:"
+    "search_usage_flag": "วิธีใช้: {prog} --location LAT,LNG",
+    "search_usage_or": " หรือ: linecast location set LAT,LNG",
+    "search_usage": "วิธีใช้: linecast location set LAT,LNG",
+    "maps_invalid_profile": "maps: วิธีเดินทาง '{profile}' ไม่ถูกต้อง — เลือก {choices}",
+    "maps_geocoder_unreachable": "maps: ติดต่อบริการค้นหาพิกัดสำหรับ {flag} ไม่ได้",
+    "radar_unknown_theme": "ไม่รู้จักธีมเรดาร์ \"{theme}\" ธีมที่มี: {themes}",
+    "radar_unknown_layers": "มีชั้นเรดาร์ที่ไม่รู้จักใน \"{layers}\" ชั้นที่มี: temp, wind",
+    "radar_unknown_layer": "ไม่รู้จักชั้นเรดาร์ ชั้นที่มี: radar, satellite",
+    "radar_unknown_source": "ไม่รู้จักแหล่งเรดาร์ แหล่งที่มี: librewxr, rainviewer, iem",
+    "sky_not_a_direction": "ไม่ใช่ทิศ: {text}",
+    "sky_not_found": "ไม่มีสิ่งใดบนท้องฟ้าชื่อ {name}",
+    "sky_not_found_near": "ไม่มีสิ่งใดบนท้องฟ้าชื่อ {name} หมายถึง {near} ใช่ไหม",
+    "tides_no_station_matching": ("ไม่พบสถานีที่ตรงกับ \"{query}\" ลอง `linecast tides "
+                                  "--nearby` เพื่อแสดงรายการสถานีที่ใกล้ที่สุด"),
+    "tides_location_unknown": "ระบุตำแหน่งเพื่อค้นหาสถานีน้ำขึ้นน้ำลงไม่ได้",
+    "tides_no_station": ("ไม่มีสถานีน้ำขึ้นน้ำลงภายใน 100 ไมล์ทะเล "
+                         "และแบบจำลองน้ำขึ้นน้ำลงทั่วโลกไม่ครอบคลุมที่นี่ (อยู่ในแผ่นดิน?)"),
+    "tides_no_station_try": ("ลอง `linecast tides --nearby` เพื่อแสดงรายการสถานีที่ใกล้ที่สุด "
+                             "หรือ `linecast tides --station <รหัสหรือชื่อ>`"),
+    "tides_tidecheck_hint": ("หากต้องการสถานีมากขึ้น ให้ตั้ง LINECAST_TIDECHECK_KEY "
+                             "(ฟรีที่ tidecheck.com)"),
+    "tides_view_unavailable": ("ใช้ {flag} กับ {station} ไม่ได้: "
+                               "แหล่งข้อมูลนี้ไม่มีพยากรณ์ตลอดปี ลอง --month"),
+    "tides_nearest": "สถานีน้ำขึ้นน้ำลงที่ใกล้ที่สุด:",
+    "tides_more_stations": "... และอีก {n} สถานี",
+    "tides_station_hint": "ใช้ `linecast tides --station <รหัสหรือชื่อ>` เพื่อดูสถานีหนึ่ง",
+    "tidecheck_used": "TideCheck: ใช้คำขอแบบฟรีไปแล้ว {used} จาก {limit} ครั้งในวันนี้ (UTC)",
+    "tidecheck_spent": ("TideCheck: ใช้คำขอแบบฟรีครบทั้ง {limit} ครั้งแล้วในวันนี้ (UTC) "
+                        "ใช้ได้เฉพาะผลที่แคชไว้จนกว่าจะรีเซ็ต"),
+    "tidecheck_sent": "TideCheck: ส่งคำขอไปแล้ว {used} ครั้งในวันนี้ (UTC)",
+
+    "doctor_description": ("แสดงว่า linecast เก็บไฟล์ไว้ที่ไหน เห็นอะไรจากเทอร์มินัล "
+                           "และผู้ให้บริการใดตอบสนอง"),
+    "doctor_offline_help": "ข้ามการตรวจสอบผู้ให้บริการ",
+    "doctor_json_help": "รายงานเดียวกันเป็นออบเจ็กต์ JSON เดียว สำหรับรายงานบั๊ก",
+
+    "setting_fixed": "กำหนดไว้",
+    "setting_overridden": "การตั้งค่าที่บันทึกไว้ ({saved}) ถูกแทนที่โดย {source}",
+    "setting_run_to_fix": "เรียกใช้ {commands} เพื่อกำหนดค่าไว้",
+    "setting_run_to_fix_one": "เรียกใช้ {commands} เพื่อกำหนดค่าหนึ่งไว้",
+    "setting_run_auto_default": "เรียกใช้ '{command}' เพื่อกลับไปใช้ค่าเริ่มต้น",
+    "setting_run_auto_again": "เรียกใช้ '{command}' เพื่อกลับไปใช้ตามภาษาอีกครั้ง",
+    "setting_run_auto_instead": "เรียกใช้ '{command}' เพื่อเปลี่ยนไปใช้ตามภาษาแทน",
+    "setting_help_show": "แสดงการตั้งค่า {name} ปัจจุบัน (ค่าเริ่มต้น)",
+    "setting_help_auto_language": "ล้างการตั้งค่าที่บันทึกไว้ และใช้ตามภาษา",
+    "config_unsaved": "บันทึกการตั้งค่าลง {path} ไม่ได้: {reason}",
+    "config_unreadable": "อ่านไฟล์ไม่ได้ ({error}) แก้ไขหรือลบไฟล์ แล้วลองอีกครั้ง",
+    "config_not_object": "ไฟล์ไม่มีออบเจ็กต์ JSON แก้ไขหรือลบไฟล์ แล้วลองอีกครั้ง",
+
+    "location_description": "แสดงหรือตั้งสถานที่คงที่ ซึ่งใช้แทนการระบุตำแหน่งจาก IP",
+    "location_help_set": "บันทึกสถานที่คงที่",
+    "location_help_place": "ชื่อสถานที่หรือ 'lat,lng'",
+    "location_help_auto": "ล้างสถานที่คงที่ และใช้การระบุตำแหน่งจาก IP",
+    "location_help_search": "แสดงรายการสถานที่ที่ตรงกับคำค้น",
+    "location_help_query": "ส่วนหนึ่งของชื่อสถานที่",
+    "location_auto_tag": "auto (ระบุตำแหน่งจาก IP)",
+    "location_run_auto": "เรียกใช้ 'linecast location auto' เพื่อกลับไปใช้การระบุตำแหน่งจาก IP",
+    "location_set": "ตั้งสถานที่เป็น {label} ({latlng}) แล้ว",
+    "location_auto": "ตั้งสถานที่เป็น auto (ระบุตำแหน่งจาก IP) แล้ว",
+
+    "language_description": "แสดงหรือตั้งภาษาที่ linecast ใช้",
+    "language_help_action": ("แสดงภาษาปัจจุบัน (ค่าเริ่มต้น) บันทึกรหัสภาษา หรือ auto "
+                             "เพื่อใช้ตามภาษาของเทอร์มินัล"),
+    "language_epilog": ("ภาษา: {codes} ภาษาตามภูมิภาค: {variants} ใช้ชื่อโลแคลได้ด้วย "
+                        "(zh-TW คือ zh-Hant, pt_BR คือ pt) และรหัสสองตัวอักษรอื่น "
+                        "จะเก็บไว้ให้ผู้ให้บริการที่เผยแพร่ในภาษานั้น (เช่น คำเตือนของอินเดีย) "
+                        "ส่วนที่เหลือยังเป็นภาษาอังกฤษ"),
+    "language_invalid": "'{value}' ไม่ใช่รหัสภาษา เลือกจาก {codes}",
+    "language_unspoken": ("linecast ไม่มีภาษานี้ จึงใช้ภาษาอังกฤษ "
+                          "เว้นแต่ส่วนที่ผู้ให้บริการมีภาษานี้"),
+    "language_default": "ค่าเริ่มต้น",
+    "language_pick": "เรียกใช้ 'linecast language <code>' เพื่อเลือกหนึ่งใน:",
+    "language_variants": "หรือภาษาตามภูมิภาค:",
+    "language_run_auto": "เรียกใช้ 'linecast language auto' เพื่อใช้ตามภาษาของเทอร์มินัล",
+    "language_set": "ตั้งภาษาเป็น {code} ({name}) แล้ว",
+    "language_auto_locale": "ตั้งภาษาเป็น auto ({code} {name} จาก {source}) แล้ว",
+    "language_auto_english": "ตั้งภาษาเป็น auto (ภาษาอังกฤษ) แล้ว",
+
+    "units_description": "แสดงหรือตั้งหน่วยวัดที่ต้องการ",
+    "units_help_metric": "เซลเซียส กม./ชม. (m/s ในบางภาษา) มม. และเมตร ในทุกที่",
+    "units_help_imperial": "ฟาเรนไฮต์ mph นิ้ว และฟุต ในทุกที่",
+    "units_help_auto": "ล้างหน่วยที่บันทึกไว้ และใช้หน่วยของประเทศคุณ",
+    "units_auto_unknown": "auto: ไม่ทราบประเทศ จึงใช้ metric",
+    "units_set_metric": "ตั้งหน่วยเป็น metric (เซลเซียส กม./ชม. หรือ m/s มม. เมตร) แล้ว",
+    "units_set_imperial": "ตั้งหน่วยเป็น imperial (ฟาเรนไฮต์ mph นิ้ว ฟุต) แล้ว",
+    "units_auto": "ตั้งหน่วยเป็น auto (เมตริก ส่วนในสหรัฐฯ ใช้อิมพีเรียล) แล้ว",
+
+    "wind_description": "แสดงหรือตั้งหน่วยความเร็วลมใน weather และ radar",
+    "wind_help_kmh": "กิโลเมตรต่อชั่วโมง ไม่ว่าหน่วยอื่นจะเป็นอะไร",
+    "wind_help_ms": "เมตรต่อวินาที ไม่ว่าหน่วยอื่นจะเป็นอะไร",
+    "wind_help_mph": "ไมล์ต่อชั่วโมง ไม่ว่าหน่วยอื่นจะเป็นอะไร",
+    "wind_help_kn": "นอต ไม่ว่าหน่วยอื่นจะเป็นอะไร",
+    "wind_help_auto": "ล้างหน่วยลมที่บันทึกไว้ และใช้ตามหน่วยและภาษา",
+    "wind_auto_tag": "auto: หน่วย {units}, {code}",
+    "wind_set": "ตั้งความเร็วลมเป็น {unit} แล้ว",
+    "wind_auto": "ตั้งความเร็วลมเป็น auto (ตามหน่วยและภาษา) แล้ว",
+
+    "clock_description": "แสดงหรือตั้งรูปแบบนาฬิกาที่ต้องการ (12 ชั่วโมงหรือ 24 ชั่วโมง)",
+    "clock_help_12": "นาฬิกาแบบ 12 ชั่วโมงในทุกที่",
+    "clock_help_24": "นาฬิกาแบบ 24 ชั่วโมงในทุกที่",
+    "clock_help_auto": "ล้างนาฬิกาที่บันทึกไว้ และใช้แบบของประเทศคุณ",
+    "clock_value": "{n} ชั่วโมง",
+    "clock_auto_unknown": "auto: ไม่ทราบประเทศ จึงใช้ 24 ชั่วโมง",
+    "clock_set": "ตั้งนาฬิกาเป็นแบบ {n} ชั่วโมงแล้ว",
+    "clock_auto": "ตั้งนาฬิกาเป็น auto (ตามประเทศ) แล้ว",
+
+    "week_description": "แสดงหรือตั้งวันแรกของสัปดาห์ ในมุมมองรายเดือนของ moon",
+    "week_help_monday": "เริ่มสัปดาห์ด้วยวันจันทร์ในทุกที่",
+    "week_help_sunday": "เริ่มสัปดาห์ด้วยวันอาทิตย์ในทุกที่",
+    "week_help_saturday": "เริ่มสัปดาห์ด้วยวันเสาร์ในทุกที่",
+    "week_help_auto": "ล้างการตั้งค่าสัปดาห์ที่บันทึกไว้ และใช้แบบของประเทศคุณ",
+    "week_auto_unknown": "auto: ไม่ทราบประเทศ จึงใช้ monday",
+    "week_set": "ตั้งให้สัปดาห์เริ่มด้วย {week} แล้ว",
+    "week_auto": "ตั้งสัปดาห์เป็น auto (ตามประเทศ) แล้ว",
+
+    "dates_description": "แสดงหรือตั้งปฏิทินที่ใช้เขียนวันที่",
+    "dates_help_gregorian": "วันที่แบบเกรกอเรียนในทุกภาษา",
+    "dates_help_solar_hijri": "วันที่แบบฮิจเราะห์สุริยคติ ปฏิทินราชการของอิหร่าน ในทุกภาษา",
+    "dates_auto_tag": "auto: solar-hijri เมื่อใช้ --lang fa นอกนั้น gregorian",
+    "dates_set": "ตั้งวันที่เป็นปฏิทิน {choice} ในทุกภาษาแล้ว",
+    "dates_auto": "ตั้งวันที่เป็น auto (solar-hijri เมื่อใช้ --lang fa นอกนั้น gregorian) แล้ว",
+
+    "digits_description": "แสดงหรือตั้งตัวเลขที่ใช้เขียนจำนวน",
+    "digits_help_latin": "0-9 ในทุกภาษา",
+    "digits_help_native": ("ตัวเลขของภาษานั้นเอง (۰-۹ ในภาษาเปอร์เซีย) "
+                           "ภาษาที่ไม่มีตัวเลขของตัวเองไม่ได้รับผลกระทบ"),
+    "digits_auto_tag": "auto: ตัวเลขของภาษานั้นถ้ามี นอกนั้น 0-9",
+    "digits_set_latin": "ตั้งตัวเลขเป็น 0-9 ในทุกภาษาแล้ว",
+    "digits_set_native": "ตั้งตัวเลขเป็นตัวเลขของแต่ละภาษาเท่าที่มีแล้ว",
+    "digits_auto": "ตั้งตัวเลขเป็น auto (ตัวเลขของภาษานั้นถ้ามี นอกนั้น 0-9) แล้ว",
+
+    "icons_description": "แสดงหรือตั้งชุดไอคอนที่ต้องการ",
+    "icons_help_nerd": "สัญลักษณ์ Nerd Font ในทุกที่ (ฟอนต์ของคุณต้องเป็น Nerd Font)",
+    "icons_help_emoji": "อีโมจิมาตรฐานในทุกที่",
+    "icons_help_plain": "Unicode ธรรมดาในทุกที่",
+    "icons_help_auto": "ล้างไอคอนที่บันทึกไว้ และตรวจจับจากเทอร์มินัล",
+    "icons_detected": "ตรวจจับจากเทอร์มินัล เอาต์พุตที่ส่งผ่าน pipe เป็น plain เสมอ",
+    "icons_set_nerd": "ตั้งไอคอนเป็น nerd (สัญลักษณ์ Nerd Font) แล้ว",
+    "icons_set_emoji": "ตั้งไอคอนเป็น emoji (อีโมจิมาตรฐาน) แล้ว",
+    "icons_set_plain": "ตั้งไอคอนเป็น plain (Unicode ธรรมดา) แล้ว",
+    "icons_auto": "ตั้งไอคอนเป็น auto (ตรวจจับจากเทอร์มินัล) แล้ว",
+
+    "calendar_description": "แสดงหรือตั้งปฏิทินดั้งเดิมที่มุมมองดวงจันทร์ใช้",
+    "calendar_help_chinese": "农历 — เดือนนับจากจันทร์ดับที่ UTC+8",
+    "calendar_help_japanese": "旧暦 — กฎเดียวกันที่ UTC+9",
+    "calendar_help_korean": "음력 — กฎเดียวกันที่ UTC+9",
+    "calendar_help_vietnamese": "âm lịch — กฎเดียวกันที่ UTC+7",
+    "calendar_help_thai": "จันทรคติไทย — การคำนวณแบบสุริยยาตร์ พร้อมวันพระและเทศกาล",
+    "calendar_help_hawaiian": "Kaulana Mahina — นับคืนจากจันทร์เสี้ยวแรกที่มองเห็นเหนือฮาวาย",
+    "calendar_help_samoan": "อเมริกันซามัว — นับคืนจากจันทร์เสี้ยวแรกที่มองเห็นเหนือปาโกปาโก",
+    "calendar_help_chamorro": "กวม — นับคืนจากจันทร์เสี้ยวแรกที่มองเห็นเหนือฮากัตญา",
+    "calendar_help_refaluwasch": "CNMI — คืนเดียวกัน พร้อมชื่อภาษา CHamoru และ Refaluwasch คู่กัน",
+    "calendar_help_islamic": ("Umm al-Qura — วันที่ฮิจเราะห์ตามกฎราชการของซาอุดีอาระเบีย "
+                              "พร้อมรอมฎอน อีดทั้งสอง และวันสำคัญอื่น ๆ"),
+    "calendar_help_hebrew": ("ฮีบรู — วันที่ตามปฏิทินแบบตายตัว พร้อมโรชฮาชานาห์ ปัสคา "
+                             "และวันหยุดอื่น ๆ"),
+    "calendar_help_icelandic": ("Misseristal — สัปดาห์ของฤดูร้อนและฤดูหนาว ในปฏิทินไอซ์แลนด์โบราณ "
+                                "เดือนตั้งแต่ Harpa ถึง Einmánuður และวันกับดวงจันทร์ที่มีชื่อเรียก"),
+    "calendar_help_almanac": "Old Farmer's Almanac — การทำสวนตามดวงจันทร์และช่วงโซลูนาร์",
+    "calendar_help_none": "ไม่มีบรรทัดปฏิทิน ไม่ว่าจะใช้ภาษาใด",
+    "calendar_help_auto": "ล้างปฏิทินที่บันทึกไว้ และใช้ตามภาษา",
+    "calendar_natural": ("chinese เมื่อใช้ --lang zh, japanese กับ ja, korean กับ ko, vietnamese "
+                         "กับ vi, thai กับ th, islamic กับ fa, ar หรือ ur, hebrew กับ he, icelandic "
+                         "กับ is นอกนั้น none"),
+    "calendar_set_none": "ปิดปฏิทินแล้ว แผงดวงจันทร์แสดงเฉพาะบรรทัดข้างขึ้นข้างแรม",
+    "calendar_set_lunisolar": ("ตั้งปฏิทินเป็น {choice} แล้ว: มุมมองดวงจันทร์แสดงวันที่ทางจันทรคติ "
+                               "สารท และเทศกาลถัดไป ในทุกภาษา"),
+    "calendar_set_hawaiian": ("ตั้งปฏิทินเป็น {choice} แล้ว: มุมมองดวงจันทร์บอกชื่อแต่ละคืน — "
+                              "pō mahina, anahulu และคำแนะนำ — ในทุกภาษา"),
+    "calendar_set_samoan": ("ตั้งปฏิทินเป็น {choice} แล้ว: มุมมองดวงจันทร์บอกชื่อแต่ละคืน "
+                            "ตามปฏิทินจันทรคติของอเมริกันซามัว — Masina Fou ถึง Masina Maunā — "
+                            "ในทุกภาษา"),
+    "calendar_set_chamorro": ("ตั้งปฏิทินเป็น {choice} แล้ว: มุมมองดวงจันทร์บอกชื่อแต่ละคืน "
+                              "ตามปฏิทินจันทรคติของกวม — Sinahen Håcha ถึง Sinahi — ในทุกภาษา"),
+    "calendar_set_refaluwasch": ("ตั้งปฏิทินเป็น {choice} แล้ว: มุมมองดวงจันทร์บอกชื่อแต่ละคืน "
+                                 "ตามปฏิทินจันทรคติของ CNMI ชื่อภาษา CHamoru "
+                                 "คู่กับชื่อภาษา Refaluwasch ในทุกภาษา"),
+    "calendar_set_islamic": ("ตั้งปฏิทินเป็น {choice} แล้ว: มุมมองดวงจันทร์แสดงวันที่ฮิจเราะห์ "
+                             "ตามปฏิทิน Umm al-Qura เดือนถัดไป และวันสำคัญถัดไป ในทุกภาษา"),
+    "calendar_set_hebrew": ("ตั้งปฏิทินเป็น {choice} แล้ว: มุมมองดวงจันทร์แสดงวันที่ฮีบรู "
+                            "เดือนถัดไป และวันหยุดถัดไป ในทุกภาษา"),
+    "calendar_set_icelandic": ("ตั้งปฏิทินเป็น {choice} แล้ว: "
+                               "มุมมองดวงจันทร์แสดงสัปดาห์ของฤดูร้อนหรือฤดูหนาว เดือน "
+                               "และวันกับดวงจันทร์ที่มีชื่อเรียก ของปฏิทินไอซ์แลนด์โบราณ ในทุกภาษา"),
+    "calendar_set_thai": ("ตั้งปฏิทินเป็น {choice} แล้ว: มุมมองดวงจันทร์แสดงวันที่ทางจันทรคติ "
+                          "วันพระถัดไป และเทศกาลถัดไป ในทุกภาษา"),
+    "calendar_set_almanac": ("ตั้งปฏิทินเป็น {choice} แล้ว: มุมมองดวงจันทร์แสดงหลักการทำสวน "
+                             "ของ Old Farmer's และช่วงโซลูนาร์ของวัน ในทุกภาษา"),
+    "calendar_auto": ("ตั้งปฏิทินเป็น auto แล้ว (chinese เมื่อใช้ --lang zh, japanese กับ ja, "
+                      "korean กับ ko, vietnamese กับ vi, thai กับ th, islamic กับ fa, ar หรือ ur, "
+                      "hebrew กับ he, icelandic กับ is นอกนั้น none)"),
+
+    # The prayers keep the transliterated names sunshine shows (Fajr,
+    # Asr, Isha); the schools are the มัซฮับ, as Thai Muslims write them.
+    "hours_description": "แสดงหรือตั้งระบบชั่วโมงที่ sunshine ใช้อ่านวัน",
+    "hours_help_halachic": ("zmanim ตาม Gr\"a: แบ่งช่วงดวงอาทิตย์ขึ้นถึงตกเป็นสิบสองส่วน "
+                            "พร้อมเวลาสำคัญของวัน"),
+    "hours_help_halachic_mga": ("zmanim ตาม Magen Avraham: จาก alot ถึง tzeit "
+                                "เผื่อข้างละเจ็ดสิบสองนาที"),
+    "hours_help_roman": "สิบสอง horae ในกลางวัน สี่ vigiliae ในกลางคืน",
+    "hours_help_japanese": "不定時法 — หกโคกุของกลางวันและหกโคกุของกลางคืน ตามระฆังสมัยเอโดะ",
+    "hours_help_islamic": ("เวลาละหมาด ตั้งแต่ Fajr ถึง Isha ตามแนวทางของประเทศ "
+                           "และการถือศีลอดในเดือนรอมฎอน"),
+    "hours_help_islamic_hanafi": "เหมือนกัน แต่ใช้เวลา Asr ของมัซฮับฮะนะฟี",
+    "hours_help_islamic_shafii": "เหมือนกัน แต่ใช้เวลา Asr ของมัซฮับชาฟิอี",
+    "hours_help_method": "แนวทางของ {name}",
+    "hours_help_swahili": "เวลาแบบสวาฮีลี: saa 1 asubuhi คือเจ็ดโมงเช้า saa 1 usiku คือหนึ่งทุ่ม",
+    "hours_help_none": "ไม่ใช้ระบบชั่วโมง ไม่ว่าจะใช้ภาษาใด",
+    "hours_help_auto": "ล้างระบบชั่วโมงที่บันทึกไว้ และใช้ตามภาษา",
+    "hours_natural": "swahili เมื่อใช้ --lang sw นอกนั้น none",
+    "hours_run_to_choose": "เรียกใช้ {commands} เพื่ออ่านวันตามระบบนั้น",
+    "hours_run_auto": "เรียกใช้ '{command}' เพื่อล้างการตั้งค่า",
+    "hours_set_none": "ปิดระบบชั่วโมงแล้ว sunshine ใช้นาฬิกาปกติ",
+    "hours_set_halachic": ("ตั้งระบบชั่วโมงเป็น {choice} แล้ว: sunshine อ่านวันตาม zmanim ของ "
+                           "Gr\"a: สิบสองชั่วโมงจากดวงอาทิตย์ขึ้นถึงตก "
+                           "และเวลาสำคัญของวันตั้งแต่ alot ถึง tzeit"),
+    "hours_set_halachic_mga": ("ตั้งระบบชั่วโมงเป็น {choice} แล้ว: sunshine อ่านวันตาม zmanim "
+                               "ของ Magen Avraham: สิบสองชั่วโมงจาก alot ถึง tzeit "
+                               "ห่างจากดวงอาทิตย์ข้างละเจ็ดสิบสองนาที"),
+    "hours_set_roman": ("ตั้งระบบชั่วโมงเป็น {choice} แล้ว: sunshine อ่านวันตามสิบสอง horae "
+                        "ของกลางวันและสี่ vigiliae ของกลางคืน"),
+    "hours_set_japanese": ("ตั้งระบบชั่วโมงเป็น {choice} แล้ว: sunshine "
+                           "อ่านวันตามหกโคกุของกลางวันและกลางคืน 明六つ ถึง 暮六つ "
+                           "ตามที่ระฆังสมัยเอโดะตี"),
+    "hours_set_islamic": ("ตั้งระบบชั่วโมงเป็น {choice} แล้ว: sunshine อ่านวันตามเวลาละหมาด "
+                          "ตั้งแต่ Fajr ถึง Isha ตามแนวทางของประเทศ และการถือศีลอดในเดือนรอมฎอน"),
+    "hours_set_swahili": ("ตั้งระบบชั่วโมงเป็น {choice} แล้ว: sunshine อ่านวันตามเวลาแบบสวาฮีลี: "
+                          "สิบสองชั่วโมงนับจากหกโมงเช้า และสิบสองชั่วโมงนับจากหกโมงเย็น "
+                          "saa 1 asubuhi คือเจ็ดโมงเช้า"),
+    "hours_set_islamic_hanafi": ("ตั้งระบบชั่วโมงเป็น {choice} แล้ว: sunshine อ่านวันตามเวลาละหมาด "
+                                 "โดยใช้เวลา Asr ที่ช้ากว่าของมัซฮับฮะนะฟี"),
+    "hours_set_islamic_shafii": ("ตั้งระบบชั่วโมงเป็น {choice} แล้ว: sunshine อ่านวันตามเวลาละหมาด "
+                                 "โดยใช้เวลา Asr ของมัซฮับชาฟิอี ไม่ว่าจะอยู่ประเทศใด"),
+    "hours_set_method": ("ตั้งระบบชั่วโมงเป็น {choice} แล้ว: sunshine อ่านวันตามเวลาละหมาด "
+                         "ตามแนวทางของ {name} ไม่ว่าจะอยู่ประเทศใด"),
+    "hours_auto": "ตั้งระบบชั่วโมงเป็น auto แล้ว (swahili เมื่อใช้ --lang sw นอกนั้น none)",
+
+    "culture_description": ("แสดงหรือตั้งวัฒนธรรมท้องฟ้าที่คำสั่ง sky วาด: "
+                            "ใช้กลุ่มดาวและชื่อดาวของวัฒนธรรมใด"),
+    "culture_help_none": "ท้องฟ้าแบบ IAU ไม่ว่าจะใช้ภาษาใด",
+    "culture_help_auto": "ล้างวัฒนธรรมที่บันทึกไว้ และใช้ตามภาษา",
+    "culture_natural": "chinese เมื่อใช้ --lang zh นอกนั้นท้องฟ้าแบบ IAU",
+    "culture_run_to_fix": ("เรียกใช้ 'linecast culture NAME' เพื่อกำหนดค่าหนึ่งไว้ และ "
+                           "'linecast culture --help' จะแสดงรายการทั้งหมด"),
+    "culture_set_none": "ปิดวัฒนธรรมท้องฟ้าแล้ว sky ใช้กลุ่มดาวและชื่อตาม IAU",
+    "culture_set": ("ตั้งวัฒนธรรมท้องฟ้าเป็น {choice} แล้ว: sky "
+                    "วาดกลุ่มดาวและชื่อดาวแบบ{title} ในทุกภาษา"),
+    "culture_auto": "ตั้งวัฒนธรรมท้องฟ้าเป็น auto แล้ว (chinese เมื่อใช้ --lang zh นอกนั้นท้องฟ้าแบบ IAU)",
+}
+
+
+DOCTOR = {
+    "paths": "ตำแหน่งไฟล์",
+    "terminal": "เทอร์มินัล",
+    "preferences": "การตั้งค่า",
+    "environment": "ตัวแปรสภาพแวดล้อม",
+    "providers": "ผู้ให้บริการ",
+    "version": "รุ่น",
+    "platform": "แพลตฟอร์ม",
+    "install": "การติดตั้ง",
+    "settings": "ไฟล์ตั้งค่า",
+    "cache": "แคช",
+    "map_tiles": "ไทล์แผนที่",
+    "color": "สี",
+    "size": "ขนาด",
+    "icons": "ไอคอน",
+    "glyph_check": "ทดสอบสัญลักษณ์",
+    "glyph_width": "ความกว้างสัญลักษณ์",
+    "theme": "ธีม",
+    "right_to_left": "ขวาไปซ้าย",
+    "script_check": "ทดสอบอักษร",
+    "units": "หน่วย",
+    "wind": "ลม",
+    "clock": "นาฬิกา",
+    "week": "สัปดาห์",
+    "dates": "วันที่",
+    "digits": "ตัวเลข",
+    "location": "สถานที่",
+    "language": "ภาษา",
+    "calendar": "ปฏิทิน",
+    "culture": "วัฒนธรรมท้องฟ้า",
+    "hours": "ระบบชั่วโมง",
+    "install_temporary": "ชั่วคราว (get.sh) ใช้ `pip install linecast` เพื่อติดตั้งไว้ถาวร",
+    "settings_exists": "มีอยู่: {keys}",
+    "settings_ignored": "{name} (ข้ามไป)",
+    "settings_no_keys": "ไม่มีคีย์",
+    "not_created": "ยังไม่ได้สร้าง",
+    "cache_exists": "มีอยู่: {count} ไฟล์ {size}",
+    "more_than": "มากกว่า {count}",
+    "cache_writable": "เขียนได้",
+    "cache_not_writable": "เขียนไม่ได้ ({reason})",
+    "map_tiles_size": "ในจำนวนนี้ {size} (สูงสุด {cap} ล้างเมื่อ maps เริ่มทำงาน)",
+    "cache_legacy": "ตำแหน่งเก่า ~/Library/Caches/linecast จะใช้แทนเมื่อลบที่นี่ออก",
+    "size_unknown": "ไม่ทราบ (ไม่ใช่เทอร์มินัล)",
+    "unset": "ไม่ได้ตั้ง",
+    "set": "ตั้งแล้ว",
+    "not_tty": "stdout ไม่ใช่ tty",
+    "theme_classic": "ชุดสีคงที่ (--classic-colors)",
+    "theme_probed": "ชุดสีของเทอร์มินัล (สอบถามแล้ว)",
+    "theme_not_tty": "ชุดสีคงที่ (ไม่ได้สอบถาม: stdout ไม่ใช่ tty)",
+    "theme_no_answer": "ชุดสีคงที่ (เทอร์มินัลไม่ตอบการสอบถาม)",
+    "theme_tmux": "อยู่ใน {name} การส่งต่อชุดสีของเทอร์มินัลต้องใช้ tmux 3.6 ขึ้นไป",
+    "icons_nerd": "nerd font (เทอร์มินัลนี้มีสัญลักษณ์ในตัว)",
+    "icons_emoji": ("emoji (เทอร์มินัลแบบโต้ตอบ เรียกใช้ 'linecast icons nerd' "
+                    "ถ้าฟอนต์ของคุณเป็น Nerd Font)"),
+    "icons_plain_not_tty": "plain (stdout ไม่ใช่ tty)",
+    "icons_plain_console": ("plain (ไม่ทราบว่าคอนโซลนี้แสดงอีโมจิได้หรือไม่ "
+                            "ใช้ 'linecast icons' เพื่อเลือกชุด)"),
+    "glyphs_measured": "คำตอบของเทอร์มินัลนี้เอง",
+    "glyphs_assumed": "ค่าที่สันนิษฐาน เทอร์มินัลไม่ตอบการสอบถาม",
+    "bidi_off": "ไม่จัดลำดับ (LINECAST_BIDI=off)",
+    "bidi_terminal_set": ("เทอร์มินัล (LINECAST_BIDI=terminal) จัดลำดับแต่ละส่วนและเชื่อมตัวอักษร "
+                          "ในตำแหน่งที่ linecast จัดวาง"),
+    "bidi_terminal_known": ("{terminal} จัดลำดับแต่ละส่วนและเชื่อมตัวอักษร "
+                            "ในตำแหน่งที่ linecast จัดวาง"),
+    "bidi_misplaces": ("{terminal} วาดข้อความที่ตามหลังข้อความขวาไปซ้าย เลยไปทางขวามากเกินไป "
+                       "ซึ่ง linecast แก้ไม่ได้ สำหรับภาษาเปอร์เซีย อาหรับ หรือฮีบรู "
+                       "ให้ใช้เทอร์มินัลอื่น"),
+    "bidi_reads_backwards": ("ถ้าภาษาเปอร์เซีย อาหรับ หรือฮีบรูแสดงกลับด้าน "
+                             "แสดงว่าการแสดงผล bidi ของเทอร์มินัลปิดอยู่ ให้ตั้ง "
+                             "LINECAST_BIDI=linecast"),
+    "bidi_linecast": "linecast จัดลำดับและเชื่อมตัวอักษร แล้วขอให้เทอร์มินัลวาดตามที่ส่งไป",
+    "bidi_tmux": ("ใน tmux คำขอนี้จะถึงเทอร์มินัลชั้นนอกก็ต่อเมื่อมี "
+                  "'set -g allow-passthrough on'"),
+    "tides_units": "น้ำขึ้นน้ำลง {units} ({source})",
+    "location_auto": "auto (ระบุตำแหน่งจาก IP)",
+    "nothing_set": "ไม่ได้ตั้งอะไร",
+    "providers_skipped": "ข้าม (--offline)",
 }

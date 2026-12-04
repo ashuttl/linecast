@@ -252,6 +252,19 @@ class TestAFailedViewIsHeld:
             cache.clear()
 
 
+class TestNoTiles:
+    def test_the_footer_s_reason_is_in_the_display_language(self, monkeypatch):
+        # the error a printed street view fails with is the footer's
+        # "street tiles unavailable (…)", so it is said in the reader's words
+        from linecast.maps import i18n as maps_i18n
+        monkeypatch.setattr(loaders.streets, "view_tiles",
+                            lambda *a, **k: (2, 14, [(14, 1, 1)]))
+        monkeypatch.setattr(loaders.streets, "fetch_tiles", lambda want: dict.fromkeys(want))
+        monkeypatch.setitem(maps_i18n._STRINGS, "xx", {"offline": "aucune tuile"})
+        with pytest.raises(RuntimeError, match="^aucune tuile$"):
+            loaders.build_street((2.30, 48.83, 2.40, 48.88), 8, 4, lang="xx", live=False)
+
+
 class TestTheLoadersInMotion:
     def test_a_flat_loader_in_motion_asks_the_slot(self, monkeypatch):
         asked = []

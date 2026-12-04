@@ -89,6 +89,9 @@ class TestOutputPass:
 class TestCommand:
     def test_sets_shows_and_clears(self, monkeypatch):
         monkeypatch.setenv("LINECAST_LANG", "fa")
+        # The command's words in English: this reads the values and sources
+        import linecast.cli_i18n as cli_i18n
+        monkeypatch.setitem(cli_i18n.CLI, "fa", {})
         with redirect_stdout(io.StringIO()):
             digits._cmd_set("latin")
         assert _config.saved("digits") == "latin"

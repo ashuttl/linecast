@@ -90,13 +90,18 @@ def _severity_rgb(severity):
     return ALERT_YELLOW_RGB
 
 
-def _alert_pill(alert, max_width=None):
+def _event(alert, runtime=None):
+    """The alert's name, or the word for one its feed left unnamed."""
+    return alert.get("event") or _s("alert_unnamed", runtime)
+
+
+def _alert_pill(alert, max_width=None, runtime=None):
     """The severity-coloured badge for one alert, trimmed to fit if need be."""
     severity = alert.get("severity", "")
     r, g, b = _severity_rgb(severity)
     dark_fg = fg(*_knockout_ink((r, g, b)))
     bg_color = bg(r, g, b)
-    event = alert.get("event") or "Unknown"
+    event = _event(alert, runtime)
 
     def _pill(label):
         return f"{bg_color}{dark_fg}{BOLD} ⚠ {label} {RESET}"
@@ -180,7 +185,7 @@ def _render_single_alert(alert, width, runtime=None, tz_name="", now=None):
     elif expires:
         timing = _until(expires, runtime)
 
-    pill = _alert_pill(alert, max_width=width)
+    pill = _alert_pill(alert, max_width=width, runtime=runtime)
 
     # Build the single line: pill + timing + truncated description
     parts = [pill]
@@ -242,7 +247,7 @@ def render_alerts_mapped(alerts, width=80, runtime=None, tz_name=""):
         else:
             # Multiple alerts share a description — pills on one line or
             # more, shared description underneath
-            pills = [(index, _alert_pill(alert, max_width=width))
+            pills = [(index, _alert_pill(alert, max_width=width, runtime=runtime))
                      for index, alert in group]
             pill_lines, pill_spans = _pack_pills(pills, width)
             lines.extend(pill_lines)
@@ -276,7 +281,7 @@ def _build_modal_content(alert, inner_w, runtime=None, tz_name=""):
     r, g, b = _severity_rgb(severity)
     dark_fg = fg(*_knockout_ink((r, g, b)))
     bg_color = bg(r, g, b)
-    event = alert.get("event") or "Unknown"
+    event = _event(alert, runtime)
 
     lines = []
 

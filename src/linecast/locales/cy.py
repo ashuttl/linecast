@@ -14,6 +14,9 @@ A number is written in figures, which do not mutate.
 """
 
 
+LANGUAGE_NAME = "Cymraeg"
+
+
 SETTINGS = {
     # CLDR's Welsh rule: a form each for 0, 1, 2, 3, and 6, and one for
     # the rest.  The noun after a number is singular, so the forms differ
@@ -37,6 +40,23 @@ MONTHS = ["Ion", "Chwef", "Maw", "Ebr", "Mai", "Meh",
           "Gorff", "Awst", "Medi", "Hyd", "Tach", "Rhag"]
 FULL_MONTHS = ["Ionawr", "Chwefror", "Mawrth", "Ebrill", "Mai", "Mehefin",
                "Gorffennaf", "Awst", "Medi", "Hydref", "Tachwedd", "Rhagfyr"]
+
+
+# No Welsh source names these months; the customary transliterations
+SOLAR_HIJRI_MONTHS = {
+    "farvardin": "Farvardin",
+    "ordibehesht": "Ordibehesht",
+    "khordad": "Khordad",
+    "tir": "Tir",
+    "mordad": "Mordad",
+    "shahrivar": "Shahrivar",
+    "mehr": "Mehr",
+    "aban": "Aban",
+    "azar": "Azar",
+    "dey": "Dey",
+    "bahman": "Bahman",
+    "esfand": "Esfand",
+}
 
 
 MONTH_DAY = "{day} {month}"
@@ -324,6 +344,8 @@ WEATHER = {
     "hist_below_avg": "{diff} islaw'r cyfartaledd",
     "avg": "cyf.",
     "of_water": "{amt} o ddŵr",
+    "loading": "Yn llwytho",
+    "alert_unnamed": "Anhysbys",
 }
 
 
@@ -421,6 +443,7 @@ RADAR = {
     "echo_pct": "{pct}% adlais",
     "cloud_pct": "{pct}% cwmwl",
     "radar_unavailable": "radar ddim ar gael ({err})",
+    "credit_model": "Model dyodiad gan {source} (dim radar yma)",
     "no_frames": "dim fframiau radar ar gael",
 }
 
@@ -428,13 +451,21 @@ RADAR = {
 MAPS = {
     "hint": "wasd · v golwg · / chwilio · ? cymorth",
     "hint_route": "D cyfarwyddiadau · n clirio",
+    "credit_terrain": "Tirwedd: {source}",
+    "credit_lights": "Goleuadau: {source}",
+    "credit_clouds": "Cymylau: {source}",
+    "credit_lake_depths": "Dyfnder llyn: {source}",
+    "credit_directions": "Cyfarwyddiadau {source}",
     "unavailable": "tirwedd ddim ar gael ({err})",
     "streets_unavailable": "teils strydoedd ddim ar gael ({err})",
     "offline": "dim teils",
     "mode_terrain": "tirwedd",
     "mode_street": "strydoedd",
-    # "Uwchben" leaves the place name as it is
-    "sun_over": "haul uwchben {place}",
+    # The place after a colon, as the other languages set it: it may be a
+    # sea with its article (Y Cefnfor Tawel), or RADAR.near's "Lewiston:
+    # 28 km i'r DDdw", which straight after "uwchben" read as "over
+    # Lewiston"
+    "sun_over": "haul yn union uwchben: {place}",
     "search_prompt": "chwilio am leoedd",
     "search_dest_prompt": "chwilio am gyrchfan",
     "search_origin_prompt": "chwilio am fan cychwyn",
@@ -502,6 +533,9 @@ TIDES = {
     "waves": "Tonnau",
     "swell": "Ymchwydd",
     "tide_model": "Model llanw Open-Meteo",
+    "model_point": "Model llanw",
+    "station_id": "Gorsaf {id}",
+    "loading": "Yn llwytho",
     "no_tides": "Dim rhagolygon llanw ar gyfer {name}.",
     "load_failed": "Nid oedd modd llwytho'r llanw ar gyfer {name}. Rhowch gynnig arall arni.",
     # High water and low water, as a Welsh tide table names them
@@ -563,7 +597,40 @@ SUNSHINE = {
 
 
 HOURS = {"night": "nos", "in_time": "ymhen {dur}", "koku": "1 koku", "fast": "ympryd",
-         "midnight": "canol nos", "iftar": "iftar"}
+         "midnight": "canol nos", "iftar": "iftar",
+         "candles": "canhwyllau", "candle_lighting": "cynnau canhwyllau",
+         "koku_half": "{name} ½"}
+
+
+# The time of day, then the bell's count, as a label names its number
+# ("Rhan pump"): "pump y bore" would read as five o'clock.  The animals
+# take the mutation of the article, as in ZODIAC: "awr y Ddraig".
+EDO_HOURS = {
+    "ake_mutsu": "gwawr chwech",
+    "ake_mutsu_full": "gwawr chwech, awr y Gwningen",
+    "asa_itsutsu": "bore pump",
+    "asa_itsutsu_full": "bore pump, awr y Ddraig",
+    "asa_yotsu": "bore pedwar",
+    "asa_yotsu_full": "bore pedwar, awr y Neidr",
+    "hiru_kokonotsu": "canol dydd naw",
+    "hiru_kokonotsu_full": "canol dydd naw, awr y Ceffyl",
+    "hiru_yatsu": "dydd wyth",
+    "hiru_yatsu_full": "dydd wyth, awr yr Afr",
+    "yuu_nanatsu": "noswaith saith",
+    "yuu_nanatsu_full": "noswaith saith, awr y Mwnci",
+    "kure_mutsu": "cyfnos chwech",
+    "kure_mutsu_full": "cyfnos chwech, awr y Ceiliog",
+    "yoru_itsutsu": "nos pump",
+    "yoru_itsutsu_full": "nos pump, awr y Ci",
+    "yoru_yotsu": "nos pedwar",
+    "yoru_yotsu_full": "nos pedwar, awr y Mochyn",
+    "yoru_kokonotsu": "canol nos naw",
+    "yoru_kokonotsu_full": "canol nos naw, awr y Llygoden Fawr",
+    "yoru_yatsu": "nos wyth",
+    "yoru_yatsu_full": "nos wyth, awr yr Ych",
+    "akatsuki_nanatsu": "toriad dydd saith",
+    "akatsuki_nanatsu_full": "toriad dydd saith, awr y Teigr",
+}
 
 
 MOON = {
@@ -598,6 +665,161 @@ MOON = {
     "summer_solstice": "Heuldro'r haf",
     "autumn_equinox": "Cyhydnos yr hydref",
     "winter_solstice": "Heuldro'r gaeaf",
+    "lunar_date": "mis {month} diwrnod {day}",
+    "lunar_date_leap": "mis naid {month} diwrnod {day}",
+    "lunar_month_start": "m{month}",
+    # The halves of the month as light_of_moon and dark_of_moon name them
+    "thai_month": "mis {month}",
+    "thai_waxing": "{month} · cynnydd {day}",
+    "thai_waning": "{month} · gwendid {day}",
+    # ZODIAC holds each animal after its article, mutated as the article
+    # asks: "Blwyddyn y Ddraig"
+    "animal_year": "Blwyddyn {animal}",
+    "wan_phra": "Wan Phra",
+    "wan_phra_today": "Wan Phra heddiw",
+    "hijri_date": "{day} {month} {year} {era}",
+    "hijri_era": "AH",
+    "year_turn": "Nowruz {year}",
+    "hebrew_date": "{day} {month} {year}",
+    "rosh_chodesh": "Rosh Chodesh {month}",
+}
+
+
+# Welsh has no names of its own for the terms; they are in pinyin, as
+# the Chinese is transliterated, and the equinoxes and solstices take the
+# names MOON gives them
+SOLAR_TERMS = {
+    "spring_equinox": "Cyhydnos y gwanwyn",
+    "clear_and_bright": "Qingming",
+    "grain_rain": "Guyu",
+    "start_of_summer": "Lixia",
+    "grain_buds": "Xiaoman",
+    "grain_in_ear": "Mangzhong",
+    "summer_solstice": "Heuldro'r haf",
+    "minor_heat": "Xiaoshu",
+    "major_heat": "Dashu",
+    "start_of_autumn": "Liqiu",
+    "end_of_heat": "Chushu",
+    "white_dew": "Bailu",
+    "autumn_equinox": "Cyhydnos yr hydref",
+    "cold_dew": "Hanlu",
+    "frosts_descent": "Shuangjiang",
+    "start_of_winter": "Lidong",
+    "minor_snow": "Xiaoxue",
+    "major_snow": "Daxue",
+    "winter_solstice": "Heuldro'r gaeaf",
+    "minor_cold": "Xiaohan",
+    "major_cold": "Dahan",
+    "start_of_spring": "Lichun",
+    "rain_water": "Yushui",
+    "awakening_of_insects": "Jingzhe",
+}
+
+
+# The Welsh Government's guidance on religious festivals (Y Flwyddyn
+# Newydd Tsieineaidd) and Bangor University's Confucius Institute (Gŵyl
+# Cychod y Ddraig, Gŵyl Canol yr Hydref).  The Korean, Japanese, and
+# Vietnamese names stand as they are; the festivals no Welsh source names
+# read as in English.
+LUNAR_FESTIVALS = {
+    "chinese_new_year": "Y Flwyddyn Newydd Tsieineaidd",
+    "lantern_festival": "Lantern Festival",
+    "dragon_boat": "Gŵyl Cychod y Ddraig",
+    "qixi": "Qixi",
+    "mid_autumn": "Gŵyl Canol yr Hydref",
+    "double_ninth": "Double Ninth",
+    "tsukimi": "Tsukimi",
+    "jusanya": "Jūsan'ya",
+    "seollal": "Seollal",
+    "daeboreum": "Daeboreum",
+    "dano": "Dano",
+    "chuseok": "Chuseok",
+    "tet": "Tết",
+    "tet_nguyen_tieu": "Tết Nguyên Tiêu",
+    "hung_kings": "Hùng Kings' Day",
+    "tet_doan_ngo": "Tết Đoan Ngọ",
+    "vu_lan": "Vu Lan",
+    "tet_trung_thu": "Gŵyl Canol yr Hydref",
+    "kitchen_gods": "Kitchen Gods' Day",
+}
+
+
+# The Welsh Government's guidance has Visakha Puja, Asalha Puja and Loy
+# Krathong; the rest keep their Thai names
+THAI_FESTIVALS = {
+    "makha": "Makha Bucha",
+    "visakha": "Visakha Puja",
+    "asalha": "Asalha Puja",
+    "khao_phansa": "Khao Phansa",
+    "ok_phansa": "Ok Phansa",
+    "loy_krathong": "Loy Krathong",
+    "songkran": "Songkran",
+}
+
+
+PACIFIC_COUNSEL = {
+    "source": "Ffynhonnell: {site}",
+}
+
+
+# After the article, which mutates a feminine noun, for animal_year:
+# "Blwyddyn y Ddraig", "Blwyddyn y Gwningen".  The names are Welsh
+# Wikipedia's (its Chinese New Year entries), but for the goat, which it
+# gives as Dafad, the sheep: the Thai year's animal is the goat.
+ZODIAC = {
+    "rat": "y Llygoden Fawr",
+    "ox": "yr Ych",
+    "tiger": "y Teigr",
+    "rabbit": "y Gwningen",
+    "dragon": "y Ddraig",
+    "snake": "y Neidr",
+    "horse": "y Ceffyl",
+    "goat": "yr Afr",
+    "monkey": "y Mwnci",
+    "rooster": "y Ceiliog",
+    "dog": "y Ci",
+    "pig": "y Mochyn",
+}
+
+
+# No Welsh source lists these months; the customary transliterations
+HIJRI_MONTHS = {
+    "muharram": "Muharram",
+    "safar": "Safar",
+    "rabi_al_awwal": "Rabiʻ al-Awwal",
+    "rabi_al_thani": "Rabiʻ al-Thani",
+    "jumada_al_ula": "Jumada al-Ula",
+    "jumada_al_thani": "Jumada al-Thani",
+    "rajab": "Rajab",
+    "shaban": "Shaʻban",
+    "ramadan": "Ramadan",
+    "shawwal": "Shawwal",
+    "dhu_al_qadah": "Dhu al-Qaʻdah",
+    "dhu_al_hijjah": "Dhu al-Hijjah",
+}
+
+
+# The Welsh Government's guidance on religious festivals
+HIJRI_OBSERVANCES = {
+    "new_year": "Blwyddyn Newydd Islamaidd",
+    "ashura": "Ashura",
+    "mawlid": "Mawlid an-Nabi",
+    "ramadan": "Dechrau Ramadan",
+    "qadr": "Laylat al-Qadr",
+    "eid_fitr": "Eid al-Fitr",
+    "arafah": "Dydd Arafah",
+    "eid_adha": "Eid al-Adha",
+}
+
+
+SOLAR_HIJRI_OBSERVANCES = {
+    "nowruz": "Nowruz",
+    "sizdah_bedar": "Sizdah Bedar",
+    "tirgan": "Tirgan",
+    "mehregan": "Mehregan",
+    "yalda": "Noson Yalda",
+    "sadeh": "Sadeh",
+    "chaharshanbe_suri": "Chaharshanbe Suri",
 }
 
 
@@ -613,6 +835,7 @@ SKY = {
     "overhead": "uwchben",
     "planets_none": "dim planedau i'w gweld",
     "star": "seren",
+    "magnitude": "mag {mag}",
     "search_prompt": "enw neu ID catalog",
     "search_none": "dim byd o'r enw hwnnw",
     "rises_at": "Mae {name} yn codi am {time} yn y {dir}",
@@ -645,4 +868,621 @@ SKY_CULTURES = {
     "tukano": "Tukano",
     "snt": "Gorllewinol (Sky & Telescope)",
     "rey": "Gorllewinol (H.A.Rey)",
+}
+
+
+# Welsh Wikipedia's spellings (Calendr Hebreaidd)
+HEBREW_MONTHS = {
+    "nisan": "Nisan",
+    "iyar": "Iyar",
+    "sivan": "Sifan",
+    "tammuz": "Tamws",
+    "av": "Af",
+    "elul": "Elwl",
+    "tishrei": "Tishrei",
+    "cheshvan": "Marcheshfan",
+    "kislev": "Cislef",
+    "tevet": "Tefet",
+    "shevat": "Shfat",
+    "adar": "Adar",
+    "adar_2": "Adar II",
+    "adar_1": "Adar I",
+}
+
+
+# The Welsh Government's guidance on religious festivals, and TermCymru's
+# Y Pasg Iddewig
+HEBREW_HOLIDAYS = {
+    "rosh_hashanah": "Rosh Hashanah",
+    "yom_kippur": "Yom Kippur",
+    "sukkot": "Sukkot",
+    "shemini_atzeret": "Shemini Atzeret",
+    "simchat_torah": "Simchat Torah",
+    "shemini_atzeret_simchat_torah": "Shemini Atzeret / Simchat Torah",
+    "hanukkah": "Hanukkah",
+    "tu_bishvat": "Tu BiShvat",
+    "purim": "Purim",
+    "pesach": "Y Pasg Iddewig",
+    "shavuot": "Shavuot",
+    "tisha_bav": "Tisha B'Av",
+}
+
+
+# The command line.  Help lines are verbnouns, as Welsh software writes
+# them ("dangos y neges gymorth hon a gadael"), and instructions the
+# -wch imperative, as WEATHER's are.  A slotted code word, path, or name
+# follows a colon or a verbnoun, or stands as the subject, where nothing
+# mutates it: "Unedau wedi'u gosod: metric", not "wedi'u gosod i
+# fetric".  A count is followed by "o" and the plural, which every
+# number takes ("12 o ffeiliau"), and one by the singular.
+CLI = {
+    "or_two": "{first} neu {last}",
+    "or_more": "{rest} neu {last}",
+
+    "usage_description": ("linecast {version} — y tywydd, golau'r haul, y lleuad, yr awyr, y "
+                          "llanw, radar a mapiau ar gyfer y derfynell"),
+    "section_commands": "gorchmynion",
+    "section_settings": "gosodiadau (rhedwch ar ei ben ei hun i ddangos, rhowch werth i'w osod)",
+    "section_housekeeping": "cynnal a chadw",
+    "usage_epilog": ("Am un rhediad, mae dewisiad yn cymryd lle gosodiad: --location \"Caerdydd\" "
+                     "neu 41.88,-87.63, --lang fr, --imperial, --24h. Rhedwch unrhyw orchymyn "
+                     "gyda --help i weld ei ddewisiadau."),
+    "moon_tonight": "{icon} {name}, {percent} wedi'i goleuo",
+    "blurb_weather": "Y tywydd nawr, tymheredd y dydd, y rhagolwg a rhybuddion",
+    "blurb_sunshine": "Llwybr yr haul, o'r wawr i'r cyfnos, neu'r flwyddyn gyfan",
+    "blurb_moon": "Y lleuad fel y mae heno, ei chodiad a'i machlud, a chalendr mis",
+    "blurb_sky": "Y sêr, y planedau a'r Llwybr Llaethog uwch eich pen, fel y'u gwelwch",
+    "blurb_tides": "Siart llanw o'r orsaf agosaf, neu fodel byd-eang lle nad oes un",
+    "blurb_radar": "Radar tywydd dros fap, yr awr ddiwethaf a'r nesaf",
+    "blurb_maps": "Mapiau strydoedd, tirwedd gysgodol a llwybrau",
+    "blurb_link": "Gwneud weather, moon, … yn orchmynion byr ger linecast",
+    "blurb_doctor": "Ble mae'r ffeiliau, gallu'r derfynell, a pha ddarparwyr sy'n ateb",
+    "blurb_completion": "Sgript cwblhau ar gyfer bash, zsh, fish neu nushell",
+    "blurb_location": "Lleoliad sefydlog, yn lle'r un y mae eich cyfeiriad IP yn ei awgrymu",
+    "blurb_units": "{choices}",
+    "blurb_wind": "{choices}: yr uned ar gyfer cyflymder gwynt, beth bynnag yw'r unedau eraill",
+    "blurb_clock": "Cloc 12 awr neu 24 awr",
+    "blurb_week": "{choices}: lle mae'r wythnos yn dechrau yng ngolwg mis y lleuad",
+    "blurb_dates": "{choices}, ar gyfer ysgrifennu dyddiadau (solar-hijri yw'r rhagosodiad ym Mherseg)",
+    "blurb_digits": ("latin (0-9) neu native, ar gyfer ysgrifennu rhifau (native, ۰-۹, yw'r "
+                     "rhagosodiad ym Mherseg)"),
+    "blurb_icons": "{choices}",
+    "blurb_calendar": "{choices}: y calendr traddodiadol y mae'r lleuad yn ei ddilyn",
+    "blurb_culture": ("chinese, hawaiian, norse, maori, boorong, a dau ar bymtheg arall, neu none: "
+                      "pa ddiwylliant y mae'r awyr yn dangos ei gytserau"),
+    "blurb_hours": ("halachic, halachic-mga, roman, japanese, islamic, swahili, neu none: yr oriau "
+                    "y mae sunshine yn darllen y dydd ynddynt"),
+
+    "argparse_usage": "defnydd: ",
+    "argparse_options": "dewisiadau",
+    "argparse_positionals": "argiwmentau safleol",
+    "argparse_error": "{prog}: gwall: {message}",
+
+    "help_flag": "dangos y neges gymorth hon a gadael",
+    "version_flag": "dangos rhif fersiwn y rhaglen a gadael",
+    "debug_flag": "dangos gwybodaeth ddiagnostig ar stderr",
+
+    "view_epilog": "Mewn golwg byw, pwyswch ? i weld y rheolyddion; mae Esc yn cau'r cymorth.",
+    "group_units_clock_language": "unedau, cloc ac iaith",
+    "group_units_language": "unedau ac iaith",
+    "group_clock_language": "cloc ac iaith",
+    "group_language": "iaith",
+    "group_icons_colors": "eiconau a lliwiau",
+    "group_output": "allbwn",
+    "group_other": "arall",
+
+    "location_help": "lleoliad fel 'lat,lng' neu enw lle",
+    "celsius_help": "tymereddau mewn graddau Celsius, beth bynnag yw'r unedau eraill",
+    "fahrenheit_help": "tymereddau mewn graddau Fahrenheit, beth bynnag yw'r unedau eraill",
+    "kn_knots": "kn (notiau)",
+    "wind_units_help": ("{choices}\nCyflymder gwynt yn yr uned hon, beth bynnag yw'r unedau eraill. "
+                        "Rhagosodiad: mph gydag unedau imperial; gydag unedau metrig, m/s yn yr "
+                        "ieithoedd y mae eu rhagolygon yn ei defnyddio, neu km/h fel arall; mae "
+                        "'linecast wind' yn cadw un"),
+    "clock_24_help": "cloc 24 awr",
+    "clock_12_help": "cloc 12 awr",
+    "lang_help": ("{codes}; neu amrywiad rhanbarthol: {variants}\nYr iaith y mae linecast yn ei "
+                  "siarad. Rhagosodiad: iaith y derfynell; mae 'linecast language' yn cadw un"),
+    "icons_help": ("glyffau Nerd Font, emoji safonol neu Unicode plaen. Rhagosodiad: yr hyn y gall "
+                   "y derfynell ei ddangos; mae 'linecast icons' yn cadw un"),
+    "classic_colors_help": "palet sefydlog, yn lle un sy'n cyd-fynd â lliwiau'r derfynell",
+    "print_help": "argraffu unwaith, yn lle'r golwg byw",
+    "width_help": ("lled mewn celloedd neu ganran o'r derfynell, e.e. 80 neu 50% (yn gosod --print "
+                   "hefyd)"),
+    "height_help": ("uchder mewn celloedd neu ganran o'r derfynell, e.e. 24 neu 50% (yn gosod "
+                    "--print hefyd)"),
+    "oneline_help": "un llinell, ar gyfer bar statws neu anogwr",
+    "prose_help": "argraffu'r rhagolwg mewn rhyddiaith; yn dilyn --oneline o'u cyfuno",
+    "json_help": "allbwn JSON darllenadwy gan beiriant (yn gosod --print hefyd)",
+    "search_help": "chwilio am leoliad a gadael",
+
+    "zoom_invalid": "disgwylid graddau uwchlaw 0, cafwyd {value}",
+    "dimension_invalid": "disgwylid nifer cadarnhaol o gelloedd neu ganran (0 < % <= 100)",
+    "wind_units_invalid": "disgwylid {choices}, cafwyd {value}",
+    "flags_together": "ni ellir cyfuno {first} â {second}",
+    "size_flags_together": ("mae --width a --height yn pennu maint golwg; ni ellir eu defnyddio "
+                            "gyda {flags}"),
+    "view_flag_refused_today": ("nid oes allbwn {mode} gan {flag} (golwg yw {flag}; mae {mode} yn "
+                                "disgrifio heddiw)"),
+    "view_flag_refused_now": ("nid oes allbwn {mode} gan {flag} (golwg yw {flag}; mae {mode} yn "
+                              "disgrifio'r foment hon)"),
+
+    "weather_metric_help": "unedau metrig: celsius, km/a (m/s yn yr ieithoedd sy'n ei ddefnyddio), mm",
+    "weather_imperial_help": "unedau imperial: fahrenheit, mya, modfeddi",
+    "weather_temp_range_help": ("graddfa graff y tymheredd: blwyddyn nodweddiadol yma (climate), y "
+                                "rhagolwg hwn yn unig (forecast), neu -40 i 50°C (world). "
+                                "Rhagosodiad: auto, sef climate pan fo'r ffenestr yn ddigon tal"),
+    "weather_no_shading_help": "dim cysgod dydd a nos y tu ôl i'r graff fesul awr",
+    "weather_year_help": ("agor ar olwg y flwyddyn: y tymereddau uchaf ac isaf a'r dyodiad o'u "
+                          "cymharu â'r deng mlynedd diwethaf (mae v yn cylchdroi rhwng rhagolwg / "
+                          "mis / blwyddyn)"),
+    "weather_month_help": ("agor ar dymereddau fesul awr y mis hwn (mae'r saethau'n pori'r "
+                           "misoedd; mae m yn newid rhwng tymheredd / gwyriad)"),
+    "weather_month_departure_help": ("agor ar wyriadau'r mis hwn o'r cyfartaledd deng mlynedd "
+                                     "fesul awr"),
+
+    "tides_metric_help": "uchder mewn metrau",
+    "tides_imperial_help": "uchder mewn troedfeddi",
+    "tides_location_help": ("dod o hyd i'r orsaf agosaf at 'lat,lng' neu enw lle, yn lle eich "
+                            "lleoliad chi"),
+    "tides_station_help": "ID neu enw'r orsaf (unrhyw ddarparwr)",
+    "tides_search_help": "chwilio am orsaf a gadael; heb ymholiad, yr un fath â --nearby",
+    "tides_nearby_help": "rhestru'r gorsafoedd llanw agosaf a gadael",
+    "tides_month_help": ("agor ar olwg y mis: rhes ar gyfer llanw pob dydd (mae v yn cylchdroi "
+                         "drwy'r golygon)"),
+    "tides_year_help": ("agor ar olwg y flwyddyn: yr amrediad dyddiol a ragfynegwyd a'r eithafion a "
+                        "fesurwyd, lle maent ar gael; mae angen ffynhonnell â rhagfynegiadau drwy'r "
+                        "flwyddyn"),
+    "tides_makeup_help": ("agor ar yr hyn sy'n symud y llanw: ei achosion drwy'r mis, y flwyddyn a "
+                          "chylchred hir y Lleuad; mae angen ffynhonnell â rhagfynegiadau drwy'r "
+                          "flwyddyn"),
+
+    "sunshine_no_text_help": "cuddio'r testun ategol, gan gadw'r lleoliad a'r cloc (mae t yn toglo)",
+    "sunshine_year_help": ("agor ar olwg y flwyddyn: pob dydd o'r flwyddyn yn golofn o awyr dydd a "
+                           "nos (mae v yn newid rhwng y golygon)"),
+    "sunshine_dst_help": ("yng ngolwg y flwyddyn, dangos newidiadau'r cloc fel grisiau, pob dydd yn "
+                          "ei wrthbwyso UTC ei hun (rhagosodiad: gwrthbwyso heddiw drwy'r "
+                          "flwyddyn)"),
+    "sunshine_hours_help": ("{choices}\nDarllen y dydd yn ôl oriau traddodiad. Mae'r amseroedd "
+                            "gweddi yn ôl confensiwn neu ysgol benodol, fel islamic-mwl, wedi'u "
+                            "rhestru yn 'linecast hours --help'. Rhagosodiad: rhai eich iaith chi, "
+                            "os oes rhai; mae 'linecast hours' yn cadw un"),
+
+    "moon_no_text_help": "cuddio testun y golwg disg (mae t yn toglo; y calendr heb newid)",
+    "moon_month_help": ("agor ar olwg y mis: calendr o weddau'r lleuad yn ystod y mis (mae v yn "
+                        "newid rhwng y golygon)"),
+    "moon_calendar_help": ("{choices}\nYchwanegu calendr traddodiadol a'i wyliau, neu'r Old "
+                           "Farmer's Almanac. Rhagosodiad: calendr eich iaith chi, os oes un; mae "
+                           "'linecast calendar' yn cadw un"),
+    "moon_week_start_help": ("y dydd y mae wythnos golwg y mis yn dechrau arno. Rhagosodiad: yr un "
+                             "a ddefnyddir gan galendrau eich gwlad; mae 'linecast week' yn cadw "
+                             "un"),
+
+    "sky_facing_help": ("i ba gyfeiriad i edrych: pwynt cwmpawd (N, NE, E, …) neu gyfeiriant mewn "
+                        "graddau (rhagosodiad: y Lleuad os yw i fyny, neu blaned ddisglair, neu'r "
+                        "de)"),
+    "sky_at_help": ("agor ar wrthrych yn yr awyr wrth ei enw neu ei ID catalog (Vega, Iau, Orion, "
+                    "M31), wedi'i chwyddo i'w fframio"),
+    "sky_fov_help": ("sawl gradd o awyr ar draws y sgrin, 6 i 236 (rhagosodiad 110; chwyddo'n fyw "
+                     "gyda + a -)"),
+    "sky_culture_help": ("{choices}\nLlunio cytserau ac enwau sêr traddodiad arall yn lle rhai'r "
+                         "IAU; mae t yn camu drwyddynt yn fyw. Rhagosodiad: awyr eich iaith chi, os "
+                         "oes un; mae 'linecast culture' yn cadw un"),
+
+    "radar_metric_help": ("unedau metrig: celsius, km/a (m/s yn yr ieithoedd sy'n ei ddefnyddio), "
+                          "cilometrau"),
+    "radar_imperial_help": "unedau imperial: fahrenheit, mya, milltiroedd",
+    "radar_zoom_help": "graddau lledred o'r brig i'r gwaelod (rhagosodiad 6)",
+    "radar_theme_help": ("{choices}\nY raddfa liw ar gyfer glaw ac eira; mae t yn dewis un yn fyw. "
+                         "Rhagosodiad: terminal, graddfa a wnaed o balet eich terfynell chi"),
+    "radar_layer_help": ("{choices}\nBeth mae'r map yn ei ddangos: glaw ac eira o'r radar, neu "
+                         "fosaig lloeren fesul awr o'r cymylau; mae S yn newid rhyngddynt yn fyw. "
+                         "Rhagosodiad: radar"),
+    "radar_layers_help": ("{choices}\nWedi'u hychwanegu ato: y tymheredd fel arlliw a'r gwynt fel "
+                          "saethau; mae c a W yn eu toglo'n fyw. Rhagosodiad: dim un"),
+    "radar_source_help": ("librewxr, rainviewer neu iem (NEXRAD, UDA yn unig): un ffynhonnell ar "
+                          "gyfer y fframiau, yn lle'r un a ddewiswyd ar gyfer y lle, i gymharu'r "
+                          "hyn y mae pob un yn ei ddangos"),
+
+    "maps_metric_help": "unedau metrig: cilometrau a metrau",
+    "maps_imperial_help": "unedau imperial: milltiroedd a throedfeddi",
+    "maps_no_text_help": "cuddio'r pennyn a'r troedyn (mae t yn toglo; mae l yn rheoli'r labeli)",
+    "maps_zoom_help": ("graddau lledred o'r brig i'r gwaelod (rhagosodiad 0.05 yn y golwg "
+                       "strydoedd, 4 yn y dirwedd)"),
+    "maps_view_help": ("map strydoedd, tirwedd mewn cerfwedd, neu now: glôb y dirwedd gyda golau "
+                       "dydd a chymylau, yn troi'n araf heb destun na labeli (mae t, l, r yn "
+                       "toglo). Rhagosodiad: street"),
+    "maps_to_help": "llwybr i le neu 'lat,lng' o'r man cychwyn",
+    "maps_from_help": "llwybr o le neu 'lat,lng' (rhagosodiad: eich lleoliad chi)",
+    "maps_profile_help": "{choices}: sut i deithio'r llwybr (rhagosodiad car)",
+
+    "completion_description": ("Argraffu sgript cwblhau ar gyfer y gragen, sy'n cynnwys pob "
+                               "gorchymyn, pob dewisiad a'r enwau byr"),
+    "completion_epilog": ("Bash a zsh: source <(linecast completion bash). Fish: linecast "
+                          "completion fish | source. Nushell: cadwch y sgript o dan "
+                          "~/.config/nushell/completions a'i llwytho o config.nu gyda `use`; mae'n "
+                          "cynnwys yr enwau byr y mae `linecast link` wedi'u gwneud erbyn hynny."),
+    "completion_shell_help": "bash, zsh, fish neu nu (nushell)",
+    "completion_unknown_shell": "linecast completion: cragen anhysbys '{shell}'",
+    "completion_shells": "Disgwylid un o: {shells}",
+
+    "link_description": "Gwneud (neu dynnu) y gorchmynion byr fel dolenni i linecast",
+    "link_dir_help": "ble i roi'r dolenni (rhagosodiad: wrth ymyl linecast)",
+    "link_remove_help": "tynnu'r dolenni a wnaeth y gorchymyn hwn",
+    # "Yn" would nasalise a path that began with a letter (C:\); the
+    # directory follows its noun instead
+    "link_in": "yn y cyfeiriadur {directory}:",
+    "link_linked": "{name}: wedi'i gysylltu â linecast",
+    "link_copied": "{name}: wedi'i gopïo o linecast",
+    "link_kept": "eisoes wedi'u cysylltu: {names}",
+    "link_refused": ("{name}: mae rhywbeth arall wedi'i osod yma, wedi'i adael fel y mae "
+                     "(defnyddiwch alias {name}='linecast {name}' yn lle hynny)"),
+    "link_not_on_path": "Nid yw {directory} ar eich PATH.",
+    "link_removed": "wedi'u tynnu: {names}",
+    "link_none_removed": "dim byd i'w dynnu",
+    "link_not_ours": "{name}: nid yw'n ddolen i linecast, wedi'i adael fel y mae",
+    "link_no_binary": ("Mae angen y rhaglen linecast wedi'i gosod ar linecast link; rhedwch y "
+                       "gorchymyn fel `linecast link`, nid drwy python -m."),
+    "link_not_a_directory": "Nid yw {directory} yn gyfeiriadur.",
+    "link_cannot_write": ("Methu ysgrifennu yn y cyfeiriadur {directory}: {reason}. Mae --dir yn "
+                          "rhoi'r dolenni yn eich cyfeiriadur eich hun ar eich PATH, fel "
+                          "~/.local/bin."),
+
+    "unknown_command": "linecast: gorchymyn anhysbys '{command}'",
+    "did_you_mean": "Oeddech chi'n golygu '{command}'?",
+    "run_help": "Rhedwch 'linecast --help' i weld sut i'w ddefnyddio.",
+    "place_not_found": "Dim lleoliadau yn cyfateb i \"{query}\".",
+    "place_off_planet": ("Nid yw \"{query}\" ar y blaned: mae lledred yn rhedeg o -90 i 90, a "
+                         "hydred o -180 i 180."),
+    "search_failed": "Methodd y chwilio: {error}",
+    "location_unknown": "Nid oedd modd canfod y lleoliad.",
+    "weather_unavailable": "Nid oedd modd nôl data'r tywydd.",
+    "search_usage_flag": "Defnydd: {prog} --location LAT,LNG",
+    "search_usage_or": "    neu: linecast location set LAT,LNG",
+    "search_usage": "Defnydd: linecast location set LAT,LNG",
+    "maps_invalid_profile": "maps: proffil annilys '{profile}' — y dewisiadau: {choices}",
+    "maps_geocoder_unreachable": "maps: methu cyrraedd gwasanaeth geogodio ar gyfer {flag}",
+    "radar_unknown_theme": "Thema radar anhysbys \"{theme}\". Themâu: {themes}.",
+    "radar_unknown_layers": "Haen radar anhysbys yn \"{layers}\". Haenau: temp, wind.",
+    "radar_unknown_layer": "Haen radar anhysbys. Haenau: radar, satellite.",
+    "radar_unknown_source": "Ffynhonnell radar anhysbys. Ffynonellau: librewxr, rainviewer, iem.",
+    "sky_not_a_direction": "nid yw'n gyfeiriad: {text}",
+    "sky_not_found": "dim byd yn yr awyr o'r enw {name}",
+    "sky_not_found_near": "dim byd yn yr awyr o'r enw {name}; oeddech chi'n golygu {near}?",
+    "tides_no_station_matching": ("Dim gorsafoedd yn cyfateb i \"{query}\". Rhowch gynnig ar "
+                                  "`linecast tides --nearby` i restru'r gorsafoedd agosaf."),
+    "tides_location_unknown": "Nid oedd modd canfod y lleoliad i chwilio am orsaf lanw.",
+    # Milltir fôr, the nautical mile
+    "tides_no_station": ("Dim gorsaf lanw o fewn 100 milltir fôr, ac nid yw'r model llanw "
+                         "byd-eang yn cyrraedd yma (yn y mewndir?)."),
+    "tides_no_station_try": ("Rhowch gynnig ar `linecast tides --nearby` i restru'r gorsafoedd "
+                             "agosaf, neu `linecast tides --station <id neu enw>`."),
+    "tides_tidecheck_hint": ("I gael mwy o orsafoedd, gosodwch LINECAST_TIDECHECK_KEY (am ddim yn "
+                             "tidecheck.com)."),
+    "tides_view_unavailable": ("Nid yw {flag} ar gael ar gyfer {station}: nid oes gan y ffynhonnell "
+                               "hon ragfynegiadau drwy'r flwyddyn; rhowch gynnig ar --month"),
+    "tides_nearest": "Gorsafoedd llanw agosaf:",
+    "tides_more_stations": "... a {n} arall",
+    "tides_station_hint": "Defnyddiwch `linecast tides --station <id neu enw>` i weld un.",
+    "unit_km": "km",
+    "unit_mi": "mi",
+    # The noun after the limit is singular, as after any number: "50 cais"
+    "tidecheck_used": "TideCheck: {used} o'r {limit} cais am ddim wedi'u defnyddio heddiw (UTC)",
+    "tidecheck_spent": ("TideCheck: pob un o'r {limit} cais am ddim wedi'u defnyddio heddiw (UTC); "
+                        "canlyniadau o'r storfa yn unig nes iddo ailosod"),
+    "tidecheck_sent": "TideCheck: {used} o geisiadau wedi'u hanfon heddiw (UTC)",
+    "tidecheck_sent_one": "TideCheck: {used} cais wedi'i anfon heddiw (UTC)",
+
+    "doctor_description": ("Dangos lle mae linecast yn cadw ei ffeiliau, beth mae'n ei weld o'r "
+                           "derfynell, a pha ddarparwyr sy'n ateb"),
+    "doctor_offline_help": "hepgor y profion ar y darparwyr",
+    "doctor_json_help": "yr un adroddiad fel un gwrthrych JSON, ar gyfer adroddiadau nam",
+
+    "setting_fixed": "sefydlog",
+    "setting_overridden": "Mae {source} yn diystyru'r gosodiad a gadwyd ({saved}).",
+    "setting_run_to_fix": "I'w osod yn sefydlog, rhedwch {commands}.",
+    "setting_run_to_fix_one": "I osod un yn sefydlog, rhedwch {commands}.",
+    "setting_run_auto_default": "Rhedwch '{command}' i ddychwelyd i'r rhagosodiad.",
+    "setting_run_auto_again": "Rhedwch '{command}' i ddilyn yr iaith eto.",
+    "setting_run_auto_instead": "Rhedwch '{command}' i ddilyn yr iaith yn lle hynny.",
+    "setting_help_show": "dangos y gosodiad presennol ar gyfer {name} (rhagosodiad)",
+    "setting_help_auto_language": "clirio'r gosodiad a gadwyd a dilyn yr iaith",
+    "config_unsaved": "Nid oedd modd cadw'r gosodiadau ({path}): {reason}",
+    "config_unreadable": ("nid oedd modd darllen y ffeil ({error}); trwsiwch neu ddilëwch hi, yna "
+                          "rhowch gynnig arall arni"),
+    "config_not_object": ("nid yw'r ffeil yn cynnwys gwrthrych JSON; trwsiwch neu ddilëwch hi, yna "
+                          "rhowch gynnig arall arni"),
+
+    "location_description": "Dangos neu osod lleoliad sefydlog sy'n diystyru geoleoliad IP",
+    "location_help_set": "cadw lleoliad sefydlog",
+    "location_help_place": "enw lle neu 'lat,lng'",
+    "location_help_auto": "clirio'r lleoliad sefydlog a defnyddio geoleoliad IP",
+    "location_help_search": "rhestru lleoedd sy'n cyfateb i ymholiad",
+    "location_help_query": "rhan o enw lle",
+    "location_auto_tag": "auto (geoleoliad IP)",
+    "location_run_auto": "Rhedwch 'linecast location auto' i ddychwelyd i'r geoleoliad IP.",
+    "location_set": "Lleoliad wedi'i osod: {label} ({latlng})",
+    "location_auto": "Lleoliad wedi'i osod: auto (geoleoliad IP)",
+
+    "language_description": "Dangos neu osod yr iaith y mae linecast yn ei siarad",
+    "language_help_action": ("dangos yr iaith bresennol (rhagosodiad), cadw cod iaith, neu auto i "
+                             "ddilyn iaith y derfynell"),
+    "language_epilog": ("Ieithoedd: {codes}; yr amrywiadau rhanbarthol {variants}. Mae enw locale "
+                        "yn gweithio hefyd (zh-TW yw zh-Hant, pt_BR yw pt), a chedwir cod dwy "
+                        "lythyren arall ar gyfer y darparwyr sy'n cyhoeddi yn yr iaith "
+                        "honno (rhybuddion India, er enghraifft) tra bo'r gweddill yn Saesneg."),
+    "language_invalid": "Nid yw '{value}' yn god iaith; dewiswch o blith {codes}",
+    "language_unspoken": "nid yw'n un o ieithoedd linecast, felly Saesneg ac eithrio lle mae gan ddarparwr hi",
+    "language_default": "rhagosodiad",
+    "language_pick": "Rhedwch 'linecast language <code>' i ddewis un o'r rhain:",
+    "language_variants": "neu amrywiad rhanbarthol:",
+    "language_run_auto": "Rhedwch 'linecast language auto' i ddilyn iaith y derfynell.",
+    "language_set": "Iaith wedi'i gosod: {code} ({name})",
+    "language_auto_locale": "Iaith wedi'i gosod: auto ({code} {name}, o {source})",
+    "language_auto_english": "Iaith wedi'i gosod: auto (Saesneg)",
+
+    "units_description": "Dangos neu osod yr unedau mesur dewisol",
+    "units_help_metric": "celsius, km/a (m/s mewn rhai ieithoedd), mm, a metrau ym mhobman",
+    "units_help_imperial": "fahrenheit, mya, modfeddi, a throedfeddi ym mhobman",
+    "units_help_auto": "clirio'r unedau a gadwyd a defnyddio rhai eich gwlad",
+    "units_auto_unknown": "auto: gwlad anhysbys, felly metrig",
+    "units_set_metric": "Unedau wedi'u gosod: metrig (celsius, km/a neu m/s, mm, metrau)",
+    "units_set_imperial": "Unedau wedi'u gosod: imperial (fahrenheit, mya, modfeddi, troedfeddi)",
+    "units_auto": "Unedau wedi'u gosod: auto (metrig; imperial yn UDA)",
+
+    "wind_description": "Dangos neu osod yr uned ar gyfer cyflymder gwynt yn weather a radar",
+    "wind_help_kmh": "cilometrau yr awr, beth bynnag yw'r unedau eraill",
+    "wind_help_ms": "metrau yr eiliad, beth bynnag yw'r unedau eraill",
+    "wind_help_mph": "milltiroedd yr awr, beth bynnag yw'r unedau eraill",
+    "wind_help_kn": "notiau, beth bynnag yw'r unedau eraill",
+    "wind_help_auto": "clirio'r uned gwynt a gadwyd a dilyn yr unedau a'r iaith",
+    "wind_auto_tag": "auto: unedau {units}, {code}",
+    "wind_set": "Cyflymder gwynt wedi'i osod: {unit}",
+    "wind_auto": "Cyflymder gwynt wedi'i osod: auto (yn dilyn yr unedau a'r iaith)",
+
+    "clock_description": "Dangos neu osod arddull ddewisol y cloc (12 awr neu 24 awr)",
+    "clock_help_12": "cloc 12 awr ym mhobman",
+    "clock_help_24": "cloc 24 awr ym mhobman",
+    "clock_help_auto": "clirio'r cloc a gadwyd a defnyddio un eich gwlad",
+    "clock_value": "{n} awr",
+    "clock_auto_unknown": "auto: gwlad anhysbys, felly 24 awr",
+    "clock_set": "Cloc wedi'i osod: {n} awr",
+    "clock_auto": "Cloc wedi'i osod: auto (yn dilyn y wlad)",
+
+    "week_description": ("Dangos neu osod y dydd y mae'r wythnos yn dechrau arno yng ngolwg mis y "
+                         "lleuad"),
+    "week_help_monday": "dechrau'r wythnos ar ddydd Llun ym mhobman",
+    "week_help_sunday": "dechrau'r wythnos ar ddydd Sul ym mhobman",
+    "week_help_saturday": "dechrau'r wythnos ar ddydd Sadwrn ym mhobman",
+    "week_help_auto": "clirio'r wythnos a gadwyd a defnyddio un eich gwlad",
+    "week_auto_unknown": "auto: gwlad anhysbys, felly monday",
+    "week_set": "Wythnos wedi'i gosod i ddechrau ar: {week}",
+    "week_auto": "Wythnos wedi'i gosod: auto (yn dilyn y wlad)",
+
+    "dates_description": "Dangos neu osod y calendr ar gyfer ysgrifennu dyddiadau",
+    "dates_help_gregorian": "dyddiadau Gregoraidd ym mhob iaith",
+    "dates_help_solar_hijri": "dyddiadau'r calendr Hijri solar, calendr sifil Iran, ym mhob iaith",
+    "dates_auto_tag": "auto: solar-hijri gyda --lang fa, gregorian fel arall",
+    "dates_set": "Calendr dyddiadau wedi'i osod ym mhob iaith: {choice}",
+    "dates_auto": "Dyddiadau wedi'u gosod: auto (solar-hijri gyda --lang fa, gregorian fel arall)",
+
+    "digits_description": "Dangos neu osod y digidau ar gyfer ysgrifennu rhifau",
+    "digits_help_latin": "0-9 ym mhob iaith",
+    "digits_help_native": ("digidau'r iaith ei hun (۰-۹ Perseg ym Mherseg); nid yw ieithoedd heb "
+                           "rai eu hunain yn newid"),
+    "digits_auto_tag": "auto: digidau'r iaith ei hun lle mae ganddi rai, 0-9 fel arall",
+    "digits_set_latin": "Digidau wedi'u gosod: 0-9 ym mhob iaith",
+    "digits_set_native": "Digidau wedi'u gosod: rhai pob iaith ei hun, lle mae ganddi rai",
+    "digits_auto": "Digidau wedi'u gosod: auto (digidau'r iaith ei hun lle mae ganddi rai, 0-9 fel arall)",
+
+    "icons_description": "Dangos neu osod eich hoff set eiconau",
+    "icons_help_nerd": "glyffau Nerd Font ym mhobman (rhaid i'ch ffont fod yn Nerd Font)",
+    "icons_help_emoji": "emoji safonol ym mhobman",
+    "icons_help_plain": "Unicode plaen ym mhobman",
+    "icons_help_auto": "clirio'r eiconau a gadwyd a'u canfod o'r derfynell",
+    "icons_detected": ("Wedi'u canfod o'r derfynell; mae allbwn drwy bibell bob amser yn defnyddio "
+                       "plain."),
+    "icons_set_nerd": "Eiconau wedi'u gosod: nerd (glyffau Nerd Font)",
+    "icons_set_emoji": "Eiconau wedi'u gosod: emoji (emoji safonol)",
+    "icons_set_plain": "Eiconau wedi'u gosod: plain (Unicode plaen)",
+    "icons_auto": "Eiconau wedi'u gosod: auto (wedi'u canfod o'r derfynell)",
+
+    # The places follow "uwchben", which leaves them as they are; after
+    # "dros" Pago Pago would mutate
+    "calendar_description": "Dangos neu osod y calendr traddodiadol y mae'r lleuad yn ei ddilyn",
+    "calendar_help_chinese": "农历 — misoedd o'r lleuad newydd ar UTC+8",
+    "calendar_help_japanese": "旧暦 — yr un rheolau ar UTC+9",
+    "calendar_help_korean": "음력 — yr un rheolau ar UTC+9",
+    "calendar_help_vietnamese": "âm lịch — yr un rheolau ar UTC+7",
+    "calendar_help_thai": "จันทรคติไทย — rhifyddeg Suriyayart, gyda วันพระ a gwyliau",
+    "calendar_help_hawaiian": ("Kaulana Mahina — nosweithiau wedi'u cyfrif o'r cilgant gweladwy "
+                               "cyntaf uwchben Hawaiʻi"),
+    "calendar_help_samoan": ("American Samoa — nosweithiau wedi'u cyfrif o'r cilgant gweladwy "
+                             "cyntaf uwchben Pago Pago"),
+    "calendar_help_chamorro": ("Guam — nosweithiau wedi'u cyfrif o'r cilgant gweladwy cyntaf "
+                               "uwchben Hagåtña"),
+    "calendar_help_refaluwasch": "CNMI — yr un nosweithiau, gydag enwau CHamoru a Refaluwasch gyda'i gilydd",
+    "calendar_help_islamic": ("Umm al-Qura — y dyddiad Hijri yn ôl rheol sifil Sawdi Arabia, gyda "
+                              "Ramadan, Eid al-Fitr, Eid al-Adha a'r dyddiau gŵyl eraill"),
+    "calendar_help_hebrew": ("Y calendr Hebreaidd — y dyddiad yn ôl y calendr sefydlog, gyda Rosh "
+                             "Hashanah, y Pasg Iddewig a'r gwyliau eraill"),
+    "calendar_help_icelandic": ("Misseristal — wythnosau haf a gaeaf yr hen galendr Islandaidd, ei "
+                                "fisoedd o Harpa i Einmánuður, a'i ddyddiau a'i leuadau a enwir"),
+    "calendar_help_almanac": "Old Farmer's Almanac — garddio yn ôl y lleuad a chyfnodau solunar",
+    "calendar_help_none": "dim llinellau calendr, beth bynnag fo'r iaith",
+    "calendar_help_auto": "clirio'r calendr a gadwyd a dilyn yr iaith",
+    "calendar_natural": ("chinese gyda --lang zh, japanese gyda ja, korean gyda ko, vietnamese gyda "
+                         "vi, thai gyda th, islamic gyda fa, ar neu ur, hebrew gyda he, icelandic gyda "
+                         "is; none fel arall"),
+    "calendar_set_none": "Calendr wedi'i ddiffodd; mae panel y lleuad yn cadw'r llinellau gwedd yn unig",
+    # The night names stand between dashes, not after "i", which would
+    # mutate them
+    "calendar_set_lunisolar": ("Calendr wedi'i osod: {choice} — mae'r lleuad yn dangos ei dyddiad "
+                               "lleuadol, y term solar a'r ŵyl nesaf ym mhob iaith"),
+    "calendar_set_hawaiian": ("Calendr wedi'i osod: {choice} — mae'r lleuad yn enwi pob noson ym "
+                              "mhob iaith, gyda'r pō mahina, yr anahulu a'r cyngor"),
+    "calendar_set_samoan": ("Calendr wedi'i osod: {choice} — mae'r lleuad yn enwi pob noson yn ôl "
+                            "calendr lleuad American Samoa (Masina Fou–Masina Maunā) ym mhob "
+                            "iaith"),
+    "calendar_set_chamorro": ("Calendr wedi'i osod: {choice} — mae'r lleuad yn enwi pob noson yn ôl "
+                              "calendr lleuad Guam (Sinahen Håcha–Sinahi) ym mhob iaith"),
+    "calendar_set_refaluwasch": ("Calendr wedi'i osod: {choice} — mae'r lleuad yn enwi pob noson yn "
+                                 "ôl calendr lleuad CNMI, yr enw CHamoru gyda'r enw Refaluwasch "
+                                 "wrth ei ochr, ym mhob iaith"),
+    "calendar_set_islamic": ("Calendr wedi'i osod: {choice} — mae'r lleuad yn dangos y dyddiad Hijri "
+                             "yn ôl calendr Umm al-Qura, y mis nesaf a'r ŵyl nesaf ym mhob iaith"),
+    "calendar_set_hebrew": ("Calendr wedi'i osod: {choice} — mae'r lleuad yn dangos y dyddiad "
+                            "Hebreaidd, y mis nesaf a'r ŵyl nesaf ym mhob iaith"),
+    "calendar_set_icelandic": ("Calendr wedi'i osod: {choice} — mae'r lleuad yn dangos wythnos yr haf "
+                               "neu'r gaeaf, y mis, a'r dyddiau a'r lleuadau a enwir yn yr hen "
+                               "galendr Islandaidd, ym mhob iaith"),
+    "calendar_set_thai": ("Calendr wedi'i osod: {choice} — mae'r lleuad yn dangos ei dyddiad "
+                          "lleuadol, y วันพระ nesaf a'r ŵyl nesaf ym mhob iaith"),
+    "calendar_set_almanac": ("Calendr wedi'i osod: {choice} — mae'r lleuad yn dangos rheol yr Old "
+                             "Farmer's Almanac ar gyfer garddio a chyfnodau solunar y dydd ym mhob "
+                             "iaith"),
+    "calendar_auto": ("Calendr wedi'i osod: auto (chinese gyda --lang zh, japanese gyda ja, korean "
+                      "gyda ko, vietnamese gyda vi, thai gyda th, islamic gyda fa, ar neu ur, hebrew "
+                      "gyda he, icelandic gyda is; none fel arall)"),
+
+    # Alot and tzeit take the article, "o'r alot i'r tzeit": after a bare
+    # "i" or "a" tzeit would mutate
+    "hours_description": "Dangos neu osod y system oriau y mae sunshine yn darllen y dydd ynddi",
+    "hours_help_halachic": ("y zmanim yn ôl y Gr\"a: o godiad haul i fachlud haul yn ddeuddeg, gyda "
+                            "nodau'r dydd"),
+    "hours_help_halachic_mga": ("y zmanim yn ôl y Magen Avraham: o'r alot i'r tzeit, 72 munud cyn "
+                                "codiad haul ac ar ôl machlud haul"),
+    "hours_help_roman": "deuddeg o horae yn y dydd, pedwar o vigiliae yn y nos",
+    "hours_help_japanese": "不定時法 — chwe koku o ddydd a chwe koku o nos, yn ôl clychau Edo",
+    "hours_help_islamic": ("yr amseroedd gweddi, Fajr i Isha, yn ôl confensiwn y wlad, a'r ympryd "
+                           "yn Ramadan"),
+    "hours_help_islamic_hanafi": "yr un peth, gydag Asr Hanafi",
+    "hours_help_islamic_shafii": "yr un peth, gydag Asr Shafi'i",
+    "hours_help_method": "confensiwn: {name}",
+    "hours_help_swahili": "amser Swahili: saa 1 asubuhi am saith y bore, saa 1 usiku am saith yr hwyr",
+    "hours_help_none": "dim oriau, beth bynnag fo'r iaith",
+    "hours_help_auto": "clirio'r oriau a gadwyd a dilyn yr iaith",
+    "hours_natural": "swahili gyda --lang sw, none fel arall",
+    "hours_run_to_choose": "I ddarllen y dydd yn un ohonynt, rhedwch {commands}.",
+    "hours_run_auto": "Rhedwch '{command}' i glirio'r gosodiad.",
+    "hours_set_none": "Oriau wedi'u diffodd; mae sunshine yn cadw'r cloc sifil",
+    "hours_set_halachic": ("Oriau wedi'u gosod: {choice} — mae sunshine yn darllen y dydd yn y "
+                           "zmanim yn ôl y Gr\"a: deuddeg awr o godiad haul i fachlud haul, a "
+                           "nodau'r dydd o'r alot i'r tzeit"),
+    "hours_set_halachic_mga": ("Oriau wedi'u gosod: {choice} — mae sunshine yn darllen y dydd yn y "
+                               "zmanim yn ôl y Magen Avraham: deuddeg awr o'r alot i'r tzeit, 72 "
+                               "munud cyn codiad haul ac ar ôl machlud haul"),
+    "hours_set_roman": ("Oriau wedi'u gosod: {choice} — mae sunshine yn darllen y dydd yn ôl "
+                        "deuddeg o horae'r dydd a phedwar o vigiliae'r nos"),
+    "hours_set_japanese": ("Oriau wedi'u gosod: {choice} — mae sunshine yn darllen y dydd yn ôl chwe "
+                           "koku y dydd a'r nos, 明六つ i 暮六つ, fel y'u trawyd gan glychau Edo"),
+    "hours_set_islamic": ("Oriau wedi'u gosod: {choice} — mae sunshine yn darllen y dydd yn ôl yr "
+                          "amseroedd gweddi, Fajr i Isha, yn ôl confensiwn y wlad, a'r ympryd yn "
+                          "Ramadan"),
+    "hours_set_swahili": ("Oriau wedi'u gosod: {choice} — mae sunshine yn darllen y dydd yn amser "
+                          "Swahili: deuddeg awr o chwech y bore a deuddeg o chwech yr hwyr, saa 1 "
+                          "asubuhi am saith"),
+    "hours_set_islamic_hanafi": ("Oriau wedi'u gosod: {choice} — mae sunshine yn darllen y dydd yn "
+                                 "ôl yr amseroedd gweddi, gydag Asr diweddarach ysgol Hanafi"),
+    "hours_set_islamic_shafii": ("Oriau wedi'u gosod: {choice} — mae sunshine yn darllen y dydd yn "
+                                 "ôl yr amseroedd gweddi, gydag Asr ysgol Shafi'i, beth bynnag fo'r "
+                                 "wlad"),
+    "hours_set_method": ("Oriau wedi'u gosod: {choice} — mae sunshine yn darllen y dydd yn ôl "
+                         "amseroedd gweddi confensiwn penodol, beth bynnag fo'r wlad: {name}"),
+    "hours_auto": "Oriau wedi'u gosod: auto (swahili gyda --lang sw, none fel arall)",
+
+    "culture_description": ("Dangos neu osod diwylliant yr awyr ar gyfer y gorchymyn sky: pa "
+                            "gytserau ac enwau sêr y mae'n eu defnyddio"),
+    "culture_help_none": "awyr yr IAU, beth bynnag fo'r iaith",
+    "culture_help_auto": "clirio'r diwylliant a gadwyd a dilyn yr iaith",
+    "culture_natural": "chinese gyda --lang zh; awyr yr IAU fel arall",
+    "culture_run_to_fix": ("Rhedwch 'linecast culture NAME' i osod un; mae 'linecast culture "
+                           "--help' yn eu rhestru."),
+    "culture_set_none": "Diwylliant wedi'i ddiffodd; mae'r awyr yn cadw cytserau ac enwau'r IAU",
+    "culture_set": ("Diwylliant wedi'i osod: {choice} — mae'r awyr yn dangos cytserau ac enwau sêr "
+                    "y traddodiad hwn ym mhob iaith: {title}"),
+    "culture_auto": "Diwylliant wedi'i osod: auto (chinese gyda --lang zh; awyr yr IAU fel arall)",
+}
+
+
+DOCTOR = {
+    "paths": "llwybrau",
+    "terminal": "terfynell",
+    "preferences": "dewisiadau",
+    "environment": "amgylchedd",
+    "providers": "darparwyr",
+    "version": "fersiwn",
+    "platform": "platfform",
+    "install": "gosodiad",
+    "settings": "gosodiadau",
+    "cache": "storfa",
+    "map_tiles": "teils map",
+    "color": "lliw",
+    "size": "maint",
+    "icons": "eiconau",
+    "glyph_check": "prawf glyffau",
+    "glyph_width": "lled glyffau",
+    "theme": "thema",
+    "right_to_left": "de i'r chwith",
+    "script_check": "prawf sgript",
+    "units": "unedau",
+    "wind": "gwynt",
+    "clock": "cloc",
+    "week": "wythnos",
+    "dates": "dyddiadau",
+    "digits": "digidau",
+    "location": "lleoliad",
+    "language": "iaith",
+    "calendar": "calendr",
+    "culture": "diwylliant",
+    "hours": "oriau",
+    "install_temporary": "dros dro (get.sh); `pip install linecast` i'w gadw",
+    "settings_exists": "yn bodoli; {keys}",
+    "settings_ignored": "{name} (anwybyddwyd)",
+    "settings_no_keys": "dim allweddi",
+    "not_created": "ddim yn bodoli eto",
+    "cache_exists": "yn bodoli; {count} o ffeiliau, {size}",
+    "cache_exists_one": "yn bodoli; {count} ffeil, {size}",
+    "more_than": "dros {count}",
+    "cache_writable": "ysgrifenadwy",
+    "cache_not_writable": "NID yw'n ysgrifenadwy ({reason})",
+    "map_tiles_size": "{size} o hynny (uchafswm {cap}, wedi'i docio pan fydd maps yn cychwyn)",
+    "cache_legacy": ("yr hen leoliad; mae ~/Library/Caches/linecast yn cymryd drosodd pan fydd hwn "
+                     "wedi'i dynnu"),
+    "size_unknown": "anhysbys (nid terfynell)",
+    "unset": "heb ei osod",
+    # Agrees with the row's "lleoliad" (masculine), as heb ei osod
+    "set": "wedi'i osod",
+    "not_tty": "nid tty yw stdout",
+    "theme_classic": "palet sefydlog (--classic-colors)",
+    "theme_probed": "palet y derfynell (wedi'i holi)",
+    "theme_not_tty": "palet sefydlog (heb holi: nid tty yw stdout)",
+    "theme_no_answer": "palet sefydlog (ni atebodd y derfynell)",
+    "theme_tmux": "o fewn {name}; mae angen tmux 3.6 neu ddiweddarach i anfon palet y derfynell ymlaen",
+    "icons_nerd": "nerd font (mae'r derfynell hon yn cynnwys y glyffau)",
+    "icons_emoji": ("emoji (terfynell ryngweithiol; rhedwch 'linecast icons nerd' os yw eich ffont "
+                    "yn Nerd Font)"),
+    "icons_plain_not_tty": "plain (nid tty yw stdout)",
+    "icons_plain_console": ("plain (nid yw'n hysbys bod y consol hwn yn dangos emoji; mae 'linecast "
+                            "icons' yn dewis set)"),
+    "glyphs_measured": "atebion y derfynell hon ei hun",
+    "glyphs_assumed": "tybiedig; ni atebodd y derfynell",
+    "bidi_off": "heb ei drefnu (LINECAST_BIDI=off)",
+    "bidi_terminal_set": ("y derfynell (LINECAST_BIDI=terminal) sy'n trefnu pob darn ac yn uno'r "
+                          "llythrennau, tra bo linecast yn gosod y cynllun"),
+    "bidi_terminal_known": ("{terminal} sy'n trefnu pob darn ac yn uno'r llythrennau, tra bo "
+                            "linecast yn gosod y cynllun"),
+    "bidi_misplaces": ("mae {terminal} yn dangos yr hyn sy'n dilyn testun de-i-chwith yn rhy bell i'r "
+                       "dde, ac ni all linecast gywiro hynny: ar gyfer Perseg, Arabeg neu Hebraeg, "
+                       "defnyddiwch derfynell arall"),
+    "bidi_reads_backwards": ("os yw Perseg, Arabeg neu Hebraeg yn darllen tuag yn ôl, mae rendro bidi "
+                             "y derfynell ei hun wedi'i ddiffodd: gosodwch LINECAST_BIDI=linecast"),
+    "bidi_linecast": ("mae linecast yn trefnu ac yn uno'r llythrennau, ac yn gofyn i'r derfynell eu "
+                      "dangos fel y'u hanfonwyd"),
+    "bidi_tmux": ("o fewn tmux, dim ond gyda 'set -g allow-passthrough on' y mae'r cais yn cyrraedd "
+                  "y derfynell allanol"),
+    "tides_units": "llanw {units} ({source})",
+    "location_auto": "auto (geoleoliad IP)",
+    "nothing_set": "dim wedi'i osod",
+    "providers_skipped": "wedi'u hepgor (--offline)",
 }

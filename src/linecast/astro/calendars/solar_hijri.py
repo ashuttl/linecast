@@ -59,15 +59,6 @@ IRST = timezone(timedelta(hours=3, minutes=30))
 _MERIDIAN_DEG = 52.5
 _GREGORIAN_OFFSET = 621        # 1 Farvardin of SH year y falls in March of y + 621
 
-MONTH_NAMES_FA = (
-    "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
-    "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند",
-)
-MONTH_NAMES_EN = (
-    "Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar",
-    "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand",
-)
-
 # The observances the panel counts down to, (month, day) → key.
 # Chaharshanbe Suri moves with the weekday and is found separately.
 OBSERVANCES = {

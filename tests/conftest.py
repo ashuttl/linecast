@@ -143,6 +143,8 @@ def _private_home(monkeypatch, tmp_path):
     from linecast import _runtime
     monkeypatch.setattr(_runtime, "INVOKED_AS", None)
     monkeypatch.setattr(_runtime, "_current", None)
+    # Nor the --lang it took off a settings command's line.
+    monkeypatch.setattr(_runtime, "LANG_FLAG", None)
     # Nor may a test whose fake terminal answered the width probe leave
     # its name (XTVERSION) as the terminal every later test is run in:
     # bidi and doctor read it to decide who orders right-to-left text.

@@ -520,6 +520,718 @@ class TestWelshWeather:
         assert DAY_NAMES["cy"] == ["Llun", "Maw", "Mer", "Iau", "Gwe", "Sad", "Sul"]
 
 
+class TestLatinWeather:
+    def test_the_comparison_agrees_with_the_temperature(self):
+        runtime = SimpleNamespace(lang="la", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == "Temperatura maxima crastina erit 4° altior quam hodierna"
+        assert same == "Temperatura maxima crastina erit fere eadem atque hodierna"
+
+    def test_the_verb_takes_the_number_of_what_falls(self):
+        runtime = SimpleNamespace(lang="la", use_24h=True)
+        now = datetime(2026, 8, 24, 12, 10)
+
+        def hourly(code, chance):
+            return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                    "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                    "weather_code": [0, 0, 0, 0, 0, code]}
+        assert "Pluvia probabiliter circa 17:00 incipiet" in (
+            _precipitation_line(hourly(63, 70), now, runtime))
+        assert "Imbres probabiliter circa 17:00 incipient" in (
+            _precipitation_line(hourly(81, 70), now, runtime))
+        assert "Fortasse tonitrua circa 17:00 erunt" in (
+            _precipitation_line(hourly(95, 40), now, runtime))
+
+    def test_days_take_their_case(self):
+        from linecast.weather.narrative import _day_span
+        runtime = SimpleNamespace(lang="la")
+        now = datetime(2026, 8, 24, 12)     # a Monday
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        assert _day_span([wednesday, thursday], now, runtime) == "die Mercurii et die Iovis"
+        assert _day_span([thursday, friday, saturday], now, runtime) == (
+            "a die Iovis ad diem Saturni")
+        assert _day_span([tuesday, wednesday, thursday], now, runtime) == (
+            "a crastino die ad diem Iovis")
+
+    def test_past_precipitation_takes_the_genitive(self):
+        runtime = SimpleNamespace(lang="la", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "Proximis 24 horis ceciderunt 4.0\u00a0mm pluviae" in (
+            _past_precip_line(hourly, now, runtime))
+
+
+class TestCatalanWeather:
+    def test_the_comparison_agrees_with_the_maximum_and_elides(self):
+        # The subject is la màxima, and "de" elides before avui and ahir
+        runtime = SimpleNamespace(lang="ca", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == "La màxima de demà serà 4° més alta que la d'avui"
+        assert same == "La màxima de demà serà semblant a la d'avui"
+
+    def test_the_verb_takes_the_number_of_what_falls(self):
+        runtime = SimpleNamespace(lang="ca", use_24h=True)
+        now = datetime(2026, 8, 24, 12, 10)
+
+        def hourly(code, chance):
+            return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                    "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                    "weather_code": [0, 0, 0, 0, 0, code]}
+        assert "És probable que la pluja comenci cap a les 17 h" in (
+            _precipitation_line(hourly(63, 70), now, runtime))
+        assert "És probable que els ruixats comencin cap a les 17 h" in (
+            _precipitation_line(hourly(81, 70), now, runtime))
+        assert "És possible que hi hagi tempestes cap a les 17 h" in (
+            _precipitation_line(hourly(95, 40), now, runtime))
+
+    def test_one_o_clock_takes_the_singular_article(self):
+        from linecast._timefmt import fmt_hour_phrase
+        runtime = SimpleNamespace(lang="ca")
+        assert fmt_hour_phrase(15, True, "ca") == "15 h"
+        assert _s("around", runtime, time=fmt_hour_phrase(1, True, "ca")) == "cap a la 1 h"
+        assert _s("around", runtime, time=fmt_hour_phrase(13, True, "ca")) == "cap a les 13 h"
+
+    def test_days_stand_whole_without_a_preposition(self):
+        from linecast.weather.narrative import _day_span, _time_phrase
+        runtime = SimpleNamespace(lang="ca", use_24h=True)
+        now = datetime(2026, 8, 24, 12)     # a Monday
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        assert _day_span([wednesday, thursday], now, runtime) == "dimecres i dijous"
+        assert _day_span([thursday, friday, saturday], now, runtime) == "de dijous a dissabte"
+        assert _day_span([tuesday, wednesday, thursday], now, runtime) == "de demà a dijous"
+        # The weekday in full in the prose, not its abbreviation "dc."
+        assert _time_phrase(datetime(2026, 8, 26, 15), now, runtime) == "dimecres"
+
+    def test_past_precipitation_takes_the_decimal_comma(self):
+        runtime = SimpleNamespace(lang="ca", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "4,0 mm de pluja en les últimes 24 hores" in (
+            _past_precip_line(hourly, now, runtime))
+
+    def test_weekdays_use_the_iec_abbreviations(self):
+        assert DAY_NAMES["ca"] == ["dl.", "dt.", "dc.", "dj.", "dv.", "ds.", "dg."]
+
+
+class TestCroatianWeather:
+    def test_the_comparison_agrees_with_the_temperature(self):
+        # The subject is najviša temperatura, and "nego" takes the
+        # nominative, so the reference day stands as it is
+        runtime = SimpleNamespace(lang="hr", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == "Sutrašnja najviša temperatura bit će za 4° viša nego današnja"
+        assert same == "Sutrašnja najviša temperatura bit će približno ista kao današnja"
+
+    def test_the_future_takes_one_auxiliary_for_either_number(self):
+        # "će" is the same after the singular rain and the plural showers,
+        # and what may fall is in the accusative after "za"
+        runtime = SimpleNamespace(lang="hr", use_24h=True)
+        now = datetime(2026, 8, 24, 12, 10)
+
+        def hourly(code, chance):
+            return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                    "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                    "weather_code": [0, 0, 0, 0, 0, code]}
+        assert "Kiša će vjerojatno početi oko 17 h" in (
+            _precipitation_line(hourly(63, 70), now, runtime))
+        assert "Pljuskovi će vjerojatno početi oko 17 h" in (
+            _precipitation_line(hourly(81, 70), now, runtime))
+        assert "Oko 17 h mogućnost za grmljavinu" in (
+            _precipitation_line(hourly(95, 40), now, runtime))
+
+    def test_counts_take_the_singular_the_paucal_and_the_plural(self):
+        from linecast._i18n import plural_category
+        from linecast.sunshine.i18n import relative_day
+        assert [plural_category("hr", n) for n in (1, 2, 4, 5, 11, 21, 22, 25)] == [
+            "one", "few", "few", "many", "many", "one", "few", "many"]
+        runtime = SimpleNamespace(lang="hr")
+        assert [relative_day(n, runtime) for n in (1, 2, 5, 21, -1, -3)] == [
+            "za 1 dan", "za 2 dana", "za 5 dana", "za 21 dan", "prije 1 dana", "prije 3 dana"]
+
+    def test_days_take_their_preposition_and_case(self):
+        from linecast.weather.narrative import _day_span, _time_phrase
+        runtime = SimpleNamespace(lang="hr", use_24h=True)
+        now = datetime(2026, 8, 24, 12)     # a Monday
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        assert _day_span([wednesday, thursday], now, runtime) == "u srijedu i u četvrtak"
+        assert _day_span([thursday, friday, saturday], now, runtime) == "od četvrtka do subote"
+        assert _day_span([tuesday, wednesday, thursday], now, runtime) == "od sutra do četvrtka"
+        # The weekday in full in the prose, not its abbreviation "sri"
+        assert _time_phrase(datetime(2026, 8, 26, 15), now, runtime) == "u srijedu"
+
+    def test_past_precipitation_takes_the_genitive(self):
+        runtime = SimpleNamespace(lang="hr", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "palo je 4,0 mm kiše" in _past_precip_line(hourly, now, runtime)
+
+    def test_dates_and_hours_take_their_full_stops_and_symbols(self):
+        from linecast._i18n import fmt_percent
+        from linecast._timefmt import fmt_hour_phrase
+        from linecast.moon.calendar import month_title
+        from linecast.moon.i18n import gregorian_date_label, gregorian_month_day
+        day = datetime(2026, 11, 29)
+        assert gregorian_month_day(day, "hr") == "29. 11."
+        assert gregorian_date_label(day, "hr") == "29. 11. 2026."
+        assert month_title(2026, 11, "hr", full=True) == "studeni 2026."
+        assert fmt_hour_phrase(15, True, "hr") == "15 h"
+        assert fmt_percent(40, SimpleNamespace(lang="hr")) == "40 %"
+
+    def test_weekdays_use_the_locale_abbreviations(self):
+        assert DAY_NAMES["hr"] == ["pon", "uto", "sri", "čet", "pet", "sub", "ned"]
+
+
+class TestLatvianWeather:
+    def test_the_comparison_agrees_with_the_maximum(self):
+        # The subject is maksimālā temperatūra, the other day an adverb
+        runtime = SimpleNamespace(lang="lv", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == "Rītdienas maksimālā temperatūra būs par 4° augstāka nekā šodien"
+        assert same == "Rītdienas maksimālā temperatūra būs līdzīga kā šodien"
+
+    @staticmethod
+    def _hourly(code, chance):
+        return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                "weather_code": [0, 0, 0, 0, 0, code]}
+
+    def test_a_verb_is_the_same_for_one_and_many(self):
+        runtime = SimpleNamespace(lang="lv", use_24h=True)
+        now = datetime(2026, 8, 24, 12, 10)
+        assert "Lietus, visticamāk, sāksies ap plkst. 17" in (
+            _precipitation_line(self._hourly(63, 70), now, runtime))
+        assert "Lietusgāzes, visticamāk, sāksies ap plkst. 17" in (
+            _precipitation_line(self._hourly(81, 70), now, runtime))
+
+    def test_the_participle_agrees_with_what_falls(self):
+        # LVĢMC's iespējams agrees in gender and number: masculine
+        # singular, masculine plural (sniega graudi), feminine plural
+        # (lietusgāzes)
+        runtime = SimpleNamespace(lang="lv", use_24h=True)
+        now = datetime(2026, 8, 24, 12, 10)
+        assert "Ap plkst. 17 iespējams pērkona negaiss" in (
+            _precipitation_line(self._hourly(95, 40), now, runtime))
+        assert "Ap plkst. 17 iespējami sniega graudi" in (
+            _precipitation_line(self._hourly(77, 40), now, runtime))
+        assert "Ap plkst. 17 iespējamas lietusgāzes" in (
+            _precipitation_line(self._hourly(81, 40), now, runtime))
+
+    def test_the_hour_takes_its_abbreviation(self):
+        from linecast._timefmt import fmt_hour_phrase
+        runtime = SimpleNamespace(lang="lv")
+        assert fmt_hour_phrase(15, True, "lv") == "plkst. 15"
+        assert _s("around", runtime, time=fmt_hour_phrase(1, True, "lv")) == "ap plkst. 1"
+
+    def test_days_take_the_case_their_place_asks(self):
+        from linecast.weather.narrative import _day_span, _time_phrase
+        runtime = SimpleNamespace(lang="lv", use_24h=True)
+        now = datetime(2026, 8, 24, 12)     # a Monday
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        assert _day_span([wednesday, thursday], now, runtime) == "trešdien un ceturtdien"
+        # "no" takes the genitive, "līdz" the dative
+        assert _day_span([thursday, friday, saturday], now, runtime) == (
+            "no ceturtdienas līdz sestdienai")
+        assert _day_span([tuesday, wednesday, thursday], now, runtime) == (
+            "no rītdienas līdz ceturtdienai")
+        # The weekday's own "on" form, not its abbreviation "Tr"
+        assert _time_phrase(datetime(2026, 8, 26, 15), now, runtime) == "trešdien"
+
+    def test_past_precipitation_takes_the_genitive_and_the_decimal_comma(self):
+        runtime = SimpleNamespace(lang="lv", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "Pēdējās 24 stundās nokrita 4,0 mm lietus" in (
+            _past_precip_line(hourly, now, runtime))
+
+    def test_a_count_ending_in_one_but_not_eleven_is_singular(self):
+        from linecast.sunshine.i18n import relative_day
+        runtime = SimpleNamespace(lang="lv")
+        assert relative_day(1, runtime) == "pēc 1 dienas"
+        assert relative_day(21, runtime) == "pēc 21 dienas"
+        assert relative_day(11, runtime) == "pēc 11 dienām"
+        assert relative_day(10, runtime) == "pēc 10 dienām"
+        assert relative_day(-2, runtime) == "pirms 2 dienām"
+
+    def test_weekdays_use_the_cldr_abbreviations(self):
+        assert DAY_NAMES["lv"] == ["Pr", "Ot", "Tr", "Ce", "Pk", "Se", "Sv"]
+
+    def test_a_date_with_its_year_runs_from_the_year(self):
+        from linecast.moon.i18n import gregorian_date_label
+        assert gregorian_date_label(datetime(2026, 9, 23), "lv") == "2026. gada 23. sept."
+
+
+class TestEstonianWeather:
+    def test_the_comparison_counts_in_the_partitive(self):
+        # The reference day stands in the nominative after kui, or after
+        # mis when it is the same, and a number above one takes the
+        # partitive singular
+        runtime = SimpleNamespace(lang="et", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == "Homne kõrgeim temperatuur on 4\u00a0kraadi kõrgem kui tänane"
+        assert same == "Homne kõrgeim temperatuur on umbes sama mis tänane"
+        assert _s("degrees_one", runtime, n="1") == "1 kraad"
+
+    def test_what_falls_is_partitive_after_sadama(self):
+        runtime = SimpleNamespace(lang="et", use_24h=True)
+        now = datetime(2026, 8, 24, 12, 10)
+
+        def hourly(code, chance):
+            return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                    "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                    "weather_code": [0, 0, 0, 0, 0, code]}
+        assert "Umbes kell\u00a017 hakkab tõenäoliselt sadama vihma" in (
+            _precipitation_line(hourly(63, 70), now, runtime))
+        assert "Umbes kell\u00a017 hakkab tõenäoliselt sadama hooglund" in (
+            _precipitation_line(hourly(85, 70), now, runtime))
+        assert "Umbes kell\u00a017 võib sadada äikesevihma" in (
+            _precipitation_line(hourly(95, 40), now, runtime))
+
+    def test_snow_grains_stop_in_the_plural(self):
+        from linecast.weather.i18n import _precip_s
+        runtime = SimpleNamespace(lang="et")
+        assert _precip_s("ending", 77, runtime, desc="lumeterad",
+                         time="öösel") == "lumeterad lakkavad öösel"
+        assert _precip_s("ending", 63, runtime, desc="vihm", time="öösel") == "vihm lakkab öösel"
+
+    def test_the_hour_is_named_with_kell(self):
+        from linecast._timefmt import fmt_hour_phrase
+        runtime = SimpleNamespace(lang="et")
+        assert fmt_hour_phrase(15, True, "et") == "kell 15"
+        assert _s("around", runtime, time=fmt_hour_phrase(1, True, "et")) == "umbes kell 1"
+
+    def test_days_take_their_cases(self):
+        from linecast.weather.narrative import _day_span, _time_phrase
+        runtime = SimpleNamespace(lang="et", use_24h=True)
+        now = datetime(2026, 8, 24, 12)     # a Monday
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        assert _day_span([wednesday, thursday], now, runtime) == "kolmapäeval ja neljapäeval"
+        assert _day_span([thursday, friday, saturday], now, runtime) == "neljapäevast laupäevani"
+        assert _day_span([tuesday, wednesday, thursday], now, runtime) == "homsest neljapäevani"
+        # The weekday in full in the adessive, not its one-letter abbreviation
+        assert _time_phrase(datetime(2026, 8, 26, 15), now, runtime) == "kolmapäeval"
+        assert _time_phrase(datetime(2026, 8, 28, 15), now, runtime) == "reedel"
+
+    def test_past_precipitation_takes_the_decimal_comma(self):
+        runtime = SimpleNamespace(lang="et", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "Viimase 24 tunni jooksul on sadanud 4,0 mm vihma" in (
+            _past_precip_line(hourly, now, runtime))
+
+    def test_dates_are_written_in_figures(self):
+        from datetime import date
+        from linecast.moon.i18n import gregorian_date_label, gregorian_month_day
+        assert gregorian_month_day(date(2026, 11, 29), "et") == "29.11"
+        assert gregorian_date_label(date(2026, 11, 29), "et") == "29.11.2026"
+        assert DAY_NAMES["et"] == ["E", "T", "K", "N", "R", "L", "P"]
+
+
+class TestIrishWeather:
+    def test_the_comparison_is_of_the_day_itself(self):
+        # The day is the subject, and the reference day carries its
+        # article, so "le" reads "leis an" before it
+        runtime = SimpleNamespace(lang="ga", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == "Beidh an lá amárach 4° níos teo ná an lá inniu"
+        assert same == "Beidh an lá amárach mórán mar an gcéanna leis an lá inniu"
+
+    def test_what_falls_keeps_its_form_after_the_verb(self):
+        # The noun follows "beidh … ann" or a verb, where nothing mutates
+        # it; with the article the feminine báisteach is lenited
+        runtime = SimpleNamespace(lang="ga", use_24h=True)
+        now = datetime(2026, 8, 24, 12, 10)
+
+        def hourly(code, chance):
+            return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                    "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                    "weather_code": [0, 0, 0, 0, 0, code]}
+        assert "Is dócha go dtosóidh báisteach thart ar 17:00" in (
+            _precipitation_line(hourly(63, 70), now, runtime))
+        assert "Seans go mbeidh ceathanna ann thart ar 17:00" in (
+            _precipitation_line(hourly(81, 40), now, runtime))
+        assert "Tosóidh sneachta thart ar 17:00" in (
+            _precipitation_line(hourly(73, 90), now, runtime))
+        from linecast.weather.i18n import _precip_s
+        assert _precip_s("ending", 63, runtime, desc="báisteach",
+                         time="thart ar 17:00") == "Stopfaidh an bháisteach thart ar 17:00"
+        assert _precip_s("ending", 81, runtime, desc="ceathanna",
+                         time="thart ar 17:00") == "Stopfaidh na ceathanna thart ar 17:00"
+
+    def test_noon_and_the_days_take_their_mutations(self):
+        from linecast.weather.narrative import _day_span, _time_phrase
+        runtime = SimpleNamespace(lang="ga", use_24h=True)
+        now = datetime(2026, 8, 24, 7)     # a Monday
+        assert _time_phrase(datetime(2026, 8, 24, 12), now, runtime) == "thart ar mheán lae"
+        assert _time_phrase(datetime(2026, 8, 24, 15), now, runtime) == "thart ar 15:00"
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        # The weekday with its "Dé" in the prose, not its abbreviation
+        assert _time_phrase(datetime(2026, 8, 28, 15), now, runtime) == "Dé hAoine"
+        assert _day_span([wednesday, thursday], now, runtime) == "Dé Céadaoin agus Déardaoin"
+        # Lenited after "ó", with "h" before a vowel after "go"
+        assert _day_span([wednesday, thursday, friday], now, runtime) == "ó Chéadaoin go hAoine"
+        assert _day_span([tuesday, wednesday, thursday], now, runtime) == "ó amárach go Déardaoin"
+        assert _day_span([thursday, friday, saturday], now, runtime) == "ó Dhéardaoin go Satharn"
+
+    def test_past_precipitation_takes_the_genitive(self):
+        runtime = SimpleNamespace(lang="ga", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "Thit 4.0\u00a0mm báistí le 24 uair an chloig anuas" in (
+            _past_precip_line(hourly, now, runtime))
+
+    def test_the_days_stay_singular_at_every_count(self):
+        # "Lá" after a number has no form to change, whatever the count
+        from linecast.sunshine.i18n import relative_day
+        runtime = SimpleNamespace(lang="ga")
+        expected = {1: "i gceann lae", 2: "i gceann 2 lá", 3: "i gceann 3 lá",
+                    7: "i gceann 7 lá", 11: "i gceann 11 lá", 20: "i gceann 20 lá",
+                    -1: "lá ó shin", -2: "2 lá ó shin", -7: "7 lá ó shin", -20: "20 lá ó shin"}
+        for diff, text in expected.items():
+            assert relative_day(diff, runtime) == text, diff
+        assert _ms("in_days", SimpleNamespace(lang="ga"), days="7") == "7 lá eile"
+
+    def test_files_and_requests_take_the_number_s_mutation(self):
+        # Lenition from 1 to 6, eclipsis from 7 to 10, neither from 11
+        from linecast.cli_i18n import CLI, DOCTOR, counted
+        files = {n: counted(DOCTOR, "cache_exists", "ga", n, count=str(n), size="3.1 MB")
+                 for n in (1, 2, 3, 7, 11, 20)}
+        assert files == {1: "ann; 1 chomhad, 3.1 MB", 2: "ann; 2 chomhad, 3.1 MB",
+                         3: "ann; 3 chomhad, 3.1 MB", 7: "ann; 7 gcomhad, 3.1 MB",
+                         11: "ann; 11 comhad, 3.1 MB", 20: "ann; 20 comhad, 3.1 MB"}
+        sent = {n: counted(CLI, "tidecheck_sent", "ga", n, used=n) for n in (1, 2, 3, 7, 11, 20)}
+        assert sent[3] == "TideCheck: 3 iarratas seolta inniu (UTC)"
+        assert sent[7] == "TideCheck: 7 n-iarratas seolta inniu (UTC)"
+        assert sent[11] == "TideCheck: 11 iarratas seolta inniu (UTC)"
+        assert sent[20] == "TideCheck: 20 iarratas seolta inniu (UTC)"
+
+    def test_weekdays_use_the_cldr_abbreviations(self):
+        assert DAY_NAMES["ga"] == ["Luan", "Máirt", "Céad", "Déar", "Aoine", "Sath", "Domh"]
+
+
+class TestUrduWeather:
+    def test_the_comparison_agrees_with_the_temperature(self):
+        # The subject is درجہ حرارت, masculine, whatever the comparison
+        runtime = SimpleNamespace(lang="ur", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == "کل کا زیادہ سے زیادہ درجہ حرارت آج سے 4\u00a0ڈگری زیادہ ہوگا"
+        assert same == "کل کا زیادہ سے زیادہ درجہ حرارت تقریباً آج جتنا ہوگا"
+
+    def test_the_verb_agrees_with_what_falls_or_with_the_odds(self):
+        # Every precipitation noun is feminine: what will happen agrees
+        # with it, and a hedge with امکان
+        runtime = SimpleNamespace(lang="ur", use_24h=False)
+        now = datetime(2026, 8, 24, 12, 10)
+
+        def hourly(code, chance):
+            return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                    "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                    "weather_code": [0, 0, 0, 0, 0, code]}
+        assert "بارش شام\u00a05\u00a0بجے کے قریب شروع ہوگی" in (
+            _precipitation_line(hourly(63, 90), now, runtime))
+        assert "شام\u00a05\u00a0بجے کے قریب وقفے وقفے سے بارش شروع ہونے کا قوی امکان ہے" in (
+            _precipitation_line(hourly(81, 70), now, runtime))
+        assert "شام\u00a05\u00a0بجے کے قریب گرج چمک کے ساتھ بارش کا امکان ہے" in (
+            _precipitation_line(hourly(95, 40), now, runtime))
+
+    def test_the_hour_carries_the_part_of_the_day(self):
+        # As the Pakistan Meteorological Department and the papers write it
+        from linecast._timefmt import fmt_hour_phrase
+        assert [fmt_hour_phrase(h, False, "ur") for h in (0, 9, 12, 15, 18, 21)] == [
+            "رات\u00a012\u00a0بجے", "صبح\u00a09\u00a0بجے", "دوپہر\u00a012\u00a0بجے",
+            "سہ پہر\u00a03\u00a0بجے", "شام\u00a06\u00a0بجے", "رات\u00a09\u00a0بجے"]
+        assert fmt_hour_phrase(15, True, "ur") == "15\u00a0بجے"
+
+    def test_days_take_ko(self):
+        from linecast.weather.narrative import _day_span, _time_phrase
+        runtime = SimpleNamespace(lang="ur", use_24h=False)
+        now = datetime(2026, 8, 24, 12)     # a Monday
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        assert _day_span([wednesday, thursday], now, runtime) == "بدھ اور جمعرات کو"
+        assert _day_span([thursday, friday, saturday], now, runtime) == "جمعرات سے ہفتہ تک"
+        assert _day_span([tuesday, wednesday, thursday], now, runtime) == "کل سے جمعرات تک"
+        assert _time_phrase(datetime(2026, 8, 26, 15), now, runtime) == "بدھ کو"
+
+    def test_past_precipitation_is_recorded(self):
+        runtime = SimpleNamespace(lang="ur", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "گزشتہ 24 گھنٹوں میں 4.0\u00a0ملی میٹر بارش ریکارڈ کی گئی" in (
+            _past_precip_line(hourly, now, runtime))
+
+    def test_the_paragraph_ends_on_the_urdu_full_stop(self):
+        assert _s("sentence_end", SimpleNamespace(lang="ur")) == "۔"
+
+    def test_weekdays_are_written_whole(self):
+        # Urdu calendars and CLDR do not abbreviate the days
+        assert DAY_NAMES["ur"] == ["پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ", "اتوار"]
+
+
+class TestAmharicWeather:
+    def test_the_comparison_carries_its_verb(self):
+        runtime = SimpleNamespace(lang="am", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == "የነገው ከፍተኛ የሙቀት መጠን ከዛሬው በ4\u00a0ዲግሪ ከፍ ይላል"
+        assert same == "የነገው ከፍተኛ የሙቀት መጠን ከዛሬው ጋር ተቀራራቢ ይሆናል"
+
+    def test_the_hedge_follows_the_odds_and_one_verb_fits_every_kind(self):
+        # Every noun is headed by a masculine singular, so rain, showers
+        # and storms take the same verb
+        runtime = SimpleNamespace(lang="am", use_24h=True)
+        now = datetime(2026, 8, 24, 12, 10)
+
+        def hourly(code, chance):
+            return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                    "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                    "weather_code": [0, 0, 0, 0, 0, code]}
+        assert "ዝናብ ከቀኑ 11 ሰዓት አካባቢ ይጀምራል ተብሎ ይጠበቃል" in (
+            _precipitation_line(hourly(63, 70), now, runtime))
+        assert "ጊዜያዊ ዝናብ ከቀኑ 11 ሰዓት አካባቢ ይጀምራል ተብሎ ይጠበቃል" in (
+            _precipitation_line(hourly(81, 70), now, runtime))
+        assert "ከቀኑ 11 ሰዓት አካባቢ መብረቅ የቀላቀለ ዝናብ ሊኖር ይችላል" in (
+            _precipitation_line(hourly(95, 40), now, runtime))
+        assert "በረዶ ከቀኑ 11 ሰዓት አካባቢ ይጀምራል" in (
+            _precipitation_line(hourly(73, 90), now, runtime))
+
+    def test_the_hour_in_a_sentence_is_ethiopian_time(self):
+        # Counted from six, with the part of the day before it, as the
+        # press writes it, whatever the clock setting
+        from linecast._timefmt import fmt_hour_phrase
+        assert fmt_hour_phrase(15, True, "am") == "ከቀኑ 9 ሰዓት"
+        assert fmt_hour_phrase(15, False, "am") == "ከቀኑ 9 ሰዓት"
+        assert fmt_hour_phrase(0, True, "am") == "ከሌሊቱ 6 ሰዓት"
+        assert fmt_hour_phrase(4, True, "am") == "ከሌሊቱ 10 ሰዓት"
+        assert fmt_hour_phrase(6, True, "am") == "ከጠዋቱ 12 ሰዓት"
+        assert fmt_hour_phrase(7, True, "am") == "ከጠዋቱ 1 ሰዓት"
+        assert fmt_hour_phrase(12, True, "am") == "ከቀኑ 6 ሰዓት"
+        assert fmt_hour_phrase(18, True, "am") == "ከምሽቱ 12 ሰዓት"
+        assert fmt_hour_phrase(20, True, "am") == "ከምሽቱ 2 ሰዓት"
+
+    def test_days_stand_whole_in_the_prose(self):
+        from linecast.weather.narrative import _day_span, _time_phrase
+        runtime = SimpleNamespace(lang="am", use_24h=True)
+        now = datetime(2026, 8, 24, 12)     # a Monday
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        assert _day_span([wednesday, thursday], now, runtime) == "ረቡዕ እና ሐሙስ"
+        assert _day_span([thursday, friday, saturday], now, runtime) == "ከሐሙስ እስከ ቅዳሜ"
+        assert _day_span([tuesday, wednesday, thursday], now, runtime) == "ከነገ እስከ ሐሙስ"
+        # Tuesday in full, not CLDR's abbreviation ማክሰ
+        assert _time_phrase(datetime(2026, 9, 1, 15), now, runtime) == "ማክሰኞ"
+
+    def test_frost_reads_the_same_under_fahrenheit(self):
+        from linecast.weather.narrative import freeze_sentence
+        runtime = SimpleNamespace(lang="am", celsius=False, metric=False, use_24h=True)
+        temps = [40, 38, 36, 35, 34, 33, 32, 31, 29, 28, 30]
+        hourly = {"time": [f"2026-07-15T{(20 + k) % 24:02d}:00" if k < 4 else
+                           f"2026-07-16T{(k - 4):02d}:00" for k in range(len(temps))],
+                  "temperature_2m": temps}
+        assert freeze_sentence(hourly, {"temperature_2m": 41}, datetime(2026, 7, 15, 20, 10),
+                               runtime) == "ነገ ማለዳ ውርጭ ይኖራል፤ የሙቀት መጠኑ እስከ 28\u00a0ዲግሪ ይወርዳል"
+
+    def test_past_precipitation_takes_the_institutes_verb(self):
+        runtime = SimpleNamespace(lang="am", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "ባለፉት 24 ሰዓታት ውስጥ 4.0\u00a0ሚሜ ዝናብ ተመዝግቧል" in (
+            _past_precip_line(hourly, now, runtime))
+
+    def test_weekdays_use_the_cldr_abbreviations(self):
+        assert DAY_NAMES["am"] == ["ሰኞ", "ማክሰ", "ረቡዕ", "ሐሙስ", "ዓርብ", "ቅዳሜ", "እሑድ"]
+
+    def test_each_word_is_spelled_one_way(self):
+        # Amharic writes some sounds with more than one letter; the file
+        # keeps BBC Amharic's commonest spelling of each word, and never
+        # the other
+        import linecast.locales.am as am
+
+        def strings(value):
+            if isinstance(value, str):
+                yield value
+            elif isinstance(value, dict):
+                for v in value.values():
+                    yield from strings(v)
+            elif isinstance(value, (list, tuple)):
+                for v in value:
+                    yield from strings(v)
+        text = "\n".join(s for name in dir(am) if name.isupper()
+                         for s in strings(getattr(am, name)))
+        for other in ("ምስራቅ", "ጸሐይ", "ፀሀይ", "ጸሀይ", "አመት", "ሰአት", "ጥዋት", "ለሊት",
+                      "ነፋስ", "ባሕር", "ዕድል", "መልእክት", "ትእዛዝ", "ዕይታ", "ፆም", "ዓምድ"):
+            assert other not in text, other
+
+
+class TestLithuanianWeather:
+    def test_the_comparison_is_the_forecaster_s_adverb(self):
+        # "šilčiau", "vėsiau" agree with nothing; the reference day is an adverb too
+        runtime = SimpleNamespace(lang="lt", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == "Rytoj bus 4° šilčiau nei šiandien"
+        assert same == "Rytoj bus panašiai kaip šiandien"
+
+    def test_the_time_comes_before_the_verb(self):
+        # The verb is the same for one and many, and the sentence does not
+        # end on the abbreviation's full stop
+        runtime = SimpleNamespace(lang="lt", use_24h=True)
+        now = datetime(2026, 8, 24, 12, 10)
+
+        def hourly(code, chance):
+            return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                    "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                    "weather_code": [0, 0, 0, 0, 0, code]}
+        assert "Apie 17 val. tikriausiai prasidės lietus" in (
+            _precipitation_line(hourly(63, 70), now, runtime))
+        assert "Apie 17 val. tikriausiai prasidės trumpas lietus" in (
+            _precipitation_line(hourly(81, 70), now, runtime))
+        assert "Apie 17 val. gali prasidėti perkūnija" in (
+            _precipitation_line(hourly(95, 40), now, runtime))
+        assert "Apie 17 val. prasidės sniego grūdai" in (
+            _precipitation_line(hourly(77, 90), now, runtime))
+
+    def test_days_take_their_case(self):
+        from linecast.weather.narrative import _day_span, _time_phrase
+        runtime = SimpleNamespace(lang="lt", use_24h=True)
+        now = datetime(2026, 8, 24, 12)     # a Monday
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        assert _day_span([wednesday, thursday], now, runtime) == "trečiadienį ir ketvirtadienį"
+        assert _day_span([thursday, friday, saturday], now, runtime) == (
+            "nuo ketvirtadienio iki šeštadienio")
+        assert _day_span([tuesday, wednesday, thursday], now, runtime) == (
+            "nuo rytojaus iki ketvirtadienio")
+        # The weekday in full and in the accusative, not its abbreviation "Tr"
+        assert _time_phrase(datetime(2026, 8, 26, 15), now, runtime) == "trečiadienį"
+
+    def test_past_precipitation_takes_the_genitive(self):
+        runtime = SimpleNamespace(lang="lt", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "Per pastarąsias 24 valandas iškrito 4,0 mm lietaus" in (
+            _past_precip_line(hourly, now, runtime))
+
+    def test_the_wind_is_in_metres_per_second(self):
+        from linecast._runtime import WeatherRuntime
+        runtime = WeatherRuntime(lang="lt", live=False, icons="emoji", oneline=False,
+                                 celsius=True, metric=True, shading=False)
+        assert runtime.wind_unit == wind_unit_label(runtime) == "m/s"
+
+    def test_dates_run_from_the_year(self):
+        from linecast.moon.calendar import month_title
+        from linecast.moon.i18n import gregorian_date_label
+        assert month_title(2026, 11, "lt") == "2026 m. lapkr."
+        assert month_title(2026, 11, "lt", full=True) == "2026 m. lapkritis"
+        assert gregorian_date_label(datetime(2026, 11, 29), "lt") == "2026 m. lapkr. 29 d."
+
+    def test_weekdays_use_the_calendar_abbreviations(self):
+        assert DAY_NAMES["lt"] == ["Pr", "An", "Tr", "Kt", "Pn", "Št", "Sk"]
+
+
+class TestFilipinoWeather:
+    def test_the_comparison_joins_the_high_to_its_comparison_with_ay(self):
+        # The subject is PAGASA's "pinakamataas na temperatura"; "kapareho
+        # ng sa" is "the same as that of"
+        runtime = SimpleNamespace(lang="tl", celsius=True)
+        now = datetime(2026, 8, 24, 15)
+        warmer = comparative_sentence({"temperature_2m_max": [20, 21, 25]}, now, runtime)
+        same = comparative_sentence({"temperature_2m_max": [20, 21, 22]}, now, runtime)
+        assert warmer == ("Ang pinakamataas na temperatura bukas ay mas mataas nang 4° kaysa "
+                          "ngayong araw")
+        assert same == "Ang pinakamataas na temperatura bukas ay halos kapareho ng sa ngayong araw"
+
+    def test_what_falls_is_the_subject_and_nothing_agrees_with_it(self):
+        # "ang" before what starts, "ng" after magkaroon for what may fall,
+        # and the same verb for the plural showers as for the rain
+        runtime = SimpleNamespace(lang="tl", use_24h=False)
+        now = datetime(2026, 8, 24, 12, 10)
+
+        def hourly(code, chance):
+            return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
+                    "precipitation_probability": [0, 0, 0, 0, 0, chance],
+                    "weather_code": [0, 0, 0, 0, 0, code]}
+        assert "Malamang na magsisimula ang ulan bandang alas-5 ng hapon" in (
+            _precipitation_line(hourly(63, 70), now, runtime))
+        assert "Malamang na magsisimula ang mga pag-ulan bandang alas-5 ng hapon" in (
+            _precipitation_line(hourly(81, 70), now, runtime))
+        assert "Posibleng magkaroon ng pagkidlat-pagkulog bandang alas-5 ng hapon" in (
+            _precipitation_line(hourly(95, 40), now, runtime))
+
+    def test_the_hour_is_the_twelve_hour_clock_with_its_part_of_the_day(self):
+        from linecast._timefmt import fmt_hour_phrase
+        assert fmt_hour_phrase(15, False, "tl") == "alas-3 ng hapon"
+        assert fmt_hour_phrase(9, False, "tl") == "alas-9 ng umaga"
+        assert fmt_hour_phrase(19, False, "tl") == "alas-7 ng gabi"
+        assert fmt_hour_phrase(3, False, "tl") == "alas-3 ng madaling-araw"
+        # One o'clock is "ala-1"; noon and midnight name themselves
+        assert fmt_hour_phrase(13, False, "tl") == "ala-1 ng hapon"
+        assert fmt_hour_phrase(1, False, "tl") == "ala-1 ng madaling-araw"
+        assert fmt_hour_phrase(12, False, "tl") == "alas-12 ng tanghali"
+        assert fmt_hour_phrase(0, False, "tl") == "alas-12 ng hatinggabi"
+        # The 24-hour clock where the reader chose it
+        assert fmt_hour_phrase(15, True, "tl") == "15:00"
+
+    def test_days_stand_whole_after_sa_and_mula(self):
+        from linecast.weather.narrative import _day_span, _time_phrase
+        runtime = SimpleNamespace(lang="tl", use_24h=False)
+        now = datetime(2026, 8, 24, 12)     # a Monday
+        tuesday, wednesday, thursday, friday, saturday = (now.date().replace(day=d)
+                                                          for d in (25, 26, 27, 28, 29))
+        assert _day_span([wednesday, thursday], now, runtime) == "sa Miyerkules at Huwebes"
+        assert (_day_span([thursday, friday, saturday], now, runtime)
+                == "mula Huwebes hanggang Sabado")
+        assert (_day_span([tuesday, wednesday, thursday], now, runtime)
+                == "mula bukas hanggang Huwebes")
+        # The weekday in full in the prose, not its abbreviation "Miy"
+        assert _time_phrase(datetime(2026, 8, 26, 15), now, runtime) == "sa Miyerkules"
+
+    def test_past_precipitation_takes_the_decimal_point(self):
+        runtime = SimpleNamespace(lang="tl", metric=True, precip_unit="mm")
+        now = datetime(2026, 8, 24, 12)
+        hourly = {"time": ["2026-08-24T11:00"], "precipitation": [4.0],
+                  "snowfall": [0], "weather_code": [63]}
+        assert "4.0\u00a0mm ng ulan ang bumagsak sa nakalipas na 24 oras" in (
+            _past_precip_line(hourly, now, runtime))
+
+    def test_weekdays_use_the_cldr_abbreviations(self):
+        assert DAY_NAMES["tl"] == ["Lun", "Mar", "Miy", "Huw", "Biy", "Sab", "Lin"]
+
+    def test_a_date_puts_the_month_first(self):
+        from linecast.moon.i18n import gregorian_date_label
+        assert gregorian_date_label(datetime(2026, 11, 29), "tl") == "Nob 29, 2026"
+
+
 class TestMixedDays:
     def test_a_freezing_day_s_chance_is_named_in_words(self):
         """The hover names the kind as the past day's total does, not by
@@ -726,32 +1438,62 @@ class TestTablesComplete:
     # The Canadian index is named AQHI in English and CAS (cote air
     # santé) in French, and by its English name elsewhere.
     # A day of the month alone is its bare number but where the language
-    # counts it: 27日, 27일.
+    # counts it: 27日, 27일.  The prayers are transliterated in every
+    # language but the ones whose own timetables name them otherwise, and
+    # the half of an Edo koku is "½" but in Japanese, 半.  Doctor joins
+    # two phrases in a row with "; " but where a semicolon reads
+    # otherwise (Greek's question mark), and writes a size in B and MB
+    # but in French (o, Mo); a help page's section title takes a colon,
+    # spaced in French and full-width in Chinese and Japanese.  The month
+    # grid names the Hijri and Hebrew months after the civil month in
+    # English's order, month then year, but where the language writes the
+    # year first (1447年ラマダーン月, 1447 AH ramadán).
     DEFAULTS = {
+        "linecast.moon.i18n": {"hijri_title", "hijri_title_span", "hebrew_title",
+                               "hebrew_title_span"},
         "linecast.weather.i18n": {"unit_kmh", "unit_ms", "unit_mph", "unit_kn", "unit_mm",
                                   "unit_cm", "unit_km", "unit_mi", "aqhi", "day_of_month"},
         "linecast.tides.i18n": {"period"},
         "linecast.radar.i18n": {"unit_km", "unit_mi"},
         "linecast.maps.i18n": {"unit_m", "unit_km", "unit_ft", "unit_mi"},
+        "linecast.astro.hours.i18n": {"imsak", "fajr", "dhuhr", "asr", "maghrib", "isha",
+                                      "koku_half"},
+        "linecast.cli_i18n": {"unit_km", "unit_mi", "joiner", "unit_b", "unit_kb", "unit_mb",
+                              "unit_gb", "argparse_heading"},
     }
     # Keys a language needs that English does not: the Slavic few-form,
-    # Romanian's one and its "de" form for a count of days, and a dawn
-    # and a dusk word where one twilight word will not do.
+    # Romanian's one and its "de" form for a count of days, a dawn and a
+    # dusk word where one twilight word will not do, and the sunrise,
+    # sunset, and midnight a language's prayer cards name as prayers
+    # (Terbit, Güneş, طلوع آفتاب), with Turkish's Sabah for Fajr after a
+    # separate İmsak; and Latin's day of the Moon, luna XVII, which
+    # English does not count.
     EXTRAS = {"linecast.sunshine.i18n": {"in_days_few", "days_ago_few", "in_days_two",
                                        "days_ago_two", "in_days_many", "days_ago_many"},
-              "linecast.moon.i18n": {"in_days_one", "in_days_many", "in_days_two", "in_days_few"}}
+              "linecast.moon.i18n": {"in_days_one", "in_days_many", "in_days_two", "in_days_few",
+                                     "luna"},
+              "linecast.astro.hours.i18n": {"sunrise", "sunset", "midnight",
+                                            "fajr_after_imsak"}}
     # Variants of an English key: Greek's one o'clock, the precipitation
     # noun classes (Swahili ma- and ki-vi, the Romance, Finnish, Czech and
-    # Polish plurals),
+    # Polish plurals, and a feminine plural where a participle agrees with
+    # the noun in gender as well as number),
     # the dative "by" a time of day in Russian and Ukrainian, the
     # reference day with Korean's "and" (어제와, 오늘과), the Korean
     # templates whose noun ends in a consonant (눈은, 눈이), midday by its
     # name, a unit spaced or spelled out in a sentence ("12 mm of
     # rain", "3 inches of snow"), rain likely in a part of the day
     # rather than from an hour, and Hungarian's showers and storms, which
-    # form rather than begin.
+    # form rather than begin; and a month's name as a date bends it
+    # (Russian's "16 рамадана"), for the Hijri, Hebrew and Solar Hijri
+    # dates (_i18n.name_in_date).
     VARIANTS = {"linecast.sunshine.i18n": ("_dawn", "_dusk"),
-                "linecast.weather.i18n": ("_one", "_ma", "_vi", "_pl", "_by", "_few", "_many",
+                "linecast.moon.i18n": ("_in_date",),
+                "linecast._i18n": ("_in_date",),
+                # a count's plural forms, cli_i18n.counted
+                "linecast.cli_i18n": ("_zero", "_one", "_two", "_few", "_many", "_other"),
+                "linecast.weather.i18n": ("_one", "_ma", "_vi", "_pl", "_fpl", "_by", "_few",
+                                           "_many",
                                            "_diff", "_diff_one", "_diff_few", "_then",
                                            "_heavier", "_with", "_noon", "_prose", "_span",
                                            "_span_becoming", "_span_heavier", "_heavier_pl",
@@ -762,8 +1504,25 @@ class TestTablesComplete:
     # (not "ลมจะทำให้…รู้สึกหนาว"), so it names the part again; and a
     # language without "later" for a part named twice in one sentence
     # names it twice ("*" is every language).
+    # Chinese and Vietnamese write the lunar date with day names of their
+    # own (农历八月十五, rằm tháng 8 âm lịch), Thai its date in Thai
+    # numerals (แรม ๔ ค่ำ เดือน ๙), and Hebrew its date in Hebrew letters
+    # (כ׳ אלול תשפ״ו), built in moon/i18n.py, so they have no use for the
+    # templates.
+    _LUNAR_DATE = {"lunar_date", "lunar_date_leap", "lunar_month_start"}
     OPTIONAL = {("linecast.weather.i18n", "th"): {"same_time"},
-                ("linecast.weather.i18n", "*"): {"same_part_later"}}
+                ("linecast.weather.i18n", "*"): {"same_part_later"},
+                ("linecast.moon.i18n", "zh"): _LUNAR_DATE,
+                ("linecast.moon.i18n", "zh-Hant"): _LUNAR_DATE,
+                ("linecast.moon.i18n", "vi"): _LUNAR_DATE,
+                ("linecast.moon.i18n", "th"): {"thai_month", "thai_waxing", "thai_waning"},
+                ("linecast.moon.i18n", "he"): {"hebrew_date"},
+                # The Council's own words, carried by its leave: they
+                # stay as it wrote them until a translation has its
+                # leave too. Only "Source:" is the app's to translate.
+                ("linecast.moon.i18n", "*"): {
+                    "anahulu_hoonui", "anahulu_poepoe", "anahulu_hoemi", "kapu_ku", "ole",
+                    "kapu_hua", "kapu_kaloa", "kapu_kane", "kapu_kane_lono"}}
 
     # Keys whose presence switches a feature on, and the languages it is
     # on in: Canada's humidex and wind chill show in English and French,
@@ -872,6 +1631,40 @@ class TestPersianOrthography:
         found = [f"{path}: {self.ARABIC[ch]} in {text!r}"
                  for path, text in self._persian()
                  for ch in self.ARABIC if ch in text]
+        assert not found, "\n".join(found)
+
+
+class TestUrduOrthography:
+    """Urdu writes its own kaf, yeh and heh (ک ی ہ, with ھ and ے), never
+    the Arabic look-alikes (ك ي ه ى ة) an Arabic keyboard leaves behind:
+    they join, sort and search differently, and ه is not ہ."""
+
+    ARABIC = {"ك": "ARABIC LETTER KAF", "ي": "ARABIC LETTER YEH",
+              "ه": "ARABIC LETTER HEH", "ى": "ARABIC LETTER ALEF MAKSURA",
+              "ة": "ARABIC LETTER TEH MARBUTA"}
+
+    def _urdu(self):
+        import importlib
+        import pkgutil
+        import linecast
+        from linecast import _timefmt
+        strings = TestPersianOrthography()._strings
+        yield "linecast._timefmt._HOUR_24['ur']", _timefmt._HOUR_24["ur"]
+        yield "linecast._timefmt._urdu_hour", "".join(
+            _timefmt.fmt_hour_phrase(h, False, "ur") for h in range(24))
+        for info in pkgutil.walk_packages(linecast.__path__, "linecast."):
+            if "i18n" not in info.name:
+                continue
+            module = importlib.import_module(info.name)
+            for name, obj in vars(module).items():
+                if isinstance(obj, Mapping) and "ur" in obj:
+                    yield from strings(obj["ur"], f"{info.name}.{name}['ur']")
+
+    def test_no_arabic_look_alikes_in_urdu(self):
+        texts = list(self._urdu())
+        assert len(texts) > 1000
+        found = [f"{path}: {self.ARABIC[ch]} in {text!r}"
+                 for path, text in texts for ch in self.ARABIC if ch in text]
         assert not found, "\n".join(found)
 
 
@@ -1046,6 +1839,17 @@ class TestWeatherLocaleImprovements:
 
         assert warmer == "Huomenna ylin lämpötila on 4\u00a0astetta korkeampi kuin tänään"
         assert cooler == "Huomenna ylin lämpötila on 4\u00a0astetta alempi kuin tänään"
+
+    def test_finnish_sets_the_percent_sign_off_with_a_space(self):
+        # as its own MOON.illuminated does, so the usage screen's moon
+        # line and the views agree with it
+        from linecast._i18n import fmt_percent
+        from linecast.cli_i18n import cs
+        runtime = SimpleNamespace(lang="fi")
+        nbsp = "\N{NO-BREAK SPACE}"
+        assert fmt_percent(73, runtime) == f"73{nbsp}%"
+        assert cs("moon_tonight", "fi", icon="◕", name="Vähenevä kuu",
+                  percent=fmt_percent(73, runtime)) == f"◕ Vähenevä kuu, 73{nbsp}% valaistunut"
 
     def test_standard_german_and_dutch_weekday_abbreviations(self):
         assert DAY_NAMES["de"] == ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
@@ -1228,6 +2032,44 @@ class TestRelativeDays:
         runtime = SimpleNamespace(lang="is")
         expected = {1: "eftir 1 dag", 11: "eftir 11 daga", 21: "eftir 21 dag",
                     -21: "fyrir 21 degi", -3: "fyrir 3 dögum"}
+        for diff, text in expected.items():
+            assert relative_day(diff, runtime) == text, diff
+
+    def test_the_irish_rule_sets_three_to_six_and_seven_to_ten_apart(self):
+        # 1 one, 2 two, 3 to 6 few, 7 to 10 many, the rest and a fraction
+        # other, as CLDR draws the lines: "3 chomhad", "7 gcomhad", "20 comhad"
+        from linecast._i18n import _SETTINGS, plural_category
+        _SETTINGS["xx"] = {"plural": "irish"}
+        try:
+            counts = (1, 2, 3, 6, 7, 10, 11, 20, 21, 102, 0, 1.5)
+            assert [plural_category("xx", n) for n in counts] == [
+                "one", "two", "few", "few", "many", "many", "other", "other", "other",
+                "other", "other", "other"]
+        finally:
+            del _SETTINGS["xx"]
+
+    def test_the_lithuanian_rule_sets_the_teens_with_the_tens(self):
+        # 1 and 21 one, 2 to 9 and 22 to 29 few, 0 and 10 to 20 other,
+        # a fraction many, as CLDR draws the lines
+        from linecast._i18n import _SETTINGS, plural_category
+        _SETTINGS["xx"] = {"plural": "lithuanian"}
+        try:
+            counts = (1, 21, 101, 2, 9, 22, 29, 0, 10, 11, 12, 19, 20, 30, 111, 1.5)
+            assert [plural_category("xx", n) for n in counts] == [
+                "one", "one", "one", "few", "few", "few", "few", "other", "other",
+                "other", "other", "other", "other", "other", "other", "many"]
+        finally:
+            del _SETTINGS["xx"]
+
+    def test_lithuanian_counts_the_teens_with_the_tens(self):
+        # "po" takes the genitive, singular after 1 and 21 and plural
+        # otherwise; "prieš" the accusative, plural from 2 to 9 but the
+        # genitive plural from 10 to 20
+        from linecast.sunshine.i18n import relative_day
+        runtime = SimpleNamespace(lang="lt")
+        expected = {1: "po 1 dienos", 2: "po 2 dienų", 11: "po 11 dienų", 21: "po 21 dienos",
+                    -1: "prieš 1 dieną", -3: "prieš 3 dienas", -12: "prieš 12 dienų",
+                    -21: "prieš 21 dieną", -22: "prieš 22 dienas"}
         for diff, text in expected.items():
             assert relative_day(diff, runtime) == text, diff
 

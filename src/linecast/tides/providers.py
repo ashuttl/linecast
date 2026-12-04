@@ -76,6 +76,20 @@ def _place_name(lat, lng, label, tag, fallback):
         return fallback
 
 
+def _shown(key, **kwargs):
+    """A stand-in name in the display language: the providers are asked
+    for names without a runtime, so it is the one main() resolved."""
+    from linecast._runtime import current_runtime
+    from linecast.tides.i18n import ts
+    return ts(key, current_runtime(), **kwargs)
+
+
+def unnamed_station(station_id):
+    """What a station is called until its source names it: "Station
+    8418150"."""
+    return _shown("station_id", id=station_id)
+
+
 # Norwegian letters as a keyboard without them spells them, so a search
 # for "tromso" finds Tromsø
 _ASCII_NORWEGIAN = str.maketrans({"æ": "ae", "ø": "o", "å": "a"})
@@ -129,7 +143,7 @@ class TideProvider:
 
     def name_for_id(self, station_id: str) -> str:
         """Display name for a station given by ID, before metadata arrives."""
-        return f"Station {station_id}"
+        return unnamed_station(station_id)
 
     def nearest(self, lat: float, lng: float) -> tuple[str | None, str | None]:
         """(station_id, station_name) within range of a point, or (None, None).
@@ -208,7 +222,7 @@ class _NOAA(TideProvider):
         for s in (noaa.fetch_all_stations_noaa() or []):
             if str(s.get("id", "")) == station_id:
                 return _noaa_label(s)
-        return f"Station {station_id}"
+        return unnamed_station(station_id)
 
     def nearest(self, lat, lng):
         return noaa.find_nearest_station(lat, lng)
@@ -263,7 +277,7 @@ class _CHS(TideProvider):
         return chs.is_chs_station_id(text)
 
     def name_for_id(self, station_id):
-        return f"Station {station_id[:8]}"
+        return unnamed_station(station_id[:8])
 
     def nearest(self, lat, lng):
         return chs.find_nearest_station_chs(lat, lng)
@@ -444,7 +458,7 @@ class _TICON(TideProvider):
 
     def name_for_id(self, station_id):
         station = ticon.station_by_id(station_id)
-        return ticon.display_name(station) if station else f"Station {station_id}"
+        return ticon.display_name(station) if station else unnamed_station(station_id)
 
     def nearest(self, lat, lng):
         return ticon.find_nearest_station_ticon(lat, lng)
@@ -537,7 +551,7 @@ class _OpenMeteo(TideProvider):
         return ts("tide_model", runtime)
 
     def name_for_id(self, station_id):
-        return "Tide model"
+        return _shown("model_point")
 
     def nearest(self, lat, lng, label="", coverage=None):
         """*coverage* answers as find_nearest_openmeteo does, for a
@@ -546,7 +560,8 @@ class _OpenMeteo(TideProvider):
         station_id, _ = (coverage or openmeteo.find_nearest_openmeteo)(lat, lng)
         if station_id is None:
             return None, None
-        return station_id, _place_name(lat, lng, label, "tides/open-meteo", "Tide model")
+        return station_id, _place_name(lat, lng, label, "tides/open-meteo",
+                                       _shown("model_point"))
 
     def station_metadata(self, station_id):
         return openmeteo.fetch_station_metadata_openmeteo(station_id)
@@ -586,7 +601,7 @@ class _Kartverket(TideProvider):
             return gauge["name"]
         coords = kartverket.parse_station_id(station_id)
         if coords is None:
-            return f"Station {station_id}"
+            return unnamed_station(station_id)
         lat, lng = coords
         return _place_name(lat, lng, "", "tides/kartverket", f"{lat:.4f}, {lng:.4f}")
 

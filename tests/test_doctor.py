@@ -20,6 +20,14 @@ def _doctor():
     return importlib.import_module("linecast.doctor")
 
 
+def _english_report(monkeypatch, lang):
+    """The report's labels in English under `lang`: these tests read the
+    values and their sources, whatever the language calls the rows."""
+    import linecast.cli_i18n as cli_i18n
+    monkeypatch.setitem(cli_i18n.DOCTOR, lang, {})
+    monkeypatch.setitem(cli_i18n.CLI, lang, {})
+
+
 def _run(*args, monkeypatch):
     """(exit code, stdout, stderr) of `linecast doctor *args`."""
     cli = importlib.import_module("linecast.__main__")
@@ -81,6 +89,7 @@ class TestOffline:
         _config.write_config({"digits": "latin", "dates": "gregorian",
                               "zzz": 1})
         monkeypatch.setenv("LINECAST_LANG", "fa")
+        _english_report(monkeypatch, "fa")
         _, out, _ = _run("--offline", monkeypatch=monkeypatch)
         assert "(exists; dates, digits, zzz)" in out
         assert "  dates     gregorian (config)" in out
@@ -105,6 +114,7 @@ class TestOffline:
         monkeypatch.setenv("TIDES_UNITS", "imperial")
         monkeypatch.setenv("WEATHER_LOCATION", "1.5,2.5")
         monkeypatch.setenv("LINECAST_LANG", "fr")
+        _english_report(monkeypatch, "fr")
         _, out, _ = _run("--offline", monkeypatch=monkeypatch)
         assert "  units     metric (WEATHER_UNITS); tides imperial (TIDES_UNITS)" in out
         assert "  location  (set) (WEATHER_LOCATION)" in out
@@ -220,7 +230,7 @@ class TestTerminalTheme:
         monkeypatch.setattr(theme, "theme_legacy_mode", False)
         monkeypatch.setattr(term, "terminal_name", None)
 
-        def glyph_widths():
+        def glyph_widths(lang="en"):
             # XTVERSION is answered during the width probe, after the
             # colour probe. The report must use this newly learned name.
             monkeypatch.setattr(term, "terminal_name", name)
@@ -611,3 +621,81 @@ class TestRightToLeft:
         text = _collect_bidi({"TERM_PROGRAM": "Apple_Terminal"})
         assert text.startswith("Terminal.app orders")
         assert "another terminal" in text
+
+
+class TestTheLanguagesPunctuation:
+    def test_two_phrases_in_a_row_are_joined_the_languages_way(self, monkeypatch):
+        from linecast.cli_i18n import ds
+        from linecast.doctor import _collect_bidi
+        konsole = {"KONSOLE_VERSION": "250401"}
+        assert _collect_bidi(konsole) == (ds("bidi_terminal_known", "en", terminal="Konsole")
+                                          + "; " + ds("bidi_reads_backwards", "en"))
+        # Greek's ; is its question mark
+        assert _collect_bidi(konsole, "el") == (
+            ds("bidi_terminal_known", "el", terminal="Konsole") + " · "
+            + ds("bidi_reads_backwards", "el"))
+        # France spaces the semicolon and Quebec does not; Persian and
+        # Arabic have their own, and Chinese and Japanese the full width
+        assert [ds("joiner", lang) for lang in ("fr", "fr-CA", "fa", "ar", "zh", "zh-HK", "ja")] \
+            == ["\N{NO-BREAK SPACE}; ", "; ", "؛ ", "؛ ", "；", "；", "；"]
+        # and the JSON is English's
+        monkeypatch.setenv("KONSOLE_VERSION", "250401")
+        _, out, _ = _run("--offline", "--json", "--lang", "el", monkeypatch=monkeypatch)
+        assert json.loads(out)["terminal"]["bidi"] == _collect_bidi(konsole)
+
+    def test_the_words_among_the_preferences_are_the_languages(self, monkeypatch):
+        import linecast.cli_i18n as cli_i18n
+        monkeypatch.setitem(cli_i18n.CLI, "ja", {"clock_value": "{n}時間制"})
+        monkeypatch.setitem(cli_i18n.DOCTOR, "ja", {"set": "設定済み"})
+        monkeypatch.setenv("WEATHER_LOCATION", "1.5,2.5")
+        _, out, _ = _run("--offline", "--lang", "ja", monkeypatch=monkeypatch)
+        assert "  clock     24時間制 (auto)" in out
+        assert "  location  (設定済み) (WEATHER_LOCATION)" in out
+        # where each came from is code: the flag by its name
+        assert "  language  ja (--lang)" in out
+        _, out, _ = _run("--offline", "--json", "--lang", "ja", monkeypatch=monkeypatch)
+        prefs = json.loads(out)["preferences"]
+        assert (prefs["clock"], prefs["location"], prefs["language_source"]) == (
+            "24-hour", "(set)", "flag")
+
+    def test_sizes_and_counts_are_written_the_languages_way(self, monkeypatch):
+        doctor = _doctor()
+        assert doctor._human(512) == "512 B"
+        assert doctor._human(3_140_000) == "3.1 MB"
+        assert doctor._human(3_140_000, "el") == "3,1 MB"
+        assert doctor._human(3_140_000, "fr") == "3,1 Mo"
+        assert doctor._human(0, "fr") == "0 o"
+        assert doctor._human(3_140_000, "ar") == "3.1 MB"      # with 0-9, not ٫
+        Path(os.environ["LINECAST_CACHE_DIR"]).mkdir(parents=True, exist_ok=True)
+        monkeypatch.setattr(doctor, "cache_usage", lambda root, **k: (1204, 3_140_000, True))
+        _, out, _ = _run("--offline", monkeypatch=monkeypatch)
+        assert "1,204 files, 3.1 MB" in out
+        _, out, _ = _run("--offline", "--lang", "fr", monkeypatch=monkeypatch)
+        assert "1\u00a0204 fichiers, 3,1 Mo" in out
+        _, out, _ = _run("--offline", "--json", "--lang", "fr", monkeypatch=monkeypatch)
+        paths = json.loads(out)["paths"]
+        assert (paths["cache_files"], paths["cache_bytes"]) == (1204, 3_140_000)
+
+    def test_a_count_cut_short_takes_the_form_of_the_number_shown(self, monkeypatch):
+        # The walk stops at its limit, which is the number "more than"
+        # prints, so the noun agrees with it
+        doctor = _doctor()
+        Path(os.environ["LINECAST_CACHE_DIR"]).mkdir(parents=True, exist_ok=True)
+        monkeypatch.setattr(doctor, "cache_usage",
+                            lambda root, **k: (doctor._WALK_LIMIT, 3_140_000, False))
+        _, out, _ = _run("--offline", monkeypatch=monkeypatch)
+        assert "more than 50,000 files" in out
+        _, out, _ = _run("--offline", "--lang", "cs", monkeypatch=monkeypatch)
+        assert "více než 50 000 souborů" in out
+
+    def test_the_wind_default_is_tagged_as_the_wind_command_tags_it(self, monkeypatch):
+        from linecast.cli_i18n import cs
+        _, out, _ = _run("--offline", "--json", "--lang", "cs", monkeypatch=monkeypatch)
+        prefs = json.loads(out)["preferences"]
+        assert prefs["wind_source"] == f"auto: {prefs['units']}, cs"     # --json as it was
+        _, out, _ = _run("--offline", "--lang", "cs", monkeypatch=monkeypatch)
+        tag = cs("wind_auto_tag", "cs", units=prefs["units"], code="cs")
+        assert f"{prefs['wind']} ({tag})" in out
+        # English keeps its own shorter tag
+        _, out, _ = _run("--offline", monkeypatch=monkeypatch)
+        assert f"({'auto: ' + prefs['units']}, en)" in out

@@ -968,12 +968,23 @@ class TestHelpPanel:
         assert "airport" not in short          # dropped first, not squeezed
 
     def test_attribution_is_imported_never_retyped(self):
+        from linecast.maps import elevation, route
         text = "".join(panel_lines(mu.help_overlay(80, 40, "en")))
         assert mu.TILE_ATTRIBUTION in text
-        assert mu.ELEV_ATTRIBUTION in text
-        assert mu.ROUTE_ATTRIBUTION not in text
+        assert elevation.attribution("en") in text
+        assert route.attribution("en") not in text
         with_route = "".join(panel_lines(mu.help_overlay(80, 40, "en", True)))
-        assert mu.ROUTE_ATTRIBUTION in with_route
+        assert route.attribution("en") in with_route
+
+    def test_a_credit_s_label_is_translated_and_its_names_are_not(self, monkeypatch):
+        from linecast.maps import elevation
+        monkeypatch.setitem(i18n._STRINGS, "xx", {
+            "credit_terrain": "Relief : {source}",
+            "credit_directions": "Itinéraires {source}"})
+        assert elevation.attribution("xx") == f"Relief : {elevation.SOURCE}"
+        text = "".join(panel_lines(mu.help_overlay(80, 40, "xx", True)))
+        assert f"Relief : {elevation.SOURCE}" in text
+        assert "Itinéraires © OpenStreetMap contributors" in text
 
     @pytest.mark.parametrize("rows", [12, 14, 20, 24, 40])
     @pytest.mark.parametrize("lang", LANGS)

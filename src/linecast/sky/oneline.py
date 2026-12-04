@@ -17,7 +17,8 @@ def sky_oneline(now_local, lat, lng, runtime, culture=None):
     `linecast culture` setting, else the language's own.
     """
     from datetime import timezone
-    from linecast.sky.scene import Scene, compass_point, easily_seen, point_up, shown_altitude
+    from linecast.sky.scene import Scene, compass_point, easily_seen, point_up
+    from linecast.astro.ephemeris import shown_altitude
     from linecast.sky.palette import TEXT_RGB, DIM_RGB
     from linecast._i18n import lang_of
     from linecast.sky.catalogue import resolve_culture

@@ -322,12 +322,15 @@ def nearest_name(query, pool):
 def next_rising(target, scene_at, now_local, hours=26):
     """When *target* next rises, as (local datetime, azimuth), or None if
     it never does. *scene_at(dt)* builds the Scene for a moment. Coarse
-    quarter-hour steps find the crossing, bisection fixes it."""
+    quarter-hour steps find the crossing, bisection fixes it. The steps
+    are taken in UTC, since a timedelta added to a local time moves the
+    wall clock and would skip or repeat the hour the clocks change."""
     step = timedelta(minutes=15)
-    prev_t = now_local
+    start = now_local.astimezone(timezone.utc)
+    prev_t = start
     prev_up = target.up(scene_at(prev_t))
     for i in range(1, int(hours * 4) + 1):
-        t = now_local + step * i
+        t = start + step * i
         up = target.up(scene_at(t))
         if up and not prev_up:
             lo, hi = prev_t, t
@@ -337,7 +340,7 @@ def next_rising(target, scene_at, now_local, hours=26):
                     hi = mid
                 else:
                     lo = mid
-            return hi, target.place(scene_at(hi))[1]
+            return hi.astimezone(now_local.tzinfo), target.place(scene_at(hi))[1]
         prev_t, prev_up = t, up
     return None
 

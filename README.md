@@ -74,6 +74,8 @@ The [gallery](docs/gallery.md) shows each one in more of its states.
 
 An hourly chart on the scale of a typical year where you are, so a mild day looks mild, with a forecast in words. Click an alert to read it. Press `v` to cycle through the forecast, month, and year views.
 
+Press `l` or click the place name to change location, and `/` to search for a new one. The menu keeps your ten most recent places, and can save the one on screen as the default for every view.
+
 The month shows hourly temperatures, with days down the chart and hours across it. Sunrise and sunset trace the changing daylight. Press `m` to compare each hour with the ten-year average, and hover for the numbers. Open it with `--month`, or start with the comparison using `--month-departure`.
 
 It opens on the current month, with the hours still to come left blank. Scroll or use the arrows to browse the past ten years and the current year so far; space or `n` returns to the current month. See [the month view](docs/weather-month.md) for how to read it.
@@ -151,7 +153,7 @@ Press `-` a few times and the view lies back until the horizon closes into a cir
 
 ### Tides
 
-Tides from national and regional services in the US, Canada, Queensland, Hong Kong, Japan, and Norway, with about 1,200 additional gauges and global predictions elsewhere. `--nearby` lists stations.
+Tides from national and regional services in the US, Canada, Queensland, Hong Kong, Japan, and Norway, with about 1,200 additional gauges and global predictions elsewhere. `--nearby` lists stations. Press `l` or click the station name to change location, and `/` to search for a new one.
 
 ![tide chart](screenshots/tides.png)
 
@@ -168,7 +170,7 @@ Press `v` once more, or start with `linecast tides --makeup`, to see what moves 
 
 ### Radar
 
-The last hour and the next, with US warnings on top. `S` switches to satellite, `t` changes the colors. Press `c` for temperature or `W` for wind, and hover over the map to read them. Real radar comes from wherever it is published openly: North America, Europe, and parts of East and Southeast Asia. Everywhere else a precipitation model fills in, and it looks like one.
+The last hour and the next, with US warnings on top. `S` switches to satellite, `t` changes the colors. Press `c` for temperature or `W` for wind, and hover over the map to read them. Press `l` or click the place name to change location, and `/` to search for a new one. Real radar comes from wherever it is published openly: North America, Europe, and parts of East and Southeast Asia. Everywhere else a precipitation model fills in, and it looks like one.
 
 ![animated radar forecast](screenshots/radar.gif)
 
@@ -223,7 +225,7 @@ The same apps in other languages and traditions: the weather in Montréal in Can
 
 Without a saved location, linecast guesses from your IP address, which can be far off on a VPN or over SSH.
 
-Persian (`fa`), Hebrew (`he`), and Arabic (`ar`) are experimental and need native-speaker review. Persian has been tested in Ghostty, Alacritty, and foot, but does not display well in the Mac's Terminal or iTerm2. Hebrew and Arabic still need testing across terminals. See [languages](docs/languages.md#persian-and-right-to-left-text) for details.
+Persian (`fa`), Urdu (`ur`), Hebrew (`he`), Arabic (`ar`), and Amharic (`am`) are experimental and need native-speaker review. Persian has been tested in Ghostty, Alacritty, and foot, but does not display well in the Mac's Terminal or iTerm2. Urdu, Hebrew, and Arabic still need testing across terminals. See [languages](docs/languages.md#persian-and-right-to-left-text) for details.
 
 Environment variables, and the optional TideCheck key for more tide stations, are in [docs/configuration.md](docs/configuration.md), and data sources and credits in [docs/sources.md](docs/sources.md).
 

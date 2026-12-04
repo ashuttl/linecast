@@ -9,81 +9,103 @@ language (this command) > the terminal's locale (LANGUAGE, LC_ALL,
 LC_MESSAGES, LANG) > English.
 """
 
-import argparse
 import os
+from types import SimpleNamespace
 
 from linecast._i18n import (
-    LANGUAGES, LANGUAGE_NAMES, VARIANT_NAMES, VARIANTS, canonical_language, is_language_code,
+    LANGUAGE_CODES, VARIANTS, canonical_language, is_language_code, own_name,
 )
-from linecast._commands import formatter_class
-from linecast._runtime import LOCALE_VARS, resolve_lang
+from linecast._commands import fill, formatter_class, parser_class
+from linecast._runtime import LOCALE_VARS, cli_lang, resolve_lang
 from linecast._parsers import VersionAction
 from linecast._config import saved
+from linecast._commands import say
+from linecast.cli_i18n import cs
 from linecast.settings._command import forget, remember, show
 from linecast._log import exits_on_user_error
 
 
-def _describe(code):
-    if code in VARIANT_NAMES:
-        return VARIANT_NAMES[code]
-    return LANGUAGE_NAMES.get(code, "not one linecast speaks, so English "
-                                    "except where a provider has it")
+def _describe(code, lang):
+    """A language's name in itself; a code linecast has no words in is
+    said to read in English."""
+    return own_name(code) or cs("language_unspoken", lang)
 
 
-def _languages():
-    """The lines that list the languages to pick from."""
-    return ("Run 'linecast language <code>' to pick one of:",
-            "  " + ", ".join(f"{code} {name}" for code, name in LANGUAGES),
-            "  or a regional variant: "
-            + ", ".join(f"{code} {name}" for code, name in VARIANT_NAMES.items()))
+def _grid(codes, width):
+    """*codes* and their own names in columns, down and then across, as
+    many columns as fit in *width* terminal cells; each column's codes
+    and names are padded by cells, so the codes line up whatever script
+    the names are in."""
+    from linecast.terminal.textwidth import pad, visible_len
+    entries = [(code, own_name(code)) for code in codes]
+    for columns in range(len(entries), 0, -1):
+        rows = -(-len(entries) // columns)
+        cols = [entries[i:i + rows] for i in range(0, len(entries), rows)]
+        sizes = [(max(len(c) for c, _n in col), max(visible_len(n) for _c, n in col))
+                 for col in cols]
+        if columns == 1 or 2 + sum(c + 1 + n for c, n in sizes) + 2 * (len(cols) - 1) <= width:
+            break
+    return ["  " + "  ".join(
+        f"{pad(c, cw)} {pad(n, nw)}" for (c, n), (cw, nw) in
+        ((col[r], size) for col, size in zip(cols, sizes) if r < len(col))).rstrip()
+            for r in range(rows)]
+
+
+def _languages(lang):
+    """The lines that list the languages to pick from, each under its
+    own name."""
+    import shutil
+    width = shutil.get_terminal_size().columns - 2
+    return (cs("language_pick", lang), *_grid(LANGUAGE_CODES, width),
+            "  " + cs("language_variants", lang), *_grid(tuple(VARIANTS), width))
 
 
 def _cmd_show():
     """What the next run will use, and why."""
+    words = cli_lang()
     lang, source = resolve_lang(None, os.environ)
     # The terminal's locale decides by default, and English without one
-    tag = f"auto: {source}={os.environ[source]}" if source in LOCALE_VARS else "default"
-    show(f"{lang}  {_describe(lang)}", source, (tag, *_languages()),
-         "Run 'linecast language auto' to follow the terminal's language.",
+    tag = (f"auto: {source}={os.environ[source]}" if source in LOCALE_VARS
+           else cs("language_default", words))
+    show(f"{lang}  {_describe(lang, words)}", "--lang" if source == "flag" else source,
+         (tag, *_languages(words)),
+         cs("language_run_auto", words), words,
          saved("language"), defaults=("default", *LOCALE_VARS))
 
 
 def _cmd_set(lang):
+    words = cli_lang()
     lang = canonical_language(lang)
-    remember("language", lang)
-    print(f"Language set to {lang} ({_describe(lang)})")
+    remember("language", lang, words)
+    say(cs("language_set", words, code=lang, name=_describe(lang, words)), words)
 
 
 def _cmd_auto():
-    forget("language")
-    lang, source = resolve_lang(None, os.environ)
+    words = cli_lang()
+    forget("language", words)
+    # what auto follows from now on: the terminal, not this run's --lang
+    lang, source = resolve_lang(SimpleNamespace(lang=None), os.environ)
     if source in LOCALE_VARS:
-        print(f"Language set to auto ({lang} {_describe(lang)}, from {source})")
+        say(cs("language_auto_locale", words, code=lang, name=_describe(lang, words),
+               source=source), words)
     else:
-        print("Language set to auto (English)")
+        say(cs("language_auto_english", words), words)
 
 
 @exits_on_user_error
 def main():
-    codes = ", ".join(code for code, _name in LANGUAGES)
+    codes = ", ".join(LANGUAGE_CODES)
     variants = ", ".join(VARIANTS)
-    parser = argparse.ArgumentParser(
+    parser = parser_class()(
         prog="linecast language",
         usage="%(prog)s [show | <code> | auto]",
-        description="Show or set the language linecast speaks",
+        description="language_description",
         formatter_class=formatter_class(),
-        epilog=f"Languages: {codes}; the regional variants {variants}. A "
-               "locale's name works too (zh-TW is zh-Hant, pt_BR is pt), and "
-               "another two-letter code is kept for the providers that "
-               "publish in it (India's alerts, for one) while the rest stays "
-               "in English.",
+        epilog=fill("language_epilog", lambda lang: {"codes": codes, "variants": variants}),
     )
     parser.add_argument("--version", action=VersionAction)
     parser.add_argument("action", nargs="?", default="show",
-                        metavar="show | <code> | auto",
-                        help="show the current language (default), save a "
-                             "language code, or auto to follow the "
-                             "terminal's language")
+                        metavar="show | <code> | auto", help="language_help_action")
     args = parser.parse_args()
 
     action = args.action.strip().lower()
@@ -94,8 +116,7 @@ def main():
     elif is_language_code(action):
         _cmd_set(action)
     else:
-        parser.error(f"'{args.action}' is not a language code; "
-                     f"choose from {codes}")
+        parser.error(cs("language_invalid", cli_lang(), value=args.action, codes=codes))
 
 
 if __name__ == "__main__":

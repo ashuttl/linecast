@@ -12,15 +12,16 @@ to the binary unless --dir says otherwise, and never touches a file
 that is not already a link to linecast.
 """
 
-import argparse
 import filecmp
 import os
 import sys
 
 from linecast import _runtime
-from linecast._commands import VIEW_NAMES, formatter_class
+from linecast._commands import VIEW_NAMES, formatter_class, parser_class
 from linecast._parsers import VersionAction
 from linecast._log import exits_on_user_error
+from linecast._commands import say
+from linecast.cli_i18n import cs
 
 SHORT_NAMES = VIEW_NAMES
 
@@ -59,17 +60,18 @@ def linked_names():
 
 def _make(target, binary):
     """Link, or copy where links are not allowed (Windows without the
-    privilege); the console-script launcher works as a copy."""
+    privilege); the console-script launcher works as a copy.  The CLI
+    key that says which."""
     try:
         os.symlink(binary, target)
-        return "linked"
+        return "link_linked"
     except (OSError, NotImplementedError):
         import shutil
         shutil.copy2(binary, target)
-        return "copied"
+        return "link_copied"
 
 
-def _link(directory, binary):
+def _link(directory, binary, lang):
     made, kept, refused = [], [], []
     ext = os.path.splitext(binary)[1] if sys.platform == "win32" else ""
     for name in SHORT_NAMES:
@@ -82,20 +84,19 @@ def _link(directory, binary):
             continue
         made.append((name, _make(target, binary)))
     if made:
-        print(f"in {directory}:")
+        say(cs("link_in", lang, directory=directory), lang)
     for name, how in made:
-        print(f"  {name}: {how} to linecast")
+        say("  " + cs(how, lang, name=name), lang)
     if kept:
-        print(f"already linked: {', '.join(kept)}")
+        say(cs("link_kept", lang, names=", ".join(kept)), lang)
     for name in refused:
-        print(f"{name}: something else is installed here, left alone "
-              f"(alias {name}='linecast {name}' instead)")
+        say(cs("link_refused", lang, name=name), lang)
     if made and directory not in os.environ.get("PATH", "").split(os.pathsep):
-        print(f"{directory} is not on your PATH.")
+        say(cs("link_not_on_path", lang, directory=directory), lang)
     return 1 if refused else 0
 
 
-def _remove(directory, binary):
+def _remove(directory, binary, lang):
     removed, refused = [], []
     ext = os.path.splitext(binary)[1] if sys.platform == "win32" else ""
     for name in SHORT_NAMES:
@@ -107,48 +108,47 @@ def _remove(directory, binary):
             removed.append(name)
         else:
             refused.append(name)
-    print(f"removed: {', '.join(removed)}" if removed else "nothing to remove")
+    say(cs("link_removed", lang, names=", ".join(removed)) if removed
+        else cs("link_none_removed", lang), lang)
     for name in refused:
-        print(f"{name}: not a link to linecast, left alone")
+        say(cs("link_not_ours", lang, name=name), lang)
     return 1 if refused else 0
 
 
 def link_parser():
     """The parser, shared with generated shell completions."""
-    parser = argparse.ArgumentParser(
+    parser = parser_class()(
         prog="linecast link",
-        description="Make (or remove) the short commands as links to linecast",
+        description="link_description",
         formatter_class=formatter_class(),
     )
     parser.add_argument("--version", action=VersionAction)
-    parser.add_argument("--dir", default=None,
-                        help="where to put the links (default: beside linecast)")
-    parser.add_argument("--remove", action="store_true",
-                        help="remove the links this command made")
+    parser.add_argument("--dir", default=None, help="link_dir_help")
+    parser.add_argument("--remove", action="store_true", help="link_remove_help")
     return parser
 
 
 @exits_on_user_error
 def main():
     args = link_parser().parse_args()
+    lang = _runtime.cli_lang()
 
     binary = _binary()
     if binary is None:
-        print("linecast link needs the installed linecast binary; run it as "
-              "`linecast link`, not through python -m.", file=sys.stderr)
+        say(cs("link_no_binary", lang), lang, sys.stderr)
         sys.exit(1)
     directory = os.path.abspath(args.dir) if args.dir else os.path.dirname(binary)
     if not os.path.isdir(directory):
-        print(f"{directory} is not a directory.", file=sys.stderr)
+        say(cs("link_not_a_directory", lang, directory=directory), lang, sys.stderr)
         sys.exit(1)
     try:
-        sys.exit(_remove(directory, binary) if args.remove else _link(directory, binary))
+        sys.exit(_remove(directory, binary, lang) if args.remove
+                 else _link(directory, binary, lang))
     except OSError as e:
         # A package manager's bin directory, such as /usr/bin or the Nix
         # store, is not the user's to write in.
-        print(f"Cannot write in {directory}: {e.strerror}. --dir puts the "
-              "links in a directory of your own on your PATH, such as "
-              "~/.local/bin.", file=sys.stderr)
+        say(cs("link_cannot_write", lang, directory=directory, reason=e.strerror),
+            lang, sys.stderr)
         sys.exit(1)
 
 

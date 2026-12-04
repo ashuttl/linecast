@@ -41,6 +41,7 @@ from linecast._geo import angle_delta
 from linecast.maps import globe as _globe
 from linecast.maps import style
 from linecast.radar.basemap import city_name, load_data
+from linecast.terminal import bidi as _bidi
 from linecast.terminal.scenes import Memo
 from linecast.terminal.textwidth import cells as text_cells, glyphs, visible_len
 
@@ -406,7 +407,8 @@ def _emit(entries, ink_of, wide_fill):
     overlays = {}
     for col, row, text, entry in entries:
         dot_ink, label_ink, bold = ink_of(entry)
-        overlays[(col, row)] = (style.GLYPH_GENERIC, dot_ink, bold)
+        overlays[(col, row)] = (_bidi.anchor(style.GLYPH_GENERIC, text),
+                                dot_ink, bold)
         # textwidth.cells is `_write`'s own layout, so the two agree
         for c, glyph in text_cells(text)[0]:
             overlays[(col + 1 + c, row)] = ((glyph, label_ink, bold) if glyph

@@ -10,7 +10,7 @@ Rebuild with `python scripts/build_deep_stars.py --from DIR`. Put `bsc5.dat.gz` 
 
 # Extended objects
 
-`sky-objects.json.gz` contains 107 Messier objects adapted from Olaf Frohn's d3-celestial `messier.json` and `dsonames.json`, https://github.com/ofrohn/d3-celestial/tree/master/data. The data is redistributed under the BSD 3-Clause licence reproduced below. The build selects positions, integrated magnitudes, angular dimensions, object types and names; converts negative RA to 0–360°; and excludes M24 (already represented in the Milky Way layer), M40 and M73 (stars/asterisms). Rebuild with `python scripts/build_sky_objects.py --from DIR`.
+`sky-objects.json.gz` contains 107 Messier objects adapted from Olaf Frohn's d3-celestial `messier.json` and `dsonames.json`, https://github.com/ofrohn/d3-celestial/tree/master/data. The data is redistributed under the BSD 3-Clause licence reproduced below. The build selects positions, integrated magnitudes, angular dimensions, object types and names; converts negative RA to 0–360°; and excludes M24 (already represented in the Milky Way layer), M40 and M73 (stars/asterisms). `dsonames.json` names the objects in fourteen of linecast's languages. In the others, and for objects it leaves unnamed, the names are Wikidata labels (CC0) matched by Messier number, leaving out designations, labels that repeat the English name, and labels that are a constellation's name. Traditional Chinese uses the Chinese names written in the traditional characters. Rebuild with `python scripts/build_sky_objects.py --from DIR` after the catalogue, since the build reads the constellation names from `sky.json.gz`; the Wikidata answer is kept in DIR as `wikidata_objects.csv`.
 
 The glows are schematic, not astrophotographs or predictions of naked-eye visibility. Andromeda's major-axis position angle, 37.7° east of celestial north, comes from [Paul Hodge's Atlas of the Andromeda Galaxy, introduction, Table 1](https://ned.ipac.caltech.edu/level5/ANDROMEDA_Atlas/Hodge_intro.html) (1981; citing de Vaucouleurs 1958). Other extended objects use circular glows of the same elliptical area because this source does not provide orientations. Open clusters keep their constituent catalogued stars, with labels and hover regions but no diffuse glow.
 
@@ -29,7 +29,17 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 # Swahili names
 
-The Swahili interface retains the IAU star names and Latin constellation names except for two names documented by Tanzanian astronomer Noorali T. Jiwaji in [Namna Ya Kuelewa Nyota Za Mbinguni](https://sites.google.com/site/astronomyintanzania/astronomiakwakiswahili): **Msalaba wa Kusini** (Crux) and **Ng’e** (Scorpius). These are names for the existing IAU figures, not a separate sky culture. The catalogue builder keeps the two names as sourced overrides; further names need an astronomical identification and a source before inclusion.
+The Swahili interface retains the IAU star names and Latin constellation names except for four names used by Tanzanian astronomer Noorali T. Jiwaji. **Msalaba wa Kusini** (Crux) and **Ng’e** (Scorpius) are documented in [Namna Ya Kuelewa Nyota Za Mbinguni](https://sites.google.com/site/astronomyintanzania/astronomiakwakiswahili). **Simba** (Leo) and **Mapacha** (Gemini) are among the constellations his [Burudani Ya Sayari Angani](https://sites.google.com/site/astronomyintanzania/burudaniyasayariangani) names, and Swahili Wikipedia titles Leo and Gemini the same way. The same article names Mwindaji and Bikira, which would be Orion and Virgo, but Swahili Wikipedia calls those two Jabari and Mashuke, so both keep their Latin names until a source settles them. These are names for the existing IAU figures, not a separate sky culture. The catalogue builder keeps the four names as sourced overrides; further names need an astronomical identification and a source before inclusion.
+
+# Welsh names
+
+Welsh Wikipedia titles the constellations by their Latin names, as Welsh astronomy mostly writes them, and Wikidata's Welsh labels follow it. The catalogue builder keeps 26 Welsh constellation names as sourced overrides, with the source of each beside it in the script.
+
+- Eleven are names that Welsh Wikipedia gives beside the Latin in the first sentence of the constellation's article, such as Yr Arth Fawr and Llys Dôn.
+- The twelve of the zodiac are tabulated as constellations in Welsh Wikipedia's article on the zodiac, and given as the zodiac constellations in Wiktionary's Welsh entries. Six of them also appear in Welsh Wikipedia's prose about objects in those constellations.
+- Y Ci Mawr, Y Ci Bach, Ercwlff, and Y Forhwch come from Welsh Wikipedia's prose and tables. Y Ci Mawr and Y Tarw also appear in the Clwydian Range and Dee Valley AONB's Welsh star guide, *Wedi'i ysgrifennu yn y sêr* (2019).
+
+Sirius is Seren y Ci, after Welsh Wikipedia and Geiriadur Prifysgol Cymru. Capella is Yr Afr, after Welsh Wikipedia, which cites Geiriadur yr Academi. Polaris is Seren y Gogledd. The other constellations and stars keep their Latin and IAU names.
 
 # Hebrew and Arabic names
 

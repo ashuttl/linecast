@@ -78,6 +78,25 @@ class RenderTests(unittest.TestCase):
                                hilo=[], provider=HKO)
         self.assertIn("Hong Kong Observatory", out)
 
+    def test_a_source_too_long_for_the_footer_is_cut_to_fit(self):
+        from linecast.terminal.textwidth import visible_len
+        now_local = datetime(2026, 3, 5, 12, 0, 0)
+        preds = [(now_local + timedelta(hours=h), float(h % 12))
+                 for h in range(-6, 30)]
+        with patch.object(tides, "_station_now", return_value=now_local), \
+             patch.object(tides, "get_terminal_size", return_value=(24, 24)):
+            out = tides.render("CCH", "Cheung Chau", predictions=preds,
+                               hilo=[], provider=HKO)
+        foot = re.sub(r"\x1b\[[0-9;]*m", "", out).splitlines()[-1]
+        self.assertEqual(foot.rstrip(), "Hong Kong Observatory")
+        with patch.object(tides, "_station_now", return_value=now_local), \
+             patch.object(tides, "get_terminal_size", return_value=(16, 24)):
+            out = tides.render("CCH", "Cheung Chau", predictions=preds,
+                               hilo=[], provider=HKO)
+        foot = re.sub(r"\x1b\[[0-9;]*m", "", out).splitlines()[-1]
+        self.assertEqual(foot, "Hong Kong Obser…")
+        self.assertEqual(visible_len(foot), 16)
+
     def test_render_reads_now_in_the_data_zone_when_metadata_has_none(self):
         # CHS and TideCheck answer aware datetimes whatever the metadata
         # says, and a cached row keeps its offset; a station whose
@@ -455,6 +474,18 @@ class ProviderRegistryTests(unittest.TestCase):
         # a point where one of Kartverket's own gauges stands takes its name
         tromso = _tides_kartverket.make_station_id(69.64611, 18.95479)
         self.assertEqual(KARTVERKET.name_for_id(tromso), "Tromsø")
+
+    def test_a_stand_in_name_is_in_the_display_language(self):
+        from linecast._runtime import set_current
+        from linecast.tides.i18n import _TIDES_STRINGS
+        _TIDES_STRINGS["xx"] = {"station_id": "Estación {id}", "model_point": "Modelo"}
+        self.addCleanup(_TIDES_STRINGS.__delitem__, "xx")
+        set_current(TidesRuntime(live=False, icons="nerd", lang="xx", metric=True, oneline=False))
+        self.addCleanup(set_current, None)
+        with patch.object(_tides_noaa, "fetch_all_stations_noaa", return_value=[]):
+            self.assertEqual(NOAA.name_for_id("9999999"), "Estación 9999999")
+        self.assertEqual(CHS.name_for_id("5cebf1df3d0f4a073c4bbd1e"), "Estación 5cebf1df")
+        self.assertEqual(OPENMETEO.name_for_id("om:1,2"), "Modelo")
 
     def test_footer_label_translates_a_description_not_a_name(self):
         def runtime(lang):

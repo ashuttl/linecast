@@ -42,10 +42,11 @@ CALENDAR_MERIDIAN_HOURS = {"chinese": 8, "japanese": 9, "korean": 9,
 
 
 def calendar_is_native(cal, lang):
-    """Whether *cal* is the calendar *lang* lives on, so its dates and
-    festivals read in that language's own script rather than in the
-    customary English. Chinese is two scripts, and the calendar is
-    native to both."""
+    """Whether *cal* is the calendar *lang* lives on, so the moon shows
+    what that language's printed calendars do beyond the date: the
+    Chinese grid's name for every day, the Japanese night's name, the
+    Thai holy days. Chinese is two scripts, and the calendar is native
+    to both."""
     return setting(lang, "calendar") == cal
 
 

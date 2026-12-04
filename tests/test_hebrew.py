@@ -286,6 +286,18 @@ class TestDates:
         assert hebrew_month_name(5786, 12) == "Adar"
         assert hebrew_date_label(5787, 13, 14) == "14 Adar II 5787"
 
+    def test_a_date_bends_the_month_where_the_language_does(self):
+        # The genitive inside a date; Rosh Chodesh and the month grid keep
+        # the name as it stands
+        assert hebrew_date_label(5787, 9, 19, "ru") == "19 кислева 5787"
+        assert hebrew_date_label(5787, 13, 14, "uk") == "14 адара II 5787"
+        assert hebrew_date_label(5786, 1, 15, "cs") == "15. nisanu 5786"
+        assert hebrew_date_label(5787, 7, 10, "sk") == "10. tišri 5787"
+        assert hebrew_date_label(5786, 5, 9, "pl") == "9 aw 5786"
+        assert hebrew_date_label(5786, 1, 15, "el") == "15 Νισάν 5786"
+        assert hebrew_month_name(5787, 9, "ru") == "кислев"
+        assert rosh_chodesh_label(5787, 9, "ru") == "Рош Ходеш кислев"
+
     def test_next_month(self):
         assert next_month_start(date(2026, 9, 2)) == (date(2026, 9, 12),
                                                        (5787, 7))

@@ -26,11 +26,21 @@ from linecast._http import fetch_json
 from linecast._plaintext import plain_text
 from linecast._rate_limit import RateLimit
 from linecast._log import debug_log, log_failure
+from linecast.maps.i18n import ms
 from linecast.terminal.scenes import Memo
 
 PROFILES = ("car", "bike", "foot")
 
-ATTRIBUTION = "Directions © OpenStreetMap contributors"
+# The directions' credit: OpenStreetMap's own wording, after the
+# display language's label (MAPS credit_directions, "Directions {source}").
+SOURCE = "© OpenStreetMap contributors"
+
+
+def attribution(lang="en"):
+    """The directions' credit in `lang`: "Directions © OpenStreetMap
+    contributors"."""
+    return ms("credit_directions", lang, source=SOURCE)
+
 
 OSRM_PRIMARY = "https://routing.openstreetmap.de/routed-{profile}/route/v1/driving/"
 OSRM_FALLBACK = "https://router.project-osrm.org/route/v1/driving/"

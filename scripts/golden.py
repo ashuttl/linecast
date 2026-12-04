@@ -978,13 +978,19 @@ def _mvt_layer(name, kind, points, props):
     return _pbf(3, 2, b"".join(parts))
 
 
-def _street_tiles(bbox, gw, hc, block, lang="en", reserved=(), window=None):
+def _street_tiles(bbox, gw, hc, block, lang="en", reserved=(), window=None,
+                  eye=None, keep=()):
     """The street loader over hand-made tiles laid against the view: a
     harbour over its western half and a named road across the middle."""
     import math
     from linecast.maps import globe as _globe
     from linecast.maps import streets
-    band, _z, keys = streets.view_tiles(bbox, hc, window)
+    # The camera first, as loaders.build_street has it: its footprint
+    # chooses the tiles where the view is not the flat one
+    cam = _globe.Camera.for_bbox(bbox, gw, hc, eye)
+    camera = None if cam.affine else cam
+    band, _z, keys = streets.view_tiles(
+        bbox, hc, window, None if camera is None else camera.footprint)
     minlon, minlat, maxlon, maxlat = bbox
     midlon, midlat, reach = (minlon + maxlon) / 2, (minlat + maxlat) / 2, maxlon - minlon
     tiles = {}
@@ -1003,9 +1009,8 @@ def _street_tiles(bbox, gw, hc, block, lang="en", reserved=(), window=None):
     cells = None
     if window is not None:
         cells = (round((window[0][2] - window[0][0]) / (reach / gw)), window[1])
-    cam = _globe.Camera.for_bbox(bbox, gw, hc)
-    camera = None if _globe.affine_ok(cam.lat, cam.zoom, gw, hc) else cam
-    return streets.build_street_view(bbox, gw, hc, tiles, band, lang, reserved, None, camera, cells)
+    return streets.build_street_view(bbox, gw, hc, tiles, band, lang, reserved, None, camera,
+                                     cells, tuple(keep))
 
 
 def _maps(ctx, view, zoom, live=False, offline=False, fail=False, at=None, **kw):
@@ -1179,15 +1184,45 @@ def _(ctx):
 # ---------------------------------------------------------------------------
 # The command line: help, the settings, the completions
 # ---------------------------------------------------------------------------
+# A value to set for each setting, and what each command's errors are
+# given; the settings are cleared again after, so the runs leave
+# config.json as they found it.
+_SET = {"location": ["43.70,-79.40"], "language": ["fr"], "units": ["imperial"],
+        "wind": ["knots"], "clock": ["24"], "week": ["sunday"], "dates": ["solar-hijri"],
+        "digits": ["latin"], "icons": ["plain"], "calendar": ["hebrew"],
+        "culture": ["norse"], "hours": ["islamic-mwl"]}
+_ERRORS = [
+    ["nosuch"], ["wether"], ["completion", "tcsh"], ["wind", "--bogus"], ["doctor", "--bogus"],
+    ["language", "klingon"], ["weather", "--prose", "--json"], ["weather", "--oneline", "--json"],
+    ["weather", "--width", "80", "--json"], ["weather", "--year", "--json"],
+    ["sunshine", "--year", "--oneline"], ["moon", "--month", "--json"],
+    ["moon", "--calendar", "bogus"], ["radar", "--zoom", "0"], ["maps", "--zoom", "nan"],
+    ["weather", "--width", "0"], ["weather", "--wind-units", "furlongs"],
+    ["radar", "--theme", "nope"], ["radar", "--layers", "fog"], ["radar", "--layer", "fog"],
+    ["radar", "--source", "nope"], ["maps", "--profile", "plane"],
+    ["weather", "--search", "Toronto"], ["location", "Toronto"],
+    ["sky", "--print", "--location", "43.70,-79.40", "--facing", "up"],
+    ["sky", "--print", "--location", "43.70,-79.40", "--at", "Vegga"],
+    ["tides", "--search", "Nowhereville Q"], ["tides", "--station", "Nowhereville Q"],
+    ["tides", "--nearby", "--location", "43.70,-79.40"],
+    ["moon", "--print"], ["tides", "--print"],
+    ["maps", "--print", "--location", "43.70,-79.40", "--to", "Nowhereville Q"],
+]
+
+
 @scene("cli", langs=("en",), themes=("stock",))
 def _(ctx):
     """What `linecast` prints, run as a user runs it: every --help, each
-    setting's report of itself, and the four shells' completions."""
+    setting's report of itself and what it says when set and cleared,
+    the four shells' completions, the errors a command ends with before
+    a view opens, and doctor's report with the private paths masked."""
     import contextlib
     import io
+    import shutil
 
     from linecast import __main__ as cli
     from linecast._config import SETTINGS
+    from linecast.terminal import textwidth
     ctx.runtime()
     runs = [["--help"], ["--version"], ["completion", "--help"], ["link", "--help"],
             ["doctor", "--help"]]
@@ -1195,19 +1230,51 @@ def _(ctx):
                                             "tides", "radar", "maps")]
     runs += [[s.name, *extra] for s in SETTINGS for extra in (["--help"], [])]
     runs += [["completion", shell] for shell in ("bash", "zsh", "fish", "nu")]
+    runs = [(argv, {}) for argv in runs]
+    for s in SETTINGS:
+        runs += [([s.name, *_SET[s.name]], {}), ([s.name], {})]
+        if s.env:
+            # a variable over the saved setting
+            runs.append(([s.name], {s.env: _SET[s.name][0]}))
+        runs += [([s.name, "auto"], {})]
+    runs += [(argv, {}) for argv in _ERRORS]
+    root = Path(os.environ["HOME"]).parent
+    doctor_env = {"LINECAST_CACHE_DIR": str(root / "doctor" / "cache"),
+                  "LINECAST_CONFIG_DIR": str(root / "doctor" / "config")}
+    runs.append((["doctor", "--offline"], doctor_env))
     out = []
-    for argv in runs:
-        buf = io.StringIO()
-        saved = sys.argv
-        sys.argv = ["linecast", *argv]
-        try:
-            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
-                cli.main()
-        except SystemExit as exit_:
-            buf.write(f"[exit {exit_.code}]\n")
-        finally:
-            sys.argv = saved
-        out.append(f"$ linecast {' '.join(argv)}\n{buf.getvalue()}")
+    calibrate = textwidth.calibrate_from_terminal
+    textwidth.calibrate_from_terminal = lambda *a, **k: None
+    try:
+        for argv, env in runs:
+            shutil.rmtree(root / "doctor", ignore_errors=True)
+            buf = io.StringIO()
+            saved = sys.argv, {name: os.environ.get(name) for name in env}
+            sys.argv = ["linecast", *argv]
+            os.environ.update(env)
+            try:
+                with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                    cli.main()
+            except SystemExit as exit_:
+                code = exit_.code
+                if isinstance(code, str):
+                    # sys.exit(message): the message on stderr, status 1
+                    buf.write(f"{code}\n")
+                    code = 1
+                buf.write(f"[exit {code}]\n")
+            finally:
+                sys.argv = saved[0]
+                for name, value in saved[1].items():
+                    if value is None:
+                        os.environ.pop(name, None)
+                    else:
+                        os.environ[name] = value
+            shown = " ".join(f"{name}={value}" for name, value in env.items()
+                             if name not in doctor_env)
+            text = buf.getvalue().replace(str(root), "<tmp>")
+            out.append(f"$ {shown + ' ' if shown else ''}linecast {' '.join(argv)}\n{text}")
+    finally:
+        textwidth.calibrate_from_terminal = calibrate
     return "\n".join(out)
 
 

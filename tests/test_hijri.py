@@ -298,7 +298,21 @@ class TestAfterSunset:
 class TestLabels:
     def test_the_date_as_customarily_written(self):
         assert hijri_date_label(1447, 9, 23, "en") == "23 Ramadan 1447 AH"
-        assert hijri_date_label(1447, 12, 10, "fr") == "10 Dhu al-Hijjah 1447 AH"
+        # A language with no words of its own reads English
+        assert hijri_date_label(1447, 12, 10, "hi") == "10 Dhu al-Hijjah 1447 AH"
+        assert hijri_date_label(1447, 12, 10, "fr") == "10 Dhou al-hijja 1447 AH"
+
+    def test_a_date_bends_the_month_where_the_language_does(self):
+        # The genitive inside a date; the name stays as it stands in the
+        # month grid and where a language leaves it unbent
+        assert hijri_date_label(1447, 9, 16, "ru") == "16 рамадана 1447 г. х."
+        assert hijri_date_label(1447, 8, 6, "uk") == "6 шаабана 1447 р. х."
+        assert hijri_date_label(1447, 9, 27, "cs") == "27. ramadánu 1447 AH"
+        assert hijri_date_label(1447, 1, 10, "sk") == "10. muharramu 1447 AH"
+        assert hijri_date_label(1447, 9, 16, "el") == "16 Ραμαζανιού 1447 μ.Ε."
+        assert hijri_date_label(1447, 9, 16, "pl") == "16 ramadan 1447 A.H."
+        assert hijri_date_label(1448, 6, 19, "ru") == "19 джумада аль-ахира 1448 г. х."
+        assert hijri_month_name(9, "ru") == "рамадан"
 
     def test_indonesian_spellings(self):
         assert hijri_date_label(1447, 10, 1, "id") == "1 Syawal 1447 H"
@@ -307,7 +321,8 @@ class TestLabels:
 
     def test_observance_names(self):
         assert hijri_observance_name("qadr", "en") == "Laylat al-Qadr"
-        assert hijri_observance_name("ramadan", "de") == "Ramadan begins"
+        assert hijri_observance_name("ramadan", "hi") == "Ramadan begins"
+        assert hijri_observance_name("ramadan", "de") == "Ramadanbeginn"
 
 
 class TestPanel:

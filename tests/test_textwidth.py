@@ -1,6 +1,6 @@
 """Tests for terminal display width, the single source of truth."""
 
-from linecast.terminal.textwidth import char_width, visible_len
+from linecast.terminal.textwidth import char_width, visible_len, wrap_display_width
 
 
 class TestCharWidth:
@@ -274,3 +274,22 @@ class TestPad:
         from linecast.terminal.textwidth import pad
         # " テーマ " is eight cells: three of rule, the odd one on the right
         assert pad(" テーマ ", 11, "^", "─") == "─ テーマ ──"
+
+
+class TestWrappingBesideLatinWords:
+    """Japanese and Chinese set a space only around a Latin word, so the
+    last space on a line is rarely the best place to break it."""
+
+    def test_japanese_breaks_after_the_space_where_it_may(self):
+        text = "Nerd Fontのグリフ、絵文字、または記号だけのプレーン表示から選びます。既定は自動です"
+        lines = wrap_display_width(text, 40)
+        assert lines[0] == "Nerd Fontのグリフ、絵文字、または記号だ"
+        assert all(visible_len(line) <= 40 for line in lines)
+        assert "".join(lines) == text
+
+    def test_korean_and_thai_still_break_at_their_spaces(self):
+        korean = "최고 기온은 어제보다 12° 낮겠습니다 그리고 비가 오겠습니다"
+        assert wrap_display_width(korean, 26) == [
+            "최고 기온은 어제보다 12°", "낮겠습니다 그리고 비가", "오겠습니다"]
+        thai = "ฝนจะเริ่มตกประมาณ 21:00  แล้วจะเปลี่ยนเป็นฝนเบาในเวลากลางคืน"
+        assert wrap_display_width(thai, 30)[0] == "ฝนจะเริ่มตกประมาณ 21:00"

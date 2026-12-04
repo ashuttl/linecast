@@ -11,8 +11,18 @@ import zlib
 
 from linecast._paths import data_path
 from linecast._log import log_failure
+from linecast.maps.i18n import ms
 
-ATTRIBUTION = "Lights: NASA/GSFC (2016)"
+# The lights' credit: the source by its own name, after the display
+# language's label (MAPS credit_lights, "Lights: {source}").
+SOURCE = "NASA/GSFC (2016)"
+
+
+def attribution(lang="en"):
+    """The night lights' credit in `lang`: "Lights: NASA/GSFC (2016)"."""
+    return ms("credit_lights", lang, source=SOURCE)
+
+
 _PATH = data_path("night_lights.bin")
 
 # How many display sub-pixels one source texel may span. Regional lights

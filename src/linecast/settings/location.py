@@ -15,7 +15,14 @@ from linecast._commands import formatter_class, parser_class
 from linecast._parsers import VersionAction
 from linecast._config import saved_location
 from linecast._log import UserError, exits_on_user_error
-from linecast.settings._command import forget, remember
+from linecast._commands import say
+from linecast.cli_i18n import cs
+from linecast.settings._command import forget, remember, show_help
+
+
+def _lang():
+    from linecast._runtime import cli_lang
+    return cli_lang()
 
 
 def _parse_latlng(text):
@@ -25,13 +32,14 @@ def _parse_latlng(text):
 
 
 def _cmd_show():
+    lang = _lang()
     loc = saved_location()
     if loc is None:
-        print("auto (IP geolocation)")
+        say(cs("location_auto_tag", lang), lang)
         return
     label = loc.get("label") or f"{loc['lat']:.4f},{loc['lng']:.4f}"
-    print(f"{label}  ({loc['lat']:.4f},{loc['lng']:.4f})  [fixed]")
-    print("Run 'linecast location auto' to return to IP geolocation.")
+    say(f"{label}  ({loc['lat']:.4f},{loc['lng']:.4f})  [{cs('setting_fixed', lang)}]", lang)
+    say(cs("location_run_auto", lang), lang)
 
 
 def _cmd_set(query):
@@ -39,6 +47,7 @@ def _cmd_set(query):
         GeocoderUnavailable, geocode, result_label, reverse_geocode,
     )
 
+    words = _lang()
     latlng = _parse_latlng(query)
     if latlng is not None:
         lat, lng = latlng
@@ -49,10 +58,10 @@ def _cmd_set(query):
         try:
             results = geocode(query)
         except GeocoderUnavailable as exc:
-            raise UserError(f"Search failed: {exc}") from exc
+            raise UserError(cs("search_failed", words, error=exc)) from exc
         if not results:
             from linecast._location import not_found
-            raise UserError(not_found(query))
+            raise UserError(not_found(query, words))
         r = results[0]
         lat, lng = r.get("latitude", 0), r.get("longitude", 0)
         label = result_label(r)
@@ -60,19 +69,20 @@ def _cmd_set(query):
         lang = "en"
 
     remember("location", {"lat": lat, "lng": lng, "label": label, "country": country,
-                          "lang": lang})
-    print(f"Location set to {label} ({lat:.4f},{lng:.4f})")
+                          "lang": lang}, words)
+    say(cs("location_set", words, label=label, latlng=f"{lat:.4f},{lng:.4f}"), words)
 
 
 def _cmd_auto():
-    forget("location")
-    print("Location set to auto (IP geolocation)")
+    lang = _lang()
+    forget("location", lang)
+    say(cs("location_auto", lang), lang)
 
 
 def _cmd_search(query):
     from linecast._geocode import print_search
 
-    print_search(query)
+    print_search(query, lang=_lang())
 
 
 _ACTIONS = ("show", "set", "auto", "search")
@@ -86,21 +96,23 @@ def main(argv=None):
     if argv and argv[0] not in _ACTIONS and (not argv[0].startswith("-")
                                              or _parse_latlng(argv[0])):
         argv.insert(0, "set")
+    lang = _lang()
     parser = parser_class()(
         prog="linecast location",
         usage="%(prog)s [show | [set] PLACE | auto | search QUERY]",
-        description="Show or set a fixed location that overrides IP geolocation",
+        description=cs("location_description", lang),
         formatter_class=formatter_class(),
     )
     parser.add_argument("--version", action=VersionAction)
     sub = parser.add_subparsers(dest="action")
-    sub.add_parser("show", help="show the current location setting (default)")
-    p_set = sub.add_parser("set", help="save a fixed location")
+    sub.add_parser("show", help=show_help("location", lang))
+    p_set = sub.add_parser("set", help=cs("location_help_set", lang))
     # the words of a name unquoted are the name: set Portland Maine
-    p_set.add_argument("query", metavar="PLACE", nargs="+", help="place name or 'lat,lng'")
-    sub.add_parser("auto", help="clear the fixed location and use IP geolocation")
-    p_search = sub.add_parser("search", help="list places matching a query")
-    p_search.add_argument("query", metavar="QUERY", nargs="+", help="part of a place name")
+    p_set.add_argument("query", metavar="PLACE", nargs="+", help=cs("location_help_place", lang))
+    sub.add_parser("auto", help=cs("location_help_auto", lang))
+    p_search = sub.add_parser("search", help=cs("location_help_search", lang))
+    p_search.add_argument("query", metavar="QUERY", nargs="+",
+                          help=cs("location_help_query", lang))
     args = parser.parse_args(argv)
 
     if args.action == "set":

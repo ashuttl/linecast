@@ -144,7 +144,7 @@ class TestFestivals:
         assert got == (date(2026, 2, 10), "Ông Táo về trời")
         got = next_lunar_event(date(2026, 2, 11), 7,
                                festival_table("vietnamese", "vi"))
-        assert got == (date(2026, 2, 17), "Tết Nguyên Đán")
+        assert got == (date(2026, 2, 17), "Tết Nguyên đán")
         got = next_lunar_event(date(2026, 4, 1), 7,
                                festival_table("vietnamese", "en"))
         assert got == (date(2026, 4, 26), "Hùng Kings' Day")
@@ -193,9 +193,9 @@ class TestLabels:
 
     def test_english_serves_every_other_language(self):
         assert lunar_date_label(7, 20, False, "en") == "month 7 day 20"
-        assert lunar_date_label(6, 5, True, "fr") == "leap month 6 day 5"
+        assert lunar_date_label(6, 5, True, "hi") == "leap month 6 day 5"
         assert term_label(10, "en") == "End of Heat"
-        assert term_label(10, "de") == "End of Heat"
+        assert term_label(10, "hi") == "End of Heat"
 
     def test_every_calendar_has_names_and_a_meridian(self):
         # The Thai calendar is arithmetic (see astro.calendars.thai_lunar and
@@ -227,7 +227,8 @@ class TestLabels:
         assert festival_table("chinese", "zh-Hant")[(8, 15)] == "中秋節"
         assert festival_table("chinese", "zh")[(8, 15)] == "中秋节"
         assert festival_table("chinese", "en")[(8, 15)] == "Mid-Autumn Festival"
-        assert festival_table("chinese", "fr")[(8, 15)] == "Mid-Autumn Festival"
+        assert festival_table("chinese", "hi")[(8, 15)] == "Mid-Autumn Festival"
+        assert festival_table("chinese", "fr")[(8, 15)] == "Fête de la mi-automne"
 
 
 class TestResolveCalendar:

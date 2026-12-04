@@ -217,6 +217,12 @@ def _can_break(before, after, before_w, after_w):
     return not (before_w == 1 and after_w == 1)
 
 
+def _hangul(ch):
+    """Whether *ch* is a Korean syllable or jamo: Korean spaces its
+    words, and a line breaks between them."""
+    return "\uac00" <= ch <= "\ud7a3" or "\u1100" <= ch <= "\u11ff" or "\u3130" <= ch <= "\u318f"
+
+
 def wrap_display_width(text, width):
     """Wrap plain text to fit within a terminal display width.
 
@@ -252,7 +258,24 @@ def wrap_display_width(text, width):
                 lines.append(line.rstrip(" "))
                 line, line_w, last_sp, line_ws = "", 0, -1, []
                 continue
-            if last_sp >= 0:
+            # A break the language allows after the last space keeps
+            # more on the line than the space would: Japanese sets a
+            # space only around a Latin word ("Nerd Fontのグリフ…"), and
+            # breaking there would strand the word.  Only beside a wide
+            # character, and not in Korean: Thai's words are not marked
+            # and its lines break at their spaces, as Korean's do.
+            chars, ws = line + ch, line_ws + [cw]
+            later = next((k for k in range(len(line), max(last_sp, 0) + 1, -1)
+                          if 2 in (ws[k - 1], ws[k]) and 0 not in (ws[k - 1], ws[k])
+                          and not _hangul(chars[k - 1]) and not _hangul(chars[k])
+                          and _can_break(chars[k - 1], chars[k], ws[k - 1], ws[k])),
+                         None) if last_sp >= 0 else None
+            if later is not None:
+                lines.append(line[:later])
+                line, line_ws = chars[later:], ws[later:]
+                line_w = sum(line_ws)
+                last_sp = line.rfind(" ")
+            elif last_sp >= 0:
                 lines.append(line[:last_sp].rstrip(" "))
                 line = line[last_sp + 1:] + ch
                 line_ws = line_ws[last_sp + 1:] + [cw]
@@ -260,7 +283,6 @@ def wrap_display_width(text, width):
                 last_sp = -1
             else:
                 # The latest break the line allows, with `ch` after it
-                chars, ws = line + ch, line_ws + [cw]
                 cut = next((k for k in range(len(line), 0, -1)
                             if _can_break(chars[k - 1], chars[k], ws[k - 1], ws[k])),
                            len(line))

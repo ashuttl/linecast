@@ -81,6 +81,30 @@ class TestItems:
         assert later.wait is None
 
     def test_month_span(self):
-        assert month_span((5786, 12, "Elul"), (5787, 1, "Tishrei")) == "Elul 5786 – Tishrei 5787"
-        assert month_span((5787, 1, "Tishrei"), (5787, 2, "Cheshvan")) == "Tishrei – Cheshvan 5787"
-        assert month_span((5787, 5, "Shevat"), (5787, 5, "Shevat"), " AH") == "Shevat 5787 AH"
+        from linecast.moon.i18n import month_titles
+        hebrew, hijri = month_titles("hebrew", "en"), month_titles("hijri", "en")
+        assert month_span((5786, 12, "Elul"), (5787, 1, "Tishrei"), hebrew) == \
+            "Elul 5786 – Tishrei 5787"
+        assert month_span((5787, 1, "Tishrei"), (5787, 2, "Cheshvan"), hebrew) == \
+            "Tishrei – Cheshvan 5787"
+        assert month_span((1447, 9, "Ramadan"), (1447, 9, "Ramadan"), hijri, era="AH") == \
+            "Ramadan 1447 AH"
+        assert month_span((1447, 12, "Dhu al-Hijjah"), (1448, 1, "Muharram"), hijri,
+                          era="AH") == "Dhu al-Hijjah 1447 AH – Muharram 1448 AH"
+
+    def test_month_span_in_the_language_s_order(self):
+        from linecast.moon.i18n import hijri_era, hijri_month_name, month_titles
+
+        def hijri(lang, m1, m2, year=1447):
+            return month_span((year, m1, hijri_month_name(m1, lang)),
+                              (year, m2, hijri_month_name(m2, lang)),
+                              month_titles("hijri", lang), era=hijri_era(lang))
+        assert hijri("ja", 9, 9) == "1447年ラマダーン月"
+        assert hijri("ko", 9, 9) == "1447년 라마단"
+        assert hijri("zh", 5, 6, 1448) == "1448年主马达·敖外鲁月 – 主马达·阿赫尔月"
+        assert hijri("zh-HK", 9, 9) == "1447年賴買丹月"
+        assert hijri("hu", 9, 10) == "1447 AH ramadán – savvál"
+        # A language that keeps English's order reads English's template
+        assert hijri("fr", 9, 10) == "Ramadan – Chawwal 1447 AH"
+        assert month_span((5787, 1, "tisrí"), (5787, 1, "tisrí"),
+                          month_titles("hebrew", "hu")) == "5787. tisrí"

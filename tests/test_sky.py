@@ -634,9 +634,11 @@ class TestCatalogue:
         assert sky.star_names("sk")[0] == ("Sírius", "α CMa")
         diphda = next(i for i, (n, _d) in sky.star_names().items() if n == "Diphda")
         assert sky.star_names("sk")[diphda] == ("Diphda", "β Cet")
-        # Welsh names the pole star and keeps the IAU names otherwise.
+        # Welsh names the pole star, the dog star and Capella, and keeps
+        # the IAU names otherwise.
         assert sky.star_names("cy")[polaris] == ("Seren y Gogledd", "α UMi")
-        assert sky.star_names("cy")[0] == ("Sirius", "α CMa")
+        assert sky.star_names("cy")[0] == ("Seren y Ci", "α CMa")
+        assert sky.star_names("cy")[diphda] == ("Diphda", "β Cet")
         # Persian names the stars as fa.wikipedia titles them, and writes
         # the zero-width non-joiner the query service drops.
         assert sky.star_names("fa")[0] == ("شباهنگ", "α CMa")
@@ -678,10 +680,28 @@ class TestCatalogue:
         for code in LANGUAGE_CODES:
             # Indonesian charts print the Latin names, as the IAU does.
             # Swahili keeps Latin where a local name has not been verified.
-            if code not in ("en", "id", "sw"):
+            # In Latin the IAU's names are the language's own.
+            # Wikidata has no Amharic label for a constellation
+            # (test_sky_names).
+            if code not in ("en", "id", "sw", "la", "am"):
                 assert sky.record_name(ursa, code) != ursa["name"], code
         assert sky.record_name(ursa, "pl") == "Wielka Niedźwiedzica"
         assert sky.record_name(ursa, "cy") == "Yr Arth Fawr"
+        assert sky.record_name(ursa, "lt") == "Didieji Grįžulo Ratai"
+        assert sky.record_name(ursa, "tl") == "Ursa Mayor"
+        # Catalan Wikipedia titles its articles "Constel·lació del Burí",
+        # and the bake keeps the name; Irish Wikidata writes "an tIolar"
+        # as mid-sentence, and the chart starts it with a capital.
+        by_id = {r["id"]: r for r in sky.constellations()}
+        assert sky.record_name(by_id["Cae"], "ca") == "Burí"
+        assert sky.record_name(by_id["Aql"], "ga") == "An tIolar"
+        assert sky.record_name(by_id["Car"], "ga") == "An Chíle"
+        # Welsh names the zodiac and a few others in Welsh, and keeps the
+        # Latin where its sources do.
+        records = {r["id"]: r for r in sky.constellations()}
+        assert sky.record_name(records["Leo"], "cy") == "Y Llew"
+        assert sky.record_name(records["CMa"], "cy") == "Y Ci Mawr"
+        assert sky.record_name(records["Dra"], "cy") == "Draco"
         assert sky.record_name(ursa, "uk") == "Велика Ведмедиця"
         assert sky.record_name(ursa, "vi") == "Đại Hùng"
         assert sky.record_name(ursa, "eo") == "Granda Ursino"
@@ -1104,6 +1124,46 @@ class TestSearch:
         canopus = search("canopus", pool)[0]
         assert next_rising(canopus, scene_at, NIGHT) is None
         assert "never rises" in describe_rising(canopus, None, _runtime())
+
+    @pytest.mark.parametrize("name, start, clock", [
+        # Alphard rises in the hour the clocks go back over and repeat
+        ("Alphard", datetime(2026, 10, 31, 22, 0), "01:10 EST"),
+        # Altair rises just after the hour the clocks skip
+        ("Altair", datetime(2026, 3, 7, 22, 0), "03:09 EDT"),
+    ])
+    def test_the_rising_is_timed_across_a_change_of_clock(self, name, start, clock):
+        from linecast.sky.search import next_rising, search
+        new_york = ZoneInfo("America/New_York")
+        start = start.replace(tzinfo=new_york)
+
+        def scene_at(dt):
+            return Scene(dt.astimezone(timezone.utc), 40.71, -74.01)
+
+        star = search(name, self._pool())[0]
+        when, _az = next_rising(star, scene_at, start)
+        assert when.strftime("%H:%M %Z") == clock
+        before = when.astimezone(timezone.utc) - timedelta(seconds=20)
+        assert star.up(scene_at(when)) and not star.up(scene_at(before))
+
+    @pytest.mark.parametrize("name, start", [
+        ("Alphard", datetime(2026, 10, 31, 22, 0)),   # the clocks go back
+        ("Altair", datetime(2026, 3, 7, 22, 0)),      # the clocks go forward
+    ])
+    def test_the_jump_lands_after_the_rising_across_a_change_of_clock(self, name, start):
+        from linecast.sky.live import SkyApp
+        from linecast.sky.search import search
+        start = start.replace(tzinfo=ZoneInfo("America/New_York"))
+        app = SkyApp(lambda: start, 40.71, -74.01, _runtime(live=True))
+        star = search(name, self._pool())[0]
+        app.search.start()
+        app.go_to(star)
+        when, _target = app.search.jump
+        app.jump()
+        landed = app.moment()
+        passed = landed.astimezone(timezone.utc) - when.astimezone(timezone.utc)
+        assert abs(passed - timedelta(minutes=25)) <= timedelta(seconds=30)
+        assert star.up(app.scene_at(landed))
+        app.stop()
 
     def test_the_panel_flies_or_offers_the_moment(self):
         from linecast.sky.live import SkyApp

@@ -76,6 +76,14 @@ class TestFormatting:
         assert solar_hijri_date_label(d, "en") == "1 Mehr 1405"
         assert solar_hijri_month_title(1405, 7, "fa") == "مهر 1405"
 
+    def test_a_date_bends_the_month_where_the_language_does(self):
+        d = date(2026, 9, 23)
+        assert solar_hijri_date_label(d, "ru") == "1 мехра 1405"
+        assert solar_hijri_day_month(d, "uk") == "1 мегра"
+        assert solar_hijri_day_month(d, "cs") == "1 mehru"
+        assert solar_hijri_month_title(1405, 7, "ru") == "мехр 1405"
+        assert solar_hijri_day_month(d, "pl") == "1 mehr"
+
     def test_persian_digits_come_from_the_output_pass(self):
         from linecast.terminal import bidi as _bidi
         _bidi.configure("fa", {})

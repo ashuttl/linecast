@@ -141,7 +141,9 @@ piped() { reset; without_tty env PATH="$P" GET_SH="$GET_SH" sh "$work/piped.sh" 
 piped; is "no arguments runs weather" "linecast [weather] [--print] stdin=notty" "$(last_call)"
 piped sunshine; is "named command" "linecast [sunshine] [--print] stdin=notty" "$(last_call)"
 # Every view command in _commands.VIEWS, so the two lists cannot drift.
-views=$(sed -n '/^VIEWS = (/,/^)/s/^    ("\([a-z]*\)",.*/\1/p' "$here/../src/linecast/_commands.py")
+# The names are the plain quoted words of the VIEWS statement, which
+# ends at the first line closing with "))".
+views=$(sed -n '/^VIEWS = /,/))$/p' "$here/../src/linecast/_commands.py" | grep -o '"[a-z]*"' | tr -d '"')
 [ -n "$views" ] || fail "view commands read from _commands.py" "none found"
 for view in $views; do
     piped "$view" --metric; is "view command: $view" "linecast [$view] [--metric] [--print] stdin=notty" "$(last_call)"

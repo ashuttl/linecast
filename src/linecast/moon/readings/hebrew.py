@@ -3,8 +3,9 @@
 The Hebrew day begins at the same sunset as the Hijri day, and turns
 with the reader's own (readings.evening). The holidays follow the
 place shown: in Israel one day of Yom Tov, elsewhere two (ctx.israel).
-The panel uses Hebrew names in Hebrew and transliteration elsewhere;
-the --json block carries the date in Hebrew letters too.
+The panel uses Hebrew names in Hebrew, and elsewhere the language's own
+or the transliteration; the --json block keeps the transliteration in
+every language and carries the date in Hebrew letters too.
 """
 
 from linecast.astro.calendars.hebrew import (
@@ -14,7 +15,7 @@ from linecast.astro.calendars.hebrew import (
 from linecast.astro.calendars.hebrew import next_month_start as next_hebrew_month
 from linecast.moon.i18n import (
     hebrew_date_hebrew, hebrew_date_label, hebrew_holiday_name, hebrew_month_name,
-    rosh_chodesh_label,
+    month_titles, rosh_chodesh_label,
 )
 from linecast.moon.readings import Day, Panel, Reading, begun_at_sunset, evening, month_span
 
@@ -92,4 +93,5 @@ class Hebrew(Reading):
     def span(self, first, last, ctx):
         (y1, m1, _), (y2, m2, _) = hebrew_date(first), hebrew_date(last)
         return month_span((y1, m1, hebrew_month_name(y1, m1, lang=ctx.lang)),
-                          (y2, m2, hebrew_month_name(y2, m2, lang=ctx.lang)))
+                          (y2, m2, hebrew_month_name(y2, m2, lang=ctx.lang)),
+                          month_titles("hebrew", ctx.lang))

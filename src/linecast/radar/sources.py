@@ -1,11 +1,17 @@
 """Pluggable radar sources behind one small contract.
 
 A source exposes:
-  .label / .attribution   — footer text (.model_attribution, if present,
-                            replaces it where has_radar() is false)
+  .label                  — its name in the debug log
+  .credit or .attribution — the footer's credit (radar/view.py credit_rungs).
+                            .credit is a name the footer sets in the
+                            reader's language, "Weather data by …", with
+                            .licence after it; where .models is true and
+                            has_radar() is false, "Precipitation model
+                            by … (no radar here)".  .attribution is a
+                            credit shown as it is.
   .current_frames()       — ordered Frame list, oldest → newest (may include
                             forecast frames flagged .future)
-  .frame_rgba(bbox, gw, hc, frame) → (pw, ph, rgba)  at gw × hc*2, EPSG:4326
+  .frame_rgba(bbox, gw, hc, frame) → (pw, ph, rgba)  at gw × hc*2, as the window sees it
 
 Region routing: LibreWXR is primary everywhere — real radar composites for
 North America / Europe / East Asia, model precipitation elsewhere, nowcast
@@ -160,7 +166,27 @@ class IEMSource:
 
     def frame_rgba(self, bbox: tuple[float, float, float, float], gw: int, hc: int,
                    frame: Frame) -> tuple[int, int, bytearray]:
-        return fetch_frame(bbox, gw, hc * 2, frame.time)
+        from linecast.radar import window
+        cam = window.camera(bbox, gw, hc)
+        if cam is None:
+            return fetch_frame(bbox, gw, hc * 2, frame.time)
+        # the server draws a box of longitude and latitude: ask for the
+        # one that holds the window, finer than the screen, and read
+        # each sample of the window out of it
+        w, h = gw, hc * 2
+        west, south, east, north = ground = cam.bounds
+        pw, ph, src = fetch_frame(ground, w * 2, h * 2, frame.time)
+        out = bytearray(w * h * 4)
+        kx, ky = pw / (east - west), ph / (north - south)
+        for oy, row in enumerate(window.grid(cam, w, h)):
+            for ox, at in enumerate(row):
+                if at is None:
+                    continue
+                sx, sy = int((at[1] - west) * kx), int((north - at[0]) * ky)
+                if 0 <= sx < pw and 0 <= sy < ph:
+                    si, di = (sy * pw + sx) * 4, (oy * w + ox) * 4
+                    out[di:di + 4] = src[si:si + 4]
+        return w, h, out
 
 
 class _TileSource:
@@ -276,7 +302,9 @@ class _TileSource:
 
 class RainViewerSource(_TileSource):
     label = "RainViewer"
-    attribution = "Weather data by RainViewer"
+    # "Weather data by RainViewer", the phrase in the reader's language:
+    # RainViewer asks for "credit such as" that, naming it.
+    credit = "RainViewer"
     kind = "rv"
     tag = "radar/rainviewer"
     themes = RV_THEMES  # advertises the in-radar theme picker
@@ -299,8 +327,13 @@ class RainViewerSource(_TileSource):
 
 class LibreWXRSource(_TileSource):
     label = "LibreWXR"
-    attribution = "Weather data by LibreWXR · CC BY 4.0"
-    model_attribution = "Precipitation model by LibreWXR (no radar here) · CC BY 4.0"
+    # "Weather data by LibreWXR · CC BY 4.0", or "Precipitation model by
+    # LibreWXR (no radar here) · CC BY 4.0" where the model stands in for
+    # radar: the phrases in the reader's language, the name and the
+    # licence the CC BY terms ask for as they are.
+    credit = "LibreWXR"
+    licence = "CC BY 4.0"
+    models = True
     kind = "lwxr"
     tag = "radar/librewxr"
     themes = THEMES  # advertises the in-radar theme picker

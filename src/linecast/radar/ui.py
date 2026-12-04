@@ -37,20 +37,90 @@ FAINT = (70, 74, 88)
 MARKER = (255, 240, 120)
 CROSSHAIR = (215, 220, 232)
 
-_basemap_cache = Memo(keep=1)  # only need the current view
+_basemap_cache = Memo(keep=3)  # the current view and one being left
 _basemap_lock = threading.Lock()  # the render thread and the frame
                                   # prefetch workers both ask for it
 
 
-def _get_basemap(bbox, graph_w, height_cells):
-    key = (_bbox_key(bbox), graph_w, height_cells)
+def _get_basemap(bbox, graph_w, height_cells, camera=None):
+    key = (_bbox_key(bbox), graph_w, height_cells, camera is not None)
     with _basemap_lock:
         bm = _basemap_cache.get(key)
     if bm is None:
-        bm = Basemap(bbox, graph_w, height_cells)
+        bm = Basemap(bbox, graph_w, height_cells, camera)
         with _basemap_lock:
             _basemap_cache.put(key, bm)
     return bm
+
+
+# What the live view has in hand, each with the window it was made
+# for: the last real basemap, radar buffer and temperature tint.  A
+# window whose own are not ready is drawn from these, turned on the
+# sphere to where the camera now is (`standin`), so a pan or a zoom
+# shows the planet moving rather than a blank map waiting.
+_held = {}
+_building = [None]   # the basemap key a background build is making
+
+
+def hold(name, bbox, graph_w, height_cells, grid):
+    """Keep `grid` as the picture in hand for `name`."""
+    from linecast.maps.overscan import Frame
+    held = _held.get(name)
+    if held is None or held[1] is not grid:
+        _held[name] = (Frame(tuple(bbox), graph_w, height_cells), grid)
+
+
+def _resampler(name, bbox, graph_w, height_cells):
+    held = _held.get(name)
+    if held is None:
+        return None, None
+    from linecast.maps import overscan
+    return (overscan.resample(held[0], bbox, graph_w, height_cells),
+            held[1])
+
+
+def standin(name, bbox, graph_w, height_cells, fill=None):
+    """The sub-pixel grid in hand for `name`, as this window sees it,
+    or None with nothing in hand."""
+    rs, grid = _resampler(name, bbox, graph_w, height_cells)
+    return None if rs is None else rs.grid(grid, fill)
+
+
+def live_basemap(bbox, graph_w, height_cells, camera, moving=False):
+    """The basemap for a live frame, never waited for once one is in
+    hand: the window's own when it is built, else the last one turned
+    to this window while its own is built behind the frame.  A build
+    for a window still in motion is not kept on disk."""
+    key = (_bbox_key(bbox), graph_w, height_cells, True)
+    with _basemap_lock:
+        bm = _basemap_cache.get(key)
+    if bm is None and "base" not in _held:
+        bm = _get_basemap(bbox, graph_w, height_cells, camera)
+    if bm is not None:
+        hold("base", bbox, graph_w, height_cells, bm)
+        return bm
+
+    def build():
+        try:
+            built = Basemap(bbox, graph_w, height_cells, camera,
+                            store=not moving)
+            with _basemap_lock:
+                _basemap_cache.put(key, built)
+            hold("base", bbox, graph_w, height_cells, built)
+        except Exception as exc:
+            log_failure("radar", "basemap build", exc, fallback="stand-in kept")
+        finally:
+            _building[0] = None
+            _live.nudge()
+
+    with _basemap_lock:
+        if _building[0] is None:
+            _building[0] = key
+            threading.Thread(target=build, daemon=True,
+                             name="radar-basemap").start()
+    rs, held = _resampler("base", bbox, graph_w, height_cells)
+    layer = rs.layer(held)
+    return _ShiftedBasemap(layer.dots, layer.color, rs.grid(held.sea, False))
 
 
 # The zone radar tells the time in: the place's, when it is pinned
@@ -96,7 +166,7 @@ def panned_place(lat, lon, lang):
     if city and city[1] < 100:  # coastal waters still read by the city
         place = city_phrase(*city)
     else:
-        water = marine_region(lat, lon)
+        water = marine_region(lat, lon, lang)
         if water:
             place = water
         elif city and city[1] <= 1000:
@@ -240,7 +310,7 @@ def conditions_at(field, t_idx, layers, lon, lat, runtime):
 
 
 def _build_hover_chip(warns, conditions, mouse_pos, bbox, graph_w,
-                      height_cells, cols, rows, use_24h):
+                      height_cells, cols, rows, use_24h, camera=None):
     """A floating chip for the place under the cursor, drawn over the map
     via live_loop's \\x00 overlay channel: the warning(s) there, then
     `conditions(lon, lat)`, the condition layers' reading (see
@@ -254,9 +324,16 @@ def _build_hover_chip(warns, conditions, mouse_pos, bbox, graph_w,
     cx, cy = mcol - 1, mrow - 2  # 1-based terminal → 0-based cell (row 1 = header)
     if not (0 <= cx < graph_w and 0 <= cy < height_cells):
         return ""
-    minlon, minlat, maxlon, maxlat = bbox
-    lon = minlon + (cx + 0.5) / graph_w * (maxlon - minlon)
-    lat = maxlat - (cy + 0.5) / height_cells * (maxlat - minlat)
+    if camera is not None:
+        from linecast.radar import window
+        at = window.ground(camera, cx, cy)
+        if at is None:
+            return ""
+        lat, lon = at
+    else:
+        minlon, minlat, maxlon, maxlat = bbox
+        lon = minlon + (cx + 0.5) / graph_w * (maxlon - minlon)
+        lat = maxlat - (cy + 0.5) / height_cells * (maxlat - minlat)
 
     # most-severe-first (warns is least-severe-first), so the deadliest
     # overlapping warning heads the list

@@ -4,19 +4,19 @@
 
 ## Choosing one
 
-In Chinese, Japanese, Korean, Vietnamese, Thai, Persian, Arabic, Hebrew, and Icelandic the calendar follows the language; Persian and Arabic use the Islamic calendar, and Hebrew uses the Hebrew calendar. You can choose any calendar in any language: `linecast moon --calendar hebrew` for one run, or `linecast calendar hebrew` to save it for every run. `linecast calendar none` turns it off, and `linecast calendar auto` goes back to following the language. The names are `chinese`, `japanese`, `korean`, `vietnamese`, `thai`, `hawaiian`, `samoan`, `chamorro`, `refaluwasch`, `islamic`, `hebrew`, `icelandic`, and `almanac`.
+In Chinese, Japanese, Korean, Vietnamese, Thai, Persian, Arabic, Urdu, Hebrew, and Icelandic the calendar follows the language; Persian, Arabic, and Urdu use the Islamic calendar, and Hebrew uses the Hebrew calendar. You can choose any calendar in any language: `linecast moon --calendar hebrew` for one run, or `linecast calendar hebrew` to save it for every run. `linecast calendar none` turns it off, and `linecast calendar auto` goes back to following the language. The names are `chinese`, `japanese`, `korean`, `vietnamese`, `thai`, `hawaiian`, `samoan`, `chamorro`, `refaluwasch`, `islamic`, `hebrew`, `icelandic`, and `almanac`.
 
 Whichever calendar is active, the month grid (press `v`, or open on it with `linecast moon --month`) uses it too: the calendar's months in the title, each day's date in the corner of its cell, the month starts and observances marked, and the full date in the hover chip. Click a day and the disc view opens on it.
 
 ## Chinese, Japanese, Korean, and Vietnamese
 
-The lunar date is shown beside the phase name, with the solar term in progress and a countdown to the next festival: 中秋节, 추석, 十五夜, or Tết Trung Thu. In Japanese the night is also called by its own name: 十六夜, 居待月, 更待月. In Vietnamese the date reads as the wall calendars print it, mùng 1 tháng Giêng or rằm tháng 8 âm lịch, and the festivals are the ones the year turns on: Tết, Rằm tháng Giêng, Giỗ Tổ Hùng Vương, Tết Đoan Ngọ, Vu Lan, Tết Trung Thu, and ông Táo về trời. When the app is in another language the same reading is written with the customary English names ("End of Heat · White Dew Sep 7", "Mid-Autumn Festival Sep 25").
+The lunar date is shown beside the phase name, with the solar term in progress and a countdown to the next festival: 中秋节, 추석, 十五夜, or Tết Trung thu. In Japanese the night is also called by its own name: 十六夜, 居待月, 更待月. In Vietnamese the date reads as the wall calendars print it, mùng 1 tháng Giêng or rằm tháng 8 âm lịch, and the festivals are the ones the year turns on: Tết Nguyên đán, Rằm tháng Giêng, Giỗ Tổ Hùng Vương, Tết Đoan ngọ, Lễ Vu Lan, Tết Trung thu, and Ông Táo về trời. In another language the same reading uses that language's own words where it has them, so the Chinese calendar read in Japanese gives 旧暦8月15日 and 白露, and the customary English names where it does not ("End of Heat · White Dew Sep 7", "Mid-Autumn Festival Sep 25").
 
 The months, leap months, and solar terms are computed from the ephemeris at each calendar's own meridian: UTC+8 for China, UTC+9 for Japan and Korea, UTC+7 for Vietnam, which has kept its calendar there since 1968. Nothing is looked up in a table. The meridian matters: a new moon or a solstice close to midnight falls on different days in Hanoi and Beijing, which is why Tết came on 17 February 2007, a day before 春节, and on 21 January 1985, a month before it. Both are checked. linecast's new moons are good to about ten minutes, so one that close to midnight can land on the wrong day: the months that began on 17 August 2012 and 8 June 2013 in China, whose new moons came at 23:54 and 23:56, start a day late here, and so do that year's Qixi and the next year's Dragon Boat Festival. The next such month is in 2057.
 
 ## Thai
 
-The Thai lunar calendar, ปฏิทินจันทรคติไทย, gives the waxing or waning day beside the phase in Thai numerals, as the printed calendars have it (แรม ๔ ค่ำ เดือน ๙), with the year's animal, a countdown to the next วันพระ (the four Buddhist holy days of each month), and the coming festival, from มาฆบูชา to ลอยกระทง. In other languages it reads "month 9 · waning 4" and "Loy Krathong Nov 24".
+The Thai lunar calendar, ปฏิทินจันทรคติไทย, gives the waxing or waning day beside the phase in Thai numerals, as the printed calendars have it (แรม ๔ ค่ำ เดือน ๙), with the year's animal, a countdown to the next วันพระ (the four Buddhist holy days of each month), and the coming festival, from มาฆบูชา to ลอยกระทง. Other languages read it in their own words where the translation has them, and otherwise as "month 9 · waning 4" and "Loy Krathong Nov 24".
 
 This calendar is arithmetic rather than astronomical. The months run on the old Suriyayart reckoning, in which 800 solar years are exactly 292,207 days, the same rule every printed Thai calendar uses. It is checked against the official holy days of 2023 through 2026.
 
@@ -36,11 +36,13 @@ Each is checked against every month the Council has printed since 2021. In a few
 
 `islamic` follows the Umm al-Qura calendar, Saudi Arabia's civil calendar and the one Islamic calendar a program can compute. Since 1423 AH its rule has been geometric: a month begins the day after the first sunset at Mecca that follows the new moon with the Moon still above the horizon. linecast applies that rule with the same ephemeris the rest of the app uses. Checked against the published calendar for 1423 through 1500 AH, it matches every month but one, in 2006, where the new moon fell five minutes before Mecca's sunset by one reckoning and after it by the other.
 
-The Hijri date is shown beside the phase (23 Ramadan 1447 AH) and changes at sunset where you are, since the Hijri day begins in the evening. The coming month and the next observance follow with their civil dates: Islamic New Year, Ashura, Mawlid, the start of Ramadan, Laylat al-Qadr, Eid al-Fitr, the Day of Arafah, and Eid al-Adha. On the day before one, the countdown says it begins at sunset. The months are in Arabic script in Arabic and Persian, Indonesian has its own spellings (Ramadan, Syawal, Zulhijah), and other languages transliterate them.
+The Hijri date is shown beside the phase (23 Ramadan 1447 AH) and changes at sunset where you are, since the Hijri day begins in the evening. The coming month and the next observance follow with their civil dates: Islamic New Year, Ashura, Mawlid, the start of Ramadan, Laylat al-Qadr, Eid al-Fitr, the Day of Arafah, and Eid al-Adha. On the day before one, the countdown says it begins at sunset. The months are in Arabic script in Arabic, Persian, and Urdu, Indonesian has its own spellings (Ramadan, Syawal, Zulhijah), and other languages use their own names where the translation has them and the English transliterations where it does not.
 
 Most countries begin Ramadan and the Eids on a sighting of the crescent, so a country's announced dates may differ from these by a day. Saudi Arabia's own announcements sometimes do.
 
 In Persian the months are named as Iranian calendars print them (محرم، صفر، ربیع‌الاول) with the era ق, and the Islamic date is the moon's calendar by default, since Iranian calendars print it beside the solar date. Iran fixes its lunar months by its own sighting, so its dates can differ by a day from these; the grid's hover says so. Iran also keeps some observances on other days than Umm al-Qura's tradition, Mawlid on 17 Rabi' al-Awwal and the nights of Qadr on the 19th, 21st, and 23rd of Ramadan; linecast does not yet follow them.
+
+In Urdu the months are named as Urdu newspapers print them on their mastheads (محرم، صفر، ربیع الاول، جمادی الثانی، ذوالحجہ), with the era ھ written onto the year, and the Islamic date is the moon's calendar by default. Pakistan begins its months on its own Ruet-e-Hilal Committee's sighting, so its dates can differ by a day from these; the grid's hover says so.
 
 ## Hebrew
 
@@ -50,7 +52,7 @@ The date is shown beside the phase (20 Elul 5786) and changes at sunset where yo
 
 The holidays follow the place shown, the way a calendar printed in Jerusalem differs from one printed in Brooklyn. Outside Israel there is a second day of Sukkot and Shavuot and of Pesach's first and last days, and Simchat Torah falls the day after Shemini Atzeret. In Israel each is one day, with Simchat Torah on Shemini Atzeret itself.
 
-In Hebrew the date is written in Hebrew letters, כ׳ אלול תשפ״ו, and the months and holidays in Hebrew. Other languages transliterate them. The month grid names each holiday's days, and the hover chip notes each Rosh Chodesh. `--json` gives the date in Hebrew letters in every language.
+In Hebrew the date is written in Hebrew letters, כ׳ אלול תשפ״ו, and the months and holidays in Hebrew. Other languages use their own names where the translation has them and the transliterations where it does not. The month grid names each holiday's days, and the hover chip notes each Rosh Chodesh. `--json` gives the date in Hebrew letters in every language.
 
 ## Icelandic
 

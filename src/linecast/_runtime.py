@@ -72,6 +72,10 @@ _UNSET = object()  # "look the country up yourself" default for the resolvers
 # argv[0] as the process started, before dispatch renames it to
 # "linecast <command>"; `linecast link` needs the binary's own path.
 INVOKED_AS = None
+# The --lang dispatch took off the command line of a command whose
+# parser has none (a settings command, doctor, link, completion), or
+# that came before the command's name: the run's flag all the same.
+LANG_FLAG = None
 
 
 def default_units(country):
@@ -95,7 +99,8 @@ def default_clock(country=None):
 WEEK_START_WEEKDAY = {"monday": 0, "saturday": 5, "sunday": 6}  # date.weekday()
 
 SUNDAY_FIRST_COUNTRIES = frozenset((
-    "US", "CA", "BR", "MX", "IL", "IN", "JP", "KR", "PH", "SA", "TW", "HK", "ZA",
+    "US", "CA", "BR", "MX", "IL", "IN", "JP", "KR", "PH", "SA", "TW", "HK", "ZA", "PK",
+    "ET",
 ))
 SATURDAY_FIRST_COUNTRIES = frozenset((
     "AE", "AF", "BH", "DJ", "DZ", "EG", "IQ", "IR", "JO", "KW", "LY", "OM",
@@ -224,13 +229,14 @@ def language_of(value):
     is "fr-CA", while "pt_BR" and "fr_BE" are the base "pt" and "fr".
     Chinese is two scripts, told apart by the subtags: "zh_TW", "zh_HK",
     "zh_MO", and "zh-Hant" name the traditional, "zh", "zh_CN", "zh_SG",
-    and "zh-Hans" the simplified.  "C", "POSIX", "C.UTF-8", and
-    three-letter codes such as "fil_PH" name none linecast could act on,
-    and neither does junk.
+    and "zh-Hans" the simplified.  A three-letter code counts only where
+    it is an alias: "fil" and "fil_PH" name Filipino, "tl".  "C",
+    "POSIX", "C.UTF-8", any other three-letter code such as "csb_PL",
+    and junk name none linecast could act on.
     """
-    from linecast._i18n import canonical_language
+    from linecast._i18n import LANGUAGE_ALIASES, canonical_language
     m = re.match(r"([a-z]+)((?:[-_][a-z0-9]+)*)", (value or "").strip().lower())
-    if m is None or len(m.group(1)) != 2:
+    if m is None or (len(m.group(1)) != 2 and m.group(1) not in LANGUAGE_ALIASES):
         return None
     return canonical_language(m.group(0))
 
@@ -242,12 +248,14 @@ def resolve_lang(namespace=None, environ=None):
     the name of the locale variable that decided it (one of LOCALE_VARS),
     or "default".  Precedence: --lang, LINECAST_LANG, the `language` key
     in config.json (`linecast language fr`), the terminal's locale, then
-    English.  A value that does not name a language is ignored.
+    English.  A value that does not name a language is ignored.  With
+    no *namespace*, the --lang dispatch took off the line (LANG_FLAG) is
+    the flag; a namespace is the whole command line, its --lang or none.
     """
     env = _environ(environ)
     var = SETTING["language"].env
     candidates = (
-        (getattr(namespace, "lang", None) if namespace is not None else None, "flag"),
+        (getattr(namespace, "lang", None) if namespace is not None else LANG_FLAG, "flag"),
         (env.get(var, ""), var),
     )
     # The flag and the variable are read as a locale is, "de_DE.UTF-8"
@@ -267,7 +275,7 @@ def resolve_lang(namespace=None, environ=None):
     locale = env[name].strip() if name else ""
     if not re.fullmatch(r"(c|posix)(\..*)?", locale.lower()):
         # The list is in order of preference, and gettext reads down it to
-        # the first language it has words in: "ca:es" is Spanish.  One
+        # the first language it has words in: "eu:es" is Spanish.  One
         # linecast has no words in still stands ahead of English, for the
         # providers that publish in it: "hi:en" is Hindi.
         unspoken = None
@@ -284,6 +292,19 @@ def resolve_lang(namespace=None, environ=None):
     if code is not None:
         return code, name
     return "en", "default"
+
+
+def cli_lang():
+    """The language the command line speaks in this run: a --lang on the
+    command line (still in sys.argv for a view, whose --help is printed
+    before its parser has read the rest of the line; taken off it by
+    __main__ for the other commands, into LANG_FLAG), else
+    LINECAST_LANG, the saved language, the terminal's locale, and
+    English, as resolve_lang has them."""
+    from types import SimpleNamespace
+    from linecast.cli_i18n import flag_lang
+    flag = flag_lang(sys.argv[1:])
+    return resolve_lang(SimpleNamespace(lang=flag) if flag else None)[0]
 
 
 def units_pref(env_var="WEATHER_UNITS", environ=None):
@@ -590,8 +611,7 @@ def set_current(runtime):
     _bidi.configure(getattr(runtime, "lang", "en"))
 
 
-def place_for(args, runtime, unknown="Could not determine location.", zone=False,
-              name=False):
+def place_for(args, runtime, unknown=None, zone=False, name=False):
     """The place a view is for, as (lat, lng, country, label, runtime).
 
     It is the place --location names, else the user's own: the one
@@ -618,7 +638,8 @@ def place_for(args, runtime, unknown="Could not determine location.", zone=False
     lat, lng, country, label = resolve_location(
         args.location, lang=runtime.lang, return_label=True)
     if lat is None:
-        raise UserError(unknown)
+        from linecast.cli_i18n import cs
+        raise UserError(unknown or cs("location_unknown", runtime.lang))
     # A saved place has the name it was saved under, which the views show
     # as they show a typed place's, rather than asking the geocoder for
     # one, when the name is in the language on screen.  In another, the

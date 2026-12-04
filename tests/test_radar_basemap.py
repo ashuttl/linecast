@@ -348,7 +348,8 @@ class TestMarineRegion:
             "marine": [
                 ["Little Gulf", 4.0, [square(0, 0, 2, 2)]],
                 ["Big Sea", 100.0, [square(-5, -5, 5, 5),
-                                    square(3, 3, 4, 4)]],
+                                    square(3, 3, 4, 4)],
+                 {"ja": "大きな海", "zht": "大海", "zh": "大海洋"}],
             ],
         }
 
@@ -358,6 +359,16 @@ class TestMarineRegion:
     def test_most_specific_name_wins(self):
         # (1, 1) is inside both; Little Gulf is listed first (smaller)
         assert marine_region(1.0, 1.0) == "Little Gulf"
+
+    def test_name_in_the_language(self):
+        # the optional 4th element is read as a city's names are
+        assert marine_region(-4.0, -4.0, "ja") == "大きな海"
+        assert marine_region(-4.0, -4.0, "zh-HK") == "大海"
+        assert marine_region(-4.0, -4.0, "zh") == "大海洋"
+
+    def test_default_name_without_one(self):
+        assert marine_region(-4.0, -4.0, "de") == "Big Sea"
+        assert marine_region(1.0, 1.0, "ja") == "Little Gulf"
 
     def test_enclosing_feature_outside_the_small_one(self):
         assert marine_region(-4.0, -4.0) == "Big Sea"
@@ -378,6 +389,48 @@ class TestVendoredDataLookups:
 
     def test_open_atlantic(self):
         assert marine_region(35.0, -40.0) == "North Atlantic Ocean"
+
+    def test_water_named_in_the_language(self):
+        # Natural Earth's own columns, and Wikidata's labels for Thai
+        assert marine_region(-30.0, -120.0, "ja") == "太平洋"
+        assert marine_region(43.3, -68.4, "ja") == "メイン湾"
+        assert marine_region(-30.0, -120.0, "th") == "มหาสมุทรแปซิฟิก"
+        # English keeps the hemisphere Natural Earth's name_en drops
+        assert marine_region(-30.0, -120.0, "en") == "South Pacific Ocean"
+
+    def test_water_name_says_it_is_water(self):
+        # Natural Earth's Russian "Мэн" is the state's name; no source
+        # gives the gulf a Russian name that says it is a gulf
+        assert marine_region(43.3, -68.4, "ru") == "Gulf of Maine"
+        # its lake layer drops "lac"; Wikidata's label keeps it
+        assert marine_region(47.6, -87.5, "fr") == "lac Supérieur"
+        # simplified Chinese, where Natural Earth's zh is traditional
+        assert marine_region(42.0, 50.5, "zh") == "里海"
+
+    def test_thai_cities_named_from_wikidata(self):
+        # Natural Earth has no Thai column; the names are Wikidata's labels
+        assert nearest_city(13.75, 100.5, "th")[0] == "กรุงเทพมหานคร"
+        assert nearest_city(51.5, -0.12, "th")[0] == "ลอนดอน"
+        # less the municipality's designation (เทศบาลนครเชียงใหม่)
+        assert nearest_city(18.79, 98.98, "th")[0] == "เชียงใหม่"
+        # a language whose name is the default stores nothing
+        assert nearest_city(51.5, -0.12, "hu")[0] == "London"
+
+    def test_latin_script_exonyms_from_wikidata(self):
+        assert nearest_city(55.68, 12.57, "cs")[0] == "Kodaň"
+        assert nearest_city(55.68, 12.57, "is")[0] == "Kaupmannahöfn"
+        assert nearest_city(51.5, -0.12, "fi")[0] == "Lontoo"
+        assert nearest_city(51.5, -0.12, "cy")[0] == "Llundain"
+        # Norway's towns are joined to their municipalities ("Hamar
+        # Kommune"), whose word for the kind of division comes off
+        assert nearest_city(60.8, 11.07, "da")[0] == "Hamar"
+
+    def test_latin_names_before_latin_is_a_language(self):
+        # whether or not "la" is in LANGUAGES yet, the lookup takes any key
+        # the data carries
+        assert nearest_city(51.5, -0.12, "la")[0] == "Londinium"
+        assert nearest_city(40.71, -74.0, "la")[0] == "Novum Eboracum"
+        assert marine_region(35.0, -40.0, "la") == "Oceanus Atlanticus"
 
     def test_land_is_not_water(self):
         assert marine_region(42.36, -71.06) is None  # Boston

@@ -12,26 +12,31 @@ import unicodedata
 from collections.abc import MutableMapping
 
 # The display order shared by help, `linecast language`, and completions;
-# keep both READMEs in step. English first, with Welsh beside it, then
-# loose regional clusters:
+# keep docs/languages.md in step. English first, then loose regional
+# clusters, running east from western Europe:
 # Romance, German/Dutch, Nordic, Central European, East Slavic, Greek,
-# Turkish, Persian, Hebrew, Arabic, Swahili, East Asian, Southeast Asian, and Esperanto
-# last. Keep both Chinese scripts together.
+# then Europe's smaller languages (Baltic, then Welsh and Irish),
+# Turkish, Persian, Urdu, Hebrew, Arabic, Swahili and Amharic, East Asian,
+# Southeast Asian, and Esperanto and Latin, the two that belong to no
+# country, last. Keep both Chinese scripts together.
 LANGUAGES = (
-    ("en", "English"), ("cy", "Welsh"),
-    ("fr", "French"), ("es", "Spanish"), ("pt", "Portuguese"),
+    ("en", "English"),
+    ("fr", "French"), ("es", "Spanish"), ("ca", "Catalan"), ("pt", "Portuguese"),
     ("it", "Italian"), ("ro", "Romanian"),
     ("de", "German"), ("nl", "Dutch"),
     ("da", "Danish"), ("no", "Norwegian"), ("sv", "Swedish"),
     ("is", "Icelandic"), ("fi", "Finnish"),
-    ("cs", "Czech"), ("sk", "Slovak"), ("pl", "Polish"), ("hu", "Hungarian"),
-    ("ru", "Russian"), ("uk", "Ukrainian"),
-    ("el", "Greek"), ("tr", "Turkish"), ("fa", "Persian"),
-    ("he", "Hebrew"), ("ar", "Arabic"), ("sw", "Swahili"),
+    ("pl", "Polish"), ("cs", "Czech"), ("sk", "Slovak"), ("hu", "Hungarian"),
+    ("hr", "Croatian"),
+    ("ru", "Russian"), ("uk", "Ukrainian"), ("el", "Greek"),
+    ("et", "Estonian"), ("lv", "Latvian"), ("lt", "Lithuanian"),
+    ("cy", "Welsh"), ("ga", "Irish"),
+    ("tr", "Turkish"), ("fa", "Persian"), ("ur", "Urdu"),
+    ("he", "Hebrew"), ("ar", "Arabic"), ("sw", "Swahili"), ("am", "Amharic"),
     ("zh", "Simplified Chinese"), ("zh-Hant", "Traditional Chinese"),
     ("ja", "Japanese"), ("ko", "Korean"),
-    ("th", "Thai"), ("vi", "Vietnamese"), ("id", "Indonesian"),
-    ("eo", "Esperanto"),
+    ("th", "Thai"), ("vi", "Vietnamese"), ("id", "Indonesian"), ("tl", "Filipino"),
+    ("eo", "Esperanto"), ("la", "Latin"),
 )
 LANGUAGE_CODES = tuple(code for code, _name in LANGUAGES)
 LANGUAGE_NAMES = dict(LANGUAGES)
@@ -66,9 +71,14 @@ VARIANT_NAMES = {
 # and fr_CH need no entry.  Where the variant has a fuller country list
 # (Spain's Spanish is Spain's alone, Canada's French is Canada's alone),
 # the base is what the rest of the world gets.
+# Filipino is the one language whose locales name it in three letters:
+# glibc's fil_PH and CLDR's fil, beside ISO 639-1's tl and the older
+# tl_PH.  A three-letter code is read only where it is a key here, so
+# fil is never taken for Finnish.
 LANGUAGE_ALIASES = {
     "iw": "he",
     "nb": "no", "nn": "no",
+    "fil": "tl",
     "zh-hant": "zh-Hant", "zh-tw": "zh-Hant",
     "zh-hk": "zh-HK", "zh-mo": "zh-HK", "zh-hant-hk": "zh-HK", "zh-hant-mo": "zh-HK",
     "zh-hans": "zh", "zh-cn": "zh", "zh-sg": "zh",
@@ -236,16 +246,26 @@ def has_text(table, key, lang):
     return any(key in table[code] for code in own)
 
 
+def name_in_date(table, key, lang):
+    """A month's name from *table* as *lang* writes it inside a date: its
+    "_in_date" form where the language has one (Russian's "16 рамадана",
+    the genitive), else the name as it stands, which is what a month
+    grid's title and cells take."""
+    if has_text(table, f"{key}_in_date", lang):
+        key = f"{key}_in_date"
+    return lookup(table, key, lang)
+
+
 def is_language_code(value):
     """A language code linecast could act on, whether or not it has strings
-    for it: two letters, a script (zh-Hant, zh_Hant), a region (pt-PT,
-    es_MX, es-419), or an alias of one.  An unlisted code leaves the app
-    in English and still reaches the providers that publish in it, as
-    India's alerts do."""
+    for it: two letters, or a longer alias (fil), then a script (zh-Hant,
+    zh_Hant) and a region (pt-PT, es_MX, es-419, fil_PH), or an alias of
+    one.  An unlisted code leaves the app in English and still reaches
+    the providers that publish in it, as India's alerts do."""
     if not isinstance(value, str) or not value.isascii():
         return False
-    return (re.fullmatch(r"[A-Za-z]{2}([-_][A-Za-z]{4})?([-_]([A-Za-z]{2}|[0-9]{3}))?", value)
-            is not None
+    m = re.fullmatch(r"([A-Za-z]{2,3})([-_][A-Za-z]{4})?([-_]([A-Za-z]{2}|[0-9]{3}))?", value)
+    return ((m is not None and (len(m.group(1)) == 2 or m.group(1).lower() in LANGUAGE_ALIASES))
             or value.lower() in LANGUAGE_ALIASES)
 
 
@@ -336,19 +356,27 @@ def fmt_duration_parts(lang, *parts, sign=""):
 def plural_category(lang, n):
     """Which form a count takes in `lang`, as
     CLDR draws the lines. Russian and Ukrainian count 1, 21, 31 as one,
-    2–4 and 22–24 as few, the rest (11–14 among them) as many; Polish
+    2–4 and 22–24 as few, the rest (11–14 among them) as many, and so
+    does Croatian, whose file names the same rule; Polish
     the same but with only 1 as one; Czech 1, 2–4, and the rest;
     Romanian 1, then few to 19 and again from 101 to 119, with "de"
     before the noun beyond ("21 de zile", "101 zile"); Icelandic one for
-    every whole number ending in 1 but 11 ("21 dagur"). A fraction is
-    many in the Slavic languages and Icelandic and few in Romanian.
+    every whole number ending in 1 but 11 ("21 dagur"); Lithuanian 1, 21,
+    31 as one and 2–9, 22–29 as few, but the teens as other with the
+    tens and zero, which take the genitive plural ("2 dienos", "12
+    dienų"). A fraction is many in the Slavic languages, Icelandic and
+    Lithuanian, and few in Romanian.
     Every other language has one and many, except Hebrew (one, two,
     other) and Arabic (zero, one, two, few, many, other). Welsh has a
     form each for 0, 1, 2, 3, and 6, and one for the rest; what it
     writes differently is mostly the two, whose noun takes the soft
-    mutation ("2 ddiwrnod"). A language
+    mutation ("2 ddiwrnod"). Irish has a form each for 1 and 2, one for
+    3 to 6, one for 7 to 10, and one for the rest and fractions: after a
+    number the noun stays singular, and the number's mutation is what
+    changes, lenition to 6 and eclipsis from 7 to 10 ("3 chomhad", "7
+    gcomhad", "20 comhad"). A language
     names its rule in its "plural" setting: east_slavic, polish, czech,
-    romanian, icelandic, welsh, or the default one_many."""
+    romanian, icelandic, lithuanian, welsh, irish, or the default one_many."""
     whole = float(n) == int(n)
     n = abs(int(n)) if whole else n
     rule = setting(lang, "plural")
@@ -368,6 +396,12 @@ def plural_category(lang, n):
     if rule == "welsh":
         return {0: "zero", 1: "one", 2: "two", 3: "few", 6: "many"}.get(
             n if whole else None, "other")
+    if rule == "irish":
+        if not whole:
+            return "other"
+        if n in (1, 2):
+            return "one" if n == 1 else "two"
+        return "few" if 3 <= n <= 6 else "many" if 7 <= n <= 10 else "other"
     if rule == "hebrew":
         n = abs(n)
         if (whole and n == 1) or (not whole and 0 < n < 1):
@@ -393,6 +427,12 @@ def plural_category(lang, n):
         return "one" if n == 1 else "few" if n in (2, 3, 4) else "many"
     if rule == "icelandic":
         return "one" if whole and n % 10 == 1 and n % 100 != 11 else "many"
+    if rule == "lithuanian":
+        if not whole:
+            return "many"
+        if 11 <= n % 100 <= 19 or n % 10 == 0:
+            return "other"
+        return "one" if n % 10 == 1 else "few"
     if rule == "romanian":
         if whole and n == 1:
             return "one"
@@ -433,6 +473,10 @@ _GREEK_ACCENTS = frozenset("\u0300\u0301\u0313\u0314\u0342\u0343\u0344")
 # the accent, which in capitals only a diaeresis on the second can say.
 _GREEK_DIPHTHONGS = frozenset(("αι", "ει", "οι", "υι", "αυ", "ευ", "ου",
                                "ηυ"))
+# The letters an Irish mutation puts before a word's capital: t before a
+# vowel or s, h and n before a vowel (an tIolar, an tSín, na hÉisc, na
+# nÉan), and the eclipsing letters (bPéist, gCúpla, dTuath, mBéal, bhFear).
+_IRISH_PREFIX = re.compile(r"\b(bh|[bdghmnt])(?=[A-ZÁÉÍÓÚ])")
 
 
 def upper(text, lang="en"):
@@ -444,8 +488,12 @@ def upper(text, lang="en"):
     second takes a diaeresis instead: ΚΑΪΡΟ.  Which Greek letters to
     unaccent is a matter of the letters, not of the reader's language,
     since a name reaches the map or the sky in Greek only because it
-    is Greek.
+    is Greek.  Irish keeps the letter a mutation puts before a capital
+    in lower case: AN tIOLAR, NA hÉISC, FEAR NA bPÉISTEANNA.
     """
+    if base_language(lang) == "ga":
+        parts = _IRISH_PREFIX.split(text)
+        return "".join(part if i % 2 else part.upper() for i, part in enumerate(parts))
     if base_language(lang) == "tr":
         text = text.replace("i", "İ")
     if not any("\u0370" <= ch <= "\u03ff" or "\u1f00" <= ch <= "\u1fff"
@@ -485,6 +533,22 @@ def lookup(table, key, lang, **kwargs):
     return text.format(**kwargs) if kwargs else text
 
 
+# Each language's name in itself, from its own file: "English",
+# "Français", "日本語".  `linecast language` lists the languages by these,
+# the same in every interface language, so a reader finds their own
+# whatever the list is in; LANGUAGES' English names stay for the docs,
+# the tests and the code.  A new language names itself in its file and
+# nowhere else.
+_OWN_NAMES = LocaleTable("LANGUAGE_NAME")
+
+
+def own_name(code):
+    """*code*'s name in itself, or None for a code linecast has no file
+    for.  A regional variant has its own ("Français canadien").  Only
+    *code*'s file is read."""
+    return _OWN_NAMES.get(code)
+
+
 # ---------------------------------------------------------------------------
 # Words more than one view uses
 # ---------------------------------------------------------------------------
@@ -498,6 +562,10 @@ FULL_DAY_NAMES = LocaleTable("FULL_DAY_NAMES")
 MONTHS = LocaleTable("MONTHS")
 # In full, for a title: a language that numbers its months has none
 FULL_MONTHS = LocaleTable("FULL_MONTHS")
+# The Solar Hijri months, Farvardin to Esfand, wherever the dates are
+# Solar Hijri (astro/calendars/civil.py): the moon's panel and grid and
+# sunshine's year
+SOLAR_HIJRI_MONTHS = LocaleTable("SOLAR_HIJRI_MONTHS")
 MOON_PHASES = LocaleTable("MOON_PHASES")
 
 

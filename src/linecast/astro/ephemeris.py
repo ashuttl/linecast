@@ -409,6 +409,12 @@ MOON_RISE_ALTITUDE_DEG = 0.125
 POINT_RISE_ALTITUDE_DEG = -34.0 / 60.0
 
 
+def shown_altitude(alt_deg, up):
+    """An altitude as a whole number of degrees, at least 0 for a thing
+    that is up: just risen, its centre is still below the horizon."""
+    return f"{max(0.0, alt_deg) if up else alt_deg:.0f}"
+
+
 def _refine_moon_crossing_utc(t0_utc, t1_utc, lat_deg, lng_deg, threshold_deg):
     """Refine a moonrise/moonset crossing between two UTC datetimes.
 

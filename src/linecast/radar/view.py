@@ -36,6 +36,7 @@ from linecast.terminal import theme as _theme
 from linecast.radar import frames as _frames
 from linecast.radar import layers as _layers
 from linecast.radar import warnings as _warnings
+from linecast.radar import window as _window
 from linecast.terminal.live import overlay
 from linecast.radar.basemap import DotLayer
 from linecast.radar.i18n import rs
@@ -48,7 +49,8 @@ from linecast.radar.sources import has_radar
 from linecast.terminal.scenes import Memo, SceneCache
 from linecast.radar.ui import (
     CROSSHAIR, DIM, MARKER, MUTED, _ShiftedBasemap, _build_hover_chip, _fmt_local,
-    _get_basemap, conditions_at, panned_place, shift_grid, _theme_menu_overlay, _timeline_bar,
+    _get_basemap, conditions_at, hold, live_basemap, standin, panned_place, shift_grid,
+    _theme_menu_overlay, _timeline_bar,
 )
 from linecast._runtime import current_runtime
 from linecast._log import exits_on_user_error, log_failure
@@ -62,6 +64,8 @@ LAYERS = ("radar", "sat")
 # condition-layer state: fetched fields and rendered temp tints, both small
 _field_cache = SceneCache(keep=5, max_age=1800, name="condition field")  # field_key -> Field
 _temp_cache = Memo(keep=7)  # (bbox, w, h, field id, hour) -> sub-pixel tint buffer
+
+_last_field = None  # the condition field last drawn, for a window in motion
 
 LAYER_NAMES = {"temp": "temp", "temperature": "temp", "t": "temp",
                "wind": "wind", "w": "wind"}
@@ -106,11 +110,50 @@ def _temp_buffer(field, t_idx, bbox, graph_w, height_cells):
                                                graph_w, height_cells))
 
 
+def credit_rungs(source, lang, radar=True):
+    """(credit, owed): the footer's credit for *source* in *lang*, and
+    the least of it a narrow footer keeps, cut to fit if it must be.
+
+    A source with a `credit` name gets the forecast credit's phrase in
+    the reader's language, "Weather data by RainViewer", or where it
+    draws a model rather than radar (`models`, and *radar* false),
+    radar's own, "Precipitation model by LibreWXR (no radar here)".
+    Its licence follows, and what is owed is the name and the licence.
+    A source without one (IEM's, a test's) shows its attribution as it
+    is."""
+    name = getattr(source, "credit", None)
+    if name is None:
+        return source.attribution, source.attribution
+    if radar or not getattr(source, "models", False):
+        from linecast.weather.credits import data_attribution
+        text = data_attribution(name, lang)
+    else:
+        text = rs("credit_model", lang, source=name)
+    licence = getattr(source, "licence", "")
+    if not licence:
+        return text, name
+    return f"{text} · {licence}", f"{name} · {licence}"
+
+
+# How wide the place in the header is: the cells a click opens the
+# location menu from
+_place_width = 0
+
+
+def place_width():
+    return _place_width
+
+
 def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
                  marker=None, runtime=None, block=True, pan_offset=(0, 0),
                  theme_menu=None, mouse_pos=None, layer="radar",
-                 layers=frozenset(), alerts=True, **_):
+                 layers=frozenset(), alerts=True, moving=False,
+                 location_menu=False, menu="", **_):
     """One frame of the radar, and whether its image failed to load.
+
+    *location_menu* marks the place in the header as the control that
+    opens the menu, and *menu* is the menu itself, or its note, drawn
+    over everything else that floats.
 
     Returns (text, failed).  A blocking render (--print) fetches the
     displayed frame itself, and when it fails main() falls down the
@@ -131,7 +174,17 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
     height_cells = max(8, rows - 2)
 
     bbox = bbox_for(lat, lon, zoom, graph_w, height_cells)
-    basemap = _get_basemap(bbox, graph_w, height_cells)
+    cam = _window.camera(bbox, graph_w, height_cells)
+    # the ground the window shows, which on the camera is more than
+    # its bbox: what the field and the warnings are asked about
+    ground = bbox if cam is None else cam.bounds
+    # a live frame on the camera is never held up: what is not ready
+    # for this window is drawn from what is in hand, turned to it
+    turning = cam is not None and not block
+    if turning:
+        basemap = live_basemap(bbox, graph_w, height_cells, cam, moving)
+    else:
+        basemap = _get_basemap(bbox, graph_w, height_cells, cam)
 
     if layer != "radar" and not _sat_timeline():
         layer = "radar"  # source has no cloud mosaic (IEM fallback)
@@ -153,7 +206,7 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
     frame = frames[idx]
     when = frame.time
     present = frames[present_idx].time
-    if not block:
+    if not block and not moving:
         # live mode warms the window behind the displayed frame; a static
         # render shows one frame and exits, so the rest would only cost
         # the tile servers requests nobody looks at
@@ -161,7 +214,7 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
                          layer=layer)
 
     # whether the frame is drawn with warning outlines (see below)
-    warned = alerts and _warnings.covers(bbox) and not frame.future
+    warned = alerts and _warnings.covers(ground) and not frame.future
     beside = {}
     if block:
         # A printed frame waits on its image, and on its warnings and
@@ -170,7 +223,7 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
         from linecast._fanout import Fanout
         fanout = Fanout()
         if layers:
-            beside["field"] = fanout.submit(_get_field, bbox, True)
+            beside["field"] = fanout.submit(_get_field, ground, True)
         if warned:
             beside["warnings"] = fanout.submit(_warnings.warnings_at, when)
 
@@ -178,7 +231,7 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
     loading = False
     buffering = False
     mask = n_loaded = None
-    if not block:
+    if not block and not moving:
         mask, buffering = _play_gate(bbox, graph_w, height_cells, frames,
                                      layer, playing)
         n_loaded = sum(mask)
@@ -198,23 +251,44 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
         hit = _cached_frame(bbox, graph_w, height_cells, frame, layer)
         if hit is not None:
             radar, echo = hit
+            if turning:
+                hold("echo", bbox, graph_w, height_cells, radar)
         else:
             err = _frames.failure(bbox, graph_w, height_cells, frame, layer)
-            loading = err is None
+            loading = err is None and not moving
             echo = None  # a stand-in's echo is another frame's
             hit = _nearest_cached(bbox, graph_w, height_cells, when, layer)
-            radar = (hit[0] if hit is not None
-                     else [[None] * graph_w for _ in range(height_cells * 2)])
+            radar = hit[0] if hit is not None else None
+            if radar is None and turning:
+                # nothing for this window yet: the weather last drawn,
+                # carried round the sphere to it
+                radar = standin("echo", bbox, graph_w, height_cells)
+            if radar is None:
+                radar = [[None] * graph_w for _ in range(height_cells * 2)]
 
     # condition layers (temperature tint, wind arrows) follow the scrubbed
     # frame's hour, so rewinding shows the field as it was
     field = t_idx = under = wind_ov = None
     if layers:
         units = runtime or current_runtime()  # what the readings are given in
-        field = beside["field"].result() if block else _get_field(bbox, block)
+        global _last_field
+        field = (beside["field"].result() if block
+                 else None if moving else _get_field(ground, block))
         if field is None:
-            loading = loading or not block
+            loading = loading or not (block or moving)
+            if turning and _last_field is not None:
+                # drawn afresh from the field in hand, where this
+                # window is: past the field's edge it reads the edge,
+                # which is nearer the truth than a tint that stops
+                held_idx = _last_field.nearest_time_idx(when)
+                if "temp" in layers:
+                    under = _temp_buffer(_last_field, held_idx, bbox,
+                                         graph_w, height_cells)
+                if "wind" in layers:
+                    wind_ov = _layers.wind_overlays(
+                        _last_field, held_idx, bbox, graph_w, height_cells)
         else:
+            _last_field = field
             t_idx = field.nearest_time_idx(when)
             if "temp" in layers:
                 under = _temp_buffer(field, t_idx, bbox, graph_w,
@@ -239,11 +313,13 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
         else:
             warns = _warnings.cached_at(when)
         if warns:
-            warn_layer = DotLayer(bbox, graph_w, height_cells)
+            warn_layer = DotLayer(bbox, graph_w, height_cells, cam)
             for _sev, color, rings, _info in warns:  # least-severe-first: TO wins
                 warn_layer._draw_lines(rings, color, width=2)
 
-    overlays = dict(basemap.city_overlays(lang=lang))
+    overlays = dict((basemap if hasattr(basemap, "city_overlays")
+                     else DotLayer(bbox, graph_w, height_cells, cam)
+                     ).city_overlays(lang=lang))
     if wind_ov:
         for pos, (ch, color) in wind_ov.items():  # city labels win the cell
             # third element marks the colour as fixed: arrow contrast IS the
@@ -253,8 +329,11 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
     # off-centre or out of view entirely)
     m_lat, m_lon = marker if marker else (lat, lon)
     minlon, minlat, maxlon, maxlat = bbox
-    mcol = int((m_lon - minlon) / (maxlon - minlon) * graph_w)
-    mrow = int((maxlat - m_lat) / (maxlat - minlat) * height_cells)
+    if cam is None:
+        mcol = int((m_lon - minlon) / (maxlon - minlon) * graph_w)
+        mrow = int((maxlat - m_lat) / (maxlat - minlat) * height_cells)
+    else:
+        mcol, mrow = cam.screen_cell(m_lon, m_lat) or (-1, -1)
     if 0 <= mcol < graph_w and 0 <= mrow < height_cells:
         overlays[(mcol, mrow)] = ("+", MARKER)
 
@@ -282,7 +361,9 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
         overlays[(ccol, crow)] = ("+", CROSSHAIR)
 
     map_lines = compose(basemap, radar, overlays, graph_w, height_cells,
-                        warnings=warn_layer, under=under)
+                        warnings=warn_layer, under=under,
+                        space=None if cam is None or dx or dy
+                        else _window.space(cam))
 
     # header: play state, frame time, how old/ahead, echo coverage.
     # Both header and footer must never exceed the terminal width: a wrapped
@@ -317,8 +398,10 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
         tag += " · " + rs("echo_pct" if layer == "radar" else "cloud_pct",
                           lang, pct=f"{echo:.0f}")
 
+    mark = " \u25bc" if location_menu else ""
+
     def _header(place_str):
-        return (f"{fg(*MUTED)}{place_str}"
+        return (f"{fg(*MUTED)}{place_str}{mark}"
                 f"{RESET}  {fg(*DIM)}{icon} {_fmt_local(when, use_24h)} · {age}{tag}"
                 f"{RESET}")
 
@@ -326,22 +409,25 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
     over = visible_len(header) - cols
     room = visible_len(place) - over
     if over > 0 and room > 1:  # squeeze the place name first, by cells
-        header = _header(fit(place, room))
+        place = fit(place, room)
+        header = _header(place)
     header = pad(header, cols)
+    global _place_width
+    _place_width = min(cols, visible_len(place + mark))
 
     # footer: attribution + scrubber + controls, dropping pieces that don't fit
     if err:
         foot = f"{fg(*DIM)}{rs('radar_unavailable', lang, err=err[:40])}{RESET}"
     else:
-        credit = source.attribution
-        if not has_radar(lat, lon):  # model-derived here; say so
-            credit = getattr(source, "model_attribution", credit)
+        credit, owed = credit_rungs(source, lang, has_radar(lat, lon))
         left = f"{fg(*DIM)}{credit}{RESET}"
         bar = _timeline_bar(idx, len(frames), min(28, max(10, cols // 3)),
                             present=present_idx, loaded=mask)
         for foot in (f"{left}  {bar}", left):
             if visible_len(foot) <= foot_width:
                 break
+        else:
+            foot = f"{fg(*DIM)}{fit(owed, foot_width)}{RESET}"
     if live:
         foot = _help.footer(foot, cols, lang)
     foot = pad(foot, cols)
@@ -362,8 +448,8 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
                                                  at_lon, at_lat, units))
         floating = _build_hover_chip(
             warns, conditions, mouse_pos, bbox, graph_w, height_cells,
-            cols, rows, use_24h)
-    return overlay(out, floating), err is not None
+            cols, rows, use_24h, camera=cam)
+    return overlay(out, floating + menu), err is not None
 
 
 @exits_on_user_error

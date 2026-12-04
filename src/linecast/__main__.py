@@ -18,14 +18,18 @@ def sky_now():
     try:
         from datetime import datetime, timezone
         from types import SimpleNamespace
-        from linecast._runtime import resolve_icons
+        from linecast._i18n import fmt_percent, moon_name
+        from linecast._runtime import cli_lang, resolve_icons
         from linecast.astro.ephemeris import moon_illuminated_fraction
+        from linecast.cli_i18n import cs
         from linecast.moon.phase import moon_phase
         from linecast.terminal import theme
         now = datetime.now(timezone.utc)
         icons, _source = resolve_icons()
-        _idx, name, icon = moon_phase(now, SimpleNamespace(icons=icons), bg_color=theme.theme_bg)
-        return f"{icon} {name}, {moon_illuminated_fraction(now) * 100:.0f}% lit"
+        runtime = SimpleNamespace(icons=icons, lang=cli_lang())
+        idx, _name, icon = moon_phase(now, runtime, bg_color=theme.theme_bg)
+        return cs("moon_tonight", runtime.lang, icon=icon, name=moon_name(idx, runtime),
+                  percent=fmt_percent(moon_illuminated_fraction(now) * 100, runtime))
     except Exception:
         return ""
 
@@ -57,11 +61,18 @@ HIDDEN = {
 STANDALONE = VIEW_NAMES
 
 
-def _run(cmd, args):
+# The commands whose parsers read --lang themselves; the rest have it
+# taken off their command line here (_lang_off), into the runtime.
+OWN_LANG = (*VIEW_NAMES, *HIDDEN)
+
+
+def _run(cmd, args, lang=None):
     # Shift argv so the subcommand sees itself as argv[0], keeping the
-    # original where `linecast link` can find the binary.
+    # original where `linecast link` can find the binary.  *lang* is the
+    # --lang taken off a command line whose command has no --lang.
     from linecast import _runtime
     _runtime.INVOKED_AS = sys.argv[0]
+    _runtime.LANG_FLAG = lang
     sys.argv = [f"linecast {cmd}"] + list(args)
     if cmd in VIEW_NAMES:
         # once a day, the cached files no view will read again
@@ -85,6 +96,14 @@ def main():
             _main()
         finally:
             sys.stdout.flush()
+    except SystemExit as exc:
+        # sys.exit(message), a UserError's: the message goes out through
+        # the pass the rest of the command line's text takes
+        if isinstance(exc.code, str) and not exc.code.isascii():
+            from linecast._runtime import cli_lang
+            from linecast.terminal.bidi import printed
+            exc.code = printed(exc.code, cli_lang(), sys.stderr)
+        raise
     except KeyboardInterrupt:
         # Ctrl-C while a view is still fetching, or in --print: the
         # reader's choice again, not a traceback's
@@ -125,16 +144,27 @@ def _main():
 
     args = sys.argv[1:]
 
+    # A --lang before the command's name is the run's, whatever the
+    # command: `linecast --lang ja weather`, `linecast --lang ja`.
+    lead = None
+    name, eq, value = args[0].partition("=") if args else ("", "", "")
+    if name in ("--lang", "--lan") and (eq or len(args) > 1):
+        lead, args = (value, args[1:]) if eq else (args[1], args[2:])
+
     # The version comes from importlib.metadata, which costs more than
     # the rest of this dispatch put together, so only the branches that
     # print it look it up.
     if not args or args[0] in ("-h", "--help"):
         from linecast import __version__
-        print(help_text(__version__))
+        from linecast._commands import say
+        from linecast._runtime import cli_lang
+        _set_lang(_lang_off(args)[1] or lead)
+        lang = cli_lang()
+        say(help_text(__version__), lang)
         sky = sky_now()
         if sky:
             print()
-            print(sky)
+            say(sky, lang)
         sys.exit(0)
 
     if args[0] in ("-v", "--version"):
@@ -143,29 +173,61 @@ def _main():
         sys.exit(0)
 
     if args[0] == "completion":
-        completion_args = args[1:]
+        completion_args, flag = _lang_off(args[1:])
+        _set_lang(flag or lead)
         if not completion_args or completion_args[0] in ("-h", "--help"):
-            print(completion_help())
+            from linecast._commands import say
+            from linecast._runtime import cli_lang
+            say(completion_help(), cli_lang())
             sys.exit(0)
         try:
             print(render_completion(completion_args[0]), end="")
         except ValueError:
-            print(f"linecast completion: unknown shell '{completion_args[0]}'", file=sys.stderr)
-            print(f"Expected one of: {', '.join(available_shells())}", file=sys.stderr)
+            from linecast._runtime import cli_lang
+            from linecast._commands import say
+            from linecast.cli_i18n import cs
+            lang = cli_lang()
+            say(cs("completion_unknown_shell", lang, shell=completion_args[0]), lang, sys.stderr)
+            say(cs("completion_shells", lang, shells=", ".join(available_shells())), lang,
+                sys.stderr)
             sys.exit(2)
         sys.exit(0)
 
     cmd = args[0]
     if cmd not in COMMANDS and cmd not in HIDDEN:
         import difflib
-        print(f"linecast: unknown command '{cmd}'", file=sys.stderr)
+        from linecast._runtime import cli_lang
+        from linecast._commands import say
+        from linecast.cli_i18n import cs
+        _set_lang(lead)
+        lang = cli_lang()
+        say(cs("unknown_command", lang, command=cmd), lang, sys.stderr)
         near = difflib.get_close_matches(cmd, list(COMMANDS), n=1)
         if near:
-            print(f"Did you mean 'linecast {near[0]}'?", file=sys.stderr)
-        print("Run 'linecast --help' for usage.", file=sys.stderr)
+            say(cs("did_you_mean", lang, command=f"linecast {near[0]}"), lang, sys.stderr)
+        say(cs("run_help", lang), lang, sys.stderr)
         sys.exit(1)
 
-    _run(cmd, args[1:])
+    if cmd in OWN_LANG:
+        _run(cmd, (["--lang", lead] if lead else []) + args[1:])
+    else:
+        rest, flag = _lang_off(args[1:])
+        _run(cmd, rest, lang=flag or lead)
+
+
+def _lang_off(args):
+    """(*args* without any --lang and its value, the language the last
+    one named or None).  A command line with no --lang costs a scan."""
+    if not any(arg.startswith("--lan") for arg in args):
+        return args, None
+    from linecast.cli_i18n import take_lang
+    return take_lang(args)
+
+
+def _set_lang(lang):
+    """The run's --lang, for a branch that runs no command."""
+    from linecast import _runtime
+    _runtime.LANG_FLAG = lang
 
 
 if __name__ == "__main__":

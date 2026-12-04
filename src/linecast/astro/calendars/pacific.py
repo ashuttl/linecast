@@ -29,22 +29,26 @@ cutoff is calibrated per calendar, not taken from Yallop's visibility
 codes: it is the q that best separates the evenings the printed
 tables accept from the ones they pass over.
 
-- Hawaiʻi: 28 months of the 2025 and 2026 editions (Nov 2024 – Feb
-  2027). Accepted evenings all score q ≥ −0.060, rejected ones
+- Hawaiʻi: 40 months of the 2025–2027 editions (Nov 2024 – Jan
+  2028). Accepted evenings all score q ≥ −0.060, rejected ones
   q ≤ −0.110; the line sits midway, and every month fits.
-- American Samoa: 75 months of the 2021–2026 editions (Jan 2021 – Feb
-  2027). The line sits between −0.072 and −0.037, and 72 months fit.
-  Three fit no cutoff at all: the printed table passes over the
-  evenings of 10 Mar 2024 (q −0.005) and 20 Nov 2025 (−0.009) yet
-  accepts 25 Jun 2025 (−0.139), the poorest crescent it ever took.
-- Mariana Islands: 75 months of the 2021–2026 Guam and CNMI editions,
+- American Samoa: 87 months of the 2021–2027 editions (Jan 2021 – Jan
+  2028). The line sits between −0.072 and −0.037, and 82 months fit.
+  Five fit no cutoff at all: the printed table passes over the
+  evenings of 10 Mar 2024 (q −0.005), 20 Nov 2025 (−0.009), 7 Apr
+  2027 (0.044), and 2 Aug 2027 (0.063) yet accepts 25 Jun 2025
+  (−0.139), the poorest crescent it ever took.
+- Mariana Islands: 87 months of the 2021–2027 Guam and CNMI editions,
   which print the same dates. The line sits between 0.010 and 0.048,
-  and 70 months fit. Five fit no cutoff: evenings passed over at
-  q 0.092–0.103 (Oct 2021, Jan and Jun 2024) and accepted at 0.003
-  and −0.041 (Aug 2023, Dec 2024).
+  and 81 months fit. Six fit no cutoff: evenings passed over at
+  q 0.089–0.103 (Oct 2021, Jan and Jun 2024, Aug 2027) and accepted
+  at 0.003 and −0.041 (Aug 2023, Dec 2024).
 
-Every month of the 2026 editions fits, so the calendar shown agrees
-with the one on the wall now. A new edition's months belong in
+Every month of the 2026 editions fits, and every Hawaiian month of
+2027. The 2027 American Samoa edition starts two months (8 Apr and
+3 Aug) and the Marianas editions one (4 Aug) a day after the first
+night found here, so for those months the calendar shown runs a day
+ahead of the one on the wall. A new edition's months belong in
 tests/test_pacific.py; if one disagrees, the cutoff is what to
 recalibrate, and the departures listed there are what to check first.
 A scheduled workflow watches the council's page and opens an issue
@@ -182,8 +186,8 @@ def hawaiian_night(local_date):
 # Traditional Natural Resource Management" (WPRFMC, NOAA-funded) —
 # the same source the UH Climate Data Portal cites for its guidance.
 # The Council's own words, lightly compressed, never paraphrased into
-# new claims. Permission to carry this layer is asked but not yet
-# answered (issue #46, scope B); it ships nowhere until it is.
+# new claims. The Council gave permission to carry this layer in
+# September 2026 (issue #46, scope B).
 # ---------------------------------------------------------------------------
 
 COUNSEL_ATTRIBUTION = "Western Pacific Regional Fishery Management Council"
@@ -191,39 +195,37 @@ COUNSEL_ATTRIBUTION = "Western Pacific Regional Fishery Management Council"
 # mouse for scrubbing, so no terminal can offer link hover or click
 # there — the text carries the address on its own. The URL itself
 # goes out only in the JSON, as data.
-COUNSEL_SOURCE_LINE = "Source: wpcouncil.org"
+COUNSEL_SITE = "wpcouncil.org"
 COUNSEL_URL = "https://www.wpcouncil.org/educational-resources/lunar-calendars/"
+
+# The counsel's words are in the locale files' PACIFIC_COUNSEL tables,
+# read by moon.i18n.pacific_counsel; these say which goes where, by its
+# key there.
 
 # Per-anahulu fishing counsel, keyed by the anahulu names in
 # moon.i18n. Each line leads with the anahulu it speaks for, so it
 # reads as the tradition's counsel and not as a weather forecast.
 ANAHULU_COUNSEL = {
-    "hoʻonui": ("Hoʻonui nights — good lamalama (torching) and net "
-                "fishing in the first half; poor fishing the rest"),
-    "poepoe": ("Poepoe nights — fair to good fishing, near shore "
-               "and deep sea"),
-    "hōʻemi": ("Hōʻemi nights — poor fishing in the first half; the "
-               "second half good at night and in the deep sea"),
+    "hoʻonui": "anahulu_hoonui",
+    "poepoe": "anahulu_poepoe",
+    "hōʻemi": "anahulu_hoemi",
 }
 
 # Nights the display marks specially: the four monthly kapu (sacred)
 # periods, drawn there over these exact nights, and the unproductive
 # ʻOle runs — both runs, so the repeated names collapse to one entry.
-_KU = "Kapu Kū — spent at temple; no planting or fishing"
-_OLE = "ʻOle night — low fishing productivity"
-_HUA = "Kapu Hua — a sacred period"
-_KALOA = "Kapu Kāloa — certain crops planted, certain kinds of fishing"
 _NIGHT_NOTES = {
-    "Hilo": _KU, "Hoaka": _KU, "Kūkahi": _KU, "Kūlua": _KU,
-    "ʻOlekūkahi": _OLE, "ʻOlekūlua": _OLE,
-    "ʻOlekūkolu": _OLE, "ʻOlepau": _OLE,
-    "Mōhalu": _HUA, "Hua": _HUA,
-    "Kāloakūkahi": _KALOA, "Kāloakūlua": _KALOA,
-    "Kāne": "Kapu Kāne — fishing and planting restricted",
-    "Lono": "Kapu Kāne — prayers and offerings to Lono",
+    "Hilo": "kapu_ku", "Hoaka": "kapu_ku", "Kūkahi": "kapu_ku", "Kūlua": "kapu_ku",
+    "ʻOlekūkahi": "ole", "ʻOlekūlua": "ole",
+    "ʻOlekūkolu": "ole", "ʻOlepau": "ole",
+    "Mōhalu": "kapu_hua", "Hua": "kapu_hua",
+    "Kāloakūkahi": "kapu_kaloa", "Kāloakūlua": "kapu_kaloa",
+    "Kāne": "kapu_kane",
+    "Lono": "kapu_kane_lono",
 }
 
 
 def night_note(po_name):
-    """The display's kapu or ʻole note for a named night, or None."""
+    """The key of the display's kapu or ʻole note for a named night, or
+    None."""
     return _NIGHT_NOTES.get(po_name)

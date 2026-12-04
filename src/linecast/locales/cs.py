@@ -5,6 +5,9 @@ left out here reads in English.
 """
 
 
+LANGUAGE_NAME = "Čeština"
+
+
 SETTINGS = {
     "decimal": ",",
     # In Czech "40%" reads as the adjective, forty-percent.
@@ -24,6 +27,37 @@ MONTHS = ["led", "úno", "bře", "dub", "kvě", "čvn",
           "čvc", "srp", "zář", "říj", "lis", "pro"]
 FULL_MONTHS = ["leden", "únor", "březen", "duben", "květen", "červen",
                "červenec", "srpen", "září", "říjen", "listopad", "prosinec"]
+
+
+# As Czech Wikipedia's "Solární kalendář Hidžry" spells them, lower-cased
+# as Czech writes every month's name
+SOLAR_HIJRI_MONTHS = {
+    "farvardin": "farvardín",
+    "ordibehesht": "ordíbehešt",
+    "khordad": "chordád",
+    "tir": "tír",
+    "mordad": "mordád",
+    "shahrivar": "šahrívar",
+    "mehr": "mehr",
+    "aban": "ábán",
+    "azar": "ázar",
+    "dey": "dej",
+    "bahman": "bahman",
+    "esfand": "esfand",
+    # Inside a date the month is in the genitive, as Czech writes a
+    # foreign month there (15. nisanu); dej is left as it is
+    "farvardin_in_date": "farvardínu",
+    "ordibehesht_in_date": "ordíbeheštu",
+    "khordad_in_date": "chordádu",
+    "tir_in_date": "tíru",
+    "mordad_in_date": "mordádu",
+    "shahrivar_in_date": "šahrívaru",
+    "mehr_in_date": "mehru",
+    "aban_in_date": "ábánu",
+    "azar_in_date": "ázaru",
+    "bahman_in_date": "bahmanu",
+    "esfand_in_date": "esfandu",
+}
 
 
 MONTH_DAY = "{day}. {month}"
@@ -116,6 +150,7 @@ WEATHER = {
     "forecast_stale": "Tato předpověď je zastaralá ({day}); novější se nepodařilo získat.",
     "forecast_stale_at": "Tato předpověď je zastaralá ({day}); novější se v {time} nepodařilo získat.",
     "forecast_fetching": "Získávání novější předpovědi…",
+    "loading": "Načítání",
     "alerts_unavailable": "Výstrahy se nepodařilo ověřit.",
     "alerts_stale": "Stav výstrah: {when}; novější se nepodařilo získat.",
     "retry_run": "Spusťte znovu pro nový pokus.",
@@ -185,6 +220,7 @@ WEATHER = {
     "Snow": "Sníh",
     "Rain": "Déšť",
     "Mix": "Smíšené",
+    "alert_unnamed": "Bez názvu",
     "q_to_close": "q zavře",
     "o_to_open": "o otevře v prohlížeči",
     "scroll": "posun",
@@ -365,6 +401,7 @@ RADAR = {
     "echo_pct": "{pct} % odraz",
     "cloud_pct": "{pct} % oblačnost",
     "radar_unavailable": "radar není k dispozici ({err})",
+    "credit_model": "Model srážek: {source} (zde není radar)",
     "no_frames": "žádné snímky radaru",
 }
 
@@ -372,6 +409,13 @@ RADAR = {
 MAPS = {
     "hint": "wasd · v zobrazení · / hledat · ? nápověda",
     "hint_route": "D trasa · n smazat",
+    # "Hloubky jezer:" is a cell too wide for the footer; batymetrie is
+    # the word for the measured depths of water
+    "credit_terrain": "Terén: {source}",
+    "credit_lights": "Světla: {source}",
+    "credit_clouds": "Oblačnost: {source}",
+    "credit_lake_depths": "Batymetrie: {source}",
+    "credit_directions": "Trasy {source}",
     "unavailable": "terén není k dispozici ({err})",
     "streets_unavailable": "dlaždice ulic nejsou k dispozici ({err})",
     "offline": "žádné dlaždice",
@@ -447,6 +491,9 @@ TIDES = {
     "waves": "Vlny",
     "swell": "Mrtvé vlnění",
     "tide_model": "Slapový model Open-Meteo",
+    "model_point": "Slapový model",
+    "station_id": "Stanice {id}",
+    "loading": "Načítání",
     "no_tides": "Pro {name} není předpověď přílivu a odlivu.",
     "load_failed": "Nepodařilo se načíst příliv a odliv pro {name}. Zkuste to znovu.",
     "high": "Příliv",
@@ -505,7 +552,39 @@ SUNSHINE = {
 
 
 HOURS = {"night": "noc", "in_time": "za {dur}", "koku": "1 koku", "fast": "půst",
-         "midnight": "půlnoc", "iftar": "iftár"}
+         "midnight": "půlnoc", "iftar": "iftár",
+         "candles": "svíčky", "candle_lighting": "zapálení svíček"}
+
+
+# The time of day, then the strokes of the bell; the animals as in ZODIAC,
+# in the genitive. 昼八つ, around two in the afternoon, is "odpoledne":
+# "den osm" would read as the eighth day.
+EDO_HOURS = {
+    "ake_mutsu": "úsvit šest",
+    "ake_mutsu_full": "úsvit šest, hodina Zajíce",
+    "asa_itsutsu": "ráno pět",
+    "asa_itsutsu_full": "ráno pět, hodina Draka",
+    "asa_yotsu": "ráno čtyři",
+    "asa_yotsu_full": "ráno čtyři, hodina Hada",
+    "hiru_kokonotsu": "poledne devět",
+    "hiru_kokonotsu_full": "poledne devět, hodina Koně",
+    "hiru_yatsu": "odpoledne osm",
+    "hiru_yatsu_full": "odpoledne osm, hodina Kozy",
+    "yuu_nanatsu": "večer sedm",
+    "yuu_nanatsu_full": "večer sedm, hodina Opice",
+    "kure_mutsu": "soumrak šest",
+    "kure_mutsu_full": "soumrak šest, hodina Kohouta",
+    "yoru_itsutsu": "noc pět",
+    "yoru_itsutsu_full": "noc pět, hodina Psa",
+    "yoru_yotsu": "noc čtyři",
+    "yoru_yotsu_full": "noc čtyři, hodina Prasete",
+    "yoru_kokonotsu": "půlnoc devět",
+    "yoru_kokonotsu_full": "půlnoc devět, hodina Krysy",
+    "yoru_yatsu": "noc osm",
+    "yoru_yatsu_full": "noc osm, hodina Buvola",
+    "akatsuki_nanatsu": "rozbřesk sedm",
+    "akatsuki_nanatsu_full": "rozbřesk sedm, hodina Tygra",
+}
 
 
 MOON = {
@@ -537,6 +616,171 @@ MOON = {
     "summer_solstice": "Letní slunovrat",
     "autumn_equinox": "Podzimní rovnodennost",
     "winter_solstice": "Zimní slunovrat",
+    "lunar_date": "{day}. den {month}. měsíce",
+    "lunar_date_leap": "{day}. den přestupného {month}. měsíce",
+    "lunar_month_start": "m{month}",
+    "thai_month": "měsíc {month}",
+    "thai_waxing": "{month} · {day}. den dorůstání",
+    "thai_waning": "{month} · {day}. den couvání",
+    # ZODIAC holds the animals in the genitive: "Rok Koně"
+    "animal_year": "Rok {animal}",
+    "wan_phra": "Wan Phra",
+    "wan_phra_today": "Wan Phra dnes",
+    # A foreign month's name stays in the nominative after the day, as
+    # Czech Wikipedia writes "1. muharram roku 1"
+    "hijri_date": "{day}. {month} {year} {era}",
+    "hijri_era": "AH",
+    "year_turn": "Nourúz {year}",
+    "hebrew_date": "{day}. {month} {year}",
+    "rosh_chodesh": "Roš chodeš {month}",
+}
+
+
+# Czech Wikipedia's "24 ťie-čchi"
+SOLAR_TERMS = {
+    "spring_equinox": "Jarní rovnodennost",
+    "clear_and_bright": "Jasno a světlo",
+    "grain_rain": "Obilný déšť",
+    "start_of_summer": "Začátek léta",
+    "grain_buds": "Růst obilí",
+    "grain_in_ear": "Zrání obilí",
+    "summer_solstice": "Letní slunovrat",
+    "minor_heat": "Mírné horko",
+    "major_heat": "Velké horko",
+    "start_of_autumn": "Začátek podzimu",
+    "end_of_heat": "Konec horka",
+    "white_dew": "Bílá rosa",
+    "autumn_equinox": "Podzimní rovnodennost",
+    "cold_dew": "Chladná rosa",
+    "frosts_descent": "Jinovatka",
+    "start_of_winter": "Začátek zimy",
+    "minor_snow": "Malý sníh",
+    "major_snow": "Velký sníh",
+    "winter_solstice": "Zimní slunovrat",
+    "minor_cold": "Malá zima",
+    "major_cold": "Velká zima",
+    "start_of_spring": "Začátek jara",
+    "rain_water": "Dešťová voda",
+    "awakening_of_insects": "Probouzení hmyzu",
+}
+
+
+# Czech Wikipedia's titles where it has the festival (Čínský Nový rok,
+# Svátek lampiónů, Festival dračích lodí, Svátek středu podzimu, Cukimi,
+# Sollal, Svátek Tano, Čchusok, Vietnamský Nový rok), and otherwise the
+# Czech transcription of the Chinese and Japanese name (Čchi-si,
+# Čchung-jang, Džúsan'ja), the Korean romanization, or the Vietnamese
+# name as Vietnamese writes it.
+LUNAR_FESTIVALS = {
+    "chinese_new_year": "Čínský Nový rok",
+    "lantern_festival": "Svátek lampiónů",
+    "dragon_boat": "Festival dračích lodí",
+    "qixi": "Čchi-si",
+    "mid_autumn": "Svátek středu podzimu",
+    "double_ninth": "Čchung-jang",
+    "tsukimi": "Cukimi",
+    "jusanya": "Džúsan'ja",
+    "seollal": "Sollal",
+    "daeboreum": "Daeboreum",
+    "dano": "Svátek Tano",
+    "chuseok": "Čchusok",
+    "tet": "Vietnamský Nový rok",
+    "tet_nguyen_tieu": "Tết Nguyên Tiêu",
+    "hung_kings": "Giỗ Tổ Hùng Vương",
+    "tet_doan_ngo": "Tết Đoan Ngọ",
+    "vu_lan": "Vu Lan",
+    "tet_trung_thu": "Svátek středu podzimu",
+    "kitchen_gods": "Ông Táo về trời",
+}
+
+
+# Czech Wikipedia names Makha Bucha, Vesak, Loi Krathong and Songkran;
+# the rest keep the Thai romanization.
+THAI_FESTIVALS = {
+    "makha": "Makha Bucha",
+    "visakha": "Vesak",
+    "asalha": "Asalha Bucha",
+    "khao_phansa": "Khao Phansa",
+    "ok_phansa": "Ok Phansa",
+    "loy_krathong": "Loi Krathong",
+    "songkran": "Songkran",
+}
+
+
+PACIFIC_COUNSEL = {
+    "source": "Zdroj: {site}",
+}
+
+
+# In the genitive, for MOON's "Rok {animal}" and the Edo hours; the
+# animals as Czech Wikipedia's "Čínský zvěrokruh" lists them
+ZODIAC = {
+    "rat": "Krysy",
+    "ox": "Buvola",
+    "tiger": "Tygra",
+    "rabbit": "Zajíce",
+    "dragon": "Draka",
+    "snake": "Hada",
+    "horse": "Koně",
+    "goat": "Kozy",
+    "monkey": "Opice",
+    "rooster": "Kohouta",
+    "dog": "Psa",
+    "pig": "Prasete",
+}
+
+
+# As Czech Wikipedia's "Islámský kalendář" lists them
+HIJRI_MONTHS = {
+    "muharram": "muharram",
+    "safar": "safar",
+    "rabi_al_awwal": "ar-rabí al-awwal",
+    "rabi_al_thani": "ar-rabí as-sání",
+    "jumada_al_ula": "džumádá al-úlá",
+    "jumada_al_thani": "džumádá al-áchira",
+    "rajab": "radžab",
+    "shaban": "ša'bán",
+    "ramadan": "ramadán",
+    "shawwal": "šawwál",
+    "dhu_al_qadah": "dhú'l-ka'da",
+    "dhu_al_hijjah": "dhú'l-hidždža",
+    # Inside a date the one-word names take the genitive (27. ramadánu),
+    # as Czech Wikipedia's prose writes a foreign month after the day;
+    # the compound names stay as they are
+    "muharram_in_date": "muharramu",
+    "safar_in_date": "safaru",
+    "rajab_in_date": "radžabu",
+    "shaban_in_date": "ša'bánu",
+    "ramadan_in_date": "ramadánu",
+    "shawwal_in_date": "šawwálu",
+}
+
+
+# Czech Wikipedia's titles: Muslimský Nový rok, Ašúra, Mawlid, Laylat
+# al-Qadr, Svátek přerušení půstu, Svátek oběti; Arafát as its article
+# spells the hill, in the genitive
+HIJRI_OBSERVANCES = {
+    "new_year": "Muslimský Nový rok",
+    "ashura": "Ašúra",
+    "mawlid": "Mawlid",
+    "ramadan": "Začátek ramadánu",
+    "qadr": "Laylat al-Qadr",
+    "eid_fitr": "Svátek přerušení půstu",
+    "arafah": "Den Arafátu",
+    "eid_adha": "Svátek oběti",
+}
+
+
+# Czech Wikipedia's titles (Nourúz, Mehragán, Jaldá, Sada,
+# Čaháršanba-súrí); Sizdah bedar and Tírgán in the same transcription
+SOLAR_HIJRI_OBSERVANCES = {
+    "nowruz": "Nourúz",
+    "sizdah_bedar": "Sizdah bedar",
+    "tirgan": "Tírgán",
+    "mehregan": "Mehragán",
+    "yalda": "Jaldá",
+    "sadeh": "Sada",
+    "chaharshanbe_suri": "Čaháršanba-súrí",
 }
 
 
@@ -550,6 +794,8 @@ SKY = {
     "overhead": "v zenitu",
     "planets_none": "žádná planeta nad obzorem",
     "star": "hvězda",
+    # Czech star charts give brightness as "4,3 mag"
+    "magnitude": "{mag} mag",
     "search_prompt": "název nebo katalogové číslo",
     "search_none": "nic takového jména",
     "rises_at": "{name} vychází v {time} na {dir}",
@@ -582,4 +828,625 @@ SKY_CULTURES = {
     "tukano": "Tukano",
     "snt": "západní (Sky & Telescope)",
     "rey": "západní (H.A.Rey)",
+}
+
+
+# As Czech Wikipedia's "Židovský kalendář" writes them, lower-cased; the
+# Roman numeral of an ordinal takes its full stop
+HEBREW_MONTHS = {
+    "nisan": "nisan",
+    "iyar": "ijar",
+    "sivan": "sivan",
+    "tammuz": "tamuz",
+    "av": "av",
+    "elul": "elul",
+    "tishrei": "tišri",
+    "cheshvan": "chešvan",
+    "kislev": "kislev",
+    "tevet": "tevet",
+    "shevat": "ševat",
+    "adar": "adar",
+    "adar_2": "adar II.",
+    "adar_1": "adar I.",
+    # Inside a date the month is in the genitive, as Czech Wikipedia's
+    # prose writes it (15. nisanu, 9. avu, 17. tamuzu); tišri does not
+    # decline
+    "nisan_in_date": "nisanu",
+    "iyar_in_date": "ijaru",
+    "sivan_in_date": "sivanu",
+    "tammuz_in_date": "tamuzu",
+    "av_in_date": "avu",
+    "elul_in_date": "elulu",
+    "cheshvan_in_date": "chešvanu",
+    "kislev_in_date": "kislevu",
+    "tevet_in_date": "tevetu",
+    "shevat_in_date": "ševatu",
+    "adar_in_date": "adaru",
+    "adar_2_in_date": "adaru II.",
+    "adar_1_in_date": "adaru I.",
+}
+
+
+# Czech Wikipedia's titles, as its "Židovské svátky" lists them
+HEBREW_HOLIDAYS = {
+    "rosh_hashanah": "Roš ha-šana",
+    "yom_kippur": "Jom kipur",
+    "sukkot": "Sukot",
+    "shemini_atzeret": "Šmini aceret",
+    "simchat_torah": "Simchat Tóra",
+    "shemini_atzeret_simchat_torah": "Šmini aceret / Simchat Tóra",
+    "hanukkah": "Chanuka",
+    "tu_bishvat": "Tu bi-švat",
+    "purim": "Purim",
+    "pesach": "Pesach",
+    "shavuot": "Šavu'ot",
+    "tisha_bav": "Tiš'a be-av",
+}
+
+
+# Help lines are lower-case phrases where English's are, and a flag's
+# action is in the third person, as Czech command-line tools write it
+# ("zobrazí tuto nápovědu a skončí").  A typed query or name stands in
+# Czech quotation marks; a command to type keeps its straight quotes.
+CLI = {
+    # Czech puts no comma before "nebo" in a list
+    "or_two": "{first} nebo {last}",
+    "or_more": "{rest} nebo {last}",
+
+    "usage_description": ("linecast {version} — počasí, slunce, Měsíc, obloha, příliv a odliv, "
+                          "radar a mapy v terminálu"),
+    "section_commands": "příkazy",
+    "section_settings": "nastavení (samotný příkaz je zobrazí, s hodnotou je nastaví)",
+    "section_housekeeping": "údržba",
+    "usage_epilog": ("Pro jedno spuštění lze nastavení nahradit přepínačem: --location \"Plzeň\" "
+                     "nebo 41.88,-87.63, --lang fr, --imperial, --24h. Volby každého příkazu "
+                     "vypíše jeho --help."),
+    "moon_tonight": "{icon} {name}, osvětleno {percent}",
+    "blurb_weather": "Aktuální počasí, průběh teploty během dne, předpověď a výstrahy",
+    "blurb_sunshine": "Dráha slunce po obloze od úsvitu do soumraku nebo celý rok",
+    "blurb_moon": "Měsíc, jak dnes vypadá, jeho východ, západ a kalendář fází",
+    "blurb_sky": "Hvězdy, planety a Mléčná dráha nad vámi, jak je uvidíte",
+    "blurb_tides": "Graf slapů z nejbližší stanice, jinde z globálního modelu",
+    "blurb_radar": "Meteorologický radar nad mapou, minulá hodina a příští",
+    "blurb_maps": "Mapy ulic, stínovaný reliéf a trasy",
+    "blurb_link": "Vytvoří krátké příkazy weather, moon, … vedle linecast",
+    "blurb_doctor": "Soubory, schopnosti terminálu a dostupnost poskytovatelů",
+    "blurb_completion": "Skript doplňování pro bash, zsh, fish nebo nushell",
+    "blurb_location": "Pevné místo namísto toho, které napovídá vaše IP adresa",
+    "blurb_units": "{choices}",
+    "blurb_wind": "{choices}: jednotka rychlosti větru bez ohledu na ostatní jednotky",
+    "blurb_clock": "12hodinový nebo 24hodinový",
+    "blurb_week": "{choices}: kterým dnem začíná týden v kalendáři Měsíce",
+    "blurb_dates": "{choices}: kalendář, ve kterém se píší data (v perštině je výchozí solar-hijri)",
+    "blurb_digits": ("latin (0-9) nebo native: číslice, kterými se píší čísla (v perštině je "
+                     "výchozí native, ۰-۹)"),
+    "blurb_icons": "{choices}",
+    "blurb_calendar": "{choices}: tradiční kalendář zobrazený u Měsíce",
+    "blurb_culture": ("chinese, hawaiian, norse, maori, boorong a sedmnáct dalších, nebo none: "
+                      "čí souhvězdí se na obloze kreslí"),
+    "blurb_hours": ("halachic, halachic-mga, roman, japanese, islamic, swahili nebo none: hodiny, "
+                    "podle kterých sunshine počítá den"),
+
+    "argparse_usage": "použití: ",
+    "argparse_options": "volby",
+    "argparse_positionals": "poziční argumenty",
+    "argparse_error": "{prog}: chyba: {message}",
+
+    "help_flag": "zobrazí tuto nápovědu a skončí",
+    "version_flag": "zobrazí verzi programu a skončí",
+    "debug_flag": "vypisuje diagnostické údaje na stderr",
+
+    "view_epilog": "V živém zobrazení vypíše ovládání klávesa ?; Esc nápovědu zavře.",
+    "group_units_clock_language": "jednotky, čas a jazyk",
+    "group_units_language": "jednotky a jazyk",
+    "group_clock_language": "čas a jazyk",
+    "group_language": "jazyk",
+    "group_icons_colors": "ikony a barvy",
+    "group_output": "výstup",
+    "group_other": "ostatní",
+
+    "location_help": "místo jako 'lat,lng' nebo název",
+    "celsius_help": "teploty ve stupních Celsia bez ohledu na ostatní jednotky",
+    "fahrenheit_help": "teploty ve stupních Fahrenheita bez ohledu na ostatní jednotky",
+    "kn_knots": "kn (uzly)",
+    "wind_units_help": ("{choices}\nRychlost větru v této jednotce bez ohledu na ostatní jednotky. "
+                        "Výchozí: mph s imperiálními jednotkami; s metrickými m/s v jazycích, "
+                        "jejichž předpovědi ji používají, jinak km/h; uloží ji 'linecast wind'"),
+    "clock_24_help": "24hodinový formát času",
+    "clock_12_help": "12hodinový formát času",
+    "lang_help": ("{codes}; nebo regionální varianta: {variants}\nJazyk, kterým linecast mluví. "
+                  "Výchozí: jazyk terminálu; uloží ho 'linecast language'"),
+    "icons_help": ("Glyfy Nerd Font, standardní emoji nebo prostý Unicode. Výchozí: co terminál "
+                   "umí zobrazit; uloží je 'linecast icons'"),
+    "classic_colors_help": "pevná paleta místo palety přizpůsobené barvám terminálu",
+    "print_help": "jednorázový výpis místo živého zobrazení",
+    "width_help": ("šířka výstupu v buňkách nebo procentech terminálu, např. 80 nebo 50% "
+                   "(zapne i --print)"),
+    "height_help": ("výška výstupu v buňkách nebo procentech terminálu, např. 24 nebo 50% "
+                    "(zapne i --print)"),
+    "oneline_help": "jediný řádek pro stavový panel nebo výzvu shellu",
+    "prose_help": "vypíše předpověď slovy; s --oneline následuje za tímto řádkem",
+    "json_help": "strojově čitelný výstup JSON (zapne i --print)",
+    "search_help": "vyhledá místo a skončí",
+
+    "zoom_invalid": "očekávány stupně větší než 0, zadáno {value}",
+    "dimension_invalid": "očekáván kladný počet buněk nebo procento (0 < % <= 100)",
+    "wind_units_invalid": "očekáváno {choices}, zadáno {value}",
+    "flags_together": "{first} nelze kombinovat s {second}",
+    "size_flags_together": "--width a --height určují velikost zobrazení; s {flags} je nelze použít",
+    "view_flag_refused_today": ("{flag} nemá výstup {mode} ({flag} je zobrazení; {mode} popisuje "
+                                "dnešek)"),
+    "view_flag_refused_now": ("{flag} nemá výstup {mode} ({flag} je zobrazení; {mode} popisuje "
+                              "přítomný okamžik)"),
+
+    "weather_metric_help": ("metrické jednotky: stupně Celsia, km/h (m/s v jazycích, které je "
+                            "používají), mm"),
+    "weather_imperial_help": "imperiální jednotky: stupně Fahrenheita, mph, palce",
+    "weather_temp_range_help": ("měřítko grafu teploty: typický rok na tomto místě (climate), jen "
+                                "tato předpověď (forecast), nebo -40 až 50 °C (world). Výchozí: "
+                                "auto, tedy climate, je-li okno dost vysoké"),
+    "weather_no_shading_help": "bez stínování dne a noci za hodinovým grafem",
+    "weather_year_help": ("otevře roční zobrazení: maxima, minima a srážky ve srovnání s "
+                          "posledními deseti lety (v přepíná předpověď / měsíc / rok)"),
+    "weather_month_help": ("otevře hodinové teploty tohoto měsíce (šipky listují měsíci; m "
+                           "přepíná teplotu / odchylku)"),
+    "weather_month_departure_help": ("otevře odchylky tohoto měsíce od desetiletého hodinového "
+                                     "průměru"),
+
+    "tides_metric_help": "výšky v metrech",
+    "tides_imperial_help": "výšky ve stopách",
+    "tides_location_help": ("nejbližší stanice k 'lat,lng' nebo k názvu místa namísto vaší "
+                            "polohy"),
+    "tides_station_help": "ID nebo název stanice (libovolný poskytovatel)",
+    "tides_search_help": "vyhledá stanici a skončí; bez dotazu totéž co --nearby",
+    "tides_nearby_help": "vypíše nejbližší slapové stanice a skončí",
+    "tides_month_help": ("otevře měsíční zobrazení: řádek s přílivy a odlivy každého dne (v "
+                         "přepíná zobrazení)"),
+    "tides_year_help": ("otevře roční zobrazení: předpovězená denní rozpětí a naměřené extrémy, "
+                        "kde jsou k dispozici; vyžaduje zdroj s celoroční předpovědí"),
+    "tides_makeup_help": ("otevře, co hýbe přílivem a odlivem: jejich příčiny v průběhu měsíce, "
+                          "roku a dlouhého cyklu Měsíce; vyžaduje zdroj s celoroční předpovědí"),
+
+    "sunshine_no_text_help": "skryje doprovodný text, ponechá místo a hodiny (přepíná t)",
+    "sunshine_year_help": ("otevře roční zobrazení: každý den roku jako sloupec denní a noční "
+                           "oblohy (v přepíná zobrazení)"),
+    "sunshine_dst_help": ("v ročním zobrazení ukáže změny času jako schody, každý den ve vlastním "
+                          "posunu od UTC (výchozí: celý rok dnešní posun)"),
+    "sunshine_hours_help": ("{choices}\nPočítá den podle hodin některé tradice. Modlitební časy "
+                            "podle pojmenované konvence nebo školy, například islamic-mwl, "
+                            "vypíše 'linecast hours --help'. Výchozí: vlastní systém vašeho "
+                            "jazyka, pokud nějaký má; uloží ho 'linecast hours'"),
+
+    "moon_no_text_help": "skryje text v zobrazení kotouče (přepíná t; kalendář beze změny)",
+    "moon_month_help": ("otevře měsíční zobrazení: kalendář fází Měsíce na celý měsíc (v přepíná "
+                        "zobrazení)"),
+    "moon_calendar_help": ("{choices}\nPřidá tradiční kalendář a jeho svátky, nebo Old Farmer's "
+                           "Almanac. Výchozí: vlastní kalendář vašeho jazyka, pokud nějaký má; "
+                           "uloží ho 'linecast calendar'"),
+    "moon_week_start_help": ("den, kterým začíná týden v měsíčním zobrazení. Výchozí: ten, který "
+                             "používají kalendáře vaší země; uloží ho 'linecast week'"),
+
+    "sky_facing_help": ("kam se dívat: světová strana (N, NE, E, …) nebo azimut ve stupních "
+                        "(výchozí: na Měsíc, je-li nad obzorem, jinak na jasnou planetu, jinak "
+                        "na jih)"),
+    "sky_at_help": ("otevře objekt na obloze podle názvu nebo katalogového čísla (Vega, Jupiter, "
+                    "Orion, M31), přiblížený tak, aby se vešel"),
+    "sky_fov_help": ("kolik stupňů oblohy zabírá šířka obrazovky, 6 až 236 (výchozí 110; za "
+                     "běhu přibližují + a -)"),
+    "sky_culture_help": ("{choices}\nKreslí souhvězdí a jména hvězd jiné tradice namísto IAU; t "
+                         "mezi nimi přepíná za běhu. Výchozí: vlastní obloha vašeho jazyka, "
+                         "pokud nějakou má; uloží ji 'linecast culture'"),
+
+    "radar_metric_help": ("metrické jednotky: stupně Celsia, km/h (m/s v jazycích, které je "
+                          "používají), kilometry"),
+    "radar_imperial_help": "imperiální jednotky: stupně Fahrenheita, mph, míle",
+    "radar_zoom_help": "kolik stupňů zeměpisné šířky je vidět shora dolů (výchozí 6)",
+    "radar_theme_help": ("{choices}\nBarevná škála, kterou se kreslí déšť a sníh; t ji vybírá za "
+                         "běhu. Výchozí: terminal, škála z vlastní palety vašeho terminálu"),
+    "radar_layer_help": ("{choices}\nCo mapa ukazuje: déšť a sníh z radaru, nebo hodinovou "
+                         "družicovou mozaiku oblačnosti; S mezi nimi přepíná za běhu. Výchozí: "
+                         "radar"),
+    "radar_layers_help": ("{choices}\nNavíc: teplota jako barevný nádech a vítr jako šipky; c a W "
+                          "je přepínají za běhu. Výchozí: žádná"),
+    "radar_source_help": ("librewxr, rainviewer nebo iem (NEXRAD, jen USA): jediný zdroj snímků "
+                          "místo zdroje vybraného pro dané místo, pro srovnání, co který ukazuje"),
+
+    "maps_metric_help": "metrické jednotky: kilometry a metry",
+    "maps_imperial_help": "imperiální jednotky: míle a stopy",
+    "maps_no_text_help": "skryje záhlaví a zápatí (přepíná t; popisky ovládá l)",
+    # The default is the value as typed, with its point
+    "maps_zoom_help": ("kolik stupňů zeměpisné šířky je vidět shora dolů (výchozí 0.05 v mapě "
+                       "ulic, 4 v terénu)"),
+    # The choices' names in brackets, where the English names them in its
+    # own words
+    "maps_view_help": ("mapa ulic (street), terénní reliéf (terrain), nebo now: terénní glóbus s "
+                       "denním světlem a oblačností, pomalu se otáčející, se skrytým textem a "
+                       "popisky (přepínají t, l, r). Výchozí: street"),
+    "maps_to_help": "trasa do místa nebo 'lat,lng' z výchozího bodu",
+    "maps_from_help": "trasa z místa nebo 'lat,lng' (výchozí: vaše poloha)",
+    "maps_profile_help": "{choices}: způsob dopravy na trase (výchozí car)",
+
+    "completion_description": ("Vypíše skript doplňování pro shell, který pokrývá všechny "
+                               "příkazy, přepínače a krátké názvy"),
+    "completion_epilog": ("Bash a zsh: source <(linecast completion bash). Fish: linecast "
+                          "completion fish | source. Nushell: uložte skript do "
+                          "~/.config/nushell/completions a načtěte ho příkazem `use` z config.nu; "
+                          "pokrývá krátké názvy, které do té doby vytvořil `linecast link`."),
+    "completion_shell_help": "bash, zsh, fish nebo nu (nushell)",
+    "completion_unknown_shell": "linecast completion: neznámý shell '{shell}'",
+    "completion_shells": "Očekáván jeden z: {shells}",
+
+    "link_description": "Vytvoří (nebo odstraní) krátké příkazy jako odkazy na linecast",
+    "link_dir_help": "kam odkazy umístit (výchozí: vedle linecast)",
+    "link_remove_help": "odstraní odkazy, které tento příkaz vytvořil",
+    "link_in": "v adresáři {directory}:",
+    "link_linked": "{name}: odkaz na linecast",
+    "link_copied": "{name}: kopie linecast",
+    "link_kept": "už propojeno: {names}",
+    "link_refused": ("{name}: zde je nainstalováno něco jiného, ponecháno beze změny (místo toho "
+                     "alias {name}='linecast {name}')"),
+    "link_not_on_path": "Adresář {directory} není v PATH.",
+    "link_removed": "odstraněno: {names}",
+    "link_none_removed": "není co odstranit",
+    "link_not_ours": "{name}: není odkaz na linecast, ponecháno beze změny",
+    "link_no_binary": ("linecast link potřebuje nainstalovaný program linecast; spusťte ho jako "
+                       "`linecast link`, ne přes python -m."),
+    "link_not_a_directory": "{directory} není adresář.",
+    "link_cannot_write": ("Do adresáře {directory} nelze zapisovat: {reason}. --dir umístí odkazy "
+                          "do vlastního adresáře ve vaší PATH, například ~/.local/bin."),
+
+    "unknown_command": "linecast: neznámý příkaz '{command}'",
+    "did_you_mean": "Mysleli jste '{command}'?",
+    "run_help": "Nápovědu vypíše 'linecast --help'.",
+    "place_not_found": "Nenalezena žádná místa odpovídající „{query}“.",
+    "place_off_planet": ("„{query}“ neleží na Zemi: zeměpisná šířka je od -90 do 90 a délka od "
+                         "-180 do 180."),
+    "search_failed": "Hledání selhalo: {error}",
+    "location_unknown": "Polohu se nepodařilo zjistit.",
+    "weather_unavailable": "Data o počasí se nepodařilo získat.",
+    "search_usage_flag": "Použití: {prog} --location LAT,LNG",
+    "search_usage_or": "   nebo: linecast location set LAT,LNG",
+    "search_usage": "Použití: linecast location set LAT,LNG",
+    "maps_invalid_profile": "maps: neplatný profil '{profile}' — zvolte {choices}",
+    "maps_geocoder_unreachable": "maps: pro {flag} se nepodařilo spojit s geokodérem",
+    "radar_unknown_theme": "Neznámý motiv radaru „{theme}“. Motivy: {themes}.",
+    "radar_unknown_layers": "Neznámá vrstva radaru v „{layers}“. Vrstvy: temp, wind.",
+    "radar_unknown_layer": "Neznámá vrstva radaru. Vrstvy: radar, satellite.",
+    "radar_unknown_source": "Neznámý zdroj radaru. Zdroje: librewxr, rainviewer, iem.",
+    "sky_not_a_direction": "není to směr: {text}",
+    "sky_not_found": "na obloze není nic jménem {name}",
+    # {near} quoted, as did_you_mean has it, so it need not take the
+    # accusative
+    "sky_not_found_near": "na obloze není nic jménem {name}; nemysleli jste '{near}'?",
+    "tides_no_station_matching": ("Žádné stanice neodpovídají „{query}“. Nejbližší stanice vypíše "
+                                  "`linecast tides --nearby`."),
+    "tides_location_unknown": "Polohu pro hledání slapové stanice se nepodařilo zjistit.",
+    "tides_no_station": ("Do 100 námořních mil není žádná slapová stanice a globální slapový "
+                         "model tu nemá pokrytí (vnitrozemí?)."),
+    "tides_no_station_try": ("Zkuste `linecast tides --nearby` pro výpis nejbližších stanic, nebo "
+                             "`linecast tides --station <ID nebo název>`."),
+    "tides_tidecheck_hint": ("Pro více stanic nastavte LINECAST_TIDECHECK_KEY (zdarma na "
+                             "tidecheck.com)."),
+    "tides_view_unavailable": ("{flag} není pro stanici {station} k dispozici: tento zdroj nemá "
+                               "celoroční předpovědi; zkuste --month"),
+    "tides_nearest": "Nejbližší slapové stanice:",
+    "tides_more_stations": "... a {n} dalších",
+    "tides_more_stations_one": "... a {n} další",
+    "tides_more_stations_few": "... a {n} další",
+    "tides_station_hint": "Jednu z nich zobrazí `linecast tides --station <ID nebo název>`.",
+    "tidecheck_used": "TideCheck: dnes (UTC) využito {used} z {limit} bezplatných požadavků",
+    "tidecheck_spent": ("TideCheck: dnes (UTC) využito všech {limit} bezplatných požadavků; do "
+                        "obnovení jen výsledky z mezipaměti"),
+    # The count after a colon, so the participle need not agree with it
+    "tidecheck_sent": "TideCheck: požadavky odeslané dnes (UTC): {used}",
+
+    "doctor_description": ("Ukáže, kde linecast uchovává soubory, co vidí z terminálu a kteří "
+                           "poskytovatelé odpovídají"),
+    "doctor_offline_help": "vynechá dotazy na poskytovatele",
+    "doctor_json_help": "stejná zpráva jako jeden objekt JSON, pro hlášení chyb",
+
+    "setting_fixed": "uloženo",
+    "setting_overridden": "{source} přepisuje uložené nastavení ({saved}).",
+    "setting_run_to_fix": "Pro pevné nastavení spusťte {commands}.",
+    "setting_run_to_fix_one": "Pro pevné nastavení jedné z možností spusťte {commands}.",
+    "setting_run_auto_default": "Spusťte '{command}' pro návrat k výchozímu nastavení.",
+    "setting_run_auto_again": "Spusťte '{command}', aby se nastavení znovu řídilo jazykem.",
+    "setting_run_auto_instead": "Spusťte '{command}', aby se nastavení místo toho řídilo jazykem.",
+    "setting_help_show": "zobrazí aktuální nastavení {name} (výchozí)",
+    "setting_help_auto_language": "smaže uložené nastavení a řídí se jazykem",
+    "config_unsaved": "Nastavení se nepodařilo uložit do {path}: {reason}",
+    "config_unreadable": "nelze ho přečíst ({error}); opravte ho nebo odstraňte a zkuste to znovu",
+    "config_not_object": "neobsahuje objekt JSON; opravte ho nebo odstraňte a zkuste to znovu",
+
+    "location_description": "Zobrazí nebo nastaví pevné místo, které má přednost před geolokací podle IP",
+    "location_help_set": "uloží pevné místo",
+    "location_help_place": "název místa nebo 'lat,lng'",
+    "location_help_auto": "smaže pevné místo a použije geolokaci podle IP",
+    "location_help_search": "vypíše místa odpovídající dotazu",
+    "location_help_query": "část názvu místa",
+    "location_auto_tag": "auto (geolokace podle IP)",
+    "location_run_auto": "Spusťte 'linecast location auto' pro návrat ke geolokaci podle IP.",
+    "location_set": "Místo nastaveno: {label} ({latlng})",
+    "location_auto": "Místo nastaveno na auto (geolokace podle IP)",
+
+    "language_description": "Zobrazí nebo nastaví jazyk, kterým linecast mluví",
+    "language_help_action": ("zobrazí aktuální jazyk (výchozí), uloží kód jazyka, nebo auto, aby "
+                             "se jazyk řídil terminálem"),
+    "language_epilog": ("Jazyky: {codes}; regionální varianty {variants}. Funguje i název locale "
+                        "(zh-TW je zh-Hant, pt_BR je pt) a jiný dvoupísmenný kód se zachová pro "
+                        "poskytovatele, kteří v něm publikují (například indické výstrahy), "
+                        "zatímco zbytek zůstane anglicky."),
+    "language_invalid": "'{value}' není kód jazyka; vyberte z {codes}",
+    "language_unspoken": ("linecast tímto jazykem nemluví, takže anglicky, kromě toho, co v něm "
+                          "má poskytovatel"),
+    "language_default": "výchozí",
+    "language_pick": "Spusťte 'linecast language <code>' a vyberte jeden z jazyků:",
+    "language_variants": "nebo regionální varianta:",
+    "language_run_auto": "Spusťte 'linecast language auto', aby se jazyk řídil terminálem.",
+    "language_set": "Jazyk nastaven: {code} ({name})",
+    "language_auto_locale": "Jazyk nastaven na auto ({code} {name}, z {source})",
+    "language_auto_english": "Jazyk nastaven na auto (angličtina)",
+
+    "units_description": "Zobrazí nebo nastaví upřednostňované jednotky",
+    "units_help_metric": "stupně Celsia, km/h (v některých jazycích m/s), mm a metry všude",
+    "units_help_imperial": "stupně Fahrenheita, mph, palce a stopy všude",
+    "units_help_auto": "smaže uložené jednotky a použije jednotky vaší země",
+    "units_auto_unknown": "auto: země neznámá, proto metrické",
+    "units_set_metric": "Jednotky nastaveny na metrické (stupně Celsia, km/h nebo m/s, mm, metry)",
+    "units_set_imperial": "Jednotky nastaveny na imperiální (stupně Fahrenheita, mph, palce, stopy)",
+    "units_auto": "Jednotky nastaveny na auto (metrické; v USA imperiální)",
+
+    "wind_description": "Zobrazí nebo nastaví jednotku rychlosti větru v počasí a na radaru",
+    "wind_help_kmh": "kilometry za hodinu bez ohledu na ostatní jednotky",
+    "wind_help_ms": "metry za sekundu bez ohledu na ostatní jednotky",
+    "wind_help_mph": "míle za hodinu bez ohledu na ostatní jednotky",
+    "wind_help_kn": "uzly bez ohledu na ostatní jednotky",
+    "wind_help_auto": "smaže uloženou jednotku větru a řídí se jednotkami a jazykem",
+    # {units} is the choice as typed, metric or imperial
+    "wind_auto_tag": "auto: jednotky {units}, {code}",
+    "wind_set": "Rychlost větru nastavena na {unit}",
+    "wind_auto": "Rychlost větru nastavena na auto (řídí se jednotkami a jazykem)",
+
+    "clock_description": "Zobrazí nebo nastaví upřednostňovaný formát času (12hodinový nebo 24hodinový)",
+    "clock_help_12": "12hodinový formát všude",
+    "clock_help_24": "24hodinový formát všude",
+    "clock_help_auto": "smaže uložený formát a použije formát vaší země",
+    "clock_value": "{n}hodinový",
+    "clock_auto_unknown": "auto: země neznámá, proto 24hodinový",
+    "clock_set": "Formát času nastaven na {n}hodinový",
+    "clock_auto": "Formát času nastaven na auto (řídí se zemí)",
+
+    "week_description": "Zobrazí nebo nastaví den, kterým začíná týden v kalendáři Měsíce",
+    "week_help_monday": "týden všude začíná pondělím",
+    "week_help_sunday": "týden všude začíná nedělí",
+    "week_help_saturday": "týden všude začíná sobotou",
+    "week_help_auto": "smaže uložený začátek týdne a použije zvyk vaší země",
+    "week_auto_unknown": "auto: země neznámá, proto monday",
+    "week_set": "Začátek týdne nastaven na {week}",
+    "week_auto": "Začátek týdne nastaven na auto (řídí se zemí)",
+
+    "dates_description": "Zobrazí nebo nastaví kalendář, ve kterém se píší data",
+    "dates_help_gregorian": "gregoriánská data ve všech jazycích",
+    "dates_help_solar_hijri": ("data solárního kalendáře hidžry, občanského kalendáře Íránu, ve "
+                               "všech jazycích"),
+    "dates_auto_tag": "auto: solar-hijri s --lang fa, jinak gregorian",
+    "dates_set": "Data nastavena na kalendář {choice} ve všech jazycích",
+    "dates_auto": "Data nastavena na auto (solar-hijri s --lang fa, jinak gregorian)",
+
+    "digits_description": "Zobrazí nebo nastaví číslice, kterými se píší čísla",
+    "digits_help_latin": "0-9 ve všech jazycích",
+    "digits_help_native": ("vlastní číslice jazyka (v perštině ۰-۹); jazyků bez vlastních číslic "
+                           "se netýká"),
+    "digits_auto_tag": "auto: vlastní číslice jazyka, pokud je má, jinak 0-9",
+    "digits_set_latin": "Číslice nastaveny na 0-9 ve všech jazycích",
+    "digits_set_native": "Číslice nastaveny na vlastní číslice každého jazyka, pokud je má",
+    "digits_auto": "Číslice nastaveny na auto (vlastní číslice jazyka, pokud je má, jinak 0-9)",
+
+    "icons_description": "Zobrazí nebo nastaví upřednostňovanou sadu ikon",
+    "icons_help_nerd": "glyfy Nerd Font všude (písmo musí být Nerd Font)",
+    "icons_help_emoji": "standardní emoji všude",
+    "icons_help_plain": "prostý Unicode všude",
+    "icons_help_auto": "smaže uložené ikony a zjistí je podle terminálu",
+    "icons_detected": "Zjištěno podle terminálu; přesměrovaný výstup je vždy plain.",
+    "icons_set_nerd": "Ikony nastaveny na nerd (glyfy Nerd Font)",
+    "icons_set_emoji": "Ikony nastaveny na emoji (standardní emoji)",
+    "icons_set_plain": "Ikony nastaveny na plain (prostý Unicode)",
+    "icons_auto": "Ikony nastaveny na auto (zjištěno podle terminálu)",
+
+    "calendar_description": "Zobrazí nebo nastaví tradiční kalendář zobrazený u Měsíce",
+    "calendar_help_chinese": "农历 — měsíce od novů v UTC+8",
+    "calendar_help_japanese": "旧暦 — stejná pravidla v UTC+9",
+    "calendar_help_korean": "음력 — stejná pravidla v UTC+9",
+    "calendar_help_vietnamese": "âm lịch — stejná pravidla v UTC+7",
+    "calendar_help_thai": "จันทรคติไทย — výpočet Suriyayart, s วันพระ a svátky",
+    "calendar_help_hawaiian": ("Kaulana Mahina — noci počítané od prvního viditelného srpku nad "
+                               "Hawaiʻi"),
+    "calendar_help_samoan": ("American Samoa — noci počítané od prvního viditelného srpku nad "
+                             "Pago Pago"),
+    "calendar_help_chamorro": "Guam — noci počítané od prvního viditelného srpku nad Hagåtña",
+    "calendar_help_refaluwasch": "CNMI — tytéž noci, jména v CHamoru a Refaluwasch spolu",
+    "calendar_help_islamic": ("Umm al-Qura — datum hidžry podle občanského pravidla Saúdské "
+                              "Arábie, s ramadánem, oběma svátky íd a dalšími svátky"),
+    # Its own name, as the other calendars' lines open with theirs
+    "calendar_help_hebrew": ("Židovský kalendář — datum podle pevně stanoveného kalendáře, s Roš "
+                             "ha-šana, Pesachem a dalšími svátky"),
+    "calendar_help_icelandic": ("Misseristal — týdny léta a zimy starého islandského kalendáře, "
+                                "jeho měsíce od Harpa po Einmánuður a jeho pojmenované dny a luny"),
+    "calendar_help_almanac": "Old Farmer's Almanac — zahradničení podle Měsíce a solunární období",
+    "calendar_help_none": "žádné řádky kalendáře, bez ohledu na jazyk",
+    "calendar_help_auto": "smaže uložený kalendář a řídí se jazykem",
+    "calendar_natural": ("chinese s --lang zh, japanese s ja, korean s ko, vietnamese s vi, thai s "
+                         "th, islamic s fa, ar nebo ur, hebrew s he, icelandic s is; jinak none"),
+    "calendar_set_none": "Kalendář vypnut; panel Měsíce ponechá jen řádky fáze",
+    "calendar_set_lunisolar": ("Kalendář nastaven na {choice}: panel Měsíce ukazuje lunární datum, "
+                               "solární období a nejbližší svátek ve všech jazycích"),
+    "calendar_set_hawaiian": ("Kalendář nastaven na {choice}: panel Měsíce pojmenuje každou noc — "
+                              "pō mahina, její anahulu a její radu — ve všech jazycích"),
+    "calendar_set_samoan": ("Kalendář nastaven na {choice}: panel Měsíce pojmenuje každou noc "
+                            "podle lunárního kalendáře Americké Samoy — od Masina Fou po Masina "
+                            "Maunā — ve všech jazycích"),
+    "calendar_set_chamorro": ("Kalendář nastaven na {choice}: panel Měsíce pojmenuje každou noc "
+                              "podle lunárního kalendáře Guamu — od Sinahen Håcha po Sinahi — ve "
+                              "všech jazycích"),
+    "calendar_set_refaluwasch": ("Kalendář nastaven na {choice}: panel Měsíce pojmenuje každou noc "
+                                 "podle lunárního kalendáře CNMI, jménem v CHamoru se jménem v "
+                                 "Refaluwasch vedle, ve všech jazycích"),
+    "calendar_set_islamic": ("Kalendář nastaven na {choice}: panel Měsíce ukazuje datum hidžry "
+                             "podle kalendáře Umm al-Qura, nadcházející měsíc a nejbližší svátek "
+                             "ve všech jazycích"),
+    "calendar_set_hebrew": ("Kalendář nastaven na {choice}: panel Měsíce ukazuje židovské datum, "
+                            "nadcházející měsíc a nejbližší svátek ve všech jazycích"),
+    "calendar_set_icelandic": ("Kalendář nastaven na {choice}: panel Měsíce ukazuje týden léta "
+                               "nebo zimy, měsíc a pojmenované dny a luny starého islandského "
+                               "kalendáře ve všech jazycích"),
+    "calendar_set_thai": ("Kalendář nastaven na {choice}: panel Měsíce ukazuje lunární datum, "
+                          "nadcházející วันพระ a nejbližší svátek ve všech jazycích"),
+    "calendar_set_almanac": ("Kalendář nastaven na {choice}: panel Měsíce ukazuje zahradnické "
+                             "pravidlo Old Farmer's Almanac a solunární období dne ve všech "
+                             "jazycích"),
+    "calendar_auto": ("Kalendář nastaven na auto (chinese s --lang zh, japanese s ja, korean s ko, "
+                      "vietnamese s vi, thai s th, islamic s fa, ar nebo ur, hebrew s he, icelandic "
+                      "s is; jinak none)"),
+
+    # The prayers keep the names the sunshine view shows (Fajr, Asr,
+    # Isha), and the schools theirs (Hanafi, Shafi'i)
+    "hours_description": "Zobrazí nebo nastaví systém hodin, podle kterého sunshine počítá den",
+    "hours_help_halachic": ("zmanim podle Gr\"a: od východu do západu slunce dvanáct hodin, se "
+                            "značkami dne"),
+    "hours_help_halachic_mga": ("zmanim podle Magen Avraham: od alot do tzeit, sedmdesát dva "
+                                "minut na každé straně"),
+    "hours_help_roman": "dvanáct horae ve dne, čtyři vigiliae v noci",
+    "hours_help_japanese": "不定時法 — šest koku dne a šest noci, podle zvonů období Edo",
+    "hours_help_islamic": ("modlitební časy, od Fajr po Isha, podle konvence země, a půst v "
+                           "ramadánu"),
+    "hours_help_islamic_hanafi": "totéž s Asr podle školy Hanafi",
+    "hours_help_islamic_shafii": "totéž s Asr podle školy Shafi'i",
+    "hours_help_method": "konvence {name}",
+    "hours_help_swahili": ("svahilský čas: saa 1 asubuhi v sedm ráno, saa 1 usiku v sedm "
+                           "večer"),
+    "hours_help_none": "žádné hodiny, bez ohledu na jazyk",
+    "hours_help_auto": "smaže uložené hodiny a řídí se jazykem",
+    "hours_natural": "swahili s --lang sw, jinak none",
+    "hours_run_to_choose": "Pro počítání dne v jednom z nich spusťte {commands}.",
+    "hours_run_auto": "Spusťte '{command}' pro smazání nastavení.",
+    "hours_set_none": "Hodiny vypnuty; sunshine ponechá občanský čas",
+    "hours_set_halachic": ("Hodiny nastaveny na {choice}: sunshine počítá den podle zmanim Gr\"a: "
+                           "dvanáct hodin od východu do západu slunce a značky dne od alot po "
+                           "tzeit"),
+    "hours_set_halachic_mga": ("Hodiny nastaveny na {choice}: sunshine počítá den podle zmanim "
+                               "Magen Avraham: dvanáct hodin od alot po tzeit, dvaasedmdesát minut "
+                               "před východem a po západu slunce"),
+    "hours_set_roman": ("Hodiny nastaveny na {choice}: sunshine počítá den podle dvanácti horae "
+                        "dne a čtyř vigiliae noci"),
+    "hours_set_japanese": ("Hodiny nastaveny na {choice}: sunshine počítá den podle šesti koku dne "
+                           "a noci, od 明六つ po 暮六つ, jak je odbíjely zvony období Edo"),
+    "hours_set_islamic": ("Hodiny nastaveny na {choice}: sunshine dělí den modlitebními časy, od "
+                          "Fajr po Isha, podle konvence země, a ukazuje půst v ramadánu"),
+    "hours_set_swahili": ("Hodiny nastaveny na {choice}: sunshine počítá den podle svahilského "
+                          "času: dvanáct hodin od šesti ráno a dvanáct od šesti večer, saa 1 "
+                          "asubuhi v sedm"),
+    "hours_set_islamic_hanafi": ("Hodiny nastaveny na {choice}: sunshine dělí den modlitebními "
+                                 "časy s pozdějším Asr školy Hanafi"),
+    "hours_set_islamic_shafii": ("Hodiny nastaveny na {choice}: sunshine dělí den modlitebními "
+                                 "časy s Asr školy Shafi'i, bez ohledu na zemi"),
+    "hours_set_method": ("Hodiny nastaveny na {choice}: sunshine dělí den modlitebními časy podle "
+                         "konvence {name}, bez ohledu na zemi"),
+    "hours_auto": "Hodiny nastaveny na auto (swahili s --lang sw, jinak none)",
+
+    "culture_description": ("Zobrazí nebo nastaví nebeskou tradici, kterou kreslí příkaz sky: čí "
+                            "souhvězdí a jména hvězd používá"),
+    "culture_help_none": "obloha IAU bez ohledu na jazyk",
+    "culture_help_auto": "smaže uloženou tradici a řídí se jazykem",
+    "culture_natural": "chinese s --lang zh; jinak obloha IAU",
+    "culture_run_to_fix": ("Pro pevné nastavení jedné z nich spusťte 'linecast culture NAME'; "
+                           "seznam vypíše 'linecast culture --help'."),
+    "culture_set_none": "Tradice vypnuta; obloha ponechá souhvězdí a jména IAU",
+    # {title} is SKY_CULTURES's adjective, which agrees with "tradice";
+    # it stands in brackets so nothing else need agree with it
+    "culture_set": ("Tradice nastavena na {choice} ({title}): obloha kreslí její souhvězdí a jména "
+                    "hvězd ve všech jazycích"),
+    "culture_auto": "Tradice nastavena na auto (chinese s --lang zh; jinak obloha IAU)",
+}
+
+
+DOCTOR = {
+    "paths": "cesty",
+    "terminal": "terminál",
+    "preferences": "předvolby",
+    "environment": "prostředí",
+    "providers": "poskytovatelé",
+    "version": "verze",
+    "platform": "platforma",
+    "install": "instalace",
+    "settings": "nastavení",
+    "cache": "mezipaměť",
+    "map_tiles": "dlaždice map",
+    "color": "barvy",
+    "size": "velikost",
+    "icons": "ikony",
+    "glyph_check": "test glyfů",
+    "glyph_width": "šířka glyfů",
+    "theme": "motiv",
+    "right_to_left": "zprava doleva",
+    "script_check": "test písma",
+    "units": "jednotky",
+    "wind": "vítr",
+    "clock": "čas",
+    "week": "týden",
+    "dates": "data",
+    "digits": "číslice",
+    "location": "místo",
+    "language": "jazyk",
+    "calendar": "kalendář",
+    "culture": "tradice",
+    "hours": "hodiny",
+    "install_temporary": "dočasná (get.sh); `pip install linecast` ji zachová",
+    "settings_exists": "existuje; {keys}",
+    "settings_ignored": "{name} (ignorováno)",
+    "settings_no_keys": "žádné klíče",
+    "not_created": "zatím nevytvořeno",
+    "cache_exists": "existuje; {count} souborů, {size}",
+    "cache_exists_one": "existuje; {count} soubor, {size}",
+    "cache_exists_few": "existuje; {count} soubory, {size}",
+    "more_than": "více než {count}",
+    "cache_writable": "zapisovatelná",
+    "cache_not_writable": "NEZAPISOVATELNÁ ({reason})",
+    "map_tiles_size": "z toho {size} (limit {cap}, čistí se při spuštění maps)",
+    "cache_legacy": "starší umístění; po jeho odstranění převezme roli ~/Library/Caches/linecast",
+    "size_unknown": "neznámá (není terminál)",
+    "unset": "nenastaveno",
+    "set": "nastaveno",
+    "not_tty": "stdout není tty",
+    "theme_classic": "pevná paleta (--classic-colors)",
+    "theme_probed": "paleta terminálu (zjištěna dotazem)",
+    "theme_not_tty": "pevná paleta (bez dotazu: stdout není tty)",
+    "theme_no_answer": "pevná paleta (terminál na dotaz neodpověděl)",
+    "theme_tmux": "uvnitř {name}; předávání palety terminálu vyžaduje tmux 3.6 nebo novější",
+    "icons_nerd": "nerd font (tento terminál glyfy obsahuje)",
+    "icons_emoji": ("emoji (interaktivní terminál; je-li vaše písmo Nerd Font, spusťte 'linecast "
+                    "icons nerd')"),
+    "icons_plain_not_tty": "plain (stdout není tty)",
+    "icons_plain_console": ("plain (o této konzoli není známo, že kreslí emoji; sadu vybere "
+                            "'linecast icons')"),
+    "glyphs_measured": "vlastní odpovědi tohoto terminálu",
+    "glyphs_assumed": "odhad; terminál na dotaz neodpověděl",
+    "bidi_off": "neřazeno (LINECAST_BIDI=off)",
+    "bidi_terminal_set": ("terminál (LINECAST_BIDI=terminal) řadí každý úsek a spojuje písmena tam, "
+                          "kam je linecast rozmístí"),
+    "bidi_terminal_known": ("{terminal} řadí každý úsek a spojuje písmena tam, kam je linecast "
+                            "rozmístí"),
+    "bidi_misplaces": ("{terminal} kreslí to, co následuje za textem zprava doleva, příliš vpravo, "
+                       "a to linecast nedokáže opravit: pro perštinu, arabštinu nebo hebrejštinu "
+                       "použijte jiný terminál"),
+    "bidi_reads_backwards": ("čte-li se perština, arabština nebo hebrejština pozpátku, má terminál "
+                             "vlastní obousměrné vykreslování vypnuté: nastavte "
+                             "LINECAST_BIDI=linecast"),
+    "bidi_linecast": ("linecast řadí a spojuje písmena a žádá terminál, aby je nakreslil tak, jak "
+                      "jsou odeslána"),
+    "bidi_tmux": ("uvnitř tmux se žádost dostane k vnějšímu terminálu jen s 'set -g "
+                  "allow-passthrough on'"),
+    "tides_units": "příliv a odliv {units} ({source})",
+    "location_auto": "auto (geolokace podle IP)",
+    "nothing_set": "nic nenastaveno",
+    "providers_skipped": "vynecháno (--offline)",
 }

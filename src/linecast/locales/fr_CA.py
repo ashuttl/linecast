@@ -4,6 +4,9 @@ A key left out here reads as in French, then English.
 """
 
 
+LANGUAGE_NAME = "Français canadien"
+
+
 HELP = {
             "key_wheel": "roulette",
             "target": "aller à l’objet; puis à son lever",
@@ -58,4 +61,22 @@ MAPS = {
 # the Blackfoot Confederacy's.
 SKY_CULTURES = {
                     "blackfoot": "Pieds-Noirs",
+}
+
+
+# Quebec sets no space before a question mark, as the semicolons above
+# show, and the statute mile is the mille.
+CLI = {
+    "radar_imperial_help": "unités impériales\u00a0: Fahrenheit, mph, milles",
+    "maps_imperial_help": "unités impériales\u00a0: milles et pieds",
+    "wind_help_mph": "milles par heure, quelles que soient les autres unités",
+    "did_you_mean": "Vouliez-vous dire '{command}'?",
+    "sky_not_found_near": "rien dans le ciel ne s’appelle {name}. Vouliez-vous dire {near}?",
+}
+
+
+# Quebec sets no space before a semicolon either, so doctor joins two
+# phrases with a plain one.
+DOCTOR = {
+    "joiner": "; ",
 }

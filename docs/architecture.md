@@ -189,7 +189,7 @@ Weather's data is the forecast as Open-Meteo sends it, a dict with its `current`
 - `forecast.py`, `air.py`, `historical.py`, `hourly_history.py` — Open-Meteo's forecast, air quality and archive.
 - `observed.py` — the Aviation Weather Center's airport reports.
 - `alert_feeds/` — the alert services, a module each. `ALERT_FEEDS` in the `__init__` routes a country to its service.
-- `locations.py`, `location_menu.py` — the recent places menu, which tides uses too.
+- `locations.py`, `location_menu.py` — the recent places menu, which tides and radar use too.
 
 `prose.py`, at the top level, is a bench for the forecast in words, hidden from the command list.
 
@@ -243,6 +243,8 @@ The calendars' arithmetic is in `astro/calendars/` and their words in `moon/i18n
 - `palettes.py` — the color ramps.
 
 Radar and maps share `_xyz.py`, the map tile arithmetic: the window a view covers, the tile projection and zoom, the stitch of tiles into one canvas, and the thread pools that fetch them.
+
+They share a geometry as well. A radar view is still named by its bbox, which the caches key on and the sources are asked in, but what is drawn inside it is the picture of `maps.globe.Camera`, an orthographic view about the center. `radar/window.py` turns a bbox into that camera, and the basemap, the frames, the layers, the hover and the pan all ask it where a place is. While a pan or a zoom is under way, the frame is drawn from what is already in hand, turned on the sphere by `maps.overscan.Resample`, and the geography for the new window is built on a thread behind it.
 
 ### Maps
 

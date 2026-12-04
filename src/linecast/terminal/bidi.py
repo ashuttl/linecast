@@ -258,6 +258,23 @@ def picture(text):
     return isolate(text, "ltr") if text and mirrored() else text
 
 
+# WORD JOINER, which takes no cell and draws nothing, after a mark: the
+# mark is a place on a picture and stays in its cell.
+_PIN = "\u2060"
+
+
+def anchor(mark, text):
+    """`mark` for a view that draws it in the cell before `text`, where
+    the mark stands on a point of a picture: a city's dot before its
+    name.  A name that reads from the right would take the dot to its
+    far end, off the city, so the dot is pinned to its cell and the name
+    alone is ordered.  Unchanged where the name will not move."""
+    if (_reorder and mark and text
+            and any(unicodedata.bidirectional(c) in ("R", "AL") for c in text)):
+        return mark + _PIN
+    return mark
+
+
 # ---------------------------------------------------------------------------
 # Character data
 # ---------------------------------------------------------------------------
@@ -267,7 +284,7 @@ def picture(text):
 # the historic scripts of the SMP) and the bidi controls.
 _RTL_OR_CONTROL = re.compile(
     "[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff\U00010800-\U00010fff"
-    "\U0001e800-\U0001efff\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]")
+    "\U0001e800-\U0001efff\u200e\u200f\u061c\u202a-\u202e\u2060\u2066-\u2069]")
 
 
 def _build_picture_mirror():
@@ -510,6 +527,132 @@ def for_stream(text, stream=None):
     return "\n".join(_digits_only(line) for line in text.split("\n"))
 
 
+def printed(text, lang="en", stream=None, environ=None):
+    """`text` that is printed rather than laid out as a view -- a help
+    page, a settings command's report, an error -- as it should go to
+    `stream` (stdout by default).
+
+    On a terminal, each run of right-to-left text is ordered and its
+    letters joined as display() orders a view's rows, by the same mode
+    (LINECAST_BIDI, and the terminals known to order text themselves),
+    a stretch holding right-to-left text reading from the right in a
+    right-to-left `lang`, and the whole asked to be drawn as sent where
+    this pass does the ordering.  The digits are left as they are typed,
+    whatever the language: such text is full of flags and values to
+    type, --24h and 41.88,-87.63.  In a right-to-left `lang`, what a
+    person types keeps the order it is typed in (_typed_marked), and
+    Persian digits after a Latin word stay out of its run
+    (_native_digits_marked).  To a
+    pipe it goes in logical order.  Text with no right-to-left letter
+    comes back as it is.  The view's own settings are put back
+    afterwards."""
+    import sys
+    global _ui_rtl, _digits, _to_latin, _reorder, _visual
+    if not text or not _RTL_OR_CONTROL.search(text):
+        return text
+    stream = sys.stdout if stream is None else stream
+    try:
+        tty = stream.isatty()
+    except Exception:
+        tty = False
+    if not tty:
+        return text
+    from linecast._i18n import base_language, is_rtl
+    mode = bidi_mode(environ)
+    saved = (_ui_rtl, _digits, _to_latin, _reorder, _visual)
+    _ui_rtl, _digits, _to_latin = is_rtl(base_language(lang or "en")), None, False
+    _reorder, _visual = mode != "off", mode == "linecast"
+    try:
+        if _ui_rtl and _reorder:
+            text = "\n".join(_native_digits_marked(_typed_marked(line))
+                             for line in text.split("\n"))
+        out = display(text)
+        from linecast.terminal.live import bidi_modes
+        explicit, implicit = bidi_modes()
+        return f"{explicit}{out}{implicit}"
+    finally:
+        _ui_rtl, _digits, _to_latin, _reorder, _visual = saved
+
+
+# What a person types, in printed text: a flag (--prose, -h, --no-shading,
+# not the minus of -87.63, nor the hyphen of zh-Hant), a command in quotes
+# or backticks ('linecast wind km/h'), a path (~/.config/nushell), a
+# coordinate pair (41.88,-87.63), and a comparison in brackets
+# ((0 < % <= 100)).  A double-dash flag may follow a letter it is written
+# onto, as Arabic writes و ("and") onto the next word: و--height.  A
+# quoted command holds no right-to-left letter, so a Hebrew geresh typed
+# as ' never opens one.
+_LRM = "\u200e"
+_RTL_LETTERS = "\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff"
+_TYPED = re.compile(
+    rf"(?<!\w)'[A-Za-z0-9<~/.-][^'\n{_RTL_LETTERS}]*?'(?!\w)"
+    rf"|(?<!\w)`[A-Za-z0-9<~/.-][^`\n{_RTL_LETTERS}]*?`(?!\w)"
+    r"|\([0-9۰-۹%٪. ]*[<>≤≥][0-9۰-۹%٪.<>=≤≥ ]*\)"
+    r"|(?<![\w/.~-])~?/[A-Za-z0-9_.][A-Za-z0-9_./-]*(?<![.-])"
+    r"|(?<![\w.,-])-?[0-9]+\.[0-9]+,-?[0-9]+\.[0-9]+(?![\w]|\.[0-9])"
+    r"|(?<![A-Za-z0-9_-])--[A-Za-z0-9][A-Za-z0-9-]*"
+    r"|(?<![\w-])-[A-Za-z][A-Za-z0-9-]*")
+
+
+def _typed_marked(line):
+    """`line`, when it holds right-to-left text, with a left-to-right
+    mark at each end of what a person types in it.
+
+    The dashes of a flag, the quotes and brackets around a command, the
+    operators of a comparison are neutral characters, which take the
+    direction of the text around them: beside right-to-left text, --prose
+    read prose-- and <= turned into =>.  Between two marks they read left
+    to right with the letters and digits inside.  A mark is an ordinary
+    strong character, where an isolate would stand to the text around it
+    as one neutral: it changes nothing on a side that already reads left
+    to right, so --lang fr and alias sky='linecast sky' stay one run, as
+    they were.  A terminal that orders the text itself reads the same
+    marks (doing so has been in the algorithm since its first version, as
+    isolates have not), and this pass draws them as nothing."""
+    if not _RTL_OR_CONTROL.search(line):
+        return line
+    return _TYPED.sub(lambda m: f"{_LRM}{m.group()}{_LRM}", line)
+
+
+# Persian digits written right after a Latin word, in printed text.
+_RLM = "‏"
+_NATIVE_DIGITS = re.compile("[۰-۹]+")
+_RTL_LETTER = re.compile(f"[{_RTL_LETTERS}]")
+
+
+def _native_digits_marked(line):
+    """`line`, when it holds right-to-left text, with a right-to-left
+    mark before each run of Persian digits that follows Latin text.
+
+    The extended Arabic-Indic digits are European numbers to the
+    algorithm, and a European number whose nearest strong neighbour
+    before it is a Latin letter reads left to right with it (UAX #9,
+    W7): in "native، ۰ تا ۹" the ۰ joined native and was drawn on its
+    right.  The mark is the strong neighbour instead, so the digits
+    stand in the right-to-left text as they do after a Persian word.
+    Escapes count as nothing; a left-to-right mark _typed_marked set
+    counts as the Latin it closes.  The Arabic-Indic digits (٠-٩) are
+    Arabic numbers, which no Latin letter takes, so they need none."""
+    if not _NATIVE_DIGITS.search(line) or not _RTL_LETTER.search(line):
+        return line
+    from linecast.terminal.uba import bidi_class
+    plain = _ESCAPE.sub(lambda m: " " * len(m.group()), line)
+    cuts = []
+    for m in _NATIVE_DIGITS.finditer(plain):
+        # back to the nearest strong character; a mark already set
+        # before an earlier run is one, so "۰-۹" takes a single mark
+        # and stays one number
+        floor = cuts[-1] if cuts else 0
+        k = m.start() - 1
+        while k >= floor and bidi_class(plain[k]) not in ("L", "R", "AL"):
+            k -= 1
+        if k >= floor and bidi_class(plain[k]) == "L":
+            cuts.append(m.start())
+    for at in reversed(cuts):
+        line = line[:at] + _RLM + line[at:]
+    return line
+
+
 def _localise(ch):
     if _to_latin:
         o = ord(ch)
@@ -659,6 +802,7 @@ def _order_piece(tokens, state, mirror=None, col=None):
     # come before it
     start_state = state
     cells = []       # [text, state]
+    pinned = set()   # cells a view pinned (anchor): they stay where they are
     lead = []
     pending = []
     for kind, s in tokens:
@@ -667,6 +811,10 @@ def _order_piece(tokens, state, mirror=None, col=None):
             state = _next_state(state, s)
             continue
         for ch in s:
+            if ch == _PIN:
+                if cells:
+                    pinned.add(len(cells) - 1)
+                continue
             if cells and _rides(ch) and cells[-1][0][0] not in _CONTROLS:
                 cells[-1][0] += ch
                 continue
@@ -683,6 +831,11 @@ def _order_piece(tokens, state, mirror=None, col=None):
     if _visual:
         shape(cells)
     classes = ["S" if _is_graphic(c[0][0]) else bidi_class(c[0][0]) for c in cells]
+    for k in pinned:
+        # Only a mark is pinned: a joiner that came in a name, between
+        # two of its letters, cuts nothing
+        if classes[k] not in ("L", "R", "AL"):
+            classes[k] = "S"
     _number_classes(cells, classes)
 
     # Inside an LRI: an identifier, which keeps its ASCII digits, or a
@@ -744,6 +897,7 @@ def _order_piece(tokens, state, mirror=None, col=None):
     seg_orders = []
     mirrored = [False] * n
     handed = [False] * n           # cells the terminal is left to order
+    restated = set()               # cells given their new column's background
     before = {}                    # isolate marks the terminal orders by
     after = {}
     for a, b in segments:
@@ -764,6 +918,7 @@ def _order_piece(tokens, state, mirror=None, col=None):
         # The characters X9 removes are controls this pass drops; they
         # keep a place in the order so nothing is lost
         visual = visual_order([para if lv is None else lv for lv in levels])
+        _keep_backgrounds(cells, a, visual, restated)
         if not _visual and any(t in STRONG_R for t in types):
             # The terminal orders it: in logical order, in an isolate of
             # the direction resolved here, so it stays where it stands.
@@ -830,14 +985,15 @@ def _order_piece(tokens, state, mirror=None, col=None):
                 text = LRI + text + PDI
         elif flip and ch in _PICTURE_MIRROR and not protected[k]:
             text = _PICTURE_MIRROR[ch] + text[1:]
-        if k == prev + 1 and picture is None:
+        if (k == prev + 1 and picture is None
+                and k not in restated and prev not in restated):
             out.extend(lead[k])      # the row's own escapes, in their order
         else:
             out.append(_set_state(have, want))
         have = want
         out.append(before.get(k, "") + text + after.get(k, ""))
         prev = k
-    if prev == n - 1:
+    if prev == n - 1 and prev not in restated:
         out.extend(tail)
     else:
         out.append(_set_state(have, final_state))
@@ -845,6 +1001,34 @@ def _order_piece(tokens, state, mirror=None, col=None):
 
 
 _MOVES = frozenset(("R", "AL", "AN", "RLE", "RLO", "RLI", "FSI"))
+
+
+def _keep_backgrounds(cells, a, visual, restated):
+    """Leave each background in its column as a segment's cells move.
+
+    The background is the picture's, not the text's, as it is in a
+    mirrored row: a name written over a map stands on the land and the
+    water that are under it once it is in order, and a letter does not
+    carry the sea it was laid out on across to the shore.  `visual` is
+    the segment's display order, counted from cell `a`; the cells whose
+    background changes are added to `restated`."""
+    grounds = [cells[a + j][1][2] for j in range(len(visual))]
+    if len(set(grounds)) == 1:
+        return
+    from linecast.terminal.textwidth import visible_len
+    widths = [0 if cells[a + j][0][0] in _CONTROLS else visible_len(cells[a + j][0])
+              for j in range(len(visual))]
+    under = [g for g, w in zip(grounds, widths) for _ in range(w)]
+    column = 0
+    for j in visual:
+        if not widths[j]:
+            continue
+        ground = under[column]
+        column += widths[j]
+        state = cells[a + j][1]
+        if state[2] != ground:
+            cells[a + j][1] = (state[0], state[1], ground, state[3])
+            restated.add(a + j)
 
 
 def _isolate_numbers(cells, classes, a, b, before, after):

@@ -65,9 +65,9 @@ def write_config(data: dict[str, Any]) -> None:
     except FileNotFoundError:
         current = {}
     except ValueError as exc:
-        raise OSError(f"it could not be read ({exc}); fix or remove it, then try again") from exc
+        raise ConfigUnreadable("config_unreadable", exc) from exc
     if not isinstance(current, dict):
-        raise OSError("it does not hold a JSON object; fix or remove it, then try again")
+        raise ConfigUnreadable("config_not_object")
     # A config.json linked in from a dotfiles repository is written
     # where the link points; replacing the link would leave the repo's
     # copy behind, and the link gone
@@ -77,18 +77,32 @@ def write_config(data: dict[str, Any]) -> None:
     write_bytes_atomic(path, (json.dumps(data, indent=2) + "\n").encode())
 
 
-def save_config(data: dict[str, Any]) -> None:
+class ConfigUnreadable(OSError):
+    """A config.json that is there but will not read, which write_config
+    will not write over: the reason as a CLI key, and the parser's
+    complaint where it had one."""
+
+    def __init__(self, key, detail=None):
+        from linecast.cli_i18n import cs
+        super().__init__(cs(key, "en", error=detail))
+        self.key, self.detail = key, detail
+
+
+def save_config(data: dict[str, Any], lang: str = "en") -> None:
     """write_config for the settings commands.
 
     A config directory that cannot be written is a fact about the
     machine, not a bug, so the command ends with one line naming the
-    file and the reason rather than a traceback: a UserError.
+    file and the reason rather than a traceback: a UserError, in
+    *lang*.
     """
+    from linecast.cli_i18n import cs
     try:
         write_config(data)
     except OSError as exc:
-        raise UserError(
-            f"Could not save settings to {config_file()}: {exc.strerror or exc}") from exc
+        reason = (cs(exc.key, lang, error=exc.detail) if isinstance(exc, ConfigUnreadable)
+                  else exc.strerror or exc)
+        raise UserError(cs("config_unsaved", lang, path=config_file(), reason=reason)) from exc
 
 
 def _choice(value, choices):
@@ -150,7 +164,8 @@ class Setting(namedtuple("Setting", "name choices env blurb spell", defaults=(_c
     config.json keeps it under; *choices* are the values the command
     and the setting's flag take, in the order they are listed; *env* is
     the variable that stands above the saved value, and *blurb* the line
-    `linecast --help` gives the command.  *spell* turns a value typed or
+    `linecast --help` gives the command: a key in the CLI table
+    (cli_i18n), or for language the codes themselves.  *spell* turns a value typed or
     read back into the choice it names, or None: by default one of
     *choices*, case and spaces forgiven.
     """
@@ -168,36 +183,34 @@ class Setting(namedtuple("Setting", "name choices env blurb spell", defaults=(_c
 # the resolvers and doctor all read the setting from here.
 SETTINGS = (
     Setting("location", None, "WEATHER_LOCATION",
-            "A fixed place, instead of the one your IP address suggests", _place),
-    # the codes linecast has words in; the command takes any code
+            "blurb_location", _place),
+    # the codes linecast has words in; the command takes any code. The
+    # help page's line lists each regional variant after its base.
     Setting("language", (*LANGUAGE_CODES, *VARIANTS), "LINECAST_LANG",
-            ", ".join(LANGUAGE_CODES), _language),
-    Setting("units", ("metric", "imperial"), "LINECAST_UNITS", "metric or imperial"),
+            ", ".join(c for code in LANGUAGE_CODES
+                      for c in (code, *(v for v, base in VARIANTS.items() if base == code))),
+            _language),
+    Setting("units", ("metric", "imperial"), "LINECAST_UNITS", "blurb_units"),
     Setting("wind", ("km/h", "m/s", "mph", "kn"), "LINECAST_WIND_UNITS",
-            "km/h, m/s, mph, or kn: the unit for wind speeds, whatever the other units",
-            _wind),
-    Setting("clock", ("12", "24"), "LINECAST_CLOCK", "12-hour or 24-hour"),
+            "blurb_wind", _wind),
+    Setting("clock", ("12", "24"), "LINECAST_CLOCK", "blurb_clock"),
     # The day a printed calendar opens the week on. Monday nearly
     # everywhere; Sunday and Saturday where the wall calendars say so,
     # after CLDR's week data. Australia and China are left on Monday,
     # where their calendars mostly are whatever CLDR says.
     Setting("week", ("monday", "sunday", "saturday"), "LINECAST_WEEK_START",
-            "monday, sunday, or saturday: where the week opens in the moon's month view"),
+            "blurb_week"),
     Setting("dates", ("gregorian", "solar-hijri"), "LINECAST_DATES",
-            "gregorian or solar-hijri, for writing dates (solar-hijri is the default "
-            "in Persian)", _dates),
+            "blurb_dates", _dates),
     Setting("digits", ("latin", "native"), "LINECAST_DIGITS",
-            "latin (0-9) or native, for writing numbers (native, ۰-۹, is the default "
-            "in Persian)"),
-    Setting("icons", ("nerd", "emoji", "plain"), "LINECAST_ICONS", "nerd, emoji, or plain"),
+            "blurb_digits"),
+    Setting("icons", ("nerd", "emoji", "plain"), "LINECAST_ICONS", "blurb_icons"),
     # A calendar name pins that calendar in every language; 'none' turns
     # the calendar lines off even where the language would show them.
     Setting("calendar", ("chinese", "japanese", "korean", "vietnamese", "thai",
                          "hawaiian", "samoan", "chamorro", "refaluwasch",
                          "islamic", "hebrew", "icelandic", "almanac", "none"), None,
-            "chinese, japanese, korean, vietnamese, thai, hawaiian, samoan, chamorro, "
-            "refaluwasch, islamic, hebrew, icelandic, almanac, or none: the traditional "
-            "calendar the moon follows"),
+            "blurb_calendar"),
     # The sky's cultures, by their short names; the data behind them is
     # sky.catalogue's. A culture pins its constellations and star names
     # in every language; 'none' keeps the IAU sky even where the language
@@ -206,8 +219,7 @@ SETTINGS = (
                         "chinese", "chinese-modern", "hawaiian", "indian", "japanese",
                         "mandar", "maori", "mongolian", "norse", "romanian", "ruelle",
                         "sami", "siberian", "tongan", "tukano", "snt", "rey", "none"), None,
-            "chinese, hawaiian, norse, maori, boorong, and seventeen more, or none: "
-            "whose constellations the sky draws"),
+            "blurb_culture"),
     # The systems of hours sunshine can read the day in. A hyphen
     # separates a tradition from an opinion or method within it:
     # halachic-mga is the Magen Avraham's day, alot to tzeit, where
@@ -225,8 +237,7 @@ SETTINGS = (
                       "islamic-qatar", "islamic-dubai", "islamic-jordan",
                       "islamic-morocco", "islamic-algeria", "islamic-tunisia",
                       "islamic-oman", "islamic-hanafi", "islamic-shafii", "none"), None,
-            "halachic, halachic-mga, roman, japanese, islamic, swahili, or none: the "
-            "hours sunshine reads the day in"),
+            "blurb_hours"),
 )
 SETTING = {setting.name: setting for setting in SETTINGS}
 

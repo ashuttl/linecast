@@ -54,7 +54,7 @@ from linecast.terminal import theme as _theme
 from linecast.terminal.theme import (
     darken, lighten,
 )
-from linecast.astro.ephemeris import mat_apply, mat_mul, mat_transpose
+from linecast.astro.ephemeris import mat_apply, mat_mul, mat_transpose, shown_altitude
 from linecast._i18n import fmt_decimal, fmt_percent, lang_of, setting, upper
 from linecast._location import (
     location_is_pinned, location_tzinfo, machine_tzinfo,
@@ -71,7 +71,7 @@ from linecast.sky import objects as _objects
 from linecast.sky.scene import (
     FOV_DEFAULT, FOV_MAX, FOV_MIN, POINT_RISE_SINE, Scene, alt_az_of, camera_matrix,
     compass_marks, compass_point, compass_points, default_view, easily_seen, extinction,
-    Lens, focal_length, horizontal_vector, point_up, project, shown_altitude, unproject,
+    Lens, focal_length, horizontal_vector, point_up, project, unproject,
 )
 from linecast.sky.i18n import _sk, body_name
 from linecast.sunshine.i18n import clock_label, sky_phase
@@ -950,11 +950,13 @@ def _chip(mouse_pos, hits, scene, runtime, cols, rows, graph_w, graph_h, view):
         major, minor = record['size']
         size = f"{major:g}′" if major == minor else f"{major:g}′ × {minor:g}′"
         size = size.replace(".", setting(lang_of(runtime), "decimal"))
-        detail = f"{record['id']} · mag {fmt_decimal(record['mag'], 1, runtime)} · {size}"
+        mag_txt = _sk("magnitude", runtime, mag=fmt_decimal(record['mag'], 1, runtime))
+        detail = f"{record['id']} · {mag_txt} · {size}"
     elif kind == "planet":
         key, alt, az, mag = payload
         sign = "+" if mag >= 0 else ""
-        title, detail = body_name(key, runtime), f"mag {sign}{fmt_decimal(mag, 1, runtime)}"
+        title = body_name(key, runtime)
+        detail = _sk("magnitude", runtime, mag=f"{sign}{fmt_decimal(mag, 1, runtime)}")
     else:
         i, alt, mag = payload
         lang = lang_of(runtime)
@@ -962,7 +964,7 @@ def _chip(mouse_pos, hits, scene, runtime, cols, rows, graph_w, graph_h, view):
                          else star_names(lang)).get(i, ("", ""))
         iau_name = star_names().get(i, ("", ""))[0]
         title = proper or desig or _sk("star", runtime)
-        mag_txt = f"mag {fmt_decimal(mag, 1, runtime)}"
+        mag_txt = _sk("magnitude", runtime, mag=fmt_decimal(mag, 1, runtime))
         detail = f"{desig} · {mag_txt}" if proper and desig else mag_txt
         if iau_name and iau_name != proper:
             # A culture's name, or the language's own, with the IAU's beside it.
@@ -996,7 +998,8 @@ def parse_facing(text, runtime=None):
         for i, p in enumerate(points):
             if t.upper() == p.upper():
                 return i * 45.0
-    raise ValueError(f"not a direction: {text!r}")
+    from linecast.cli_i18n import cs
+    raise ValueError(cs("sky_not_a_direction", lang_of(runtime), text=repr(text)))
 
 
 @exits_on_user_error
@@ -1028,9 +1031,12 @@ def main():
         pool = targets(runtime, culture)
         found = search(args.at, pool, limit=1)
         if not found:
+            from linecast.cli_i18n import cs
             near = nearest_name(args.at, pool)
-            parser.error(f"nothing in the sky called {args.at!r}"
-                         + (f"; did you mean {near.label.split(' · ')[0]}?" if near else ""))
+            if near:
+                parser.error(cs("sky_not_found_near", runtime.lang, name=repr(args.at),
+                                near=near.label.split(" · ")[0]))
+            parser.error(cs("sky_not_found", runtime.lang, name=repr(args.at)))
         target = found[0]
         scene = Scene(_now().astimezone(timezone.utc), lat, lng)
         aim = target.place(scene)

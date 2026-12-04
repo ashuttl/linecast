@@ -46,8 +46,8 @@ from linecast._location import (
 )
 from linecast.astro.calendars.lunisolar import resolve_calendar
 from linecast.moon.i18n import (
-    _day_abbrev, fmt_month_day, _ms, _season_label, solar_hijri_observance_name,
-    year_turn_label,
+    _day_abbrev, fmt_month_day, has_luna, luna_label, _ms, _season_label,
+    solar_hijri_observance_name, year_turn_label,
 )
 from linecast._i18n import moon_name
 from linecast.astro.calendars.civil import (
@@ -62,6 +62,7 @@ from linecast.radar.i18n import compass_point, rs
 from linecast.astro.ephemeris import (
     moon_azimuth_deg, moon_parallactic_deg, moon_ra_dec,
     moon_age_days, moon_altitude, moon_axis_deg, moon_bright_limb_deg, precess_to_j2000,
+    shown_altitude,
 )
 from linecast.moon.disc import draw_moon_disc
 from linecast.moon.stars import star_overlays
@@ -475,13 +476,6 @@ class _Facts(NamedTuple):
     season_at: datetime
 
 
-def _shown_alt(alt):
-    """The altitude an up Moon is given, in whole degrees. Just risen,
-    its centre is still below the horizon, as the Sun's is just after
-    sunrise, and its upper limb is on it: 0°, never -1°."""
-    return f"{max(0.0, alt):.0f}"
-
-
 def _moon_facts(now_local, lat, lng, runtime):
     """The Moon's _Facts at *now_local*, seen from *lat*, *lng*, its
     times in *now_local*'s zone."""
@@ -648,6 +642,11 @@ def _corners(moon, found, ctx, offset_minutes):
     extra = found.panel(ctx) if found else Panel()
     if found and found.plain_age:
         age_txt = _ms('lunar_age', runtime, age=fmt_decimal(moon.age, 1, runtime))
+    elif has_luna(runtime):
+        # The day of the Moon, where the language counts it, before the
+        # age it numbers: "Luna XVII · dies 16.3 ex 29.6". A calendar
+        # that names its nights says which night it is instead.
+        age_txt = f"{luna_label(moon.age, runtime)} · {age_txt}"
     for items, stands, rows in ((extra.month, month_now, month_rows),
                                 (extra.year, year_now, year_rows)):
         for item in items:
@@ -671,7 +670,7 @@ def _corners(moon, found, ctx, offset_minutes):
         when_txt = (f"{_day_abbrev(now_local, runtime)} "
                     f"{fmt_month_day(now_local, runtime)} "
                     f"{fmt_time_dt(now_local, use_24h=runtime.use_24h)}")
-        alt_txt = _ms('above_horizon', runtime, alt=_shown_alt(moon.alt))
+        alt_txt = _ms('above_horizon', runtime, alt=shown_altitude(moon.alt, True))
         day_head = [[(when_txt, A, False)],
                     [(f"{alt_txt} · {moon.bearing}", T, False)] if moon.up
                     else [(below_txt, M, False)]]
@@ -680,7 +679,7 @@ def _corners(moon, found, ctx, offset_minutes):
         # whole claim — so the altitude goes short and spends the room
         # on where to actually look.
         day_head = [[(_ms('up_now', runtime), A, False),
-                     (f" · {_shown_alt(moon.alt)}° · {moon.bearing}", T, False)]]
+                     (f" · {shown_altitude(moon.alt, True)}° · {moon.bearing}", T, False)]]
     else:
         day_head = [[(below_txt, M, False)]]
 

@@ -38,14 +38,15 @@ class Ctx(NamedTuple):
     lng: float
     runtime: object
     lang: str
-    native: bool          # the calendar reads in the language's own script
+    native: bool          # the calendar is the one the language lives on
     israel: bool          # the place keeps the Hebrew holidays as Israel does
 
 
 def context(now_local, lat, lng, runtime, cal=None, israel=False):
-    """The Ctx for reading calendar *cal* at *now_local*. A calendar shown
-    in its own language keeps its own script; any other language gets
-    the customary English names."""
+    """The Ctx for reading calendar *cal* at *now_local*. Every calendar
+    reads in the UI language, by the tables; one shown in its own
+    language (native) also shows what only its own readers' printed
+    calendars do, such as the Chinese grid's name for every day."""
     lang = lang_of(runtime)
     return Ctx(now_local, now_local.date(), now_local.astimezone(timezone.utc),
                lat, lng, runtime, lang,
@@ -198,17 +199,21 @@ class Reading:
         return None
 
 
-def month_span(first, last, era=""):
+def month_span(first, last, titles, **extra):
     """A title's span of months from (year, month, name) *first* to
-    *last*: `Elul 5786 – Tishrei 5787`, `Tishrei – Cheshvan 5787`, or a
+    *last*, by the language's *titles* (moon.i18n.month_titles): one
+    month's template, from {month} and {year}, and two of one year's,
+    from {first}, {last} and {year}; *extra* fills the rest, the Hijri
+    {era}.  `Elul 5786 – Tishrei 5787`, `Tishrei – Cheshvan 5787`, or a
     lone `Shevat 5787` for a civil month that fits inside one."""
+    one, two = titles
     y1, m1, n1 = first
     y2, m2, n2 = last
     if (y1, m1) == (y2, m2):
-        return f"{n1} {y1}{era}"
+        return one.format(month=n1, year=y1, **extra)
     if y1 == y2:
-        return f"{n1} – {n2} {y1}{era}"
-    return f"{n1} {y1}{era} – {n2} {y2}{era}"
+        return two.format(first=n1, last=n2, year=y1, **extra)
+    return f"{one.format(month=n1, year=y1, **extra)} – {one.format(month=n2, year=y2, **extra)}"
 
 
 def reading(cal):

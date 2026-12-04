@@ -195,6 +195,15 @@ def build_temp_buffer(field, t_idx, bbox, graph_w, height_cells, alpha=0.5):
     minlon, minlat, maxlon, maxlat = bbox
     spy_h = height_cells * 2
     buf = []
+    from linecast.radar import window
+    cam = window.camera(bbox, graph_w, height_cells)
+    if cam is not None:
+        for row in window.grid(cam, graph_w, spy_h):
+            buf.append([None if at is None else
+                        lerp(BG_PRIMARY, interp_stops(
+                            TEMP_STOPS, field.sample_temp(t_idx, at[1], at[0])),
+                            alpha) for at in row])
+        return buf
     for spy in range(spy_h):
         lat = maxlat - (spy + 0.5) / spy_h * (maxlat - minlat)
         row = []
@@ -215,15 +224,26 @@ def wind_overlays(field, t_idx, bbox, graph_w, height_cells,
     """
     minlon, minlat, maxlon, maxlat = bbox
     overlays = {}
+    from linecast.radar import window
+    cam = window.camera(bbox, graph_w, height_cells)
     for row in range(row_step // 2, height_cells, row_step):
         offset = (row // row_step % 2) * (col_step // 2)
         for col in range(col_step // 2 + offset, graph_w, col_step):
-            lat = maxlat - (row + 0.5) / height_cells * (maxlat - minlat)
-            lon = minlon + (col + 0.5) / graph_w * (maxlon - minlon)
+            if cam is None:
+                lat = maxlat - (row + 0.5) / height_cells * (maxlat - minlat)
+                lon = minlon + (col + 0.5) / graph_w * (maxlon - minlon)
+            else:
+                at = window.ground(cam, col, row)
+                if at is None:
+                    continue
+                lat, lon = at
             speed, bearing = field.sample_wind(t_idx, lon, lat)
             color = wind_color(speed)
             if color is None:
                 continue
+            if cam is not None:
+                # north is up only on the centre meridian
+                bearing = (bearing + window.north(cam, lon, lat)) % 360.0
             arrow = arrow_toward(bearing)  # the way the wind blows toward
             overlays[(col, row)] = (arrow, color)
     return overlays

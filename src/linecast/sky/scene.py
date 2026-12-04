@@ -274,12 +274,6 @@ def point_up(alt_deg):
 POINT_RISE_SINE = math.sin(math.radians(POINT_RISE_ALTITUDE_DEG))
 
 
-def shown_altitude(alt_deg, up):
-    """An altitude as a whole number of degrees, at least 0 for a thing
-    that is up: just risen, its centre is still below the horizon."""
-    return f"{max(0.0, alt_deg) if up else alt_deg:.0f}"
-
-
 def extinction(alt_deg):
     """Magnitudes lost to the air at an altitude: nothing overhead, a
     magnitude or two near the horizon (Rozenberg's airmass)."""

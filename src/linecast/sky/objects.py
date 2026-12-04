@@ -11,6 +11,7 @@ import json
 import math
 from functools import lru_cache
 
+from linecast._i18n import base_language
 from linecast._log import log_failure
 from linecast.astro.ephemeris import mat_apply
 from linecast.sky.catalogue import _DATA, equatorial_vector
@@ -30,7 +31,10 @@ def objects():
 
 
 def object_name(record, lang):
-    return record['names'].get(lang) or record['name']
+    """The object's name in *lang*, or its base language's for a regional
+    variant (fr-CA reads French), or the English one."""
+    names = record['names']
+    return names.get(lang) or names.get(base_language(lang)) or record['name']
 
 
 def paint(fb, scene, lens, frame, eye_limit, color):

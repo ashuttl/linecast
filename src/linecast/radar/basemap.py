@@ -18,6 +18,7 @@ import json
 import math
 import os
 
+from linecast.terminal import bidi as _bidi
 from linecast.terminal import theme as _theme
 from linecast._paths import data_path
 from linecast._log import log_failure
@@ -55,15 +56,21 @@ _DATA = None
 _NAME_KEYS = {"zh-Hant": ("zht", "zh"), "zh-HK": ("zht", "zh")}
 
 
+def _local_name(default, names, lang):
+    """``default`` as ``lang`` writes it, where ``names`` ({key: name},
+    holding only the names that differ) has one."""
+    if names:
+        for key in _NAME_KEYS.get(lang, (base_language(lang),)):
+            localized = names.get(key)
+            if localized:
+                return localized
+    return default
+
+
 def city_name(entry, lang):
     """Resolve a city entry's display name for ``lang``, falling back to the
     default Latin name when no translation is stored."""
-    if len(entry) > 4 and entry[4]:
-        for key in _NAME_KEYS.get(lang, (base_language(lang),)):
-            localized = entry[4].get(key)
-            if localized:
-                return localized
-    return entry[3]
+    return _local_name(entry[3], entry[4] if len(entry) > 4 else None, lang)
 
 
 _VENDORED_DATA = None  # what load_data read from disk, as distinct from
@@ -166,7 +173,8 @@ def _marine_bboxes():
     marine = load_data().get("marine", ())
     if _MARINE_BBOXES[0] is not marine:
         boxes = []
-        for _name, _area, rings in marine:
+        for entry in marine:
+            rings = entry[2]
             xs = [x for ring in rings for x, _ in ring]
             ys = [y for ring in rings for _, y in ring]
             boxes.append((min(xs), min(ys), max(xs), max(ys)))
@@ -174,22 +182,24 @@ def _marine_bboxes():
     return _MARINE_BBOXES[1]
 
 
-def marine_region(lat, lon):
+def marine_region(lat, lon, lang="en"):
     """Name of the most specific vendored water body containing the point.
 
     The vendored list is sorted smallest-area-first at build time, so the
     first containing feature is the most specific ("Gulf of Maine" wins over
     "North Atlantic Ocean").  Even-odd ray casting across all of a feature's
     rings (exteriors and holes alike) decides containment.  Returns None on
-    land or in unnamed water.
+    land or in unnamed water.  ``lang`` localizes the name as `city_name`
+    does a city's, from the entry's optional 4th element.
     """
     bboxes = _marine_bboxes()
-    for idx, (name, _area, rings) in enumerate(load_data().get("marine", ())):
+    for idx, entry in enumerate(load_data().get("marine", ())):
         x0, y0, x1, y1 = bboxes[idx]
         if not (x0 <= lon <= x1 and y0 <= lat <= y1):
             continue
-        if _point_in_rings(lon, lat, rings):
-            return name
+        if _point_in_rings(lon, lat, entry[2]):
+            return _local_name(entry[0], entry[3] if len(entry) > 3 else None,
+                               lang)
     return None
 
 
@@ -253,8 +263,11 @@ class DotLayer:
     stays full of None.
     """
 
-    def __init__(self, bbox, graph_w, height_cells):
-        self.bbox = bbox
+    def __init__(self, bbox, graph_w, height_cells, camera=None):
+        # with a camera the picture is its orthographic view, and the
+        # bbox is only the ground worth looking through for features
+        self.camera = camera
+        self.bbox = bbox if camera is None else camera.footprint
         self.graph_w = graph_w
         self.height_cells = height_cells
         self.dw = graph_w * 2      # dot columns
@@ -301,6 +314,38 @@ class DotLayer:
                         self.owner[cy][cx] = (owner if owners is None
                                               else owners[cy][cx])
 
+    def _placer(self):
+        """(lon, lat) -> dot-grid position, for the camera or the box.
+
+        On the camera a point over the limb is put outside the disk,
+        as far beyond the edge as its mirror image lies within it: a
+        ring that goes round the far side then closes round the
+        outside of the disk instead of folding back across the face.
+        """
+        cam = self.camera
+        dw, dh = self.dw, self.dh
+        if cam is None:
+            bbox = self.bbox
+            return lambda lon, lat: _project(lon, lat, bbox, dw, dh)
+        rx, r, sin0, cos0, cx, cy = cam.plane(dw, dh)
+        lam0 = math.radians(cam.lon0)
+        radians, sin, cos, hypot = math.radians, math.sin, math.cos, math.hypot
+
+        def place(lon, lat):
+            phi, d = radians(lat), radians(lon) - lam0
+            sin_p, cos_p, cos_d = sin(phi), cos(phi), cos(d)
+            ux = cos_p * sin(d)
+            uy = cos0 * sin_p - sin0 * cos_p * cos_d
+            if sin0 * sin_p + cos0 * cos_p * cos_d < 0.0:
+                rho = hypot(ux, uy)
+                if rho < 1e-9:
+                    ux, uy = 0.0, 2.0
+                else:
+                    k = (2.0 - rho) / rho
+                    ux, uy = ux * k, uy * k
+            return cx + ux * rx, cy - uy * r
+        return place
+
     def _dot_line(self, x0, y0, x1, y1, color, rank=0):
         for x, y in line_dots(int(round(x0)), int(round(y0)),
                               int(round(x1)), int(round(y1))):
@@ -341,18 +386,94 @@ class DotLayer:
         # whose map is not the bbox's own — the terrain camera
         offsets = ((0, 0),) if width <= 1 else ((0, 0), (1, 0), (0, 1))
         turns = self._turns() if project is None else (0.0,)
-        for coords, turn in ((c, t) for c in lines for t in turns):
-            if not self._in_view(coords, turn):
+        place = self._placer()
+        on_camera = project is None and self.camera is not None
+        dw, dh = self.dw, self.dh
+        for coords in lines:
+            for turn in turns:
+                if not self._in_view(coords, turn):
+                    continue
+                prev = None
+                for lon, lat in coords:
+                    p = (project(lon, lat) if project is not None
+                         else place(lon + turn, lat))
+                    if prev is not None and not (on_camera and (
+                            (prev[0] < 0 and p[0] < 0)
+                            or (prev[0] > dw and p[0] > dw)
+                            or (prev[1] < 0 and p[1] < 0)
+                            or (prev[1] > dh and p[1] > dh))):
+                        for ox, oy in offsets:
+                            self._dot_line(prev[0] + ox, prev[1] + oy,
+                                           p[0] + ox, p[1] + oy, color, rank)
+                    prev = p
+                if on_camera:
+                    break   # the sphere has the feature once
+
+
+    # -- city labels ----------------------------------------------------------
+    def city_overlays(self, max_cities=None, lang="en", project=None):
+        """{(col,row): (char, color)} for the biggest cities in view + labels.
+
+        The label budget scales with the visible area, and biggest-first
+        greedy placement skips cities too close to an already-placed one, so
+        wide views show the majors and close views fill in the local towns.
+        ``lang`` selects localized placenames where the vendored data has
+        them, falling back to the default Latin name.
+
+        ``project`` places a (lon, lat) in cells, for a caller whose map is
+        not linear in longitude and latitude — the terrain register's
+        camera.  The bbox still chooses which cities are candidates; where
+        they land is the caller's own geometry, so a dot and the ground it
+        names cannot drift apart.
+
+        Labels are placed one terminal *column* at a time: CJK and other
+        double-width glyphs consume two columns, with the trailing column
+        marked by an ``("", None)`` sentinel so the renderer emits nothing
+        there (the wide glyph already covers it) and the row stays aligned.
+        """
+        if max_cities is None:
+            max_cities = max(6, min(24, (self.graph_w * self.height_cells) // 400))
+        minlon, minlat, maxlon, maxlat = self.bbox
+        cam = self.camera if project is None else None
+        if cam is not None:
+            def project(lon, lat):
+                return cam.screen_cell(lon, lat) or (-1, -1)
+        turns = self._turns() if project is None or cam is not None else (0.0,)
+        inview = []
+        for entry, turn in ((e, t) for e in load_data()["cities"] for t in turns):
+            lon, lat, pop = entry[0] + turn, entry[1], entry[2]
+            if minlon <= lon <= maxlon and minlat <= lat <= maxlat:
+                inview.append((pop, city_name(entry, lang), lon, lat))
+        inview.sort(key=lambda c: c[0], reverse=True)
+
+        overlays = {}
+        placed = []
+        for _pop, name, lon, lat in inview:
+            if len(placed) >= max_cities:
+                break
+            x, y = (project(lon, lat) if project is not None else
+                    _project(lon, lat, self.bbox, self.graph_w,
+                             self.height_cells))
+            col, row = int(x), int(y)
+            if not (0 <= col < self.graph_w and 0 <= row < self.height_cells):
                 continue
-            prev = None
-            for lon, lat in coords:
-                p = (project(lon, lat) if project is not None
-                     else _project(lon + turn, lat, self.bbox, self.dw, self.dh))
-                if prev is not None:
-                    for ox, oy in offsets:
-                        self._dot_line(prev[0] + ox, prev[1] + oy,
-                                       p[0] + ox, p[1] + oy, color, rank)
-                prev = p
+            if (col, row) in overlays:
+                continue
+            # keep labels breathable: skip anything crowding a placed marker
+            if any(abs(col - pc) < 16 and abs(row - pr) < 3 for pc, pr in placed):
+                continue
+            placed.append((col, row))
+            # pinned to the city where the name reads from the right
+            overlays[(col, row)] = (_bidi.anchor("•", name), CITY)
+            # label to the right, unless it runs off the edge or collides
+            for c, glyph, w in glyphs(name):
+                c += col + 1
+                if c + w > self.graph_w or any((c + k, row) in overlays for k in range(w)):
+                    break
+                overlays[(c, row)] = (glyph, CITY_LABEL)
+                for k in range(1, w):
+                    overlays[(c + k, row)] = ("", None)  # consumed by wide glyph
+        return overlays
 
 
 class Basemap(DotLayer):
@@ -360,16 +481,18 @@ class Basemap(DotLayer):
 
     _CACHE_FMT = 2
 
-    def __init__(self, bbox, graph_w, height_cells):
-        super().__init__(bbox, graph_w, height_cells)
+    def __init__(self, bbox, graph_w, height_cells, camera=None, store=True):
+        super().__init__(bbox, graph_w, height_cells, camera)
         # the disk cache speaks only for the vendored data: a test (or
         # anything else) that swaps _DATA in must rasterise what it put
         # there, and must never bake its synthetic grids into the cache
         cacheable = _DATA is None or _DATA is _VENDORED_DATA
         if not (cacheable and self._load_built()):
             self._build()
-            if cacheable:
+            if cacheable and store:
                 self._store_built()
+        if camera is not None:
+            self._clear_space()
 
     # The rasterised geography is deterministic in (bbox, size, data):
     # COAST and BORDER are fixed constants, so no theme state is baked
@@ -381,7 +504,10 @@ class Basemap(DotLayer):
         src = str(data_path("basemap.json.gz"))
         key = (self._CACHE_FMT, os.stat(src).st_mtime_ns,
                tuple(round(v, 6) for v in self.bbox),
-               self.graph_w, self.height_cells)
+               self.graph_w, self.height_cells,
+               None if self.camera is None else
+               ("camera", round(self.camera.lat, 6), round(self.camera.lon, 6),
+                round(self.camera.zoom, 6), round(self.camera.aspect, 4)))
         digest = hashlib.md5(repr(key).encode()).hexdigest()[:16]
         return cache_dir("radar", f"basemap_cells_{digest}.marshal")
 
@@ -437,16 +563,21 @@ class Basemap(DotLayer):
         means interior rings (island holes) keep the opposite value, so filling
         land with 1 and then carving lakes with 0 both respect their holes."""
         turns = self._turns()
-        for rings, turn in ((r, t) for r in poly_groups for t in turns):
-            if not self._in_view([p for ring in rings for p in ring], turn):
-                continue
-            # project rings to dot space
-            prings = [[_project(lon + turn, lat, self.bbox, self.dw, self.dh)
-                       for lon, lat in ring] for ring in rings]
-            for y, xa, xb in fill_spans(prings, self.dw, self.dh):
-                row = land[y]
-                for x in range(xa, xb):
-                    row[x] = value
+        place = self._placer()
+        for rings in poly_groups:
+            points = [p for ring in rings for p in ring]
+            for turn in turns:
+                if not self._in_view(points, turn):
+                    continue
+                # project rings to dot space
+                prings = [[place(lon + turn, lat) for lon, lat in ring]
+                          for ring in rings]
+                for y, xa, xb in fill_spans(prings, self.dw, self.dh):
+                    row = land[y]
+                    for x in range(xa, xb):
+                        row[x] = value
+                if self.camera is not None:
+                    break   # the sphere has the feature once
 
     def _sea_mask(self):
         """Boolean land mask at dot resolution via scanline polygon fill.
@@ -484,7 +615,7 @@ class Basemap(DotLayer):
         # the land/sea fill boundary can never disagree.
         data = load_data()
         coast = [ring for rings in data["land"] for ring in rings]
-        if len(self._turns()) > 1:
+        if len(self._turns()) > 1 or self.camera is not None:
             coast = _off_the_cut(coast)
         # lake shorelines are coastlines too: draw them in COAST so the crisp
         # boundary is re-added over the coarse sub-pixel water fill, exactly as
@@ -493,62 +624,19 @@ class Basemap(DotLayer):
         self._draw_lines(coast, COAST)
         self._draw_lines(data["borders"], BORDER)
 
-    # -- city labels ----------------------------------------------------------
-    def city_overlays(self, max_cities=None, lang="en", project=None):
-        """{(col,row): (char, color)} for the biggest cities in view + labels.
-
-        The label budget scales with the visible area, and biggest-first
-        greedy placement skips cities too close to an already-placed one, so
-        wide views show the majors and close views fill in the local towns.
-        ``lang`` selects localized placenames where the vendored data has
-        them, falling back to the default Latin name.
-
-        ``project`` places a (lon, lat) in cells, for a caller whose map is
-        not linear in longitude and latitude — the terrain register's
-        camera.  The bbox still chooses which cities are candidates; where
-        they land is the caller's own geometry, so a dot and the ground it
-        names cannot drift apart.
-
-        Labels are placed one terminal *column* at a time: CJK and other
-        double-width glyphs consume two columns, with the trailing column
-        marked by an ``("", None)`` sentinel so the renderer emits nothing
-        there (the wide glyph already covers it) and the row stays aligned.
-        """
-        if max_cities is None:
-            max_cities = max(6, min(24, (self.graph_w * self.height_cells) // 400))
-        minlon, minlat, maxlon, maxlat = self.bbox
-        turns = self._turns() if project is None else (0.0,)
-        inview = []
-        for entry, turn in ((e, t) for e in load_data()["cities"] for t in turns):
-            lon, lat, pop = entry[0] + turn, entry[1], entry[2]
-            if minlon <= lon <= maxlon and minlat <= lat <= maxlat:
-                inview.append((pop, city_name(entry, lang), lon, lat))
-        inview.sort(key=lambda c: c[0], reverse=True)
-
-        overlays = {}
-        placed = []
-        for _pop, name, lon, lat in inview:
-            if len(placed) >= max_cities:
-                break
-            x, y = (project(lon, lat) if project is not None else
-                    _project(lon, lat, self.bbox, self.graph_w,
-                             self.height_cells))
-            col, row = int(x), int(y)
-            if not (0 <= col < self.graph_w and 0 <= row < self.height_cells):
-                continue
-            if (col, row) in overlays:
-                continue
-            # keep labels breathable: skip anything crowding a placed marker
-            if any(abs(col - pc) < 16 and abs(row - pr) < 3 for pc, pr in placed):
-                continue
-            placed.append((col, row))
-            overlays[(col, row)] = ("•", CITY)  # •
-            # label to the right, unless it runs off the edge or collides
-            for c, glyph, w in glyphs(name):
-                c += col + 1
-                if c + w > self.graph_w or any((c + k, row) in overlays for k in range(w)):
-                    break
-                overlays[(c, row)] = (glyph, CITY_LABEL)
-                for k in range(1, w):
-                    overlays[(c + k, row)] = ("", None)  # consumed by wide glyph
-        return overlays
+    def _clear_space(self):
+        """Take the sea and the ink off whatever of the window is space."""
+        from linecast.radar import window as _window
+        space = _window.space(self.camera)
+        if space is None:
+            return
+        gw, hc = self.graph_w, self.height_cells
+        self.sea = [[wet and not off for wet, off in zip(sea, row)]
+                    for sea, row in zip(self.sea, space)]
+        for cy in range(hc):
+            top, bot = space[cy * 2], space[cy * 2 + 1]
+            for cx in range(gw):
+                if top[cx] and bot[cx]:
+                    self.dots[cy][cx] = 0
+                    self.color[cy][cx] = None
+                    self.rank[cy][cx] = -1

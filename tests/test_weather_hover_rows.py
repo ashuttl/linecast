@@ -12,10 +12,11 @@ from linecast.terminal.textwidth import visible_len
 from linecast._runtime import WeatherRuntime
 from linecast.weather.daily import render_daily_mapped
 from linecast.weather.hourly import (
-    _build_precip_blocks, _indicator_row, _render_cloud_row, render_hourly,
+    GUST_CALM_KMH, GUST_FULL_KMH, GUST_INK_KMH, _build_precip_blocks, _indicator_row,
+    _render_cloud_row, _render_gust_rows, render_hourly,
 )
 from linecast.weather.narrative import _prose
-from linecast.weather.style import CLOUD_RGB, PRECIP_RAIN_RGB, TEXT
+from linecast.weather.style import CLOUD_RGB, MUTED_RGB, PRECIP_RAIN_RGB, TEXT
 from linecast.weather.view import _build_daily_tooltip, _build_hover_tooltip
 
 _FG = re.compile(r"\x1b\[38;2;(\d+);(\d+);(\d+)m")
@@ -100,6 +101,161 @@ def test_indicator_row_is_only_the_lines():
     assert _plain(row) == " │  │"
 
 
+def _gusts(*kmh):
+    """Gust speeds given in km/h, in the test runtime's wind unit."""
+    return [_runtime().wind_from_kmh(v) for v in kmh]
+
+
+def test_gust_strip_is_drawn_on_a_fixed_scale():
+    # An eighth of the cell for each eighth of GUST_FULL_KMH, whatever the
+    # forecast's own peak: a calm week stays low, and a gale past the
+    # scale only fills the cell.
+    assert GUST_FULL_KMH == 80
+    [row] = _render_gust_rows(_gusts(0, 10, 40, 80, 120), 5, _runtime())
+    assert _plain(row) == " ▁▄██"
+    [calm] = _render_gust_rows(_gusts(10, 12, 10, 12, 10), 5, _runtime())
+    assert _plain(calm) == "▁▁▁▁▁"
+
+
+def test_gust_strip_fades_out_as_the_wind_drops():
+    # One grey, full from GUST_INK_KMH up and fainter below it, down to
+    # the background itself at GUST_CALM_KMH; the height is not touched.
+    assert (GUST_CALM_KMH, GUST_INK_KMH) == (3, 32)
+    with patch.object(_color, "_COLOR_MODE", "truecolor"):
+        [row] = _render_gust_rows(_gusts(5, 8, 16, 24, 32, 80), 6, _runtime())
+    assert _plain(row) == "▁▁▂▂▃█"
+    inks = _colors(row)
+    assert inks[-2:] == [tuple(MUTED_RGB)] * 2
+    gaps = [_distance(ink, _theme.theme_bg) for ink in inks[:5]]
+    assert gaps == sorted(gaps) and len(set(gaps)) == 5
+    # A light air is within a twentieth of the way to the grey.
+    assert gaps[0] < _distance(MUTED_RGB, _theme.theme_bg) * 0.05 ** 2
+
+
+def test_gust_strip_keeps_the_grey_hue_while_it_fades():
+    with patch.object(_color, "_COLOR_MODE", "truecolor"):
+        [row] = _render_gust_rows(_gusts(16), 1, _runtime())
+    [ink] = _colors(row)
+    for got, bg, grey in zip(ink, _theme.theme_bg, MUTED_RGB):
+        assert min(bg, grey) <= got <= max(bg, grey)
+
+
+def test_gust_strip_keeps_its_scale_over_two_rows():
+    top, bottom = _render_gust_rows(_gusts(0, 10, 40, 60, 80), 5, _runtime(), n_rows=2)
+    assert _plain(top) == "   ▄█"
+    assert _plain(bottom) == " ▂███"
+
+
+def test_gust_strip_lets_the_time_lines_through_a_calm_hour():
+    [row] = _render_gust_rows(_gusts(0, 0, 40), 3, _runtime(), indicator_cols={0})
+    assert _plain(row) == "│ ▄"
+
+
+def test_no_gust_strip_without_gusts():
+    assert _render_gust_rows([], 10, _runtime()) == []
+    assert _render_gust_rows(_gusts(40, 40), 10, _runtime(), n_rows=0) == []
+
+
+def test_render_hourly_names_the_rows_its_strips_hold():
+    data = _hourly_data()
+    data["hourly"]["wind_gusts_10m"] = [10.0] * len(data["hourly"]["time"])
+    now = datetime.fromisoformat(data["hourly"]["time"][24])
+    strips = {}
+    lines = render_hourly(data, 60, n_braille_rows=2, n_precip_rows=2, now=now,
+                          runtime=_runtime(), n_gust_rows=2, strips=strips)
+    n = len(lines)
+    assert strips == {"gusts": range(n - 5, n - 3), "cloud": range(n - 3, n - 2),
+                      "precip": range(n - 2, n)}
+    render_hourly(data, 60, n_braille_rows=2, n_precip_rows=1, now=now, runtime=_runtime(),
+                  n_gust_rows=0, show_cloud=False, strips=strips)
+    assert list(strips) == ["precip"]
+    # A week with gusts worth a label has the labels' row above the strip
+    data["hourly"]["wind_gusts_10m"][-1] = 40.0
+    lines = render_hourly(data, 60, n_braille_rows=2, n_precip_rows=2, now=now,
+                          runtime=_runtime(), n_gust_rows=2, strips=strips)
+    n = len(lines)
+    assert strips["wind"] == range(n - 6, n - 5)
+    assert strips["gusts"] == range(n - 5, n - 3)
+
+
+# The hover chip speaks for the row under the pointer.  The section starts
+# at line 2 here; the wind labels and the strips sit on lines 7 to 10 of
+# the screen.
+_STRIPS = {"wind": range(4, 5), "gusts": range(5, 6), "cloud": range(6, 7),
+           "precip": range(7, 8)}
+_ROW = {"curve": 5, "wind": 7, "gusts": 8, "cloud": 9, "precip": 10}
+
+
+def _chip_over(row, wind=4.0, gusts=7.0, cloud=80, chance=40, amount=0.05, strips=_STRIPS):
+    data = _hourly_data(wind=wind)
+    n = len(data["hourly"]["time"])
+    data["hourly"]["wind_gusts_10m"] = [gusts] * n
+    data["hourly"]["cloud_cover"] = [cloud] * n
+    data["hourly"]["precipitation_probability"] = [chance] * n
+    data["hourly"]["precipitation"] = [amount] * n
+    with patch.object(_color, "_COLOR_MODE", "truecolor"):
+        chip = _build_hover_tooltip(data, 30, _ROW[row], 2, 12, 100, 40, _runtime(),
+                                    strips=strips)
+    return chip
+
+
+def _chip_text(row, **kwargs):
+    return _plain(_chip_over(row, **kwargs))
+
+
+def test_gust_strip_chip_gives_the_wind_however_light():
+    text = _chip_text("gusts", wind=4.0, gusts=7.0)
+    assert "4mph  gusts 7mph" in text
+    assert "°" not in text and "Cloud" not in text and "chance" not in text
+    # The wind labels' row above the strip answers the same
+    assert _chip_text("wind", wind=4.0, gusts=7.0) == text
+    # The curve's chip still leaves a light wind out
+    assert "mph" not in _chip_text("curve", wind=4.0, gusts=7.0)
+    assert "8mph  gusts 25mph" in _chip_text("curve", wind=8.0, gusts=25.0)
+
+
+def test_cloud_strip_chip_gives_the_cover_however_thin():
+    text = _chip_text("cloud", cloud=4)
+    assert "Cloud 4%" in text
+    assert "°" not in text and "mph" not in text and "chance" not in text
+    # With the strip on screen the cover is its chip's alone
+    assert "Cloud" not in _chip_text("curve", cloud=80)
+
+
+def test_cloud_cover_is_on_the_curves_chip_when_the_strip_is_not_shown():
+    strips = {"precip": range(7, 8)}
+    assert "Cloud 80%" in _chip_text("curve", cloud=80, strips=strips)
+
+
+def test_the_curves_chip_gives_every_wind_when_the_gust_strip_is_not_shown():
+    # A short window drops the strip; the lightest wind is then on the
+    # curve's chip, so there is always somewhere to read it (issue #156).
+    strips = {"cloud": range(6, 7), "precip": range(7, 8)}
+    assert "4mph  gusts 7mph" in _chip_text("curve", wind=4.0, gusts=7.0, strips=strips)
+    assert "0mph  gusts 0mph" in _chip_text("curve", wind=0.0, gusts=0.0, strips=strips)
+
+
+def test_rain_bar_chip_gives_the_chance_however_slim():
+    text = _chip_text("precip", chance=5, amount=0.0)
+    assert "5% chance" in text
+    assert "°" not in text and "mph" not in text and "Cloud" not in text
+    text = _chip_text("precip", chance=60, amount=0.05)
+    assert "0.05″" in text and "60% chance" in text
+
+
+def test_the_curves_chip_keeps_the_rain():
+    text = _chip_text("curve", chance=60, amount=0.05)
+    assert "°" in text
+    assert "0.05″" in text and "60% chance" in text
+
+
+def test_a_slim_chance_on_the_rain_bar_is_in_plain_ink():
+    # The bar's shade at 5% is all but the background's, and unreadable
+    chip = _chip_over("precip", chance=5, amount=0.0)
+    faint = _theme.lerp_rgb(_theme.theme_bg, PRECIP_RAIN_RGB, 0.05)
+    assert tuple(faint) not in _colors(chip)
+
+
 def _hourly_data(hours=72, wind=0.0, uv=0.0):
     start = datetime.now().replace(minute=0, second=0, microsecond=0) - timedelta(hours=24)
     times = [(start + timedelta(hours=i)).isoformat(timespec="minutes") for i in range(hours)]
@@ -125,17 +281,19 @@ def _hourly_data(hours=72, wind=0.0, uv=0.0):
 
 def test_reserved_rows_carry_the_time_lines():
     """A wind row reserved for a gale later in the week, with none in
-    this window, still shows the now line and midnight dividers."""
+    this window, still shows the now line and midnight dividers, and so
+    does the gust strip under it through its calm hours."""
     data = _hourly_data(wind=0.0)
-    data["hourly"]["wind_speed_10m"][-1] = 40.0
+    data["hourly"]["wind_gusts_10m"] = [0.0] * (len(data["hourly"]["time"]) - 1) + [40.0]
     now = datetime.fromisoformat(data["hourly"]["time"][24])
     with patch.object(_color, "_COLOR_MODE", "truecolor"):
         lines = render_hourly(data, 60, n_braille_rows=2, n_precip_rows=1, now=now,
                               runtime=_runtime())
     plain = [_plain(line) for line in lines]
-    wind_row = plain[-3]  # wind, cloud, precip at the bottom
-    assert set(wind_row) <= {" ", "│"}
-    assert "│" in wind_row
+    wind_row, gust_row = plain[-4], plain[-3]  # wind, gusts, cloud, precip at the bottom
+    for row in (wind_row, gust_row):
+        assert set(row) <= {" ", "│"}
+        assert "│" in row
     assert "▄" in plain[-2]
 
 
@@ -326,7 +484,8 @@ def _hourly_chip_with_wind(wind, gusts):
     data = _hourly_data(wind=wind)
     data["hourly"]["wind_gusts_10m"] = [gusts] * len(data["hourly"]["time"])
     with patch.object(_color, "_COLOR_MODE", "truecolor"):
-        return _plain(_build_hover_tooltip(data, 30, 5, 2, 12, 100, 40, _runtime()))
+        return _plain(_build_hover_tooltip(data, 30, 5, 2, 12, 100, 40, _runtime(),
+                                           strips=_STRIPS))
 
 
 def test_hourly_chip_gives_the_wind_above_a_light_breeze():

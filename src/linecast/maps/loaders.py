@@ -665,7 +665,7 @@ def build_street(bbox, gw, hc, window=None, lang="en", reserved=(),
                   if builtup else None)
         tiles = streets.fetch_tiles(keys)
     if not any(tiles.values()):
-        raise RuntimeError(ms('offline', 'en'))
+        raise RuntimeError(ms('offline', lang))
     if live:
         # live: give the next pan or zoom a head start
         try:

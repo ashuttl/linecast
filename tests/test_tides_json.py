@@ -2,7 +2,7 @@
 
 import json
 import math
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from linecast._runtime import TidesRuntime
@@ -155,6 +155,33 @@ class TestSeries:
     def test_now_height_matches_interpolation(self):
         p = _payload()
         assert abs(p["now_height"] - interp_height(FIXED_NOW, _predictions())) < 0.01
+
+
+class TestClockChange:
+    """The series steps by the hours that pass, as the chart is drawn:
+    the hour the clocks repeat is in it twice, and the hour they skip
+    is not in it at all."""
+
+    @staticmethod
+    def _series(now):
+        start = now.astimezone(timezone.utc) - timedelta(hours=8)
+        # each sample's height is its hours from now, so a step's height
+        # says which instant it was read at
+        preds = [((start + timedelta(minutes=6 * i)).astimezone(now.tzinfo), i / 10 - 8)
+                 for i in range(400)]
+        return _payload(now_local=now, predictions=preds, hilo=[])["series"]
+
+    def test_the_repeated_hour_is_read_twice(self):
+        series = self._series(datetime(2026, 11, 1, tzinfo=ZoneInfo("America/New_York")))
+        assert [p["height"] for p in series] == [k / 2 - 6 for k in range(61)]
+        assert [p["time"][11:] for p in series[12:19]] == [
+            "00:00", "00:30", "01:00", "01:30", "01:00", "01:30", "02:00"]
+
+    def test_the_skipped_hour_is_not_in_the_series(self):
+        series = self._series(datetime(2026, 3, 8, tzinfo=ZoneInfo("America/New_York")))
+        assert [p["height"] for p in series] == [k / 2 - 6 for k in range(61)]
+        assert [p["time"][11:] for p in series[12:18]] == [
+            "00:00", "00:30", "01:00", "01:30", "03:00", "03:30"]
 
 
 class TestNoStation:

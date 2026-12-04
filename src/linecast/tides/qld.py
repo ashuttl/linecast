@@ -303,7 +303,9 @@ def _find_extrema(points):
         j = i
         while j + 1 < len(points) and points[j + 1][1] == points[i][1]:
             j += 1
-        runs.append((points[(i + j) // 2][0], points[i][1]))
+        # its middle is between two readings when the run is even
+        start, end = points[i][0], points[j][0]
+        runs.append((start + (end - start) / 2, points[i][1]))
         i = j + 1
 
     extrema = []

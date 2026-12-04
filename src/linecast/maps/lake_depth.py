@@ -25,8 +25,17 @@ from array import array
 
 from linecast._paths import data_path
 from linecast._log import log_failure
+from linecast.maps.i18n import ms
 
-ATTRIBUTION = "Lake depths: NOAA NCEI"
+# The lake beds' credit: the source by its own name, after the display
+# language's label (MAPS credit_lake_depths, "Lake depths: {source}").
+SOURCE = "NOAA NCEI"
+
+
+def attribution(lang="en"):
+    """The lake depths' credit in `lang`: "Lake depths: NOAA NCEI"."""
+    return ms("credit_lake_depths", lang, source=SOURCE)
+
 
 PITCH = 0.01         # degrees per cell
 # (file stem, (minlon, minlat, maxlon, maxlat), metres per grey level):

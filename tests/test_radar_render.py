@@ -239,6 +239,72 @@ class TestHeaderPlace:
         assert cols - 1 <= visible_len(header.rstrip()) <= cols
 
 
+class TestFooterCredit:
+    """The credit's phrase is the reader's language; the source's name
+    and licence are as the source gives them, and are what a narrow
+    footer keeps."""
+
+    def _phrases(self, monkeypatch):
+        from linecast.radar import i18n as radar_i18n
+        from linecast.weather import i18n as weather_i18n
+        monkeypatch.setitem(weather_i18n._STRINGS, "xx", {
+            "credit_forecast": "Données météo de {source}"})
+        monkeypatch.setitem(radar_i18n._STRINGS, "xx", {
+            "credit_model": "Modèle de précipitations de {source} (pas de radar ici)"})
+
+    def test_the_phrase_is_translated_and_the_name_and_licence_are_not(self, monkeypatch):
+        from linecast.radar.sources import IEMSource, LibreWXRSource, RainViewerSource
+        from linecast.radar.view import credit_rungs
+        self._phrases(monkeypatch)
+        assert credit_rungs(RainViewerSource, "xx") == (
+            "Données météo de RainViewer", "RainViewer")
+        assert credit_rungs(LibreWXRSource, "xx") == (
+            "Données météo de LibreWXR · CC BY 4.0", "LibreWXR · CC BY 4.0")
+        assert credit_rungs(LibreWXRSource, "xx", radar=False)[0] == (
+            "Modèle de précipitations de LibreWXR (pas de radar ici) · CC BY 4.0")
+        # RainViewer has no model of its own to warn of
+        assert credit_rungs(RainViewerSource, "xx", radar=False)[0] == (
+            "Données météo de RainViewer")
+        assert credit_rungs(IEMSource, "xx") == ("NEXRAD · IEM", "NEXRAD · IEM")
+
+    def test_a_footer_too_narrow_for_the_credit_keeps_what_is_owed(self, monkeypatch):
+        from datetime import datetime, timezone
+        from types import SimpleNamespace
+        from linecast._plaintext import plain_text
+        from linecast._runtime import RuntimeConfig
+        from linecast.radar import frames
+        from linecast.radar import view as radar
+        from linecast.radar.sources import LibreWXRSource
+        from linecast.terminal.textwidth import visible_len
+
+        self._phrases(monkeypatch)
+        now = datetime(2026, 10, 23, 14, 0, tzinfo=timezone.utc)
+        runtime = RuntimeConfig(live=False, icons='plain', lang='xx', oneline=False)
+        source = SimpleNamespace(credit=LibreWXRSource.credit, licence=LibreWXRSource.licence,
+                                 models=True, current_frames=lambda: [
+                                     SimpleNamespace(time=now, future=False)])
+        before = frames.source()
+        frames.use(source)
+        try:
+            monkeypatch.setattr(radar, '_get_basemap', lambda *a: SimpleNamespace(
+                city_overlays=lambda **kw: {}))
+            monkeypatch.setattr(radar, '_load_frame', lambda *a: ([], 0))
+            monkeypatch.setattr(radar._warnings, 'covers', lambda *a: False)
+            monkeypatch.setattr(radar, 'has_radar', lambda *a: False)
+            feet = {}
+            for cols in (100, 64, 30, 12):
+                monkeypatch.setattr(radar, 'get_terminal_size', lambda c=cols: (c, 20))
+                monkeypatch.setattr(radar, 'compose', lambda *a, **kw: [''] * 18)
+                output, _failed = radar.render_radar(-20.0, 30.0, "Harare", 6, runtime=runtime)
+                feet[cols] = plain_text(output, lines=True).splitlines()[-1].rstrip()
+                assert visible_len(feet[cols]) <= cols, (cols, feet[cols])
+        finally:
+            frames.use(before)
+        assert feet[100].startswith("Modèle de précipitations de LibreWXR (pas de radar ici)")
+        assert feet[30] == "LibreWXR · CC BY 4.0"
+        assert feet[12] == "LibreWXR · …"
+
+
 class TestPrintedFrameFetches:
     """A printed frame's warnings and condition field are fetched beside
     its image: on a stalled network each was a timeout of its own, one

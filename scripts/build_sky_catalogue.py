@@ -90,9 +90,11 @@ DATA = Path(__file__).resolve().parent.parent / "src/linecast/data"
 
 # The languages linecast speaks that the d3-celestial data names.
 OUR_LANGS = ("fr", "es", "de", "it", "fi", "ja", "ko", "zh")
-# Every language linecast speaks but English and Traditional Chinese, and
-# the Wikidata label language behind each: Norwegian is filed as Bokmål,
-# and "zh" is the simplified script. Traditional Chinese is not asked for:
+# Every language linecast speaks but English, Traditional Chinese, Swahili
+# and Latin, and the Wikidata label language behind each: Norwegian is
+# filed as Bokmål, Filipino as Tagalog, and "zh" is the simplified script.
+# Swahili takes only the sourced names in OVERRIDES, and Latin the IAU's
+# own. Traditional Chinese is not asked for:
 # Wikidata labels a sixth of the constellations and few of the stars in
 # it, so its names are the simplified ones written in the traditional
 # characters (see TRADITIONAL below), and the constellations an OVERRIDES
@@ -104,6 +106,8 @@ WIKIDATA_LANG = {
     "ja": "ja", "ko": "ko", "zh": "zh-hans", "th": "th", "id": "id", "uk": "uk",
     "vi": "vi", "eo": "eo", "tr": "tr", "ru": "ru", "ro": "ro", "cs": "cs", "el": "el",
     "fa": "fa", "hu": "hu", "sk": "sk", "he": "he", "ar": "ar", "cy": "cy",
+    "ca": "ca", "hr": "hr", "lv": "lv", "et": "et", "ga": "ga", "ur": "ur", "am": "am",
+    "lt": "lt", "tl": "tl",
 }
 
 # The traditional form of each simplified character the Chinese names use,
@@ -282,7 +286,23 @@ GREEK_WORDS = (
     "أُبسلون", "زيتا", "إيتا", "إتا", "ثيتا", "يوتا", "كابا", "لامدا", "لامبدا",
     "ميو", "نيو", "كسي", "أوميكرون", "باي", "رو", "سيغما", "سيجما", "تاو",
     "أوبسلون", "فاي", "خي", "بساي", "أوميغا",
+    # The Catalan spellings ("Èpsilon del Cigne", "Mi d'Aquari", "Dseta
+    # del Cotxer") and the Irish ("Upsalón Andraiméide").
+    "èpsilon", "dseta", "mi", "ni", "òmicron", "ípsilon", "khi",
+    "upsalón",
 )
+# Latvian and Estonian designations put the letter after the
+# constellation's name ("Centaura Beta", "Altāra Mī", "Lüüra beeta"), so
+# a label that ends in a letter's name is a designation.
+LETTER_LAST = re.compile(
+    r" (alfa|beta|beeta|gamma|delta|epsilon|zeta|eta|theta|iota|kappa|lambda|mī|"
+    r"omikron|sigma|tau|omega)$", re.I)
+# SIMBAD's designations, which some labels copy: a Greek letter cut to
+# three letters or two and a full stop, then the constellation's
+# abbreviation ("eps Car A", "mu. Dra B", "alf Gem").
+SIMBAD = re.compile(
+    r"^(alf|bet|gam|del|eps|zet|eta|tet|iot|kap|lam|mu\.|nu\.|ksi|omi|pi\.|rho|sig|tau|"
+    r"ups|phi|chi|psi|ome)\.? [A-Z][A-Za-z]{2}( |$)")
 GREEK_LETTERS = "αβγδεζηθικλμνξοπρστυφχψωΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ"
 # A variable star's designation: one or two capitals before the genitive.
 VARIABLE_PREFIX = re.compile(r"^[A-Z]{1,2} ")
@@ -295,10 +315,16 @@ def chart_name(label, iau, genitives, component):
     designation in the language's spelling (any constellation's genitive
     marks one), or anything with a number in it. `component` says
     Wikidata's item is the bright component of a pair (its English label
-    is the name and an A), so a trailing A comes off in every language."""
+    is the name and an A), so a trailing A comes off in every language.
+    A label Wikidata writes in lower case, as the language would
+    mid-sentence ("põhjanael"), starts with a capital, as a chart prints
+    it."""
     text = re.sub(r"\s*\(.*?\)\s*$", "", label).strip()
+    if SIMBAD.match(text):
+        return None
     if component and len(text) > 1 and text.endswith("A"):
         text = text[:-1].rstrip()
+    text = text[:1].upper() + text[1:]
     low = text.lower()
     if not text or text == iau or any(ch.isdigit() for ch in text):
         return None
@@ -309,6 +335,8 @@ def chart_name(label, iau, genitives, component):
     if "takımyıldız" in low:
         return None
     if any(low == word or low.startswith(word + " ") for word in GREEK_WORDS):
+        return None
+    if LETTER_LAST.search(text):
         return None
     if any(ch in GREEK_LETTERS for ch in text) or CATALOGUE_PREFIX.match(text):
         return None
@@ -383,6 +411,9 @@ def bake_names(stars, genitives, src):
 # a star entry keyed by designation ("ζ Cen") names one star where the
 # data gives two the same IAU name. An empty string keeps the IAU's or
 # the Latin name. Each language was reviewed against its Wikipedia.
+# Where Wikidata's label changed after the September 2026 bake to
+# another spelling of a name already shown, the name as baked is kept
+# here until a reader of the language says otherwise.
 OVERRIDES = {
     "stars": {
         # Wikidata Q3409 and Q3427 carry these on the system's item,
@@ -392,7 +423,11 @@ OVERRIDES = {
         "he": {"Sirius": "סיריוס", "Wasat": ""},
         "ar": {"Sirius": "الشعرى اليمانية", "Vega": "النسر الواقع", "Aljanah": ""},
         # Wikidata's Welsh labels for these two are the French spellings.
-        "cy": {"Aldebaran": "", "Merope": ""},
+        # Sirius is Seren y Ci in Welsh Wikipedia's first sentence and in
+        # Geiriadur Prifysgol Cymru (as Wiktionary's entry cites it);
+        # Capella is "Capella neu yr Afr" in Welsh Wikipedia, citing
+        # Geiriadur yr Academi.
+        "cy": {"Aldebaran": "", "Merope": "", "Sirius": "Seren y Ci", "Capella": "Yr Afr"},
         "da": {
             "Diphda": "", "Marfak": "", "Pearce's Star": "",
         },
@@ -551,6 +586,10 @@ OVERRIDES = {
             "Shedar": "Шедар", "Sirius": "Сіріус", "Suhail": "Сухайль",
             "Sulafat": "Сулафат", "Talitha": "Таліта", "Toliman": "Толіман",
             "Zubenelgenubi": "Зубенельгенубі",
+            # As baked in September 2026; Wikidata now reads Поллукс,
+            # Бекрукс, Беллатрікс, Дубхе and Каус Австраліс.
+            "Pollux": "Полукс", "Mimosa": "Мімоза", "Bellatrix": "Беллатрикс",
+            "Dubhe": "Дубге", "Kaus Australis": "Каус Аустраліс",
         },
         # Vietnamese charts print the Latin names; these few have
         # Sino-Vietnamese names in everyday use, as Vietnamese
@@ -584,6 +623,10 @@ OVERRIDES = {
             "Sirius": "Сириус", "Fomalhaut": "Фомальгаут", "Elnath": "Эльнат",
             "Aludra": "Алудра", "Aspidiske": "Аспидиске", "Sargas": "Саргас",
             "Yildun": "Йильдун",
+            # Two items carry HD 89758, μ UMa (Q66477363) and one labelled
+            # MU Ursae Majoris (Q1335059), and whichever the query service
+            # lists last gives the label; as baked in November 2026.
+            "Tania Australis": "Танийа Южная",
         },
         # Romanian charts print the IAU names; Wikidata's two Romanian
         # labels are a French spelling and a variant. Polaris is the one
@@ -708,23 +751,72 @@ OVERRIDES = {
             "Fumalsamakah": "فم\u200cالسمکه", "Azelfafage": "ظلف\u200cالفرس",
             "La Superba": "لا سوپربا", "Pleione": "", "Pearce's Star": "",
         },
+        # Catalan keeps the names Catalan Wikipedia writes in Catalan
+        # spelling (Sírius, Pòl·lux, Alcíone, Plèione, Estel del Nord) and
+        # titles Merope Mèrope, where Wikidata has the Spanish Mérope. Its
+        # titles Murzim, Schedar, Baham, Minelava, Fum al Samakah, and Nash
+        # are older names or spellings rather than Catalan ones, as Czech
+        # and Slovak found theirs, and Tania Australis's Catalan label is
+        # an English phrase.
+        "ca": {
+            "Alnasl": "", "Biham": "", "Fumalsamakah": "", "Merope": "Mèrope",
+            "Minelauva": "", "Mirzam": "", "Shedar": "", "Tania Australis": "",
+        },
+        # The Croatian, Estonian, Irish, and Lithuanian labels for these
+        # are the French spellings (Aldébaran, Mérope), as the Welsh ones
+        # were, and no Wikipedia in those languages titles the star so;
+        # Irish Alphekka is an older spelling, as Hungarian's was.
+        "hr": {"Aldebaran": "", "Merope": ""},
+        "et": {"Merope": ""},
+        "ga": {"Aldebaran": "", "Alphecca": "", "Merope": ""},
+        "lt": {"Merope": ""},
     },
     "constellations": {
         # Noorali T. Jiwaji, "Namna Ya Kuelewa Nyota Za Mbinguni":
         # https://sites.google.com/site/astronomyintanzania/astronomiakwakiswahili
-        # Only these attested Swahili names are included; the rest keep
-        # their Latin names. This is a display language, not a sky culture.
-        "sw": {"Cru": "Msalaba wa Kusini", "Sco": "Ng'e"},
+        # Only attested Swahili names are included; the rest keep their
+        # Latin names. This is a display language, not a sky culture.
+        # Simba and Mapacha: Jiwaji, "Burudani Ya Sayari Angani", names
+        # the constellations Simba, Nge, Mwindaji, Mapacha and Bikira
+        # (https://sites.google.com/site/astronomyintanzania/burudaniyasayariangani),
+        # and Swahili Wikipedia titles Leo and Gemini "Simba (kundinyota)"
+        # and "Mapacha (kundinyota)". It titles Orion and Virgo Jabari and
+        # Mashuke, so Mwindaji and Bikira wait for a source that settles it.
+        "sw": {"Cru": "Msalaba wa Kusini", "Sco": "Ng'e", "Leo": "Simba", "Gem": "Mapacha"},
         # Welsh Wikipedia titles the constellations by their Latin names,
         # as Wikidata's labels have them, and gives a Welsh name beside
         # the Latin in the first sentence of these eleven articles ("Ursa
-        # Major neu'r Arth Fawr", "Cassiopeia (Cymraeg: Llys Dôn)"). The
-        # names of the zodiac it keeps for the astrological signs.
+        # Major neu'r Arth Fawr", "Cassiopeia (Cymraeg: Llys Dôn)").
         "cy": {
             "Aql": "Yr Eryr", "Aur": "Y Cerbydwr", "Cas": "Llys Dôn", "CrA": "Coron y De",
             "CrB": "Coron y Gogledd", "Cru": "Croes y De", "Cyg": "Yr Alarch",
             "Gem": "Yr Efeilliaid", "Hya": "Y Ddyfrsarff", "UMa": "Yr Arth Fawr",
             "UMi": "Yr Arth Fach",
+            # The zodiac. Welsh Wikipedia's "Sidydd" tabulates the twelve
+            # under the heading Cytser, with the dates the Sun spends in
+            # each constellation, and Wiktionary's Welsh entries give them
+            # as the zodiac constellations. Six are also named so in Welsh
+            # Wikipedia's prose about what lies in them: "Cytser y Tarw"
+            # (Aldebaran), "yng nghytser y Llew" (Regulus, Gliese 436 b),
+            # "y Fantol" (Gliese 581 c and d), "y Sgorpion" (PSR B1620-26c),
+            # "y Saethydd" (2M1207b), "Aquarius, y Dyfrwr" (Nifwl Sadwrn).
+            # The Taurus page of the Clwydian Range and Dee Valley AONB's
+            # Welsh dark-sky guide, "Wedi'i ysgrifennu yn y sêr" (2019),
+            # calls the constellation Y Tarw. Aquarius is Y Dyfrwr, as the
+            # prose has it, rather than Wiktionary's other Y Cariwr Dŵr.
+            "Ari": "Yr Hwrdd", "Tau": "Y Tarw", "Cnc": "Y Cranc", "Leo": "Y Llew",
+            "Vir": "Y Forwyn", "Lib": "Y Fantol", "Sco": "Y Sgorpion", "Sgr": "Y Saethydd",
+            "Cap": "Yr Afr", "Aqr": "Y Dyfrwr", "Psc": "Y Pysgod",
+            # "Seren y Ci ... y cytser Canis Major, y Ci Mawr" (Welsh
+            # Wikipedia, "Sirius"); "gytser y Ci Mawr (Canis Major)" (the
+            # Clwydian guide); and Welsh Wikipedia's "Baner Brasil", whose
+            # Cytser column names Canis Major and Canis Minor y Ci Mawr and
+            # y Ci Bach.
+            "CMa": "Y Ci Mawr", "CMi": "Y Ci Bach",
+            # Welsh Wikipedia's prose: "yng nghytser Ercwlff" (HD 149026 b),
+            # whose article on Hercules gives Ercwlff as the hero's Welsh
+            # name, and "yng nghytser y Forhwch" (WASP-2b).
+            "Her": "Ercwlff", "Del": "Y Forhwch",
         },
         # Czech Wikipedia titles the articles "Souhvězdí Velké medvědice",
         # in the genitive, and Wikidata carries the nominative names the
@@ -747,6 +839,9 @@ OVERRIDES = {
             "Com": "Bereniké Haja", "Eri": "Eridánusz", "Her": "Herkules",
             "Hya": "Északi Vízikígyó", "Ind": "Indián", "Peg": "Pegazus",
             "Per": "Perszeusz",
+            # As baked in September 2026; Wikidata now reads Tábla-hegy,
+            # Főnixmadár and Hajófar.
+            "Men": "Táblahegy", "Phe": "Főnix", "Pup": "Hajófara",
         },
         "de": {
             "CMa": "Großer Hund", "CMi": "Kleiner Hund", "Car": "Kiel des Schiffs",
@@ -807,6 +902,8 @@ OVERRIDES = {
         # "Ofiucus"; Wikidata keeps the Latin for both.
         "ro": {
             "Aql": "Vulturul", "Oph": "Ofiucus",
+            # As baked in September 2026; Wikidata now reads Părul-Berenicei.
+            "Com": "Părul Berenicei",
         },
         "pt": {
             "And": "", "Ant": "Máquina Pneumática", "Aps": "Ave-do-Paraíso", "Aql": "Águia",
@@ -955,6 +1052,9 @@ OVERRIDES = {
             "Pic": "سه\u200cپایه", "Pup": "کشتی\u200cدم", "Pyx": "قطب\u200cنما", "Sex": "سدس",
             "Tri": "سه\u200cسو", "UMa": "دب اکبر", "UMi": "دب اصغر",
         },
+        # Irish Wikipedia titles Carina "An Chíle", the keel; Wikidata's
+        # Irish label keeps the Latin.
+        "ga": {"Car": "An Chíle"},
     },
 }
 
@@ -976,10 +1076,17 @@ def constellation_label(label, latin):
     rather than its name (Polish files them all as "constellation of the
     X" with X declined, which OVERRIDES puts right). Some Dutch labels
     and every Hungarian one carry the word for constellation, which comes
-    off ("Hattyú csillagkép" is Hattyú)."""
+    off ("Hattyú csillagkép" is Hattyú), and so does the Catalan phrase a
+    label may keep from the article's title ("Constel·lació del Burí" is
+    Burí; Catalan Wikipedia titles every constellation so). Wikidata writes
+    a label in lower case where the language would mid-sentence (Irish "an
+    tIolar"); a chart starts it with a capital, as the language's Wikipedia
+    titles it."""
     text = re.sub(r"\s*\(.*?\)\s*$", "", label).strip()
     text = re.sub(r"-sterrenbeeld$", "", text)
     text = re.sub(r" csillagkép$", "", text)
+    text = re.sub(r"^Constel·lació (?:de la |dels |del |de l['’]|d['’]|de )", "", text)
+    text = text[:1].upper() + text[1:]
     if not text or text == latin or text.lower().startswith("gwiazdozbiór "):
         return None
     return text
