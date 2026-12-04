@@ -12,14 +12,11 @@ thread pools for fetching tiles (`shared_pool`).  What a tile is and
 where it comes from is the caller's: each hands the stitch a fetcher.
 """
 
-import atexit
 import math
 import threading
 from collections.abc import Callable
-# imported before the exit hook below is registered, so the hook runs
-# ahead of the pool threads' join (threading runs exit hooks newest first)
-from concurrent.futures import ThreadPoolExecutor
 
+from linecast._fanout import Pool
 from linecast.terminal.framebuffer import cell_aspect
 
 TILE_SIZE = 256
@@ -63,12 +60,11 @@ def pick_zoom(bbox, w, max_zoom):
 
 
 # The process's tile pools by name; None marks one closed for good.
-_pools: dict[str, ThreadPoolExecutor | None] = {}
+_pools: dict[str, Pool | None] = {}
 _pool_lock = threading.Lock()
-_exiting = False     # every pool is closed, including any not yet made
 
 
-def shared_pool(name: str, workers: int) -> ThreadPoolExecutor | None:
+def shared_pool(name: str, workers: int) -> Pool | None:
     """The process's one pool called `name`, or None once it is closed.
 
     The first call makes it, with `workers` threads named after it.
@@ -78,40 +74,27 @@ def shared_pool(name: str, workers: int) -> ThreadPoolExecutor | None:
     arrived late.  A caller that wants its work kept apart from another
     kind — the map's view from its guesses — asks for a pool by a name
     of its own.
+
+    The threads are daemons (linecast._fanout.Pool), so nothing here
+    has to be closed for the process to leave promptly.
     """
     with _pool_lock:
         if name not in _pools:
-            if _exiting:
-                return None
-            _pools[name] = ThreadPoolExecutor(max_workers=workers,
-                                              thread_name_prefix=name)
+            _pools[name] = Pool(workers, name)
         return _pools[name]
 
 
 def close_pools(*names: str) -> None:
-    """Drop the queued work of the named pools, or of every pool, and
-    make no more of them.  With no names it runs at interpreter exit.
-
-    Pool threads are not daemons, and the interpreter joins them on the
-    way out; each would work through its queue before it saw the
-    sentinel, so quitting mid-animation, or with a queue of guessed
-    tiles, would be a wait at the door.  Cancelling the queues leaves
-    only the fetches already in flight.  Registered with threading's
-    exit hooks, which run before the join; atexit's run after it.
-    """
-    global _exiting
+    """Drop the queued work of the named pools and make no more of them:
+    for a caller whose queue is moot before the process ends, as the
+    map's guessed tiles are when the live map quits.  Fetches already
+    in flight finish on their own."""
     with _pool_lock:
-        if not names:
-            _exiting = True
-            names = tuple(_pools)
         closing = [_pools.get(name) for name in names]
         _pools.update(dict.fromkeys(names))
     for pool in closing:
         if pool is not None:
-            pool.shutdown(wait=False, cancel_futures=True)
-
-
-getattr(threading, "_register_atexit", atexit.register)(close_pools)
+            pool.close(cancel=True)
 
 
 def stitch_xyz(fetch_tile: Callable[[int, int, int], tuple[int, int, bytearray] | None],
@@ -156,8 +139,8 @@ def stitch_xyz(fetch_tile: Callable[[int, int, int], tuple[int, int, bytearray] 
 
     pool = shared_pool("tiles", _TILE_WORKERS)
     if pool is None:
-        # closed at exit: a fetch now would only hold the exit up, so
-        # the stitch fails and its caller gives the frame up
+        # closed by its owner: the stitch fails and its caller gives
+        # the frame up
         raise RuntimeError("the tile pool is closed")
     tiles = list(pool.map(load, coords))
 

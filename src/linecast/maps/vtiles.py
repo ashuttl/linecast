@@ -512,12 +512,8 @@ def stand_down() -> None:
 
 
 def shutdown() -> None:
-    """Drop the pools without waiting on what is still queued.
-
-    Pool threads are not daemons, so the interpreter joins them on the
-    way out and a queue of guesses becomes a wait at the door. The live
-    map calls this as it quits; _xyz's exit hook closes every pool on
-    every other way out.
+    """Drop the pools and what is still queued in them. The live map
+    calls this as it quits, so no guess is fetched on the way out.
     """
     stand_down()
     close_pools(_VIEW, _PREFETCH)
