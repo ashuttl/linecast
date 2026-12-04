@@ -2,12 +2,12 @@
 
 LibreWXR and RainViewer both publish a weather-maps.json index (host +
 past/nowcast frame lists) and serve standard XYZ (Web-Mercator) tiles at
-{host}{path}/{size}/{z}/{x}/{y}/{color}/{options}.png.  Our basemap is
-equirectangular (EPSG:4326), so we fetch the Web-Mercator tiles covering the
-view and hand them to _xyz.reproject_xyz, which stitches them into a canvas
-and resamples per output pixel back to lat/lon — the basemap and radar stay
-aligned and everything downstream (build_radar_buffer / compose) is
-unchanged.
+{host}{path}/{size}/{z}/{x}/{y}/{color}/{options}.png.  Our view is the
+camera's (radar.window), a patch of the sphere, so we fetch the Web-Mercator
+tiles covering its ground and hand them to _xyz.reproject_xyz, which stitches
+them into a canvas and reads each output pixel's own latitude and longitude
+out of it — the basemap and radar stay aligned and everything downstream
+(build_radar_buffer / compose) is unchanged.
 
 Providers differ only in the constants captured by a Provider instance:
 index URL, colour scheme, zoom ceiling, and cache directory.
@@ -188,7 +188,9 @@ def reproject(provider: Provider, host: str, path: str, bbox: tuple[float, float
               smooth: bool = False,
               transform: Callable[[bytearray], Any] | None = None,
               ) -> tuple[int, int, bytearray]:
-    """Fetch the tiles covering `bbox` and resample to a `w`×`h` EPSG:4326 RGBA.
+    """Fetch the tiles under the view `bbox` names and resample to its
+    `w`×`h` window, RGBA: the camera's, or the flat grid where that is
+    the same picture.
 
     Returns (w, h, bytearray) — same shape decode_rgba yields, so it drops
     straight into build_radar_buffer.  `smooth` asks for the bilinear pass
@@ -233,7 +235,13 @@ def reproject(provider: Provider, host: str, path: str, bbox: tuple[float, float
         missed.append((z_, x, y))
         return None
 
-    result = reproject_xyz(fetch, bbox, w, h, z, smooth=smooth)
+    from linecast.radar import window
+    cam = window.camera(bbox, w, h // 2)
+    if cam is None:
+        result = reproject_xyz(fetch, bbox, w, h, z, smooth=smooth)
+    else:
+        result = reproject_xyz(fetch, bbox, w, h, z, smooth=smooth,
+                               grid=window.grid(cam, w, h), ground=cam.bounds)
     if missed:
         raise IncompleteFrame(len(missed), len(wanted))
     return result

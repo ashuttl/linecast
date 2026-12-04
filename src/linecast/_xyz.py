@@ -211,7 +211,8 @@ def _paste(canvas, canvas_w, ox, oy, tile):
 
 def reproject_xyz(fetch_tile: Callable[[int, int, int], tuple[int, int, bytearray] | None],
                   bbox: tuple[float, float, float, float], w: int, h: int, z: int,
-                  smooth: bool = False) -> tuple[int, int, bytearray]:
+                  smooth: bool = False, grid=None, ground=None,
+                  ) -> tuple[int, int, bytearray]:
     """Stitch the XYZ tiles covering `bbox` at zoom `z`; resample to EPSG:4326.
 
     The Web-Mercator stitch + equirectangular resample is service-agnostic —
@@ -224,6 +225,12 @@ def reproject_xyz(fetch_tile: Callable[[int, int, int], tuple[int, int, bytearra
     cells.  Returns (w, h, bytearray RGBA).
     """
     minlon, minlat, maxlon, maxlat = bbox
+    if grid is not None:
+        # a window that is not a box of longitude and latitude: `grid`
+        # says what is under each output sample, and `ground` is the
+        # box that holds all of it
+        stitched = stitch_xyz(fetch_tile, ground, z)
+        return w, h, _sample_grid(stitched, grid, w, h, smooth)
     canvas, canvas_w, canvas_h, org_x, org_y, world = \
         stitch_xyz(fetch_tile, bbox, z)
     if smooth:
@@ -256,6 +263,71 @@ def reproject_xyz(fetch_tile: Callable[[int, int, int], tuple[int, int, bytearra
             di = di_row + ox * 4
             out[di:di + 4] = canvas[si:si + 4]
     return w, h, out
+
+
+def _sample_grid(stitched, grid, w, h, smooth):
+    """A stitched canvas read at each sample of `grid`, rows of
+    (lat, lon) or None.  Nearest tile pixel, or with `smooth` the
+    bilinear blend `_smooth_gray` makes of raw reflectivity."""
+    canvas, canvas_w, canvas_h, org_x, org_y, world = stitched
+    out = bytearray(w * h * 4)
+    alpha = canvas[3::4] if smooth else None
+    log, sin, radians, floor = math.log, math.sin, math.radians, math.floor
+    four_pi = 4 * math.pi
+    for oy in range(h):
+        di = oy * w * 4 - 4
+        for at in grid[oy]:
+            di += 4
+            if at is None:
+                continue
+            lat, lon = at
+            s = sin(radians(lat))
+            if s > 0.9999 or s < -0.9999:
+                continue
+            fx = ((lon + 180.0) / 360.0 * world - org_x) % world
+            fy = (0.5 - log((1 + s) / (1 - s)) / four_pi) * world - org_y
+            if not smooth:
+                cx, cy = floor(fx), floor(fy)
+                if 0 <= cx < canvas_w and 0 <= cy < canvas_h:
+                    si = (cy * canvas_w + cx) * 4
+                    out[di:di + 4] = canvas[si:si + 4]
+                continue
+            fx -= 0.5
+            fy -= 0.5
+            x0, y0 = floor(fx), floor(fy)
+            if x0 < -1 or x0 >= canvas_w or y0 < -1 or y0 >= canvas_h:
+                continue
+            tx, ty = fx - x0, fy - y0
+            xa = min(max(x0, 0), canvas_w - 1)
+            xb = min(max(x0 + 1, 0), canvas_w - 1)
+            r0 = min(max(y0, 0), canvas_h - 1) * canvas_w
+            r1 = min(max(y0 + 1, 0), canvas_h - 1) * canvas_w
+            a00, a10 = alpha[r0 + xa], alpha[r0 + xb]
+            a01, a11 = alpha[r1 + xa], alpha[r1 + xb]
+            if not (a00 or a10 or a01 or a11):
+                continue
+            a_sum = g_sum = s_sum = 0.0
+            for idx, a, wgt in ((r0 + xa, a00, (1 - ty) * (1 - tx)),
+                                (r0 + xb, a10, (1 - ty) * tx),
+                                (r1 + xa, a01, ty * (1 - tx)),
+                                (r1 + xb, a11, ty * tx)):
+                if not a or not wgt:
+                    continue
+                wgt *= a
+                a_sum += wgt
+                gray = canvas[idx * 4]
+                if gray >= 128:
+                    s_sum += wgt
+                    gray -= 128
+                g_sum += wgt * gray
+            if a_sum <= 0:
+                continue
+            gray = int(g_sum / a_sum + 0.5)
+            if s_sum * 2 >= a_sum:
+                gray += 128
+            out[di] = out[di + 1] = out[di + 2] = gray
+            out[di + 3] = int(a_sum + 0.5)
+    return out
 
 
 def _smooth_gray(canvas, canvas_w, canvas_h, org_x, org_y, world, bbox, w, h):

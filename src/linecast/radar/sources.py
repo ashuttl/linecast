@@ -11,7 +11,7 @@ A source exposes:
                             credit shown as it is.
   .current_frames()       — ordered Frame list, oldest → newest (may include
                             forecast frames flagged .future)
-  .frame_rgba(bbox, gw, hc, frame) → (pw, ph, rgba)  at gw × hc*2, EPSG:4326
+  .frame_rgba(bbox, gw, hc, frame) → (pw, ph, rgba)  at gw × hc*2, as the window sees it
 
 Region routing: LibreWXR is primary everywhere — real radar composites for
 North America / Europe / East Asia, model precipitation elsewhere, nowcast
@@ -166,7 +166,27 @@ class IEMSource:
 
     def frame_rgba(self, bbox: tuple[float, float, float, float], gw: int, hc: int,
                    frame: Frame) -> tuple[int, int, bytearray]:
-        return fetch_frame(bbox, gw, hc * 2, frame.time)
+        from linecast.radar import window
+        cam = window.camera(bbox, gw, hc)
+        if cam is None:
+            return fetch_frame(bbox, gw, hc * 2, frame.time)
+        # the server draws a box of longitude and latitude: ask for the
+        # one that holds the window, finer than the screen, and read
+        # each sample of the window out of it
+        w, h = gw, hc * 2
+        west, south, east, north = ground = cam.bounds
+        pw, ph, src = fetch_frame(ground, w * 2, h * 2, frame.time)
+        out = bytearray(w * h * 4)
+        kx, ky = pw / (east - west), ph / (north - south)
+        for oy, row in enumerate(window.grid(cam, w, h)):
+            for ox, at in enumerate(row):
+                if at is None:
+                    continue
+                sx, sy = int((at[1] - west) * kx), int((north - at[0]) * ky)
+                if 0 <= sx < pw and 0 <= sy < ph:
+                    si, di = (sy * pw + sx) * 4, (oy * w + ox) * 4
+                    out[di:di + 4] = src[si:si + 4]
+        return w, h, out
 
 
 class _TileSource:
