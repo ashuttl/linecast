@@ -8,6 +8,8 @@ linecast speaks ten more languages: Latin, Catalan, Croatian, Estonian, Latvian,
 
 Weather's hourly chart has a strip for the wind gusts and a line at the freezing point, and it shows more hours in a wide window.
 
+Radar draws its map as a patch of the globe, as maps does, so a wide view in the north keeps its shape.
+
 Changes you may notice:
 
 - Languages: Latin. `linecast language la`, or `--lang la` on any command, puts every view in Latin, with ordinary dates and digits and place names as Vicipaedia has them (Londinium, Novum Eboracum). The Moon's panel numbers the day of the Moon as the Martyrology does, luna I to luna XXX. No Latinist has read it yet; corrections are welcome in an [issue](https://github.com/ashuttl/linecast/issues).

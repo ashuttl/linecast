@@ -351,6 +351,8 @@ def main():
         calibrate_from_terminal()
     spin = Spinner(rs("loading", runtime.lang))
     spin.start()
+    # --zoom stops where the - key does: past it the disk only shrinks
+    args.zoom = min(MAX_ZOOM, args.zoom)
     try:
         lat, lon, country, location_name, runtime = place_for(args, runtime, zone=True)
         # a place set somewhere else has its own clock, which the frames'
