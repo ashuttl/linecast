@@ -131,11 +131,25 @@ def credit_rungs(source, lang, radar=True):
     return f"{text} · {licence}", f"{name} · {licence}"
 
 
+# How wide the place in the header is: the cells a click opens the
+# location menu from
+_place_width = 0
+
+
+def place_width():
+    return _place_width
+
+
 def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
                  marker=None, runtime=None, block=True, pan_offset=(0, 0),
                  theme_menu=None, mouse_pos=None, layer="radar",
-                 layers=frozenset(), alerts=True, **_):
+                 layers=frozenset(), alerts=True, location_menu=False,
+                 menu="", **_):
     """One frame of the radar, and whether its image failed to load.
+
+    *location_menu* marks the place in the header as the control that
+    opens the menu, and *menu* is the menu itself, or its note, drawn
+    over everything else that floats.
 
     Returns (text, failed).  A blocking render (--print) fetches the
     displayed frame itself, and when it fails main() falls down the
@@ -342,8 +356,10 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
         tag += " · " + rs("echo_pct" if layer == "radar" else "cloud_pct",
                           lang, pct=f"{echo:.0f}")
 
+    mark = " \u25bc" if location_menu else ""
+
     def _header(place_str):
-        return (f"{fg(*MUTED)}{place_str}"
+        return (f"{fg(*MUTED)}{place_str}{mark}"
                 f"{RESET}  {fg(*DIM)}{icon} {_fmt_local(when, use_24h)} · {age}{tag}"
                 f"{RESET}")
 
@@ -351,8 +367,11 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
     over = visible_len(header) - cols
     room = visible_len(place) - over
     if over > 0 and room > 1:  # squeeze the place name first, by cells
-        header = _header(fit(place, room))
+        place = fit(place, room)
+        header = _header(place)
     header = pad(header, cols)
+    global _place_width
+    _place_width = min(cols, visible_len(place + mark))
 
     # footer: attribution + scrubber + controls, dropping pieces that don't fit
     if err:
@@ -388,7 +407,7 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
         floating = _build_hover_chip(
             warns, conditions, mouse_pos, bbox, graph_w, height_cells,
             cols, rows, use_24h)
-    return overlay(out, floating), err is not None
+    return overlay(out, floating + menu), err is not None
 
 
 @exits_on_user_error

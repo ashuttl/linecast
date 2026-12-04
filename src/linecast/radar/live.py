@@ -2,13 +2,14 @@
 
 main() settles the arguments, resolves the location and picks the
 source, then runs render_radar under live_loop as a RadarApp — the
-state that gives the view its hands: zoom, drag, the layer keys and
-the theme picker.  --print renders once and exits.  Everything drawn
+state that gives the view its hands: zoom, drag, the layer keys, the
+theme picker and the location menu.  --print renders once and exits.  Everything drawn
 is in radar.view; the frames and their prefetcher are in radar.frames.
 """
 
 import os
 import sys
+import threading
 
 from linecast.radar import frames as _frames
 from linecast.radar import sources as _sources
@@ -22,11 +23,13 @@ from linecast.radar.iem import FRAME_STEP
 from linecast.radar.sources import (
     DEFAULT_THEME, THEMES, _in_conus, get_source, theme_id,
 )
+from linecast.radar import ui as _ui
 from linecast.radar.ui import ThemePicker
 from linecast._runtime import RuntimeConfig, place_for, set_current
 from linecast._parsers import radar_parser
 from linecast.terminal.spinner import Spinner
-from linecast.radar.view import LAYERS, parse_layers, render_radar
+from linecast.radar.view import LAYERS, parse_layers, place_width, render_radar
+from linecast.weather.location_menu import LocationMenu
 
 
 def view_lat(lat):
@@ -40,15 +43,19 @@ def view_lat(lat):
     return max(-80.0, min(80.0, lat))
 
 
-class RadarApp(LiveApp):
+class RadarApp(LocationMenu, LiveApp):
     """The live radar's state and keys, run under live_loop.
 
     The centre pans while the marker stays at the true location; the
     layer keys toggle the condition layers and the warning outlines and
     cycle radar and satellite; + and - zoom; t opens the theme picker, which takes
     every key while open.  A theme change swaps the source for one
-    with the same index, so nothing is fetched again.
+    with the same index, so nothing is fetched again.  l, / or a click
+    on the place opens the location menu (LocationMenu), and a place
+    chosen from it becomes the marker and the centre.
     """
+
+    LOG_AREA = 'radar'
 
     interval = FRAME_STEP   # pick up a new composite every 5 min
     mouse = True
@@ -58,7 +65,7 @@ class RadarApp(LiveApp):
     help_view = 'radar'
 
     def __init__(self, runtime, lat, lon, location_name, zoom, layers,
-                 layer, theme):
+                 layer, theme, country=""):
         self.runtime = runtime
         self.home = (lat, lon)         # the marker stays at the true location
         self.location_name = location_name
@@ -71,11 +78,81 @@ class RadarApp(LiveApp):
         self.theme = theme             # active theme id (the picker updates it)
         self.pan_preview = (0, 0)      # live cell offset while a drag is in progress
         self.picker = ThemePicker()
+        self.country = country
+        from linecast.weather.locations import LocationPicker
+        self.locations = LocationPicker(runtime.lang if runtime else 'en', align='left')
+        self._update_location_picker()
+        self._state_lock = threading.RLock()
+        self._generation = 0
+        self._loading = None
+        self._location_result = None
+        self._location_worker = None
 
     def title(self):
         return window_title('radar', self.location_name)
 
+    # --- the location menu (LocationMenu) ---------------------------------
+    def _here(self):
+        return self.home
+
+    def _label(self):
+        lat, lon = self.home
+        return self.location_name or f"{lat:.2f}, {lon:.2f}"
+
+    def _load_place(self, place, stale):
+        """The place's time zone, which the frames' times are told in,
+        and its country, kept for saving it as the default.  The map
+        needs neither, so a lookup that fails costs only itself."""
+        from linecast._fanout import Fanout
+        from linecast._geocode import reverse_geocode
+        from linecast._location import location_tzinfo
+        fanout = Fanout()
+        zone = fanout.submit(location_tzinfo, place.lat, place.lon)
+        named = fanout.submit(reverse_geocode, place.lat, place.lon,
+                              lang=self.runtime.lang)
+        return dict(
+            zone=fanout.settle(zone, "place time zone", tag="radar",
+                               note="the machine's zone"),
+            country=fanout.settle(named, "place country", ("", "", ""), tag="radar",
+                                  note="saved without a country")[1] or "")
+
+    def _place_failed(self, place, result):
+        return None  # the map moves whatever the lookups came to
+
+    def _commit_place(self, place, result):
+        result = result if isinstance(result, dict) else {}
+        self.home = (place.lat, place.lon)
+        self.lat, self.lon = view_lat(place.lat), place.lon
+        self.location_name = place.name
+        self.country = result.get("country", "")
+        self.pan_preview = (0, 0)
+        _ui.use_zone(result.get("zone"))
+        self._route()
+
+    def _on_place(self, col, row):
+        return row == 1 and col <= place_width()
+
+    def _route(self):
+        """Re-pick the source when the centre has crossed the CONUS
+        boundary and the one in hand isn't LibreWXR: the natural moment
+        to retry it after a fallback (a themed RainViewer is still a
+        fallback).  The pick may wait on the network, so it lands
+        later, off this thread."""
+        r = _in_conus(self.lat, self.lon)
+        if r != self.region:
+            self.region = r
+            if getattr(_frames.source(), "kind", None) != "lwxr":
+                _frames.reroute(self.lat, self.lon, N_FRAMES, self.theme)
+
+    def on_click(self, col, row):
+        if self.picker.is_open:
+            self.picker.close()  # one panel at a time
+            return True
+        return super().on_click(col, row)
+
     def on_action(self, key):
+        if super().on_action(key):
+            return True
         if key in ('w', 'a', 's', 'd'):
             cols, rows = get_terminal_size()
             gw, hc = max(20, cols), max(8, rows - 2)
@@ -108,7 +185,10 @@ class RadarApp(LiveApp):
         return True
 
     def intercept(self, action):
-        """Route keys to the theme picker; everything else passes through."""
+        """Route keys to the location menu while it is open, else to the
+        theme picker; everything else passes through."""
+        if super().intercept(action):
+            return True
         source = _frames.source()
         if not self.picker.handle(action, getattr(source, "themes", None),
                                   getattr(source, "theme", None)):
@@ -121,13 +201,19 @@ class RadarApp(LiveApp):
         return True
 
     def on_wheel(self, direction, col, row):
-        """The wheel moves the theme picker's highlight while it is open,
-        as the arrows do; otherwise it steps the frames."""
+        """The wheel moves the highlight of the location menu or the
+        theme picker while one is open, as the arrows do; otherwise it
+        steps the frames."""
+        answer = super().on_wheel(direction, col, row)
+        if answer is not NotImplemented:
+            return answer
         if not self.picker.is_open:
             return NotImplemented
         return self.intercept('fwd' if direction > 0 else 'back')
 
     def on_drag(self, dcol, drow, done):
+        if self.locations.active:
+            return False  # the map stays put under the menu
         if not done:
             # mid-drag: update the screen-space preview offset only
             changed = self.pan_preview != (dcol, drow)
@@ -145,27 +231,23 @@ class RadarApp(LiveApp):
         lon_span = maxlon - minlon
         self.lat = view_lat(self.lat + drow * self.zoom / hc)
         self.lon = wrap_lon(self.lon + -dcol * lon_span / gw)
-        # crossing the CONUS boundary re-picks the source when the one in
-        # hand isn't LibreWXR: the natural moment to retry it after a
-        # fallback (a themed RainViewer is still a fallback).  The pick
-        # may wait on the network, so it lands later, off this thread.
-        r = _in_conus(self.lat, self.lon)
-        if r != self.region:
-            self.region = r
-            if getattr(_frames.source(), "kind", None) != "lwxr":
-                _frames.reroute(self.lat, self.lon, N_FRAMES, self.theme)
+        self._route()
         return True
 
     def play_gate(self):
         return not _frames.buffering()
 
     def render(self, play_frame=0, playing=True, mouse_pos=None, **_):
+        with self._state_lock:
+            self._finish_location()
         themes = getattr(_frames.source(), "themes", None)
         text, _failed = render_radar(
             self.lat, self.lon, self.location_name, self.zoom,
             play_frame=play_frame, playing=playing,
             marker=self.home,
-            runtime=self.runtime, block=False, mouse_pos=mouse_pos,
+            runtime=self.runtime, block=False,
+            mouse_pos=None if self.locations.active else mouse_pos,
+            location_menu=True, menu=self.menu_overlay(*get_terminal_size()),
             pan_offset=self.pan_preview,
             layers=frozenset(self.layers),
             alerts=self.alerts,
@@ -229,11 +311,10 @@ def main():
     spin = Spinner(rs("loading", runtime.lang))
     spin.start()
     try:
-        lat, lon, _country, location_name, runtime = place_for(args, runtime, zone=True)
+        lat, lon, country, location_name, runtime = place_for(args, runtime, zone=True)
         # a place set somewhere else has its own clock, which the frames'
         # times are told in, as sky and sunshine tell theirs
         from linecast._location import location_is_pinned, location_tzinfo
-        from linecast.radar import ui as _ui
         _ui.use_zone(location_tzinfo(lat, lon) if location_is_pinned(args.location) else None)
 
         # The place's name is for the header, and the source's index is
@@ -270,4 +351,4 @@ def main():
     # a background index refresh that adds a frame repaints the timeline
     _sources.on_index_refresh = nudge
     RadarApp(runtime, lat, lon, location_name, args.zoom, layers, layer,
-             theme).run()
+             theme, country=country or "").run()

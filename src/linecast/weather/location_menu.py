@@ -1,4 +1,4 @@
-"""The location menu's part in a live view, for weather and tides.
+"""The location menu's part in a live view, for weather, tides and radar.
 
 The menu itself, with the recent places and the search, is
 weather/locations.py; this is what a view does with it.  It is kept
@@ -27,7 +27,7 @@ class LocationMenu:
     """The location menu of a live view, mixed in before LiveApp: `l` or
     a click on the place opens it, `/` opens it on the search, and a
     place chosen from it loads in the background while the view keeps
-    painting the place it has.  Weather and tides both have it.
+    painting the place it has.  Weather, tides and radar have it.
 
     The view sets `locations` (a LocationPicker), `_state_lock`,
     `_generation`, `_loading`, `_location_result`, `_location_worker`

@@ -1,4 +1,4 @@
-"""Recent places and the location menu, for weather and tides."""
+"""Recent places and the location menu, for weather, tides and radar."""
 
 import os
 

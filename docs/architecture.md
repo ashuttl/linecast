@@ -189,7 +189,7 @@ Weather's data is the forecast as Open-Meteo sends it, a dict with its `current`
 - `forecast.py`, `air.py`, `historical.py`, `hourly_history.py` — Open-Meteo's forecast, air quality and archive.
 - `observed.py` — the Aviation Weather Center's airport reports.
 - `alert_feeds/` — the alert services, a module each. `ALERT_FEEDS` in the `__init__` routes a country to its service.
-- `locations.py`, `location_menu.py` — the recent places menu, which tides uses too.
+- `locations.py`, `location_menu.py` — the recent places menu, which tides and radar use too.
 
 `prose.py`, at the top level, is a bench for the forecast in words, hidden from the command list.
 
