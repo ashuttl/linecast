@@ -614,3 +614,44 @@ class TestMarshalledBasemap:
         assert not mine.exists()
         assert theirs.read_bytes() == b"theirs"
         assert len(list(root.glob(f"basemap_{tag}_*.marshal"))) == 1
+
+
+class TestStateLinesByScale:
+    """State and province lines leave a view too wide to tell them apart."""
+
+    def setup_method(self):
+        self._original_data = basemap_mod._DATA
+        # a state line along 1°N and a country line along 1°S
+        basemap_mod._DATA = {
+            "land": [], "lakes": [], "cities": [],
+            "borders": [[(-4.0, 1.0), (4.0, 1.0)], [(-4.0, -1.0), (4.0, -1.0)]],
+            "states": 1,
+        }
+
+    def teardown_method(self):
+        basemap_mod._DATA = self._original_data
+
+    @staticmethod
+    def _inked_rows(bm):
+        return [y for y, row in enumerate(bm.dots) if any(row)]
+
+    def test_a_close_view_draws_both(self):
+        # 10 rows over 10° of latitude: one row a degree
+        bm = Basemap((-5.0, -5.0, 5.0, 5.0), 20, 10)
+        assert self._inked_rows(bm) == [4, 6]
+
+    def test_a_wide_view_keeps_only_the_country_line(self):
+        # 8 rows over the same 10°
+        bm = Basemap((-5.0, -5.0, 5.0, 5.0), 20, 8)
+        rows = self._inked_rows(bm)
+        assert len(rows) == 1 and rows[0] >= 4
+
+    def test_data_without_a_count_draws_every_line(self):
+        del basemap_mod._DATA["states"]
+        bm = Basemap((-5.0, -5.0, 5.0, 5.0), 20, 8)
+        assert len(self._inked_rows(bm)) == 2
+
+    def test_the_vendored_count_splits_states_from_countries(self):
+        basemap_mod._DATA = self._original_data
+        data = basemap_mod.load_data()
+        assert 0 < data["states"] < len(data["borders"])

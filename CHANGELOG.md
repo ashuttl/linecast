@@ -37,6 +37,7 @@ Changes you may notice:
 - Weather: After half an inch of rain or 5 cm of snow, the prose gives the last day's total even on a day with a lot else to say.
 - Radar: The map is drawn as a patch of the globe, as `linecast maps` draws it, so a wide view far from the equator no longer stretches the north. Greenland is its true size beside Europe, and zooming out now goes as far as the whole planet. Suggested by [@nkh](https://github.com/nkh) in [#163](https://github.com/ashuttl/linecast/issues/163).
 - Radar: Dragging the map turns it under the pointer as you move, where it used to slide the last picture and redraw when you let go.
+- Radar: State and province lines drop out of a wide view, where they ran together, and leave the country borders.
 - Radar: Click the place name or press `l` to change location, as in weather and tides. Press `/` to search for a place.
 - Contributors: CONTRIBUTING.md says where the sky's and the map's names live and what a new name needs.
 

@@ -33,6 +33,13 @@ BORDER = (108, 110, 130)
 CITY = (225, 225, 235)
 CITY_LABEL = (155, 160, 175)
 
+# State and province lines are drawn only while the view is close enough
+# to tell one from the next.  Wider than this they close up into a
+# stipple over the nine large countries Natural Earth has them for
+# (Russia, the United States, China, India, Brazil and four more) and
+# bury the country borders.
+STATES_MIN_ROWS_PER_DEGREE = 1.0
+
 # The sea is a solid block-colour fill (not a braille stipple), so the radar
 # echo keeps its full half-block resolution over water and glyphs drawn on
 # top don't have to knock a hole in a stipple to stay legible.  Derived from
@@ -479,7 +486,7 @@ class DotLayer:
 class Basemap(DotLayer):
     """Pre-rasterised braille geography for one (bbox, size). Reused per frame."""
 
-    _CACHE_FMT = 2
+    _CACHE_FMT = 3
 
     def __init__(self, bbox, graph_w, height_cells, camera=None, store=True):
         super().__init__(bbox, graph_w, height_cells, camera)
@@ -622,7 +629,16 @@ class Basemap(DotLayer):
         # for the ocean coast.
         coast += [ring for rings in data.get("lakes", ()) for ring in rings]
         self._draw_lines(coast, COAST)
-        self._draw_lines(data["borders"], BORDER)
+        borders = data["borders"]
+        if self._rows_per_degree() < STATES_MIN_ROWS_PER_DEGREE:
+            borders = borders[data.get("states", 0):]
+        self._draw_lines(borders, BORDER)
+
+    def _rows_per_degree(self):
+        """How many rows of the window a degree of latitude takes."""
+        if self.camera is not None:
+            return self.height_cells / self.camera.zoom
+        return self.height_cells / (self.bbox[3] - self.bbox[1])
 
     def _clear_space(self):
         """Take the sea and the ink off whatever of the window is space."""

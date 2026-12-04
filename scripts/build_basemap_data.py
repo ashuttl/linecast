@@ -798,8 +798,10 @@ def main():
     lakes = _polys([f for f in _load("ne_10m_lakes.geojson")
                     if _feature_area_km2(f) >= LAKE_MIN_KM2],
                    eps=EPS_COAST, min_ring=4)
-    borders = (_lines(_load("ne_50m_admin_1_states_provinces_lines.geojson"), eps=EPS_BORDER)
-               + _lines(_load("ne_50m_admin_0_boundary_lines_land.geojson"), eps=EPS_BORDER))
+    # state and province lines first, then countries: "states" counts the
+    # first kind, so a wide view can leave them out
+    states = _lines(_load("ne_50m_admin_1_states_provinces_lines.geojson"), eps=EPS_BORDER)
+    borders = states + _lines(_load("ne_50m_admin_0_boundary_lines_land.geojson"), eps=EPS_BORDER)
 
     # 1:10m places (the 1:50m set is mostly capitals — it misses mid-size
     # cities like Portland, ME), filtered to keep the file reasonable
@@ -824,7 +826,8 @@ def main():
     marine.sort(key=lambda m: m[1])
 
     data = {"region": list(REGION), "land": land, "lakes": lakes,
-            "borders": borders, "cities": cities, "marine": marine}
+            "borders": borders, "states": len(states),
+            "cities": cities, "marine": marine}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     # mtime=0 keeps the archive byte-identical across rebuilds of same input.
     # ensure_ascii=False stores CJK/other translations as raw UTF-8 (smaller
