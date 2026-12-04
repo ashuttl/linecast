@@ -1125,6 +1125,26 @@ class TestSearch:
         assert next_rising(canopus, scene_at, NIGHT) is None
         assert "never rises" in describe_rising(canopus, None, _runtime())
 
+    @pytest.mark.parametrize("name, start, clock", [
+        # Alphard rises in the hour the clocks go back over and repeat
+        ("Alphard", datetime(2026, 10, 31, 22, 0), "01:10 EST"),
+        # Altair rises just after the hour the clocks skip
+        ("Altair", datetime(2026, 3, 7, 22, 0), "03:09 EDT"),
+    ])
+    def test_the_rising_is_timed_across_a_change_of_clock(self, name, start, clock):
+        from linecast.sky.search import next_rising, search
+        new_york = ZoneInfo("America/New_York")
+        start = start.replace(tzinfo=new_york)
+
+        def scene_at(dt):
+            return Scene(dt.astimezone(timezone.utc), 40.71, -74.01)
+
+        star = search(name, self._pool())[0]
+        when, _az = next_rising(star, scene_at, start)
+        assert when.strftime("%H:%M %Z") == clock
+        before = when.astimezone(timezone.utc) - timedelta(seconds=20)
+        assert star.up(scene_at(when)) and not star.up(scene_at(before))
+
     def test_the_panel_flies_or_offers_the_moment(self):
         from linecast.sky.live import SkyApp
         app = SkyApp(lambda: NIGHT, LAT, LNG, _runtime(live=True))
