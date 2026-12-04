@@ -1145,6 +1145,26 @@ class TestSearch:
         before = when.astimezone(timezone.utc) - timedelta(seconds=20)
         assert star.up(scene_at(when)) and not star.up(scene_at(before))
 
+    @pytest.mark.parametrize("name, start", [
+        ("Alphard", datetime(2026, 10, 31, 22, 0)),   # the clocks go back
+        ("Altair", datetime(2026, 3, 7, 22, 0)),      # the clocks go forward
+    ])
+    def test_the_jump_lands_after_the_rising_across_a_change_of_clock(self, name, start):
+        from linecast.sky.live import SkyApp
+        from linecast.sky.search import search
+        start = start.replace(tzinfo=ZoneInfo("America/New_York"))
+        app = SkyApp(lambda: start, 40.71, -74.01, _runtime(live=True))
+        star = search(name, self._pool())[0]
+        app.search.start()
+        app.go_to(star)
+        when, _target = app.search.jump
+        app.jump()
+        landed = app.moment()
+        passed = landed.astimezone(timezone.utc) - when.astimezone(timezone.utc)
+        assert abs(passed - timedelta(minutes=25)) <= timedelta(seconds=30)
+        assert star.up(app.scene_at(landed))
+        app.stop()
+
     def test_the_panel_flies_or_offers_the_moment(self):
         from linecast.sky.live import SkyApp
         app = SkyApp(lambda: NIGHT, LAT, LNG, _runtime(live=True))

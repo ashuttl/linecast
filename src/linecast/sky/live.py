@@ -275,8 +275,15 @@ class SkyApp(LiveApp):
 
     # -- time ------------------------------------------------------------
     def moment(self):
-        from datetime import timedelta
-        return self.now_fn() + timedelta(minutes=self.minutes, seconds=self.played)
+        """The shown moment: now, moved by the scrub and the play, counted
+        in the minutes that pass and not on the wall clock, which skips or
+        repeats an hour on the night the clocks change."""
+        from datetime import timedelta, timezone
+        now = self.now_fn()
+        moved = timedelta(minutes=self.minutes, seconds=self.played)
+        if now.tzinfo is None:
+            return now + moved
+        return (now.astimezone(timezone.utc) + moved).astimezone(now.tzinfo)
 
     def offset_minutes(self):
         return int(round(self.minutes + self.played / 60.0))
@@ -327,10 +334,14 @@ class SkyApp(LiveApp):
     def jump(self):
         """Take the offered moment: the clock moves to a little after the
         rising, and the view turns to the thing."""
-        from datetime import timedelta
+        from datetime import timezone
         when, target = self.search.jump
-        minutes = int(round((when + timedelta(minutes=25) - self.now_fn())
-                            .total_seconds() / 60.0))
+        now = self.now_fn()
+        if now.tzinfo is not None:
+            # as instants: two times on one zone's clock subtract by the
+            # wall, an hour out across a change of clock
+            when, now = when.astimezone(timezone.utc), now.astimezone(timezone.utc)
+        minutes = int(round((when - now).total_seconds() / 60.0)) + 25
         with self._clock_lock:
             self.minutes, self.played = minutes, 0.0
         alt, az = target.place(self.scene_at(self.moment()))
