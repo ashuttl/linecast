@@ -7,8 +7,6 @@ local ISO strings in station time. A missing station yields a payload with
 null/empty fields rather than an error.
 """
 
-from datetime import timedelta
-
 from linecast._timefmt import iso_minutes
 
 SCHEMA_VERSION = 1
@@ -26,7 +24,7 @@ def build_payload(station_name, runtime, now_local, predictions, hilo,
     predictions: [(dt, height_ft)] sorted; hilo: [(dt, height_ft, "H"|"L")].
     Either may be None/empty — the payload degrades to nulls and [].
     """
-    from linecast.tides.chart import as_instant, interp_height
+    from linecast.tides.chart import as_instant, hours_after, interp_height
 
     predictions = predictions or []
     hilo = hilo or []
@@ -58,16 +56,16 @@ def build_payload(station_name, runtime, now_local, predictions, hilo,
     series = []
     if predictions:
         first, last = predictions[0][0], predictions[-1][0]
-        t = now_local - timedelta(hours=SERIES_PAST_HOURS)
-        end = now_local + timedelta(hours=SERIES_FUTURE_HOURS)
-        step = timedelta(minutes=SERIES_STEP_MINUTES)
-        while t <= end:
+        # Stepped by the hours that pass, not by the clock, so the hour
+        # the clocks repeat is read twice and the hour they skip is not
+        steps = (SERIES_PAST_HOURS + SERIES_FUTURE_HOURS) * 60 // SERIES_STEP_MINUTES
+        for k in range(steps + 1):
+            t = hours_after(now_local, k * SERIES_STEP_MINUTES / 60 - SERIES_PAST_HOURS)
             if first <= t <= last:
                 series.append({
                     "time": iso_minutes(t),
                     "height": round(convert(interp_height(t, predictions)), 2),
                 })
-            t += step
     now_height = (round(convert(interp_height(now_local, predictions)), 2)
                   if predictions else None)
 

@@ -50,6 +50,7 @@ Fixes:
 - Tides: Queensland's high and low waters no longer read five minutes early when the water stands level across two readings.
 - Maps, Radar: Fixed a bug that drew a city's dot at the far end of its name, off the city, where the name is written from right to left.
 - Maps, Radar: Fixed a bug that reversed the map's shading behind a name written from right to left.
+- Tides: On the night the clocks change, `tides --json` gives the water every half hour as it passes: the repeated hour appears twice and the skipped hour not at all. Contributed by [@kevincommits](https://github.com/kevincommits) in [#165](https://github.com/ashuttl/linecast/pull/165).
 
 ## 2.13.1 — 2026-11-25
 
