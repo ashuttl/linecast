@@ -251,6 +251,21 @@ class TestRows:
         assert [(ch, state) for ch, state in cells] == [
             ("ד", ";32"), ("ג", ";32"), (" ", ""), ("ב", ";31"), ("א", ";31")]
 
+    def test_backgrounds_stay_in_their_columns(self):
+        row = "\033[41mא\033[42mב\033[43mג\033[0m"
+        assert _cells(display(row)) == [("ג", ";41"), ("ב", ";42"), ("א", ";43")]
+
+    def test_backgrounds_stay_where_the_terminal_orders_the_text(self):
+        _bidi.configure("en", {"LINECAST_BIDI": "terminal"})
+        try:
+            row = "\033[31;41mא\033[42mב\033[43mג\033[0m  x"
+            cells = [c for c in _cells(display(row)) if c[0] not in (RLI, PDI)]
+            assert [ch for ch, _s in cells] == ["א", "ב", "ג", " ", " ", "x"]
+            assert [s.split(";")[-1] for _ch, s in cells[:3]] == ["43", "42", "41"]
+            assert cells[3:] == [(" ", ""), (" ", ""), ("x", "")]
+        finally:
+            _bidi.configure("en", {})
+
     def test_the_row_ends_in_its_own_final_state(self):
         out = display("\033[1mאב")
         assert out.endswith("\033[0m\033[1m") or out.endswith("א")

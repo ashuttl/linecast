@@ -897,6 +897,7 @@ def _order_piece(tokens, state, mirror=None, col=None):
     seg_orders = []
     mirrored = [False] * n
     handed = [False] * n           # cells the terminal is left to order
+    restated = set()               # cells given their new column's background
     before = {}                    # isolate marks the terminal orders by
     after = {}
     for a, b in segments:
@@ -917,6 +918,7 @@ def _order_piece(tokens, state, mirror=None, col=None):
         # The characters X9 removes are controls this pass drops; they
         # keep a place in the order so nothing is lost
         visual = visual_order([para if lv is None else lv for lv in levels])
+        _keep_backgrounds(cells, a, visual, restated)
         if not _visual and any(t in STRONG_R for t in types):
             # The terminal orders it: in logical order, in an isolate of
             # the direction resolved here, so it stays where it stands.
@@ -983,14 +985,15 @@ def _order_piece(tokens, state, mirror=None, col=None):
                 text = LRI + text + PDI
         elif flip and ch in _PICTURE_MIRROR and not protected[k]:
             text = _PICTURE_MIRROR[ch] + text[1:]
-        if k == prev + 1 and picture is None:
+        if (k == prev + 1 and picture is None
+                and k not in restated and prev not in restated):
             out.extend(lead[k])      # the row's own escapes, in their order
         else:
             out.append(_set_state(have, want))
         have = want
         out.append(before.get(k, "") + text + after.get(k, ""))
         prev = k
-    if prev == n - 1:
+    if prev == n - 1 and prev not in restated:
         out.extend(tail)
     else:
         out.append(_set_state(have, final_state))
@@ -998,6 +1001,34 @@ def _order_piece(tokens, state, mirror=None, col=None):
 
 
 _MOVES = frozenset(("R", "AL", "AN", "RLE", "RLO", "RLI", "FSI"))
+
+
+def _keep_backgrounds(cells, a, visual, restated):
+    """Leave each background in its column as a segment's cells move.
+
+    The background is the picture's, not the text's, as it is in a
+    mirrored row: a name written over a map stands on the land and the
+    water that are under it once it is in order, and a letter does not
+    carry the sea it was laid out on across to the shore.  `visual` is
+    the segment's display order, counted from cell `a`; the cells whose
+    background changes are added to `restated`."""
+    grounds = [cells[a + j][1][2] for j in range(len(visual))]
+    if len(set(grounds)) == 1:
+        return
+    from linecast.terminal.textwidth import visible_len
+    widths = [0 if cells[a + j][0][0] in _CONTROLS else visible_len(cells[a + j][0])
+              for j in range(len(visual))]
+    under = [g for g, w in zip(grounds, widths) for _ in range(w)]
+    column = 0
+    for j in visual:
+        if not widths[j]:
+            continue
+        ground = under[column]
+        column += widths[j]
+        state = cells[a + j][1]
+        if state[2] != ground:
+            cells[a + j][1] = (state[0], state[1], ground, state[3])
+            restated.add(a + j)
 
 
 def _isolate_numbers(cells, classes, a, b, before, after):
