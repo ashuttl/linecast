@@ -4,6 +4,8 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 
 ## Unreleased
 
+## 2.14.0 — 2026-12-03
+
 linecast speaks ten more languages: Latin, Catalan, Croatian, Estonian, Latvian, Lithuanian, Irish, and Filipino, and, as experiments, Urdu and Amharic. In every language the command line now follows along, so help pages, the settings commands, `doctor`, and error messages are no longer in English. The Moon's calendars, the map's seas and lakes, and more of the sky are named in your language as well.
 
 Weather's hourly chart has a strip for the wind gusts and a line at the freezing point, and it shows more hours in a wide window.
