@@ -10,14 +10,6 @@ Weather's hourly chart has a strip for the wind gusts and a line at the freezing
 
 Changes you may notice:
 
-- Weather: A strip of grey blocks under the hourly chart shows the wind gusts hour by hour, on a scale that is the same everywhere and full at 80 km/h (50 mph). The blocks fade as the wind drops, so a calm stretch leaves the row empty. Hover over it for the wind and gusts; in a window too short for the strip, the chart's own pop-up gives them. Suggested by [@nkh](https://github.com/nkh) in [#156](https://github.com/ashuttl/linecast/issues/156).
-- Radar: Click the place name or press `l` to change location, as in weather and tides. Press `/` to search for a place.
-- Weather: The wind labels on the hourly chart give the gust speed, and appear where gusts pass 40 km/h (25 mph).
-- Weather: A dotted line marks the freezing point across the hourly chart when the forecast comes within a few degrees of it.
-- Weather: The hourly chart shows more hours when there is room for them, so a wide terminal shows more days instead of stretching two across it. In the seasons when sunrise is late and sunset early, the hours sit a little closer together.
-- Weather: Hovering over the cloud strip gives the hour's cloud cover, and over the rain bar its amount and chance of rain, however small.
-- Weather: The rain bar keeps its height when only light rain is forecast, so the empty space above a shower shows how light it is.
-- Weather: After half an inch of rain or 5 cm of snow, the prose gives the last day's total even on a day with a lot else to say.
 - Languages: Latin. `linecast language la`, or `--lang la` on any command, puts every view in Latin, with ordinary dates and digits and place names as Vicipaedia has them (Londinium, Novum Eboracum). The Moon's panel numbers the day of the Moon as the Martyrology does, luna I to luna XXX. No Latinist has read it yet; corrections are welcome in an [issue](https://github.com/ashuttl/linecast/issues).
 - Languages: Catalan, Croatian, Estonian, Latvian, Lithuanian, Irish, and Filipino. Each takes its weather words from its own country's forecasters, and a terminal locale in the language chooses it, as does `linecast language` or `--lang` with `ca`, `hr`, `et`, `lv`, `lt`, `ga`, or `tl`. [docs/languages.md](docs/languages.md) has a section on each.
 - Languages: Urdu (`ur`) and Amharic (`am`), both experimental. Urdu is laid out right to left and shows the Islamic calendar beside the Moon by default; Amharic's forecast sentences tell the hour in Ethiopian time. No native reader has checked either yet, and corrections are welcome in an [issue](https://github.com/ashuttl/linecast/issues).
@@ -34,6 +26,14 @@ Changes you may notice:
 - Sky: Galaxies, nebulae, and clusters carry their names in 20 more languages, and regional variants read their base language's names instead of English.
 - Sky: Asterisms such as the Summer Triangle and Orion's Belt are named in Greek, Hebrew, Arabic, Indonesian, Thai, Icelandic, Welsh, the Nordic languages, and Portuguese where those languages' own sources name them.
 - Sky: Welsh names 26 constellations, up from eleven, and Sirius and Capella. In Swahili, Leo and Gemini are Simba and Mapacha.
+- Weather: A strip of grey blocks under the hourly chart shows the wind gusts hour by hour, on a scale that is the same everywhere and full at 80 km/h (50 mph). The blocks fade as the wind drops, so a calm stretch leaves the row empty. Hover over it for the wind and gusts; in a window too short for the strip, the chart's own pop-up gives them. Suggested by [@nkh](https://github.com/nkh) in [#156](https://github.com/ashuttl/linecast/issues/156).
+- Weather: The wind labels on the hourly chart give the gust speed, and appear where gusts pass 40 km/h (25 mph).
+- Weather: A dotted line marks the freezing point across the hourly chart when the forecast comes within a few degrees of it.
+- Weather: The hourly chart shows more hours when there is room for them, so a wide terminal shows more days instead of stretching two across it. In the seasons when sunrise is late and sunset early, the hours sit a little closer together.
+- Weather: Hovering over the cloud strip gives the hour's cloud cover, and over the rain bar its amount and chance of rain, however small.
+- Weather: The rain bar keeps its height when only light rain is forecast, so the empty space above a shower shows how light it is.
+- Weather: After half an inch of rain or 5 cm of snow, the prose gives the last day's total even on a day with a lot else to say.
+- Radar: Click the place name or press `l` to change location, as in weather and tides. Press `/` to search for a place.
 - Contributors: CONTRIBUTING.md says where the sky's and the map's names live and what a new name needs.
 
 Fixes:
@@ -45,11 +45,11 @@ Fixes:
 - Languages: Slovak snow totals say "by tomorrow morning" where they said "by tomorrow noon", European Spanish and Portuguese no longer borrow the Latin American wording in three notices, and the Icelandic calendar's moons are no longer called full moons in Indonesian.
 - Languages: `linecast --help` lists the regional variants, pt-PT, es-ES, fr-CA, and zh-HK, beside their base languages.
 - Doctor: Separators, file sizes, and counts are written as the language writes them, so Greek no longer joins phrases with its question mark and French gives sizes in octets.
+- Maps, Radar: Fixed a bug that drew a city's dot at the far end of its name, off the city, where the name is written from right to left.
+- Maps, Radar: Fixed a bug that reversed the map's shading behind a name written from right to left.
 - Radar: In a narrow window the credit shortens to the source's name and licence instead of running off the edge.
 - Tides: A data source's name too long for a narrow window's footer is cut to fit.
 - Tides: Queensland's high and low waters no longer read five minutes early when the water stands level across two readings.
-- Maps, Radar: Fixed a bug that drew a city's dot at the far end of its name, off the city, where the name is written from right to left.
-- Maps, Radar: Fixed a bug that reversed the map's shading behind a name written from right to left.
 - Tides: On the night the clocks change, `tides --json` gives the water every half hour as it passes: the repeated hour appears twice and the skipped hour not at all. Contributed by [@kevincommits](https://github.com/kevincommits) in [#165](https://github.com/ashuttl/linecast/pull/165).
 - Sky: On the night the clocks change, a search for something below the horizon gives the right time for its rising, and Enter goes to it. Contributed by [@kevincommits](https://github.com/kevincommits) in [#166](https://github.com/ashuttl/linecast/pull/166).
 
