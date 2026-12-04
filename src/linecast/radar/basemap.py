@@ -17,12 +17,15 @@ import gzip
 import json
 import math
 import os
+from array import array
 
 from linecast.terminal import bidi as _bidi
 from linecast.terminal import theme as _theme
 from linecast._paths import data_path
 from linecast._log import log_failure
-from linecast.terminal.braille import DOT_BITS, fill_spans, line_dots
+from linecast.terminal.braille import (
+    CODE_CELL, DOT_BITS, fill_spans, line_dots, pack_dots,
+)
 from linecast.terminal.textwidth import glyphs
 from linecast.terminal.theme import is_light_theme, lerp_rgb
 from linecast._i18n import base_language
@@ -248,6 +251,98 @@ def _off_the_cut(rings):
         if len(run) > 1:
             runs.append(run)
     return runs
+
+
+class _Feature:
+    """One feature of the basemap, with what every build asks of it.
+
+    `rings` are its rings (or its one line) as the data has them, and
+    `box` their lon/lat bounds, which is the whole of the in-view test
+    and was once a pass over every vertex for every build.  `vecs` is
+    the same rings as unit vectors, three arrays a ring, made the first
+    time a camera asks: a vertex is then placed on any view of the
+    sphere with six multiplies and no trigonometry.
+    """
+    __slots__ = ("rings", "box", "_vecs")
+
+    def __init__(self, rings):
+        self.rings = rings
+        lons = [p[0] for ring in rings for p in ring]
+        lats = [p[1] for ring in rings for p in ring]
+        self.box = (min(lons), min(lats), max(lons), max(lats))
+        self._vecs = None
+
+    def vecs(self):
+        if self._vecs is None:
+            radians, sin, cos = math.radians, math.sin, math.cos
+            out = []
+            for ring in self.rings:
+                xs, ys, zs = array("d"), array("d"), array("d")
+                for lon, lat in ring:
+                    phi, lam = radians(lat), radians(lon)
+                    cos_p = cos(phi)
+                    xs.append(cos_p * cos(lam))
+                    ys.append(cos_p * sin(lam))
+                    zs.append(sin(phi))
+                out.append((xs, ys, zs))
+            self._vecs = out
+        return self._vecs
+
+
+class _Geometry:
+    """The data's features, prepared once for every build after.
+
+    `coast` is the land's rings and `coast_cut` the same less their
+    edges along the antimeridian (`_off_the_cut`), for a view that
+    crosses it; `shores` are the lakes' rings.  `borders` keeps the
+    data's order, the state lines first, `states` of them.
+    """
+
+    def __init__(self, data):
+        def features(groups):
+            return [_Feature(rings) for rings in groups
+                    if any(ring for ring in rings)]
+
+        def lines(coords):
+            return [_Feature([line]) for line in coords if line]
+
+        land = data["land"]
+        lakes = data.get("lakes", ())
+        self.land = features(land)
+        self.lakes = features(lakes)
+        coast = [ring for rings in land for ring in rings]
+        self.coast = lines(coast)
+        self.coast_cut = lines(_off_the_cut(coast))
+        self.shores = lines([ring for rings in lakes for ring in rings])
+        self.states = data.get("states", 0)
+        self.borders = lines(data["borders"])
+        self.country_borders = lines(data["borders"][self.states:])
+
+
+_GEOMETRY = (None, None)
+
+
+def _geometry():
+    """The prepared features of the data in hand.
+
+    Kept by the identity of the data and of its lists, so a test that
+    swaps the data in, or one list of it, is rasterised from what it
+    put there.
+    """
+    global _GEOMETRY
+    data = load_data()
+    key = (data, data["land"], data.get("lakes"), data["borders"],
+           data.get("states", 0))
+    held = _GEOMETRY[0]
+    if held is None or len(held) != len(key) or any(
+            a is not b for a, b in zip(held[:4], key[:4])) or held[4] != key[4]:
+        _GEOMETRY = (key, _Geometry(data))
+    return _GEOMETRY[1]
+
+
+# A sub-pixel is sea when at least half of its four dots are water:
+# the count of its land dots, 0 to 4, to whether it is sea.
+_SEA_OF = bytes((1, 1, 1, 0, 0)) + bytes(251)
 
 
 class DotLayer:
@@ -531,18 +626,24 @@ class Basemap(DotLayer):
             log_failure("cache", "read of the built basemap", exc, fallback="rebuilding")
             return False
         gw, hc = self.graph_w, self.height_cells
-        spy_h = hc * 2
-        if len(sea) != spy_h * gw or len(dots) != hc * gw:
+        if len(sea) != hc * 2 * gw or len(dots) != hc * gw:
             return False
-        self.sea = [[bool(b) for b in sea[y * gw:(y + 1) * gw]]
-                    for y in range(spy_h)]
+        self._adopt(sea, dots, classes)
+        return True
+
+    def _adopt(self, sea, dots, classes):
+        """Take the built grids, each flat: a byte a sub-pixel of sea,
+        a braille cell a cell, and whose ink each cell is (0 none,
+        1 coast, 2 border)."""
+        gw, hc = self.graph_w, self.height_cells
+        self.sea = [[b == 1 for b in sea[y * gw:(y + 1) * gw]]
+                    for y in range(hc * 2)]
         self.dots = [list(dots[y * gw:(y + 1) * gw]) for y in range(hc)]
         inks = (None, COAST, BORDER)
         self.color = [[inks[c] for c in classes[y * gw:(y + 1) * gw]]
                       for y in range(hc)]
         self.rank = [[0 if c else -1 for c in classes[y * gw:(y + 1) * gw]]
                      for y in range(hc)]
-        return True
 
     def _store_built(self):
         import marshal
@@ -564,41 +665,168 @@ class Basemap(DotLayer):
         except Exception as exc:
             log_failure("cache", "write of the built basemap", exc, fallback="not cached")
 
-    def _fill_polys(self, land, poly_groups, value):
+    # -- the build ----------------------------------------------------------
+    # The land, the coast and the borders are each drawn on a grid a
+    # byte a dot and packed to cells at the end (`braille.pack_dots`):
+    # a dot is one store, a filled run one slice, and nothing is
+    # decided a dot at a time.
+    def _placed(self):
+        """Each feature in view as its rings on the dot grid: a
+        function from a list of features to (feature, rings of (x, y)).
+
+        On the camera a point over the limb is put outside the disk,
+        as far beyond the edge as its mirror image lies within it
+        (`_placer`), and a feature is placed once however the view's
+        longitudes run.  On the flat grid it is placed once for each
+        turn of the planet that brings it into the view (`_turns`).
+        """
+        cam = self.camera
+        dw, dh = self.dw, self.dh
+        minlon, minlat, maxlon, maxlat = self.bbox
+        turns = self._turns()
+
+        def in_view(box, turn):
+            return not (box[2] < minlon - turn or box[0] > maxlon - turn
+                        or box[3] < minlat or box[1] > maxlat)
+
+        if cam is None:
+            kx, ky = maxlon - minlon, maxlat - minlat
+
+            def placed(features):
+                for feature in features:
+                    for turn in turns:
+                        if in_view(feature.box, turn):
+                            yield feature, [
+                                [((lon + turn - minlon) / kx * dw,
+                                  (maxlat - lat) / ky * dh)
+                                 for lon, lat in ring]
+                                for ring in feature.rings]
+            return placed
+
+        rx, r, sin0, cos0, cx, cy = cam.plane(dw, dh)
+        lam0 = math.radians(cam.lon0)
+        sin_l, cos_l = math.sin(lam0), math.cos(lam0)
+        # the view's east, north and outward axes, as the data's
+        nx, ny, nz = -sin0 * cos_l, -sin0 * sin_l, cos0
+        vx, vy, vz = cos0 * cos_l, cos0 * sin_l, sin0
+        hypot = math.hypot
+
+        def placed(features):
+            for feature in features:
+                if not any(in_view(feature.box, turn) for turn in turns):
+                    continue
+                rings = []
+                for xs, ys, zs in feature.vecs():
+                    ring = []
+                    for x, y, z in zip(xs, ys, zs):
+                        ux = y * cos_l - x * sin_l
+                        uy = x * nx + y * ny + z * nz
+                        if x * vx + y * vy + z * vz < 0.0:
+                            rho = hypot(ux, uy)
+                            if rho < 1e-9:
+                                ux, uy = 0.0, 2.0
+                            else:
+                                k = (2.0 - rho) / rho
+                                ux, uy = ux * k, uy * k
+                        ring.append((cx + ux * rx, cy - uy * r))
+                    rings.append(ring)
+                yield feature, rings
+        return placed
+
+    def _behind(self):
+        """(lon, lat) of the point of the planet farthest from the
+        camera, or None on the flat grid."""
+        cam = self.camera
+        if cam is None:
+            return None
+        lon = cam.lon0 + 180.0
+        return (lon - 360.0 if lon > 180.0 else lon), -cam.lat0
+
+    def _fill(self, land, features, value):
         """Scanline-fill each polygon (a list of rings) into ``land`` at dot
         resolution, writing ``value`` inside.  Even-odd across a group's rings
         means interior rings (island holes) keep the opposite value, so filling
-        land with 1 and then carving lakes with 0 both respect their holes."""
-        turns = self._turns()
-        place = self._placer()
-        for rings in poly_groups:
-            points = [p for ring in rings for p in ring]
-            for turn in turns:
-                if not self._in_view(points, turn):
-                    continue
-                # project rings to dot space
-                prings = [[place(lon + turn, lat) for lon, lat in ring]
-                          for ring in rings]
-                for y, xa, xb in fill_spans(prings, self.dw, self.dh):
-                    row = land[y]
-                    for x in range(xa, xb):
-                        row[x] = value
-                if self.camera is not None:
-                    break   # the sphere has the feature once
+        land with 1 and then carving lakes with 0 both respect their holes.
+
+        On the camera the far hemisphere is laid out round the outside
+        of the disk, and the point farthest from the camera is its
+        outer edge.  A polygon that holds that point therefore runs
+        out to the edge on every side, and what its rings enclose is
+        everything *but* it: its fill is the rows less the runs.
+        """
+        dw, dh = self.dw, self.dh
+        run = bytes((value,)) * dw
+        behind = self._behind()
+        for feature, rings in self._placed()(features):
+            spans = fill_spans(rings, dw, dh)
+            if behind is not None and self._holds(feature, behind):
+                at = [0] * dh
+                for y, xa, xb in spans:
+                    land[y][at[y]:xa] = run[:xa - at[y]]
+                    at[y] = xb
+                for y, xa in enumerate(at):
+                    land[y][xa:] = run[:dw - xa]
+            else:
+                for y, xa, xb in spans:
+                    land[y][xa:xb] = run[:xb - xa]
+
+    @staticmethod
+    def _holds(feature, at):
+        """Whether a polygon holds the point `at`, (lon, lat)."""
+        lon, lat = at
+        lo_lon, lo_lat, hi_lon, hi_lat = feature.box
+        return (lo_lat <= lat <= hi_lat and lo_lon <= lon <= hi_lon
+                and _point_in_rings(lon, lat, feature.rings))
+
+    def _stroke(self, grid, features):
+        """Draw each line onto `grid`, a byte a dot.
+
+        On the camera a segment with both ends off the same edge of
+        the grid is not walked.  A segment shorter than a dot, which
+        at a wide zoom is most of them, is the one dot its ends share,
+        and is not drawn again when the segment before left it there.
+        """
+        dw, dh = self.dw, self.dh
+        clip = self.camera is not None
+        for _feature, rings in self._placed()(features):
+            for ring in rings:
+                px = py = ix = iy = None
+                inked = False    # the dot (ix, iy) is drawn
+                for x, y in ring:
+                    jx, jy = int(round(x)), int(round(y))
+                    if px is None or (clip and (
+                            (px < 0 and x < 0) or (px > dw and x > dw)
+                            or (py < 0 and y < 0) or (py > dh and y > dh))):
+                        inked = False
+                    elif jx == ix and jy == iy:
+                        if not inked:
+                            if 0 <= jx < dw and 0 <= jy < dh:
+                                grid[jy][jx] = 1
+                            inked = True
+                    else:
+                        for dx, dy in line_dots(ix, iy, jx, jy):
+                            if 0 <= dx < dw and 0 <= dy < dh:
+                                grid[dy][dx] = 1
+                        inked = True
+                    px, py, ix, iy = x, y, jx, jy
 
     def _sea_mask(self):
-        """Boolean land mask at dot resolution via scanline polygon fill.
+        """Land mask at dot resolution via scanline polygon fill: a
+        bytearray a dot row, 1 on land.
 
         Lakes are carved back to water after the land fill: Natural Earth's
         land polygons have no lake holes cut out, so the Great Lakes (and every
         other inland water body) would otherwise fill solid as land."""
         land = [bytearray(self.dw) for _ in range(self.dh)]
-        data = load_data()
-        self._fill_polys(land, data["land"], 1)
-        self._fill_polys(land, data.get("lakes", ()), 0)
+        geometry = _geometry()
+        self._fill(land, geometry.land, 1)
+        self._fill(land, geometry.lakes, 0)
         return land
 
     def _build(self):
+        gw, hc = self.graph_w, self.height_cells
+        dw, dh = self.dw, self.dh
+        geometry = _geometry()
         # 1) sea as a solid fill at half-block (sub-pixel) resolution: one
         # sub-pixel spans a 2x2 block of braille dots, and is sea when at
         # least half of them fall on water.  compose() paints these
@@ -606,33 +834,37 @@ class Basemap(DotLayer):
         # weather keeps its full resolution over the ocean (the block edge
         # is coarse, but the coastline braille re-adds the crisp boundary).
         land = self._sea_mask()
-        spy_h = self.height_cells * 2
-        self.sea = [[False] * self.graph_w for _ in range(spy_h)]
-        for spy in range(spy_h):
-            srow = self.sea[spy]
+        sea = []
+        for spy in range(hc * 2):
             top, bot = land[spy * 2], land[spy * 2 + 1]
-            for x in range(self.graph_w):
-                dx = x * 2
-                water = ((not top[dx]) + (not top[dx + 1])
-                         + (not bot[dx]) + (not bot[dx + 1]))
-                if water >= 2:
-                    srow[x] = True
+            count = (int.from_bytes(top[0::2], "big")
+                     + int.from_bytes(top[1::2], "big")
+                     + int.from_bytes(bot[0::2], "big")
+                     + int.from_bytes(bot[1::2], "big"))
+            sea.append(count.to_bytes(gw, "big").translate(_SEA_OF))
         # 2) coastlines, then borders on top (priority order). Coast strokes
         # are the land polygons' own outlines, so the emphasized coastline and
         # the land/sea fill boundary can never disagree.
-        data = load_data()
-        coast = [ring for rings in data["land"] for ring in rings]
-        if len(self._turns()) > 1 or self.camera is not None:
-            coast = _off_the_cut(coast)
+        coast = [bytearray(dw) for _ in range(dh)]
+        cut = len(self._turns()) > 1 or self.camera is not None
+        self._stroke(coast, geometry.coast_cut if cut else geometry.coast)
         # lake shorelines are coastlines too: draw them in COAST so the crisp
         # boundary is re-added over the coarse sub-pixel water fill, exactly as
         # for the ocean coast.
-        coast += [ring for rings in data.get("lakes", ()) for ring in rings]
-        self._draw_lines(coast, COAST)
-        borders = data["borders"]
-        if self._rows_per_degree() < STATES_MIN_ROWS_PER_DEGREE:
-            borders = borders[data.get("states", 0):]
-        self._draw_lines(borders, BORDER)
+        self._stroke(coast, geometry.shores)
+        border = [bytearray(dw) for _ in range(dh)]
+        self._stroke(border,
+                     geometry.country_borders
+                     if self._rows_per_degree() < STATES_MIN_ROWS_PER_DEGREE
+                     else geometry.borders)
+        coast, border = pack_dots(coast, gw, hc), pack_dots(border, gw, hc)
+        n = gw * hc
+        dots = (int.from_bytes(coast, "big")
+                | int.from_bytes(border, "big")).to_bytes(n, "big")
+        # a cell holds one ink, and the borders were drawn last
+        classes = bytes(2 if b else 1 if c else 0
+                        for c, b in zip(coast, border))
+        self._adopt(b"".join(sea), dots.translate(CODE_CELL), classes)
 
     def _rows_per_degree(self):
         """How many rows of the window a degree of latitude takes."""
