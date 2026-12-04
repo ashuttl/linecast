@@ -258,6 +258,23 @@ def picture(text):
     return isolate(text, "ltr") if text and mirrored() else text
 
 
+# WORD JOINER, which takes no cell and draws nothing, after a mark: the
+# mark is a place on a picture and stays in its cell.
+_PIN = "\u2060"
+
+
+def anchor(mark, text):
+    """`mark` for a view that draws it in the cell before `text`, where
+    the mark stands on a point of a picture: a city's dot before its
+    name.  A name that reads from the right would take the dot to its
+    far end, off the city, so the dot is pinned to its cell and the name
+    alone is ordered.  Unchanged where the name will not move."""
+    if (_reorder and mark and text
+            and any(unicodedata.bidirectional(c) in ("R", "AL") for c in text)):
+        return mark + _PIN
+    return mark
+
+
 # ---------------------------------------------------------------------------
 # Character data
 # ---------------------------------------------------------------------------
@@ -267,7 +284,7 @@ def picture(text):
 # the historic scripts of the SMP) and the bidi controls.
 _RTL_OR_CONTROL = re.compile(
     "[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff\U00010800-\U00010fff"
-    "\U0001e800-\U0001efff\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]")
+    "\U0001e800-\U0001efff\u200e\u200f\u061c\u202a-\u202e\u2060\u2066-\u2069]")
 
 
 def _build_picture_mirror():
@@ -785,6 +802,7 @@ def _order_piece(tokens, state, mirror=None, col=None):
     # come before it
     start_state = state
     cells = []       # [text, state]
+    pinned = set()   # cells a view pinned (anchor): they stay where they are
     lead = []
     pending = []
     for kind, s in tokens:
@@ -793,6 +811,10 @@ def _order_piece(tokens, state, mirror=None, col=None):
             state = _next_state(state, s)
             continue
         for ch in s:
+            if ch == _PIN:
+                if cells:
+                    pinned.add(len(cells) - 1)
+                continue
             if cells and _rides(ch) and cells[-1][0][0] not in _CONTROLS:
                 cells[-1][0] += ch
                 continue
@@ -809,6 +831,11 @@ def _order_piece(tokens, state, mirror=None, col=None):
     if _visual:
         shape(cells)
     classes = ["S" if _is_graphic(c[0][0]) else bidi_class(c[0][0]) for c in cells]
+    for k in pinned:
+        # Only a mark is pinned: a joiner that came in a name, between
+        # two of its letters, cuts nothing
+        if classes[k] not in ("L", "R", "AL"):
+            classes[k] = "S"
     _number_classes(cells, classes)
 
     # Inside an LRI: an identifier, which keeps its ASCII digits, or a

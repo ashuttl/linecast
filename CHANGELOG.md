@@ -47,6 +47,7 @@ Fixes:
 - Radar: In a narrow window the credit shortens to the source's name and licence instead of running off the edge.
 - Tides: A data source's name too long for a narrow window's footer is cut to fit.
 - Tides: Queensland's high and low waters no longer read five minutes early when the water stands level across two readings.
+- Maps, Radar: Fixed a bug that drew a city's dot at the far end of its name, off the city, where the name is written from right to left.
 
 ## 2.13.1 — 2026-11-25
 

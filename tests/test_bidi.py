@@ -223,6 +223,28 @@ class TestRows:
         row = "אב ▁▂▃▄ גד"
         assert _plain(display(row)) == "בא ▁▂▃▄ דג"
 
+    def test_a_dot_before_a_name_goes_to_its_far_end(self, persian):
+        assert _plain(display("⠿•شکاگو⠿")) == "⠿ﻮﮔﺎﮑﺷ•⠿"
+
+    def test_an_anchored_dot_stays_on_its_city(self, persian):
+        dot = _bidi.anchor("•", "شکاگو")
+        assert visible_len(dot) == 1
+        assert _plain(display(f"⠿{dot}شکاگو⠿")) == "⠿•ﻮﮔﺎﮑﺷ⠿"
+
+    def test_an_anchored_dot_stays_where_the_name_is_cut_away(self, persian):
+        dot = _bidi.anchor("•", "شکاگو")
+        assert _plain(display(f"⠿{dot}⠿")) == "⠿•⠿"
+
+    def test_an_anchor_before_a_left_to_right_name_is_bare(self, persian):
+        assert _bidi.anchor("•", "Chicago") == "•"
+
+    def test_an_anchor_is_bare_where_nothing_is_ordered(self):
+        _bidi.configure("fa", {"LINECAST_BIDI": "off"})
+        try:
+            assert _bidi.anchor("•", "شکاگو") == "•"
+        finally:
+            _bidi.configure("en", {})
+
     def test_colours_travel_with_their_cells(self):
         row = "\033[31mאב\033[0m \033[32mגד\033[0m"
         cells = _cells(display(row))

@@ -18,6 +18,7 @@ import json
 import math
 import os
 
+from linecast.terminal import bidi as _bidi
 from linecast.terminal import theme as _theme
 from linecast._paths import data_path
 from linecast._log import log_failure
@@ -551,7 +552,8 @@ class Basemap(DotLayer):
             if any(abs(col - pc) < 16 and abs(row - pr) < 3 for pc, pr in placed):
                 continue
             placed.append((col, row))
-            overlays[(col, row)] = ("•", CITY)  # •
+            # pinned to the city where the name reads from the right
+            overlays[(col, row)] = (_bidi.anchor("•", name), CITY)
             # label to the right, unless it runs off the edge or collides
             for c, glyph, w in glyphs(name):
                 c += col + 1

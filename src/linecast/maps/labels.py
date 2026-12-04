@@ -46,6 +46,7 @@ import math
 from linecast.maps import globe as _globe
 from linecast.maps import places, style
 from linecast.radar.basemap import marine_region
+from linecast.terminal import bidi as _bidi
 from linecast.terminal.braille import line_dots
 from linecast.terminal.textwidth import cells as text_cells, visible_len
 from linecast.maps.vtiles import iter_layer
@@ -910,7 +911,9 @@ def _place_point(overlays, occ, cell, text, ink, bold, anchor=None,
     if anchor is not None:
         if not occ.free(row, col, n + 1):
             return False
-        overlays[(col, row)] = (anchor[0], anchor[1], anchor[2])
+        # the mark stays on its point where the name reads from the right
+        overlays[(col, row)] = (_bidi.anchor(anchor[0], text), anchor[1],
+                                anchor[2])
         if mark is not None:
             mark[0][(col, row)] = mark[1]
         occ.claim(row, col, 1)
