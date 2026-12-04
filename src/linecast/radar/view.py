@@ -178,8 +178,9 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
     # the ground the window shows, which on the camera is more than
     # its bbox: what the field and the warnings are asked about
     ground = bbox if cam is None else cam.bounds
-    # a live frame on the camera is never held up: what is not ready
-    # for this window is drawn from what is in hand, turned to it
+    # a live frame on the camera is never held up: the geography not
+    # yet built for this window is drawn rough, and the weather not
+    # yet fetched for it is what is in hand, turned to it
     turning = cam is not None and not block
     if turning:
         basemap = live_basemap(bbox, graph_w, height_cells, cam, moving)

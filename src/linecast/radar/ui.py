@@ -53,13 +53,13 @@ def _get_basemap(bbox, graph_w, height_cells, camera=None):
     return bm
 
 
-# What the live view has in hand, each with the window it was made
-# for: the last real basemap, radar buffer and temperature tint.  A
-# window whose own are not ready is drawn from these, turned on the
-# sphere to where the camera now is (`standin`), so a pan or a zoom
-# shows the planet moving rather than a blank map waiting.
+# The radar buffer the live view last drew, with the window it was
+# made for.  A window whose own frame is not ready is drawn from it,
+# turned on the sphere to where the camera now is (`standin`), so a
+# pan or a zoom shows the weather moving rather than an empty map.
 _held = {}
 _building = [None]   # the basemap key a background build is making
+_rough = [None]      # (key, the rough basemap last drawn)
 
 
 def hold(name, bbox, graph_w, height_cells, grid):
@@ -70,57 +70,65 @@ def hold(name, bbox, graph_w, height_cells, grid):
         _held[name] = (Frame(tuple(bbox), graph_w, height_cells), grid)
 
 
-def _resampler(name, bbox, graph_w, height_cells):
-    held = _held.get(name)
-    if held is None:
-        return None, None
-    from linecast.maps import overscan
-    return (overscan.resample(held[0], bbox, graph_w, height_cells),
-            held[1])
-
-
 def standin(name, bbox, graph_w, height_cells, fill=None):
     """The sub-pixel grid in hand for `name`, as this window sees it,
     or None with nothing in hand."""
-    rs, grid = _resampler(name, bbox, graph_w, height_cells)
-    return None if rs is None else rs.grid(grid, fill)
+    held = _held.get(name)
+    if held is None:
+        return None
+    from linecast.maps import overscan
+    return overscan.resample(held[0], bbox, graph_w, height_cells).grid(
+        held[1], fill)
 
 
 def live_basemap(bbox, graph_w, height_cells, camera, moving=False):
-    """The basemap for a live frame, never waited for once one is in
-    hand: the window's own when it is built, else the last one turned
-    to this window while its own is built behind the frame.  A build
-    for a window still in motion is not kept on disk."""
+    """The basemap for a live frame on the camera.
+
+    The window's own when it is built.  A window in motion gets a
+    rough one, drawn for this frame from the data thinned to what a
+    wide view can show (`Basemap`'s `rough`): the geography is where
+    the camera is on every frame of a drag, and nothing is built
+    behind a window that has already moved on.  A window that has
+    come to rest is drawn rough once and built in full behind that
+    frame, unless the thinned data is still to be made, when the full
+    build is the quicker of the two and the frame waits for it.
+    """
+    from linecast.radar import basemap as _basemap
     key = (_bbox_key(bbox), graph_w, height_cells, True)
     with _basemap_lock:
         bm = _basemap_cache.get(key)
-    if bm is None and "base" not in _held:
-        bm = _get_basemap(bbox, graph_w, height_cells, camera)
     if bm is not None:
-        hold("base", bbox, graph_w, height_cells, bm)
+        return bm
+    ready = _basemap.rough_ready(camera, height_cells)
+    if not moving and not ready:
+        bm = _get_basemap(bbox, graph_w, height_cells, camera)
+        threading.Thread(
+            target=_basemap.rough_ready, args=(camera, height_cells, True),
+            daemon=True, name="radar-basemap-thin").start()
         return bm
 
     def build():
         try:
-            built = Basemap(bbox, graph_w, height_cells, camera,
-                            store=not moving)
+            built = Basemap(bbox, graph_w, height_cells, camera)
             with _basemap_lock:
                 _basemap_cache.put(key, built)
-            hold("base", bbox, graph_w, height_cells, built)
         except Exception as exc:
-            log_failure("radar", "basemap build", exc, fallback="stand-in kept")
+            log_failure("radar", "basemap build", exc, fallback="rough one kept")
         finally:
             _building[0] = None
             _live.nudge()
 
-    with _basemap_lock:
-        if _building[0] is None:
-            _building[0] = key
-            threading.Thread(target=build, daemon=True,
-                             name="radar-basemap").start()
-    rs, held = _resampler("base", bbox, graph_w, height_cells)
-    layer = rs.layer(held)
-    return _ShiftedBasemap(layer.dots, layer.color, rs.grid(held.sea, False))
+    if not moving:
+        with _basemap_lock:
+            if _building[0] is None:
+                _building[0] = key
+                threading.Thread(target=build, daemon=True,
+                                 name="radar-basemap").start()
+    rough = _rough[0]
+    if rough is None or rough[0] != key:
+        rough = _rough[0] = (key, Basemap(bbox, graph_w, height_cells, camera,
+                                          store=False, rough=True))
+    return rough[1]
 
 
 # The zone radar tells the time in: the place's, when it is pinned

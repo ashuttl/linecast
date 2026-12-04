@@ -105,22 +105,77 @@ class TestBasemap:
         assert cam.screen_cell(2.35, 48.85) in dots   # Paris
 
 
+class TestFarSide:
+    def test_a_view_opposite_a_continent_keeps_its_sea(self):
+        # Fiji's antipode is in Mali: Africa, laid out round the outside
+        # of the disk, encloses everything but itself
+        gw, hc = 80, 22
+        bbox = bbox_for(-17.0, 179.0, 8.0, gw, hc)
+        bm = Basemap(bbox, gw, hc, window.camera(bbox, gw, hc), store=False)
+        wet = sum(map(sum, bm.sea)) / (gw * hc * 2)
+        assert wet > 0.9
+
+    def test_a_whole_disk_opposite_a_continent_is_mostly_sea(self):
+        gw, hc = 100, 30
+        bbox = bbox_for(-40.0, -110.0, 120.0, gw, hc)   # the South Pacific
+        cam = window.camera(bbox, gw, hc)
+        bm = Basemap(bbox, gw, hc, cam, store=False)
+        col, row = cam.screen_cell(-110.0, -40.0)
+        assert bm.sea[row * 2][col]
+        col, row = cam.screen_cell(-65.0, -35.0)          # Argentina
+        assert not bm.sea[row * 2][col]
+
+
+class TestRough:
+    @pytest.mark.parametrize("zoom", [120.0, 40.0])
+    def test_a_rough_build_is_the_same_picture_to_a_dot(self, zoom):
+        gw, hc = 100, 30
+        bbox = bbox_for(45.0, -30.0, zoom, gw, hc)
+        cam = window.camera(bbox, gw, hc)
+        full = Basemap(bbox, gw, hc, cam, store=False)
+        rough = Basemap(bbox, gw, hc, cam, store=False, rough=True)
+        assert rough.rough and not full.rough
+        differ = sum(a != b for fr, rr in zip(full.sea, rough.sea)
+                     for a, b in zip(fr, rr))
+        assert differ < gw * hc * 2 * 0.02
+        inked = sum(1 for row in full.dots for v in row if v)
+        kept = sum(1 for fr, rr in zip(full.dots, rough.dots)
+                   for a, b in zip(fr, rr) if a and b)
+        assert kept > inked * 0.6
+
+    def test_a_close_view_is_not_thinned(self):
+        gw, hc = 100, 30
+        bbox = bbox_for(60.0, 10.0, 2.0, gw, hc)
+        cam = window.camera(bbox, gw, hc)
+        if cam is None:
+            pytest.skip("flat at this size")
+        full = Basemap(bbox, gw, hc, cam, store=False)
+        rough = Basemap(bbox, gw, hc, cam, store=False, rough=True)
+        assert rough.dots == full.dots and rough.sea == full.sea
+
+
 class TestStandIn:
     @pytest.fixture(autouse=True)
     def clean(self, monkeypatch):
+        from linecast.radar import basemap
+        from linecast.terminal.scenes import Memo
         monkeypatch.setattr(ui, "_held", {})
         monkeypatch.setattr(ui, "_building", [None])
-        started = []
+        monkeypatch.setattr(ui, "_rough", [None])
+        monkeypatch.setattr(ui, "_basemap_cache", Memo(keep=3))
+        monkeypatch.setattr(basemap, "_GEOMETRY", (None, None))
+        started, args = [], []
 
         class Thread:
-            def __init__(self, target=None, **_):
-                self.target = target
+            def __init__(self, target=None, args=(), **_):
+                self.target, self.args = target, args
 
             def start(self):
                 started.append(self.target)
+                args.append(self.args)
 
         monkeypatch.setattr(ui.threading, "Thread", Thread)
-        self.started = started
+        self.started, self.args = started, args
 
     def test_a_grid_in_hand_is_turned_to_a_moved_window(self):
         gw, hc = 60, 20
@@ -136,21 +191,27 @@ class TestStandIn:
         assert x > gw // 2 and abs(y - hc) <= 1
         assert moved[hc][gw - 1] is None      # nothing in hand out there
 
-    def test_a_moved_window_draws_the_basemap_in_hand_and_builds_its_own(self):
+    def test_a_window_in_motion_is_drawn_rough_and_built_at_rest(self):
         gw, hc = 60, 20
         here = bbox_for(50.0, 5.0, 30.0, gw, hc)
+        # the first frame waits for the full build, and the data is
+        # thinned behind it for the frames in motion to come
         first = ui.live_basemap(here, gw, hc, window.camera(here, gw, hc))
-        assert isinstance(first, Basemap) and not self.started
+        assert isinstance(first, Basemap) and not first.rough
+        assert len(self.started) == 1
+        self.started.pop()(*self.args.pop())
         there = bbox_for(50.0, 9.0, 30.0, gw, hc)
-        stand = ui.live_basemap(there, gw, hc, window.camera(there, gw, hc),
-                                moving=True)
-        assert not isinstance(stand, Basemap)
-        assert len(stand.dots) == hc and len(stand.sea) == hc * 2
-        assert any(any(row) for row in stand.dots)
+        cam = window.camera(there, gw, hc)
+        moving = ui.live_basemap(there, gw, hc, cam, moving=True)
+        assert moving.rough and not self.started   # nothing built behind it
+        assert len(moving.dots) == hc and len(moving.sea) == hc * 2
+        assert any(any(row) for row in moving.dots)
+        # at rest the same picture stays up while the window's own is built
+        assert ui.live_basemap(there, gw, hc, cam) is moving
         assert len(self.started) == 1
         # one build at a time: a second frame does not start another
-        ui.live_basemap(there, gw, hc, window.camera(there, gw, hc), moving=True)
+        ui.live_basemap(there, gw, hc, cam)
         assert len(self.started) == 1
         self.started[0]()                      # the build lands
-        assert isinstance(ui.live_basemap(there, gw, hc,
-                                          window.camera(there, gw, hc)), Basemap)
+        landed = ui.live_basemap(there, gw, hc, cam)
+        assert isinstance(landed, Basemap) and not landed.rough
