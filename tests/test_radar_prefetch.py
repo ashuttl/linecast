@@ -1,8 +1,8 @@
-"""The radar prefetcher stands down when the process is leaving.
+"""The radar prefetcher never holds up the way out, and backs off a
+window that will not load.
 
-Its pool threads are joined at interpreter exit, and a queued frame
-load would otherwise run to completion before the join saw the
-sentinel.  No network: _safe_load is replaced with a sleep.
+Its frame and tile threads are daemons, so the interpreter leaves
+without them.  No network: _safe_load is replaced with a sleep.
 """
 
 import datetime
@@ -28,63 +28,59 @@ def _frames(n):
     return [Frame(t0 + datetime.timedelta(minutes=5 * i), i) for i in range(n)]
 
 
-class TestStandDown:
-    def test_queued_frames_are_skipped(self, monkeypatch):
-        loaded = []
-
-        def slow(bbox, gw, hc, frame, layer="radar"):
-            time.sleep(0.05)
-            loaded.append(frame.token)
-            return True
-
-        monkeypatch.setattr(rf, "_safe_load", slow)
-        monkeypatch.setattr(rf._warnings, "covers", lambda bbox: False)
-        monkeypatch.setattr(rf, "_prefetch_key", None)
-        rf._ensure_prefetch((0, 0, 1, 1), 80, 20, _frames(40))
-        time.sleep(0.12)
-        rf.stand_down()
-        t0 = time.monotonic()
-        seen = -1
-        while time.monotonic() - t0 < 2.0:
-            if len(loaded) == seen:
-                break  # nothing landed for 150 ms: the queue is idle
-            seen = len(loaded)
-            time.sleep(0.15)
-        # in flight when we stood down: at most the four pool loads, each
-        # 50 ms — the rest of the window never starts.  The poll above is
-        # quantized to 150 ms, so leave room for a slow runner.
-        assert time.monotonic() - t0 < 1.0
-        assert len(loaded) < 40
-        assert rf._prefetch_key is None
-
-    def test_bumps_generation_under_the_lock(self, monkeypatch):
-        monkeypatch.setattr(rf, "_prefetch_key", ("some", "key"))
-        before = rf._prefetch_gen
-        rf.stand_down()
-        assert rf._prefetch_gen == before + 1
-        assert rf._prefetch_key is None
-
-    def test_interpreter_exit_does_not_drain_the_window(self):
-        """40 queued frames of 300 ms on four workers is three seconds of
-        drain; the process must not wait for it."""
+class TestQuitting:
+    def _exit(self, body):
         child = textwrap.dedent("""
             import datetime, time
             from linecast.radar import frames as rf
             from linecast.radar.sources import Frame
-            rf._safe_load = lambda *a, **k: time.sleep(0.3) or True
             rf._warnings.covers = lambda bbox: False
             t0 = datetime.datetime(2026, 8, 23, tzinfo=datetime.timezone.utc)
             frames = [Frame(t0 + datetime.timedelta(minutes=5 * i), i)
                       for i in range(40)]
+        """) + textwrap.dedent(body)
+        t0 = time.monotonic()
+        proc = subprocess.run([sys.executable, "-c", child], timeout=20,
+                              env=dict(os.environ, PYTHONPATH=SRC),
+                              capture_output=True, text=True)
+        return proc, time.monotonic() - t0
+
+    def test_interpreter_exit_does_not_drain_the_window(self):
+        """40 queued frames of 300 ms on four workers is three seconds of
+        drain; the process must not wait for it."""
+        proc, elapsed = self._exit("""
+            rf._safe_load = lambda *a, **k: time.sleep(0.3) or True
             rf._ensure_prefetch((0, 0, 1, 1), 80, 20, frames)
             time.sleep(0.5)
         """)
-        t0 = time.monotonic()
-        proc = subprocess.run([sys.executable, "-c", child], timeout=20,
-                              env=dict(os.environ, PYTHONPATH=SRC))
-        elapsed = time.monotonic() - t0
         assert proc.returncode == 0
         assert elapsed < 2.0, elapsed
+
+    def test_interpreter_exit_does_not_wait_for_a_frame_in_flight(self):
+        """Frames whose tiles are slow to come (#173): past the first,
+        each load takes longer than the test allows the whole process."""
+        proc, elapsed = self._exit("""
+            rf._safe_load = lambda b, w, h, f, layer: time.sleep(8 if f.token else 0) or True
+            rf._ensure_prefetch((0, 0, 1, 1), 80, 20, frames)
+            time.sleep(0.5)
+        """)
+        assert proc.returncode == 0
+        assert elapsed < 4.0, elapsed
+
+    def test_a_worker_reaching_its_pool_during_exit_is_quiet(self):
+        """The first frame lands as the interpreter is leaving, and the
+        worker goes on to fan the rest out (#173): no traceback."""
+        proc, _elapsed = self._exit("""
+            import threading
+            rf._safe_load = lambda *a, **k: time.sleep(0.2) or True
+            rf._ensure_prefetch((0, 0, 1, 1), 80, 20, frames)
+            # something the interpreter does wait for, so the worker is
+            # still running once the exit has begun
+            threading.Thread(target=time.sleep, args=(0.6,)).start()
+            time.sleep(0.1)
+        """)
+        assert proc.returncode == 0
+        assert proc.stderr == ""
 
 
 class TestRetryHold:

@@ -20,6 +20,7 @@ from linecast.terminal.scenes import Memo
 _cameras = Memo(keep=4)
 _grids = Memo(keep=6)
 _spaces = Memo(keep=3)
+_space_masks = Memo(keep=3)
 
 
 def camera(bbox, gw, hc):
@@ -92,4 +93,22 @@ def space(cam):
                 for rho, a in zip(rho_row, a_row)]
                for rho_row, a_row in zip(rhos, glow)]
         _spaces.put(key, hit)
+    return hit
+
+
+def space_masks(cam):
+    """`space` as two flat masks for clearing a built grid, or None
+    for a window that is all planet: a byte a sub-pixel, 0xff in
+    space, and a byte a cell, 0xff where both its sub-pixels are."""
+    off = space(cam)
+    if off is None:
+        return None
+    key = (cam.zoom, cam.gw, cam.hc, cam.aspect)
+    hit = _space_masks.get(key)
+    if hit is None:
+        rows = [bytes(0xff if a else 0 for a in row) for row in off]
+        cells = [bytes(a & b for a, b in zip(top, bot))
+                 for top, bot in zip(rows[0::2], rows[1::2])]
+        hit = (b"".join(rows), b"".join(cells))
+        _space_masks.put(key, hit)
     return hit

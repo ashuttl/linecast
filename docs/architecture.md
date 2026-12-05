@@ -244,7 +244,7 @@ The calendars' arithmetic is in `astro/calendars/` and their words in `moon/i18n
 
 Radar and maps share `_xyz.py`, the map tile arithmetic: the window a view covers, the tile projection and zoom, the stitch of tiles into one canvas, and the thread pools that fetch them.
 
-They share a geometry as well. A radar view is still named by its bbox, which the caches key on and the sources are asked in, but what is drawn inside it is the picture of `maps.globe.Camera`, an orthographic view about the center. `radar/window.py` turns a bbox into that camera, and the basemap, the frames, the layers, the hover and the pan all ask it where a place is. While a pan or a zoom is under way, the frame is drawn from what is already in hand, turned on the sphere by `maps.overscan.Resample`, and the geography for the new window is built on a thread behind it.
+They share a geometry as well. A radar view is still named by its bbox, which the caches key on and the sources are asked in, but what is drawn inside it is the picture of `maps.globe.Camera`, an orthographic view about the center. `radar/window.py` turns a bbox into that camera, and the basemap, the frames, the layers, the hover and the pan all ask it where a place is. While a pan is under way, each frame's geography is built for that frame from the basemap data thinned to about a dot (`Basemap`'s `rough`), which takes a few milliseconds, and the weather is the last frame in hand turned on the sphere by `maps.overscan.Resample`. When the window comes to rest, the full basemap is built on a thread behind the rough one.
 
 ### Maps
 

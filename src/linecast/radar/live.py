@@ -225,8 +225,9 @@ class RadarApp(LocationMenu, LiveApp):
         On the camera the drag is the pan: every motion puts the
         ground that was under the hand at the press back under it,
         measured on the view the press began on, and the frame is
-        drawn there, from what is in hand turned on the sphere and the
-        geography built behind it (`ui.live_basemap`).  The flat view
+        drawn there: the geography built rough for that frame
+        (`ui.live_basemap`) and the weather in hand turned on the
+        sphere under it.  The flat view
         slides its last frame and takes its centre at the release.
         """
         if self.locations.active:

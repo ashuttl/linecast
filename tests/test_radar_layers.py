@@ -16,7 +16,7 @@ from linecast.radar.view import parse_layers
 _ANSI_RE = re.compile(r"\033\[[^m]*m")
 
 
-def _make_field(nx=2, ny=2, temps=None, u=None, v=None, n_times=1):
+def _make_field(nx=2, ny=2, temps=None, u=None, v=None, n_times=1, gust=None):
     """A tiny hand-built field over bbox (0, 0, 10, 10)."""
     lats = [10.0 - j * 10.0 / (ny - 1) for j in range(ny)]
     lons = [i * 10.0 / (nx - 1) for i in range(nx)]
@@ -29,10 +29,20 @@ def _make_field(nx=2, ny=2, temps=None, u=None, v=None, n_times=1):
         "u": u or [[0.0] * n_times] * npts,
         "v": v or [[0.0] * n_times] * npts,
     }
+    if gust is not None:
+        payload["gust"] = gust
     return Field(payload)
 
 
 class TestFieldSampling:
+    def test_gusts_are_interpolated_between_the_points(self):
+        f = _make_field(gust=[[20.0], [40.0], [20.0], [40.0]])
+        assert f.sample_gust(0, 0.0, 5.0) == pytest.approx(20.0)
+        assert f.sample_gust(0, 5.0, 5.0) == pytest.approx(30.0)
+
+    def test_a_field_cached_without_gusts_has_none(self):
+        assert _make_field().sample_gust(0, 5.0, 5.0) is None
+
     def test_uniform_field_samples_uniform(self):
         f = _make_field()
         assert f.sample_temp(0, 5.0, 5.0) == 20.0
@@ -100,7 +110,8 @@ class TestFieldFetch:
         def fetch(url, timeout=10):
             asked.append(url)
             hourly = {"time": ["2026-09-28T00:00"], "temperature_2m": [25.0],
-                      "wind_speed_10m": [10.0], "wind_direction_10m": [90.0]}
+                      "wind_speed_10m": [10.0], "wind_direction_10m": [90.0],
+                      "wind_gusts_10m": [24.0]}
             return [{"hourly": hourly}] * 60
 
         monkeypatch.setattr(layers, "fetch_json", fetch)
@@ -111,6 +122,22 @@ class TestFieldFetch:
         assert all(-180 <= lon <= 180 for lon in asked_lons)
         assert min(asked_lons) < 0 < max(asked_lons)
         assert field.lons[-1] > 180
+
+    def test_the_field_carries_the_gusts(self, monkeypatch, tmp_path):
+        from linecast.radar import layers
+        hourly = {"time": ["2026-09-28T00:00"], "temperature_2m": [25.0],
+                  "wind_speed_10m": [10.0], "wind_direction_10m": [90.0],
+                  "wind_gusts_10m": [24.0]}
+        asked = []
+        monkeypatch.setattr(layers, "fetch_json", lambda url, timeout=10:
+                            asked.append(url) or [{"hourly": hourly}] * 60)
+        field = layers.fetch_field((-71.0, 43.0, -69.0, 44.0))
+        assert "wind_gusts_10m" in asked[0]
+        assert field.sample_gust(0, -70.0, 43.5) == pytest.approx(24.0)
+        # and it comes back from the cache with them
+        again = layers.fetch_field((-71.0, 43.0, -69.0, 44.0))
+        assert len(asked) == 1
+        assert again.sample_gust(0, -70.0, 43.5) == pytest.approx(24.0)
 
 
 class TestTempBuffer:

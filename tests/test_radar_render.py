@@ -158,6 +158,16 @@ class TestCompose:
         assert bg(*SEA_FILL) in lines[0]
         assert _strip_ansi(lines[0]) == " "  # equal halves render as a space
 
+    def test_a_colour_in_effect_is_not_set_again(self, monkeypatch):
+        from linecast.terminal import color as _color
+        monkeypatch.setattr(_color, "_COLOR_MODE", "truecolor")
+        basemap = FakeBasemap(dots=[[0, 0, 0]], color=[[None] * 3],
+                              sea=[[True] * 3, [True] * 3])
+        radar = [[None] * 3, [None] * 3]
+        lines = compose(basemap, radar, {}, graph_w=3, height_cells=1)
+        assert lines[0].count(bg(*SEA_FILL)) == 1
+        assert _strip_ansi(lines[0]) == "   "
+
     def test_sea_half_cell_renders_half_block(self):
         # top sub-pixel water, bottom land -> a half-block splits the cell
         basemap = FakeBasemap(dots=[[0]], color=[[None]], sea=[[True], [False]])

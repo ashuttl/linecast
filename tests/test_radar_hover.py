@@ -69,14 +69,18 @@ class TestTooltip:
 class _Field:
     """A condition field that reads the same everywhere."""
 
-    def __init__(self, temp_c=14.0, wind_kmh=36.0, bearing=45.0):
+    def __init__(self, temp_c=14.0, wind_kmh=36.0, bearing=45.0, gust_kmh=None):
         self.temp_c, self.wind_kmh, self.bearing = temp_c, wind_kmh, bearing
+        self.gust_kmh = gust_kmh
 
     def sample_temp(self, t, lon, lat):
         return self.temp_c
 
     def sample_wind(self, t, lon, lat):
         return self.wind_kmh, self.bearing
+
+    def sample_gust(self, t, lon, lat):
+        return self.gust_kmh
 
 
 def _runtime(*argv, environ=None):
@@ -94,6 +98,27 @@ class TestConditions:
         assert both == ["14°C", "↗ 36km/h"]
         assert conditions_at(_Field(), 0, {"temp"}, -70.5, 43.5, rt) == ["14°C"]
         assert len(conditions_at(_Field(), 0, {"wind"}, -70.5, 43.5, rt)) == 1
+
+    def test_gusts_follow_the_wind(self):
+        rt = _runtime("--lang", "en", "--metric")
+        at = (-70.5, 43.5, rt)
+        assert conditions_at(_Field(gust_kmh=58.0), 0, {"temp", "wind"}, *at) == [
+            "14°C", "↗ 36km/h", "gusts 58km/h"]
+        # they are the wind layer's: the temperature alone has none
+        assert conditions_at(_Field(gust_kmh=58.0), 0, {"temp"}, *at) == ["14°C"]
+        fr = _runtime("--lang", "fr", "--metric")
+        assert conditions_at(_Field(gust_kmh=58.0), 0, {"wind"}, -70.5, 43.5,
+                             fr)[-1] == "rafales 58\u00a0km/h"
+
+    def test_gusts_no_harder_than_the_wind_are_left_out(self):
+        at = (-70.5, 43.5, _runtime("--lang", "en", "--metric"))
+        for gust in (None, 0.0, 36.0, 36.3):
+            assert conditions_at(_Field(gust_kmh=gust), 0, {"wind"}, *at) == ["↗ 36km/h"]
+
+    def test_gusts_in_the_chosen_unit(self):
+        parts = conditions_at(_Field(gust_kmh=72.0), 0, {"wind"}, -70.5, 43.5,
+                              _runtime("--lang", "en", "--wind-units", "m/s"))
+        assert parts == ["↗ 10m/s", "gusts 20m/s"]
 
     def test_wind_in_the_chosen_unit(self):
         (wind,) = conditions_at(_Field(), 0, {"wind"}, -70.5, 43.5,

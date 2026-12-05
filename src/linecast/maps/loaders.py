@@ -20,7 +20,6 @@ import math
 import threading
 import time
 from collections import namedtuple
-from concurrent.futures import ThreadPoolExecutor
 
 from linecast.terminal import theme as _theme
 from linecast.maps import builtup as _builtup
@@ -42,6 +41,7 @@ from linecast.maps.i18n import ms
 from linecast.maps.paint import (
     BORDER_STROKE, RIVER_STROKE, build_terrain_buffer,
 )
+from linecast._fanout import Pool
 from linecast._log import log_failure
 from linecast.terminal.scenes import FetchHold, Memo, SceneCache
 
@@ -532,7 +532,7 @@ def build_terrain(bbox, gw, hc, window=None, eye=None):
     # the wait is the slowest of them, not the sum.  Only the
     # elevation may fail the view; the other two degrade to None.
     missing = []
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with Pool(2, "layers") as pool:
         water_job = pool.submit(_tile_water, bbox, gw, hc, window, camera,
                                 missing, not grid_ice)
         builtup_job = pool.submit(_builtup_layer, bbox, gw, hc, camera)
@@ -660,7 +660,7 @@ def build_street(bbox, gw, hc, window=None, lang="en", reserved=(),
     # says: on a network that has stopped answering, it is not
     # kept waiting on as well.
     builtup = band >= _style.FILL_DEBUT["builtup"] and streets.tile_info() is not None
-    with ThreadPoolExecutor(max_workers=1) as pool:
+    with Pool(1, "layers") as pool:
         bu_job = (pool.submit(_builtup_layer, bbox, gw, hc, camera)
                   if builtup else None)
         tiles = streets.fetch_tiles(keys)

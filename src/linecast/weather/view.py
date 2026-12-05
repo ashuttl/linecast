@@ -31,7 +31,7 @@ from linecast.terminal.color import RESET, bg, fg
 from linecast.terminal.framebuffer import get_terminal_size
 from linecast._timefmt import fmt_time_dt
 from linecast._runtime import install_banner
-from linecast.weather.i18n import fmt_wind, felt_index, wmo_label, _s, _wmo_icons
+from linecast.weather.i18n import fmt_gusts, fmt_wind, felt_index, wmo_label, _s, _wmo_icons
 from linecast._i18n import FULL_DAY_NAMES
 from linecast.weather.alerts import alerts_notice, build_alert_modal, render_alerts_mapped
 from linecast.weather.daily import (
@@ -243,7 +243,7 @@ def _build_hover_tooltip(data, mouse_col, mouse_row, hourly_start, hourly_end, c
         arrow = arrow_toward(wind_dir + 180)
         wind_parts = [f"{arrow} {fmt_wind(wind, runtime)}"]
         if gusty or (every_wind and window.get("gusts")):
-            wind_parts.append(f"{_s('gusts', runtime)} {fmt_wind(gusts, runtime)}")
+            wind_parts.append(fmt_gusts(gusts, runtime))
         lines.append(f"{TBG}{TFG} {'  '.join(wind_parts)} ")
 
     if not lines:
@@ -410,7 +410,7 @@ def _build_daily_tooltip(data, mouse_col, mouse_row, daily_start, daily_spans, c
         if speed is not None:
             lines.append(f"{TBG}{TFG} {_s('wind', runtime)} {fmt_wind(speed, runtime)} ")
         if gust is not None and speed is not None and gust > speed:
-            line = f"{TBG}{TFG} {_s('gusts', runtime)} {fmt_wind(gust, runtime)}"
+            line = f"{TBG}{TFG} {fmt_gusts(gust, runtime)}"
             gusts = hour_values("wind_gusts_10m")
             if gusts:
                 at = when(max(gusts, key=lambda jv: jv[1])[0])

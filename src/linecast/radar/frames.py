@@ -12,11 +12,9 @@ reroute() picks one for a new place in the background, and source()
 reads it.
 """
 
-import atexit
 import math
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 
 from linecast.terminal import theme as _theme
@@ -24,6 +22,7 @@ from linecast.radar import sources as _sources
 from linecast.radar import warnings as _warnings
 from linecast.terminal.live import nudge as _nudge  # a landed frame repaints the live view
 from linecast.radar.render import _bbox_key, build_radar_buffer
+from linecast._fanout import Pool
 from linecast._log import debug_log, log_failure
 
 MAX_REWIND_MIN = 180  # how far back scrubbing can go (IEM; tile sources
@@ -304,8 +303,8 @@ def _ensure_prefetch(bbox, gw, hc, frames, start_idx=0, layer="radar"):
             return
         if want_warnings and not ordered[0].future:
             _warm_warnings(ordered[0])
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            list(pool.map(load, ordered[1:]))
+        with Pool(4, "frames") as pool:
+            pool.map(load, ordered[1:])
         with _prefetch_lock:
             global _prefetch_key, _prefetch_done, _retry_key, _retry_at
             current = gen == _prefetch_gen
@@ -333,27 +332,6 @@ def _ensure_prefetch(bbox, gw, hc, frames, start_idx=0, layer="radar"):
                     _warm_warnings(f)
 
     threading.Thread(target=worker, daemon=True).start()
-
-
-def stand_down():
-    """Stop the prefetcher issuing fetches: every frame it has not started
-    yet is skipped, as after a view change.  Runs at interpreter exit.
-
-    The worker's pool threads are not daemons, and the interpreter joins
-    them on the way out — a join that would otherwise wait for every
-    frame still queued behind the sentinel.  Bumping the generation makes
-    each queued load return at once, so quitting is prompt.  Registered
-    with threading's own exit hooks rather than atexit: those run before
-    the executor threads are joined, atexit only after.
-    """
-    global _prefetch_gen, _prefetch_key, _retry_key
-    with _prefetch_lock:
-        _prefetch_gen += 1
-        _prefetch_key = None
-        _retry_key = None
-
-
-getattr(threading, "_register_atexit", atexit.register)(stand_down)
 
 
 def fall_back(src=None):
