@@ -4,6 +4,8 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 
 ## Unreleased
 
+## 2.14.1 — 2026-12-05
+
 - Radar: Dragging the globe is about three times as fast, and the map no longer smears while it turns or for a moment after you let go. ([#172](https://github.com/ashuttl/linecast/issues/172))
 - Radar: A view centered on the far side of the planet from a continent, such as Fiji or Hawaii, shows its sea again. 2.14.0 drew it as land.
 - Radar: The map redraws sooner after a zoom, and each frame is about a fifth the size it was, which shows most over SSH or in tmux.
