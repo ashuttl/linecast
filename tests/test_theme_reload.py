@@ -52,7 +52,14 @@ DARK = ((210, 210, 220), (18, 18, 24), _ansi((210, 210, 220), (18, 18, 24)))
 def restore_theme():
     saved = (_theme.theme_fg, _theme.theme_bg, _theme.theme_ansi,
              _theme.theme_available)
+    mode = _color._COLOR_MODE
     yield
+    # A test that patched the colour mode has it undone after this
+    # fixture, not before: conftest's autouse fixture asks for
+    # monkeypatch first, so it is torn down last.  Put the mode back
+    # here, or the rebuild bakes the test's escapes into every module's
+    # inks for whatever runs next in the process.
+    _color._COLOR_MODE = mode
     _theme._apply(*saved[:3])
     _theme.theme_available = saved[3]
 
