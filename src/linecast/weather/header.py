@@ -8,7 +8,7 @@ from linecast._i18n import lang_of
 from linecast._runtime import WeatherRuntime, current_runtime
 from linecast._log import log_failure
 from linecast.weather.cover import sky_condition
-from linecast.weather.i18n import fmt_wind, felt_index, wmo_label, _s, _wmo_icons
+from linecast.weather.i18n import fmt_gusts, fmt_wind, felt_index, wmo_label, _s, _wmo_icons
 from linecast.weather import style as _style
 from linecast.weather.style import (MUTED, TEXT, WIND_COLOR, _aqhi_color, _aqi_color,
                                      _colored_temp, _india_aqi_color, notable_wind)
@@ -138,7 +138,7 @@ def render_header(data, width, location_name="", runtime=None, aqi_data=None, hi
     if windy:
         parts = [f"{_s('wind', runtime)} {fmt_wind(wind, runtime)}"]
         if gusty:
-            parts.append(f"{_s('gusts', runtime)} {fmt_wind(gusts, runtime)}")
+            parts.append(fmt_gusts(gusts, runtime))
         wind_part = f"{WIND_COLOR}{'  '.join(parts)}"
     loc_part = ""
     if location_menu:

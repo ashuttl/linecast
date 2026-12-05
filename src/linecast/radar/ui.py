@@ -17,7 +17,7 @@ from linecast.terminal.color import fg, bg, RESET
 from linecast._timefmt import fmt_time_dt
 from linecast.terminal.theme import ensure_contrast
 from linecast.terminal.glyphs import arrow_toward
-from linecast.weather.i18n import fmt_wind
+from linecast.weather.i18n import fmt_gusts, fmt_wind
 from linecast.weather.style import TOOLTIP_BG_RGB, TOOLTIP_TEXT_RGB
 from linecast.radar.layers import CALM_KMH
 from linecast.radar.basemap import (
@@ -301,9 +301,10 @@ def _fmt_expire(iso, use_24h):
 
 
 def conditions_at(field, t_idx, layers, lon, lat, runtime):
-    """The condition layers' reading at a place, one part a layer:
-    ["14°C", "↗ 12km/h"].  The arrow points where the wind blows, as
-    the map's do, and is left off where the map draws none."""
+    """The condition layers' reading at a place: ["14°C", "↗ 12km/h",
+    "gusts 31km/h"].  The arrow points where the wind blows, as the
+    map's do, and is left off where the map draws none.  The gusts
+    come with the wind layer, where they blow harder than the wind."""
     parts = []
     if "temp" in layers:
         tc = field.sample_temp(t_idx, lon, lat)
@@ -314,6 +315,11 @@ def conditions_at(field, t_idx, layers, lon, lat, runtime):
         shown = fmt_wind(runtime.wind_from_kmh(speed), runtime)
         parts.append(f"{arrow_toward(bearing)} {shown}" if speed >= CALM_KMH
                      else shown)
+        gust = field.sample_gust(t_idx, lon, lat)
+        if gust is not None:
+            # harder as shown, too: 36.3 over 36 is the same figure twice
+            if gust > speed and fmt_wind(runtime.wind_from_kmh(gust), runtime) != shown:
+                parts.append(fmt_gusts(runtime.wind_from_kmh(gust), runtime))
     return parts
 
 

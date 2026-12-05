@@ -162,6 +162,11 @@ def fmt_wind(speed, runtime):
     return f"{speed:.0f}{sep}{wind_unit_label(runtime)}"
 
 
+def fmt_gusts(speed, runtime):
+    """A gust speed under its word: "gusts 31km/h", "rafales 31 km/h"."""
+    return f"{_s('gusts', runtime)} {fmt_wind(speed, runtime)}"
+
+
 def _s(key, runtime, **kwargs):
     """Look up a localized string, with optional format substitution."""
     lang = lang_of(runtime)

@@ -80,7 +80,7 @@ def field_key(bbox):
 
 
 class Field:
-    """A time-indexed lattice of temperature and wind over one bbox."""
+    """A time-indexed lattice of temperature, wind and gusts over one bbox."""
 
     def __init__(self, payload):
         self.lats = payload["lats"]    # descending (north edge first)
@@ -92,6 +92,9 @@ class Field:
         # interpolation is linear; direction recovered per sample
         self.u = payload["u"]
         self.v = payload["v"]
+        # gusts are a speed alone (km/h); a field cached before they
+        # were asked for has none
+        self.gust = payload.get("gust")
 
     def nearest_time_idx(self, when):
         if when.tzinfo is None:
@@ -126,6 +129,12 @@ class Field:
         bearing = math.degrees(math.atan2(u, v)) % 360.0
         return speed, bearing
 
+    def sample_gust(self, t, lon, lat):
+        """The gust speed in km/h at a point, or None in a field without."""
+        if not self.gust:
+            return None
+        return self._bilinear(self.gust, t, lon, lat)
+
 
 def fetch_field(bbox, timeout=10):
     """Fetch (or load from cache) the Field for the lattice covering `bbox`."""
@@ -146,7 +155,7 @@ def fetch_field(bbox, timeout=10):
     lon_q = ",".join(f"{wrap_lon(lon):.3f}" for _ in lats for lon in lons)
     url = ("https://api.open-meteo.com/v1/forecast"
            f"?latitude={lat_q}&longitude={lon_q}"
-           "&hourly=temperature_2m,wind_speed_10m,wind_direction_10m"
+           "&hourly=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m"
            "&past_days=1&forecast_days=2&timezone=UTC&wind_speed_unit=kmh")
     try:
         results = fetch_json(url, timeout=timeout)
@@ -160,7 +169,7 @@ def fetch_field(bbox, timeout=10):
     if isinstance(results, dict):  # single point never happens, but be safe
         results = [results]
 
-    temp, u, v = [], [], []
+    temp, u, v, gust = [], [], [], []
     for point in results:
         h = point["hourly"]
         temp.append([x if x is not None else 0.0
@@ -178,10 +187,12 @@ def fetch_field(bbox, timeout=10):
             pv.append(-spd * math.cos(rad))
         u.append(pu)
         v.append(pv)
+        gust.append([x if x is not None else 0.0
+                     for x in h["wind_gusts_10m"]])
 
     payload = {"lats": lats, "lons": lons,
                "times": results[0]["hourly"]["time"],
-               "temp": temp, "u": u, "v": v}
+               "temp": temp, "u": u, "v": v, "gust": gust}
     write_cache(cpath, payload)
     return Field(payload)
 

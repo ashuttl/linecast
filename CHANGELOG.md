@@ -8,6 +8,7 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 - Radar: A view centered on the far side of the planet from a continent, such as Fiji or Hawaii, shows its sea again. 2.14.0 drew it as land.
 - Radar: The map redraws sooner after a zoom, and each frame is about a fifth the size it was, which shows most over SSH or in tmux.
 - Radar: State and province lines drop out of a wide view, where they ran together, and leave the country borders.
+- Radar: With the wind layer on (`W`), the header and the popup under the pointer give the gusts beside the wind speed, where they blow harder than it. ([#169](https://github.com/ashuttl/linecast/issues/169))
 - Radar and maps: Quitting while the view is still loading returns to the shell at once. On a slow connection it could wait for the tiles on their way, and sometimes left an error behind. ([#173](https://github.com/ashuttl/linecast/issues/173))
 
 ## 2.14.0 — 2026-12-03
