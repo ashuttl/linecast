@@ -106,6 +106,10 @@ linecastは色をターミナルの配色から取ります。アプリを開い
 
 ![同じデスクトップを、明るいものと暗いものを含むOmarchyの10のテーマで。テーマが変わるたびに、各アプリが新しい色で描き直される](screenshots/themes.gif)
 
+配色はOmarchyのテーマでなくてもかまいません。これは、ターミナルアプリ[Herdr](https://herdr.dev)をMac OS 9の見た目にする[Sosumi](https://github.com/ashuttl/sosumi)の中のlinecastです:
+
+![Mac OS 9のウィンドウに並んだ3つのペイン。メイン州ウェストブルックの天気、ポートランドの潮汐、日の出。プラチナのグレーとビットマップフォントで、上にメニューバー、横にスペースとエージェントのパレットがある](screenshots/sosumi.png)
+
 tmuxの中では、tmux 3.6以降が必要です。それより古いtmuxはターミナルの色を中継しないため、linecastは組み込みの固定パレットを使います。また、配色の変更がtmuxを通って届くのは、ターミナルがその変更をtmuxに知らせる場合だけです。知らせないターミナルでは、デタッチしてアタッチし直すと新しい色になります。どちらのパレットが使われているかは、`linecast doctor` で確かめられます。
 
 各アプリのスクリーンショットは[英語版README](README.md#the-apps)に、それぞれのアプリのさまざまな状態は[docs/gallery.md](docs/gallery.md)にあります。

@@ -2,6 +2,8 @@
 
 `minitel-terminatel-258.jpg` is a period photograph from [minitel-alcatel.fr](https://www.minitel-alcatel.fr/), credited in the main README's Lineage section. Keep it as supplied.
 
+`sosumi.png` is a hand-taken screenshot of linecast in [Sosumi](https://github.com/ashuttl/sosumi), a Mac OS 9 layout for the Herdr terminal app, at 1920×1200. No script makes it; retake it by hand when the weather view changes enough to date it.
+
 The README gallery is captured from linecast's live terminal UI by `scripts/offscreen_terminal.py`. It needs no display and leaves the desktop untouched. Captures draw text at 2× density as foot does, inside an Omarchy window, with scripted typing, hovering, clicks, and drags. An empty config directory keeps captures independent of your saved settings; the script's flags choose the place, units, and clock. `LINECAST_CAPTURE_FONT` selects the typeface and `LINECAST_CAPTURE_THEME` selects the theme, which defaults to Tokyo Night.
 
 The script needs [uv](https://docs.astral.sh/uv/), fontconfig, ImageMagick, and ffmpeg for the recordings. Pillow draws the glyphs; the scripts name it in their headers, and uv fetches it. The Omarchy themes are read from `/usr/share/omarchy/themes` and `~/.local/share/omarchy/themes`.

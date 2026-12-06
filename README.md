@@ -64,6 +64,10 @@ linecast takes its colors from your terminal's color scheme. If you change the s
 
 ![the same desktop through ten Omarchy themes, light and dark, each app taking up the new colors as the theme changes](screenshots/themes.gif)
 
+The colors don't have to come from an Omarchy theme. This is linecast in [Sosumi](https://github.com/ashuttl/sosumi), which makes the [Herdr](https://herdr.dev) terminal app look like Mac OS 9:
+
+![the weather in Westbrook, Maine, the tide at Portland, and the sunrise, in three panes of a Mac OS 9 window: Platinum grey, a bitmap font, a menu bar above, and palettes of spaces and agents beside it](screenshots/sosumi.png)
+
 Inside tmux, this needs tmux 3.6 or newer. Older versions don't pass the terminal's colors on, and linecast uses its own fixed palette instead. A change of scheme also comes through tmux only if the terminal reports it to tmux; if yours doesn't, detach and reattach to bring in the new colors. `linecast doctor` says which palette is in use.
 
 ## The apps
