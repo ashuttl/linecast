@@ -4,6 +4,8 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 
 ## Unreleased
 
+- Doctor: `linecast doctor` shows the newest version on PyPI beside the one you are running. Suggested by [@ashugg](https://github.com/ashugg) in [#175](https://github.com/ashuttl/linecast/issues/175).
+
 ## 2.14.1 — 2026-12-05
 
 - Radar: Dragging the globe is about three times as fast, and the map no longer smears while it turns or for a moment after you let go. ([#172](https://github.com/ashuttl/linecast/issues/172))

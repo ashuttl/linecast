@@ -9,7 +9,8 @@ cache can be written, what the terminal advertised, which preferences
 are in force and where each came from, every linecast-related
 environment variable (secrets and locations shown as "(set)", URLs
 without their userinfo or query), and one line per provider host saying
-whether it answered.  --offline skips the probes;
+whether it answered.  Beside the running version it gives the newest
+one on PyPI, when PyPI answers.  --offline skips the probes and PyPI;
 --json prints the same information as one object with stable keys.
 
 The human page is in the command line's language: its titles, labels
@@ -37,6 +38,9 @@ PROBE_TIMEOUT = 4        # seconds per host; every probe runs at once
 _PROBE_GRACE = 1         # seconds past that before a probe is given up on
 _WALK_LIMIT = 50_000     # cache entries counted before the walk gives up
 _SECRET_WORDS = ("KEY", "TOKEN", "SECRET", "PASSWORD", "LOCATION")
+PYPI = "https://pypi.org/pypi/linecast/json"
+# What a version may be made of: the answer is printed to a terminal
+_VERSION = re.compile(r"[0-9A-Za-z.+!-]{1,40}")
 _ENV_NAMES = re.compile(r"^(LINECAST_|WEATHER_|TIDES_|TIDE_STATION$|XDG_.*_HOME$"
                         r"|NO_COLOR$|CLICOLOR)")
 
@@ -230,6 +234,45 @@ def probe_all(hosts, timeout=PROBE_TIMEOUT):
         if results[i] is None:
             results[i] = record(name, url, False, "timed out (dns)")
     return results
+
+
+# ---------------------------------------------------------------------------
+# The newest release
+# ---------------------------------------------------------------------------
+def pypi_version(timeout=PROBE_TIMEOUT):
+    """The newest linecast on PyPI, or None when PyPI can't be asked or
+    answers with something that is no version.
+
+    PyPI, because it is where every release goes first.  A package
+    manager's own copy may trail it by a day or two, so the report
+    names the source and leaves the upgrading to whatever installed
+    this copy.
+    """
+    try:
+        from linecast._http import fetch_json
+        found = fetch_json(PYPI, timeout=timeout)["info"]["version"]
+        return found if _VERSION.fullmatch(found) else None
+    except Exception:
+        return None
+
+
+def _ask_pypi():
+    """Start asking PyPI and return a function that waits out what is
+    left of one probe's time and gives the answer, or None.  It runs
+    beside the provider probes, on a daemon thread for the reason they
+    do, so the report takes no longer for it."""
+    import threading
+    import time
+    answer = []
+    thread = threading.Thread(target=lambda: answer.append(pypi_version()),
+                              daemon=True, name="pypi")
+    thread.start()
+    deadline = time.monotonic() + PROBE_TIMEOUT + _PROBE_GRACE
+
+    def result():
+        thread.join(max(0.0, deadline - time.monotonic()))
+        return answer[0] if answer else None
+    return result
 
 
 # ---------------------------------------------------------------------------
@@ -557,9 +600,11 @@ def collect(offline=False, lang="en"):
     """The whole report as one dict; the keys are the JSON contract.
     The phrases that explain a value are in *lang*, English for --json."""
     from linecast import __version__
+    newest = (lambda: None) if offline else _ask_pypi()
     report = {
         "linecast": {
             "version": __version__,
+            "pypi_version": None,
             "python": platform.python_version(),
             "platform": sys.platform,
             "machine": platform.machine(),
@@ -572,6 +617,7 @@ def collect(offline=False, lang="en"):
         "providers": None if offline else probe_all(providers()),
         "tidecheck_budget": _tidecheck_budget(),
     }
+    report["linecast"]["pypi_version"] = newest()
     return report
 
 
@@ -597,8 +643,11 @@ def render(report, lang="en"):
     paths = report["paths"]
     term = report["terminal"]
     prefs = report["preferences"]
+    # PyPI's newest beside the running one, the same or not: its being
+    # there says the question was asked
+    newest = f" (PyPI: {lc['pypi_version']})" if lc.get("pypi_version") else ""
     rows = [
-        (say("version"), lc["version"]),
+        (say("version"), lc["version"] + newest),
         ("python", lc["python"]),
         (say("platform"), f"{lc['platform']} {lc['machine']}"),
     ]

@@ -353,7 +353,8 @@ class TestJson:
         report = json.loads(out)
         assert list(report) == [*SECTIONS, "tidecheck_budget"]
         assert set(report["linecast"]) == {
-            "version", "python", "platform", "machine", "temporary_install"}
+            "version", "pypi_version", "python", "platform", "machine",
+            "temporary_install"}
         assert set(report["paths"]) == {
             "settings_file", "settings_exists", "settings_keys", "settings_ignored",
             "cache_dir",
@@ -385,6 +386,61 @@ class TestJson:
                                                 "not configured"}
         assert all(set(h) == {"name", "host", "url", "ok", "status"} for h in hosts)
         assert [h["ok"] for h in hosts if h["name"] == "TideCheck tides"] == [None]
+
+
+class TestNewestRelease:
+    def test_pypis_version_is_beside_the_running_one(self, no_probes, monkeypatch):
+        doctor = _doctor()
+        monkeypatch.setattr(doctor, "pypi_version", lambda: "99.0.1")
+        _, out, _ = _run("--lang", "en", monkeypatch=monkeypatch)
+        from linecast import __version__
+        assert f"version   {__version__} (PyPI: 99.0.1)" in out
+        _, out, _ = _run("--json", monkeypatch=monkeypatch)
+        assert json.loads(out)["linecast"]["pypi_version"] == "99.0.1"
+
+    def test_offline_does_not_ask(self, monkeypatch):
+        doctor = _doctor()
+        monkeypatch.setattr(doctor, "pypi_version", lambda: pytest.fail("asked"))
+        _, out, _ = _run("--offline", "--json", monkeypatch=monkeypatch)
+        assert json.loads(out)["linecast"]["pypi_version"] is None
+
+    def test_no_answer_leaves_the_version_alone(self, no_probes, monkeypatch):
+        doctor = _doctor()
+        monkeypatch.setattr(doctor, "pypi_version", lambda: None)
+        _, out, _ = _run("--lang", "en", monkeypatch=monkeypatch)
+        assert "PyPI" not in out
+
+    def test_a_slow_answer_is_not_waited_for(self, no_probes, monkeypatch):
+        import threading
+        doctor = _doctor()
+        release = threading.Event()
+        monkeypatch.setattr(doctor, "pypi_version", lambda: release.wait(30) and "9.9.9")
+        monkeypatch.setattr(doctor, "PROBE_TIMEOUT", 0.1)
+        monkeypatch.setattr(doctor, "_PROBE_GRACE", 0.1)
+        try:
+            assert doctor.collect()["linecast"]["pypi_version"] is None
+        finally:
+            release.set()
+
+    @pytest.mark.parametrize("answer, expected", [
+        ({"info": {"version": "2.15.0"}}, "2.15.0"),
+        ({"info": {"version": "2.15.0\x1b[31m"}}, None),
+        ({"info": {"version": None}}, None),
+        ({"info": {}}, None),
+        ([], None),
+    ])
+    def test_only_a_version_is_taken_from_the_answer(self, answer, expected, monkeypatch):
+        import linecast._http as http
+        monkeypatch.setattr(http, "fetch_json", lambda url, **k: answer)
+        assert _doctor().pypi_version() == expected
+
+    def test_an_unreachable_pypi_is_no_answer(self, monkeypatch):
+        import linecast._http as http
+
+        def down(url, **k):
+            raise OSError("down")
+        monkeypatch.setattr(http, "fetch_json", down)
+        assert _doctor().pypi_version() is None
 
 
 class TestProviders:
