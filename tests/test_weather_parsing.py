@@ -1058,9 +1058,12 @@ class TestReverseGeocodeName:
         assert self._name({"city": "Portland", "hamlet": "Stroudwater",
                            "state": "Maine", "country_code": "us"}) == "Portland, Maine"
 
-    def test_no_name_stays_empty(self):
+    def test_a_county_names_land_outside_any_town(self):
         assert self._name({"county": "Kennebec County", "state": "Maine",
-                           "country_code": "us"}) == ""
+                           "country_code": "us"}) == "Kennebec County, Maine"
+
+    def test_no_name_stays_empty(self):
+        assert self._name({"state": "Maine", "country_code": "us"}) == ""
 
 
 class TestResultLabel:

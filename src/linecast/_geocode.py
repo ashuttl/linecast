@@ -109,19 +109,8 @@ def reverse_geocode(lat, lng, lang=None):
         nominatim_throttle()
         data = fetch_json(url, timeout=10)
         addr = plain_values(data.get("address", {}))
-        # Nominatim files small places under keys all the way down to
-        # hamlet (Fayette, Maine is one); without them the name comes back
-        # empty and the caller falls back to the timezone city (issue #50).
-        name = (addr.get("city") or addr.get("town") or addr.get("village")
-                or addr.get("hamlet") or addr.get("municipality") or "")
-        state = addr.get("state", "")
         country = country_code(addr)
-        if name and state:
-            display = f"{name}, {state}"
-        elif name:
-            display = name
-        else:
-            display = ""
+        display = _display_name(addr)
     except Exception as exc:
         if not held and unanswered(exc):
             _failed_at = time.monotonic()
@@ -152,9 +141,24 @@ def _same_place(cached, lat, lng, lang):
             and cached.get("lng") == round(lng, 4) and cached.get("lang", None) == lang)
 
 
+def _display_name(addr):
+    """The name for a Nominatim address: the place, then its state.
+
+    Nominatim files small places under keys all the way down to hamlet
+    (Fayette, Maine is one).  Land outside any of them, as much of
+    Florida is, has only its county, and is named by that."""
+    name = (addr.get("city") or addr.get("town") or addr.get("village")
+            or addr.get("hamlet") or addr.get("municipality")
+            or addr.get("county") or "")
+    state = addr.get("state", "")
+    return f"{name}, {state}" if name and state else name
+
+
 def _from_cache(cached):
-    return (plain_text(cached.get("name", "")), cached.get("country_code", ""),
-            plain_values(cached.get("address", {})))
+    # an answer kept before counties were names is named by its address
+    addr = plain_values(cached.get("address", {}))
+    return (plain_text(cached.get("name", "")) or _display_name(addr),
+            cached.get("country_code", ""), addr)
 
 
 def place_label(lat, lng, label, lang):

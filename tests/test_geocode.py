@@ -72,6 +72,24 @@ class TestReverseCache:
         assert (name, country) == ("Westbrook, Maine", "US")
         assert addr["city"] == "Westbrook"
 
+    COUNTY = {"address": {"county": "Osceola County", "state": "Florida",
+                          "country_code": "us"}}
+
+    def test_land_outside_any_town_is_named_by_its_county(self):
+        name, country, _addr = self._ask(28.3301, -81.6401, lambda url, **kw: self.COUNTY)
+        assert (name, country) == ("Osceola County, Florida", "US")
+
+    def test_an_answer_kept_without_a_name_is_named_by_its_county(self):
+        from linecast._cache import location_cache_key, write_cache
+        lat, lng = 28.3302, -81.6402
+        write_cache(_geocode.cache_dir("weather") / f"place_{location_cache_key(lat, lng)}.json",
+                    {"lat": lat, "lng": lng, "lang": None, "name": "",
+                     "country_code": "US", **self.COUNTY})
+
+        def unasked(url, **_kw):
+            raise AssertionError("asked again")
+        assert self._ask(lat, lng, unasked)[0] == "Osceola County, Florida"
+
     def test_offline_with_nothing_kept_is_unnamed(self):
         def down(url, **_kw):
             raise OSError("offline")

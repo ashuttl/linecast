@@ -4,6 +4,7 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 
 ## Unreleased
 
+- Location: A place outside any city or town is named by its county, such as Osceola County, Florida. It was shown as coordinates.
 - Doctor: `linecast doctor` shows the newest version on PyPI beside the one you are running. Suggested by [@ashugg](https://github.com/ashugg) in [#175](https://github.com/ashuttl/linecast/issues/175).
 
 ## 2.14.1 — 2026-12-05
