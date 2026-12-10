@@ -20,7 +20,7 @@ def _decode_sgr_mouse(seq):
     SGR encoding (mode 1006) sends: CSI < Cb ; Cx ; Cy M/m
     where M = press, m = release.
     """
-    if not seq.startswith(b'<') or seq[-1:] not in (b'M', b'm'):
+    if not seq.startswith(b"<") or seq[-1:] not in (b"M", b"m"):
         return None
     try:
         parts = seq[1:-1].decode("ascii").split(";")
@@ -30,8 +30,8 @@ def _decode_sgr_mouse(seq):
     # A motion report is never a release, whatever terminator was used:
     # xterm ends motion with 'M', Windows Terminal ends button-less motion
     # with 'm'.  The motion bit (0x20) settles it on both.
-    is_rel = seq[-1:] == b'm' and not (cb & 0x20)
-    return ('mouse', cb, cx, cy, is_rel)
+    is_rel = seq[-1:] == b"m" and not (cb & 0x20)
+    return ("mouse", cb, cx, cy, is_rel)
 
 
 def _decode_legacy_mouse(payload):
@@ -48,7 +48,7 @@ def _decode_legacy_mouse(payload):
     if cb < 0 or cx < 1 or cy < 1:
         return None
     is_rel = (cb & 0b11) == 0b11 and not (cb & 0x40) and not (cb & 0x20)
-    return ('mouse', cb, cx, cy, is_rel)
+    return ("mouse", cb, cx, cy, is_rel)
 
 
 def wheel_code(cb):
@@ -71,8 +71,8 @@ def _arrow(final):
     back -- left and right the other way round in a view laid out from
     the right, where time runs leftward."""
     if _bidi.mirrored():
-        return {b'A': 'fwd', b'B': 'back', b'C': 'back', b'D': 'fwd'}.get(final)
-    return {b'A': 'fwd', b'B': 'back', b'C': 'fwd', b'D': 'back'}.get(final)
+        return {b"A": "fwd", b"B": "back", b"C": "back", b"D": "fwd"}.get(final)
+    return {b"A": "fwd", b"B": "back", b"C": "fwd", b"D": "back"}.get(final)
 
 
 # The keys a view answers to outside a text field, byte to action; any
@@ -82,24 +82,49 @@ def _arrow(final):
 # shifted letters keep the view actions panning displaced.  A digit is
 # itself.
 KEYS = {
-    b'q': 'quit', b'Q': 'quit',
-    b'o': 'open', b'O': 'open',
-    b'n': 'reset', b'N': 'reset', b' ': 'reset',
-    b'+': 'key:+', b'=': 'key:+',
-    b'-': 'key:-', b'_': 'key:-',
-    b't': 'key:t', b'T': 'key:t',
-    b'c': 'key:c', b'C': 'key:c',
-    b'w': 'key:w', b'a': 'key:a', b's': 'key:s', b'd': 'key:d',
-    b'W': 'key:W', b'A': 'key:A', b'S': 'key:S', b'D': 'key:D',
-    b'v': 'key:v', b'V': 'key:v',
-    b'p': 'key:p', b'P': 'key:p',
-    b'l': 'key:l', b'L': 'key:l',
-    b'm': 'key:m', b'M': 'key:m',
-    b'y': 'key:y', b'Y': 'key:y',
-    b'r': 'key:r', b'R': 'key:r',
-    b'/': 'key:/', b'?': 'key:?', b',': 'key:,',
-    b'\r': 'key:enter', b'\n': 'key:enter',
-    **{digit.encode(): 'key:' + digit for digit in '0123456789'},
+    b"q": "quit",
+    b"Q": "quit",
+    b"o": "open",
+    b"O": "open",
+    b"n": "reset",
+    b"N": "reset",
+    b" ": "reset",
+    b"+": "key:+",
+    b"=": "key:+",
+    b"-": "key:-",
+    b"_": "key:-",
+    b"t": "key:t",
+    b"T": "key:t",
+    b"c": "key:c",
+    b"C": "key:c",
+    b"w": "key:w",
+    b"a": "key:a",
+    b"s": "key:s",
+    b"d": "key:d",
+    b"W": "key:W",
+    b"A": "key:A",
+    b"S": "key:S",
+    b"D": "key:D",
+    b"e": "key:e",
+    b"E": "key:e",
+    b"v": "key:v",
+    b"V": "key:v",
+    b"p": "key:p",
+    b"P": "key:p",
+    b"l": "key:l",
+    b"L": "key:l",
+    b"m": "key:m",
+    b"M": "key:m",
+    b"y": "key:y",
+    b"Y": "key:y",
+    b"r": "key:r",
+    b"R": "key:r",
+    b"/": "key:/",
+    b"?": "key:?",
+    b",": "key:,",
+    b"\r": "key:enter",
+    b"\n": "key:enter",
+    **{digit.encode(): "key:" + digit for digit in "0123456789"},
 }
 
 
@@ -128,7 +153,7 @@ def _read_utf8(fd, lead):
             return None
         buf.extend(c)
     try:
-        return buf.decode('utf-8')
+        return buf.decode("utf-8")
     except UnicodeDecodeError:
         return None
 
@@ -146,16 +171,16 @@ def _read_escape(fd):
     # and the \033 gets read as a bare ESC.
     b2 = _read_byte_timeout(fd, 0.15)
     if b2 is None:
-        return 'escape'
-    if b2 == b'\033':
+        return "escape"
+    if b2 == b"\033":
         # Esc, and the next sequence already arriving: a mouse report
         # while the pointer moves, an arrow.  The first is a bare Esc;
         # the second goes back to start the next read, or the rest of
         # its sequence would be taken for keys ([<35;12;5M: 3, 5, m)
         _term.unread(b2)
-        return 'escape'
+        return "escape"
 
-    if b2 == b']':
+    if b2 == b"]":
         # An OSC reply to the live loop's theme probe, e.g.
         # \033]11;rgb:1e/1e/2e\007 (or ST-terminated).  Consume it
         # whole and hand the body to the theme; it is never a key.
@@ -164,31 +189,32 @@ def _read_escape(fd):
             c = _read_byte_timeout(fd, 0.15)
             if c is None:
                 return None
-            if c == b'\x07':
+            if c == b"\x07":
                 break
-            if c == b'\033':
+            if c == b"\033":
                 _read_byte_timeout(fd, 0.05)  # the backslash of ST
                 break
             body.extend(c)
             if len(body) > 256:
                 return None
         from linecast.terminal import theme as _theme
-        return 'theme' if _theme.ingest_osc(bytes(body)) else None
 
-    if b2 == b'[':
+        return "theme" if _theme.ingest_osc(bytes(body)) else None
+
+    if b2 == b"[":
         seq = bytearray()
         while True:
             c = _read_byte_timeout(fd, 0.15)
             if c is None:
                 break
-            if c == b'\033':
+            if c == b"\033":
                 # a sequence cut short by the next one: drop this one,
                 # keep the next whole
                 _term.unread(c)
                 return None
             seq.extend(c)
             # Legacy mouse: \033[M Cb Cx Cy
-            if c == b'M' and len(seq) == 1:
+            if c == b"M" and len(seq) == 1:
                 tail = bytearray()
                 for _ in range(3):
                     c_tail = _read_byte_timeout(fd, 0.15)
@@ -204,19 +230,19 @@ def _read_escape(fd):
         if action is not None:
             return action
 
-        final = bytes(seq[-1:]) if seq else b''
-        if final == b'R' and seq[:1].isdigit():
+        final = bytes(seq[-1:]) if seq else b""
+        if final == b"R" and seq[:1].isdigit():
             # A cursor position report: the terminal has reached the
             # query the loop sent after its last frame (or a probe's).
-            return 'ack'
+            return "ack"
         return _arrow(final)
 
-    if b2 == b'O':
+    if b2 == b"O":
         # SS3 sequence (some terminals use for arrows)
         b3 = _read_byte_timeout(fd, 0.15)
         if b3 is not None:
             return _arrow(b3)
-    return 'escape'
+    return "escape"
 
 
 def read_key(fd, text=False):
@@ -239,37 +265,38 @@ def read_key(fd, text=False):
     if b is None:
         return None
 
-    if b == b'\033':
+    if b == b"\033":
         return _read_escape(fd)
 
     # On Windows cbreak turns off the console's own Ctrl-C handling, so
     # the keystroke arrives as ETX instead of a KeyboardInterrupt. It is
     # read ahead of the text field, where `q` is a letter and Ctrl-C is
     # the only quit there is.
-    if b == b'\x03':
-        return 'quit'
+    if b == b"\x03":
+        return "quit"
 
     if text:
         # Free-text capture: editing keys first, then any printable
         # character (assembling UTF-8 continuations), control bytes dropped.
-        if b in (b'\x7f', b'\x08'):
-            return 'key:backspace'
-        if b in (b'\r', b'\n'):
-            return 'key:enter'
-        if b == b'\x15':  # ctrl-U
-            return 'key:kill'
+        if b in (b"\x7f", b"\x08"):
+            return "key:backspace"
+        if b in (b"\r", b"\n"):
+            return "key:enter"
+        if b == b"\x15":  # ctrl-U
+            return "key:kill"
         o = b[0]
         if o < 0x20:
             return None
         if o < 0x80:
-            return 'char:' + chr(o)
+            return "char:" + chr(o)
         ch = _read_utf8(fd, b)
-        return 'char:' + ch if ch is not None else None
+        return "char:" + ch if ch is not None else None
 
     if b[0] >= 0x80:
         # A letter from a non-Latin layout (ض, й, ㅂ): read it as the
         # Latin key it sits on, so q still quits under Persian or Russian.
         from linecast.terminal.keylayouts import latin_key
+
         ch = _read_utf8(fd, b)
         latin = latin_key(ch) if ch is not None else None
         if latin is None:

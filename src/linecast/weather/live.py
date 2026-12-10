@@ -27,7 +27,9 @@ from linecast.weather.hourly import _prepare_hourly_window, time_scale
 from linecast.weather.historical import fetch_historical
 from linecast.weather.alert_feeds import ALERTS_UNAVAILABLE, AlertList, fetch_alerts
 from linecast.weather.credits import (
-    alert_attribution, forecast_attribution, observation_attribution,
+    alert_attribution,
+    forecast_attribution,
+    observation_attribution,
 )
 from linecast.weather.forecast import local_now, fetch_forecast, forecast_is_todays
 from linecast.weather.air import apply_national_index, fetch_canada_aqhi, fetch_aqi
@@ -82,11 +84,23 @@ class WeatherApp(LocationMenu, _live.LiveApp):
     @property
     def help_view(self):
         if self.month_view:
-            return 'weather_month'
-        return 'weather_year' if self.year_view else 'weather'
+            return "weather_month"
+        return "weather_year" if self.year_view else "weather"
 
-    def __init__(self, data, alerts, aqi, lat, lng, runtime,
-                 location_name="", historical=None, country="", year_view=False, month_view=None):
+    def __init__(
+        self,
+        data,
+        alerts,
+        aqi,
+        lat,
+        lng,
+        runtime,
+        location_name="",
+        historical=None,
+        country="",
+        year_view=False,
+        month_view=None,
+    ):
         self.data = data
         self.alerts = alerts
         self.aqi = aqi
@@ -98,6 +112,7 @@ class WeatherApp(LocationMenu, _live.LiveApp):
         self.historical = historical
         self.country = country
         from linecast.weather.locations import LocationPicker
+
         self.locations = LocationPicker(runtime.lang)
         self._update_location_picker()
         self._state_lock = threading.RLock()
@@ -108,18 +123,19 @@ class WeatherApp(LocationMenu, _live.LiveApp):
         self._location_hit = None
         self._worker = None
         self._climate_worker = None
-        self.attempted = None   # local time the last refresh finished
+        self.attempted = None  # local time the last refresh finished
         self.year_view = year_view
         self.month_view = bool(month_view)
         self.month_difference = month_view == "departure"
-        self.months = 0            # the month on screen, counted from this one
+        self.months = 0  # the month on screen, counted from this one
         self._month = None
         self._month_asked = None
         self._month_worker = None
-        self.year_colors = 0       # the year's bar coloring, an index into COLORS
+        self.year_colors = 0  # the year's bar coloring, an index into COLORS
         # The year view's ((lat, lng), day, climate, archive), and when
         # its fetch last started for a generation and day and whether it
         # came back whole.
+        self.show_dewpoint = False
         self._year = None
         self._year_asked = None
         self._year_worker = None
@@ -128,7 +144,7 @@ class WeatherApp(LocationMenu, _live.LiveApp):
         self._start_month()
 
     def title(self):
-        return _live.window_title('weather', self.location_name)
+        return _live.window_title("weather", self.location_name)
 
     def _refresh(self, generation, lat, lng, country):
         """Refresh a snapshot of the location; discard it if the user moved."""
@@ -141,18 +157,19 @@ class WeatherApp(LocationMenu, _live.LiveApp):
         try:
             _name, cc, addr = reverse_geocode(lat, lng)
         except Exception as exc:
-            log_failure("weather", "live refresh address", exc,
-                        fallback="alerts matched on geometry alone")
+            log_failure(
+                "weather", "live refresh address", exc, fallback="alerts matched on geometry alone"
+            )
             cc, addr = "", {}
         try:
             forecast = fetch_forecast(lat, lng, self.runtime)
             observation = fetch_observation(lat, lng)
             data = apply_canadian_indices(
-                apply_observation(forecast, observation,
-                                  fetch_station_precipitation(observation)),
-                cc or country, self.runtime)
-            alerts = fetch_alerts(lat, lng, cc or country,
-                                  lang=self.runtime.lang, address=addr)
+                apply_observation(forecast, observation, fetch_station_precipitation(observation)),
+                cc or country,
+                self.runtime,
+            )
+            alerts = fetch_alerts(lat, lng, cc or country, lang=self.runtime.lang, address=addr)
             aqi = apply_national_index(fetch_aqi(lat, lng), country, lat, lng)
         except Exception as exc:
             log_failure("weather", "live refresh", exc, fallback="view stays stale")
@@ -163,8 +180,7 @@ class WeatherApp(LocationMenu, _live.LiveApp):
                         self.data = data
                     self.alerts, self.aqi = alerts, aqi
                     self.fetched = _t.monotonic()
-                    self.attempted = (None if forecast_is_todays(self.data)
-                                      else local_now(self.data))
+                    self.attempted = None if forecast_is_todays(self.data) else local_now(self.data)
         _live.nudge()
         # The refresh is also the climate scale's next chance: a
         # location that arrived without one keeps asking every interval.
@@ -189,9 +205,13 @@ class WeatherApp(LocationMenu, _live.LiveApp):
         historical = None
         try:
             historical = fetch_historical(
-                lat, lng, local_now(data).date(),
+                lat,
+                lng,
+                local_now(data).date(),
                 celsius=getattr(self.runtime, "celsius", False),
-                metric=getattr(self.runtime, "metric", False), stale=stale)
+                metric=getattr(self.runtime, "metric", False),
+                stale=stale,
+            )
         except Exception as exc:
             log_failure("weather", "climate scale", exc, fallback="forecast's own range")
         if historical is None:
@@ -213,7 +233,9 @@ class WeatherApp(LocationMenu, _live.LiveApp):
             return
         self._climate_worker = threading.Thread(
             target=self._fetch_climate,
-            args=(self._generation, self.lat, self.lng, delay), daemon=True)
+            args=(self._generation, self.lat, self.lng, delay),
+            daemon=True,
+        )
         self._climate_worker.start()
 
     def _fetch_year(self, generation, lat, lng, today):
@@ -222,16 +244,19 @@ class WeatherApp(LocationMenu, _live.LiveApp):
         from linecast.weather.year import fetch_year
 
         def stale():
-            return (generation != self._generation
-                    or self._year_asked[:2] != (generation, today))
+            return generation != self._generation or self._year_asked[:2] != (generation, today)
 
         climate, archive = fetch_year(lat, lng, today, self.runtime, stale=stale)
         with self._state_lock:
             if stale():
                 return
             self._year = ((lat, lng), today, climate, archive)
-            self._year_asked = (generation, today, self._year_asked[2],
-                                climate is not None and archive is not None)
+            self._year_asked = (
+                generation,
+                today,
+                self._year_asked[2],
+                climate is not None and archive is not None,
+            )
         _live.nudge()
 
     def _start_year(self):
@@ -256,12 +281,13 @@ class WeatherApp(LocationMenu, _live.LiveApp):
                 return
         self._year_asked = (self._generation, today, _t.monotonic(), False)
         self._year_worker = threading.Thread(
-            target=self._fetch_year,
-            args=(self._generation, self.lat, self.lng, today), daemon=True)
+            target=self._fetch_year, args=(self._generation, self.lat, self.lng, today), daemon=True
+        )
         self._year_worker.start()
 
     def _render_year(self, mouse_pos):
         from linecast.weather.year import COLORS, render_year, year_days
+
         today = local_now(self.data).date()
         # The place's own year; while a new place loads, the old one's
         # chart stays up, as the forecast does.
@@ -272,19 +298,28 @@ class WeatherApp(LocationMenu, _live.LiveApp):
         archive = year[3] if year and year[1].year == today.year else None
         cols, _ = get_terminal_size()
         return render_year(
-            climate, year_days(archive, self.data, today), self.runtime,
-            location_name=self.location_name, location_menu=True,
-            mouse_pos=mouse_pos, live=True, hint=install_banner(),
-            footer=credit_row(cols, self.runtime.lang, runtime=self.runtime,
-                              controls=(("v", "hint_view"), ("c", "hint_colors"))),
-            colors=COLORS[self.year_colors])
+            climate,
+            year_days(archive, self.data, today),
+            self.runtime,
+            location_name=self.location_name,
+            location_menu=True,
+            mouse_pos=mouse_pos,
+            live=True,
+            hint=install_banner(),
+            footer=credit_row(
+                cols,
+                self.runtime.lang,
+                runtime=self.runtime,
+                controls=(("v", "hint_view"), ("c", "hint_colors")),
+            ),
+            colors=COLORS[self.year_colors],
+        )
 
     def _fetch_month(self, generation, lat, lng, today):
         from linecast.weather.hourly_history import fetch_month
 
         def stale():
-            return (generation != self._generation
-                    or self._month_asked[:2] != (generation, today))
+            return generation != self._generation or self._month_asked[:2] != (generation, today)
 
         series, complete = None, False
         try:
@@ -315,16 +350,22 @@ class WeatherApp(LocationMenu, _live.LiveApp):
         self._month_asked = (self._generation, today, _t.monotonic(), False)
         self._month_worker = threading.Thread(
             target=self._fetch_month,
-            args=(self._generation, self.lat, self.lng, today), daemon=True)
+            args=(self._generation, self.lat, self.lng, today),
+            daemon=True,
+        )
         self._month_worker.start()
 
     def _month_busy(self):
-        return bool(self._month_asked
-                    and self._month_asked[:2] == (self._generation, local_now(self.data).date())
-                    and self._month_worker and self._month_worker.is_alive())
+        return bool(
+            self._month_asked
+            and self._month_asked[:2] == (self._generation, local_now(self.data).date())
+            and self._month_worker
+            and self._month_worker.is_alive()
+        )
 
     def _step_month(self, count):
         from linecast.weather.historical import history_span
+
         today = local_now(self.data).date()
         oldest = (history_span(today.year)[0] - today.year) * 12 - today.month + 1
         self.months = max(oldest, min(0, self.months + count))
@@ -333,25 +374,42 @@ class WeatherApp(LocationMenu, _live.LiveApp):
     def _render_month(self, mouse_pos):
         from linecast.tides.month import month_of
         from linecast.weather.month import render_month
+
         self._step_month(0)
         cached = self._month
         now = local_now(self.data)
-        series = (cached[2] if cached and cached[0] == (self.lat, self.lng)
-                  and cached[1].year == now.year else None)
+        series = (
+            cached[2]
+            if cached and cached[0] == (self.lat, self.lng) and cached[1].year == now.year
+            else None
+        )
         notice = ""
         if not self._month_busy() and self._month_asked and not self._month_asked[3]:
             notice = _s("month_partial" if series else "month_unavailable", self.runtime)
             notice += " " + _s("retry_key", self.runtime)
-        return render_month(series, month_of(now.date(), self.months), self.runtime,
-                            self.lat, self.lng, self.location_name,
-                            difference=self.month_difference,
-                            mouse_pos=mouse_pos, now=now, location_menu=True, notice=notice)
+        return render_month(
+            series,
+            month_of(now.date(), self.months),
+            self.runtime,
+            self.lat,
+            self.lng,
+            self.location_name,
+            difference=self.month_difference,
+            mouse_pos=mouse_pos,
+            now=now,
+            location_menu=True,
+            notice=notice,
+        )
 
     def _month_toast(self, cols, rows):
         if not self.month_view or self._flash is not None or not self._month_busy():
             return ""
-        return self.busy_toast(_s("month_loading", self.runtime), cols, rows,
-                               after=self._month_asked[2] + 0.2 - _t.monotonic())
+        return self.busy_toast(
+            _s("month_loading", self.runtime),
+            cols,
+            rows,
+            after=self._month_asked[2] + 0.2 - _t.monotonic(),
+        )
 
     def _refreshing(self):
         return bool(self._worker and self._worker.is_alive())
@@ -360,7 +418,9 @@ class WeatherApp(LocationMenu, _live.LiveApp):
         if not self._refreshing() and self._loading is None:
             self._worker = threading.Thread(
                 target=self._refresh,
-                args=(self._generation, self.lat, self.lng, self.country), daemon=True)
+                args=(self._generation, self.lat, self.lng, self.country),
+                daemon=True,
+            )
             self._worker.start()
 
     # --- the settings panel (LiveApp) -------------------------------------
@@ -378,10 +438,14 @@ class WeatherApp(LocationMenu, _live.LiveApp):
     def setting_changed(self, name, runtime, before):
         def fetched_in(r):
             return r.metric, r.celsius, r.wind_unit
+
         with self._state_lock:
             loading = self._loading
-            if (self._wanted is None and fetched_in(runtime) == fetched_in(self.runtime)
-                    and (loading is None or name != "language")):
+            if (
+                self._wanted is None
+                and fetched_in(runtime) == fetched_in(self.runtime)
+                and (loading is None or name != "language")
+            ):
                 self.take_runtime(runtime, name)
                 if name == "language":
                     # The alerts, in the language, where they come in it.
@@ -440,27 +504,30 @@ class WeatherApp(LocationMenu, _live.LiveApp):
         return self.location_name or f"{self.lat:.2f}, {self.lng:.2f}"
 
     def _load_place(self, place, stale):
-        return gather(place.lat, place.lon, "", self.wanted_runtime(), geo_label=place.name,
-                      stale=stale)
+        return gather(
+            place.lat, place.lon, "", self.wanted_runtime(), geo_label=place.name, stale=stale
+        )
 
     def _place_failed(self, place, result):
         from linecast.weather.locations_i18n import ls
-        if not isinstance(result, dict) or not result.get('data'):
-            return ls('failed', self.runtime.lang, name=place.name)
+
+        if not isinstance(result, dict) or not result.get("data"):
+            return ls("failed", self.runtime.lang, name=place.name)
         return None
 
     def _commit_place(self, place, result):
         self.lat, self.lng = place.lat, place.lon
-        if getattr(place, 'kind', '') != _HERE:   # else it keeps the name it has
-            self.location_name = result.get('name') or place.name
+        if getattr(place, "kind", "") != _HERE:  # else it keeps the name it has
+            self.location_name = result.get("name") or place.name
         self._take_wanted()
-        self.data = result['data']
-        self.alerts = result.get('alerts', [])
-        self.aqi = result.get('aqi')
-        self.historical = result.get('historical')
-        self.country = result.get('country_code', '')
-        self.aqi = apply_national_index(self.aqi, self.country, self.lat, self.lng,
-                                        canada=result.get('aqhi'))
+        self.data = result["data"]
+        self.alerts = result.get("alerts", [])
+        self.aqi = result.get("aqi")
+        self.historical = result.get("historical")
+        self.country = result.get("country_code", "")
+        self.aqi = apply_national_index(
+            self.aqi, self.country, self.lat, self.lng, canada=result.get("aqhi")
+        )
         self.fetched, self.attempted = _t.monotonic(), None
         self._start_climate(delay=_CLIMATE_RETRY_DELAY)
         self._start_year()
@@ -471,7 +538,7 @@ class WeatherApp(LocationMenu, _live.LiveApp):
         return row == 1 and hit is not None and hit[0] <= col <= hit[1]
 
     def _choose_location(self, place):
-        if place not in (None, 'save'):
+        if place not in (None, "save"):
             with self._state_lock:
                 # A refresh still out is for the place being left; it
                 # finds itself stale, and need not hold up the next.
@@ -503,9 +570,12 @@ class WeatherApp(LocationMenu, _live.LiveApp):
         with self._state_lock:
             cols, _ = get_terminal_size()
             window = _prepare_hourly_window(
-                self.data.get("hourly", {}), local_now(self.data),
-                max(10, cols), offset_minutes=offset_minutes,
-                cols_per_hour=time_scale(self.data, self.runtime))
+                self.data.get("hourly", {}),
+                local_now(self.data),
+                max(10, cols),
+                offset_minutes=offset_minutes,
+                cols_per_hour=time_scale(self.data, self.runtime),
+            )
             return window["offset_minutes"] if window else 0
 
     def on_action(self, key):
@@ -546,12 +616,16 @@ class WeatherApp(LocationMenu, _live.LiveApp):
         # c steps the year's bars through their colorings
         if key == "c" and self.year_view:
             from linecast.weather.year import COLORS
+
             self.year_colors = (self.year_colors + 1) % len(COLORS)
+            return True
+        # d shows or hides the dew point curve over the temperature's
+        if key == "e":
+            self.show_dewpoint = not self.show_dewpoint
             return True
         return False
 
-    def render(self, offset_minutes=0, mouse_pos=None, active_alert=None,
-               modal_scroll=0):
+    def render(self, offset_minutes=0, mouse_pos=None, active_alert=None, modal_scroll=0):
         with self._state_lock:
             self._finish_location()
             return self._render(offset_minutes, mouse_pos, active_alert, modal_scroll)
@@ -559,8 +633,13 @@ class WeatherApp(LocationMenu, _live.LiveApp):
     def _render(self, offset_minutes, mouse_pos, active_alert, modal_scroll):
         if _t.monotonic() - self.fetched >= 300:
             self._start_refresh()
-        notice = forecast_notice(self.data, self.runtime, live=True,
-                                 fetching=self._refreshing(), failed_at=self.attempted)
+        notice = forecast_notice(
+            self.data,
+            self.runtime,
+            live=True,
+            fetching=self._refreshing(),
+            failed_at=self.attempted,
+        )
         panel = self.locations.active
         if self.month_view:
             self._start_month()
@@ -570,23 +649,30 @@ class WeatherApp(LocationMenu, _live.LiveApp):
             output, alert_rows = self._render_year(None if panel else mouse_pos), {}
         else:
             output, alert_rows = render_from_data(
-                self.data, self.alerts, self.runtime,
+                self.data,
+                self.alerts,
+                self.runtime,
                 location_name=self.location_name,
                 offset_minutes=offset_minutes,
                 mouse_pos=None if panel else mouse_pos,
                 active_alert=None if panel else active_alert,
                 modal_scroll=modal_scroll,
-                aqi_data=self.aqi, historical=self.historical,
-                notice=notice, country_code=self.country,
+                aqi_data=self.aqi,
+                historical=self.historical,
+                notice=notice,
+                country_code=self.country,
                 location_menu=True,
+                show_dewpoint=self.show_dewpoint,
             )
         cols, rows = get_terminal_size()
         # The live header always reserves space for its location control.
         from linecast.weather.header import location_chip, location_control
+
         label = location_chip(location_control(self.location_name, cols, self.runtime))
         self._location_hit = (cols - visible_len(label) + 1, cols)
         if self.month_view:
             from linecast.weather.month import month_location
+
             label = month_location(self.location_name, cols, self.runtime)
             self._location_hit = (1, visible_len(label)) if cols >= 54 and rows >= 23 else None
         floating = self.menu_overlay(cols, rows) + self._month_toast(cols, rows)
@@ -597,21 +683,31 @@ class WeatherApp(LocationMenu, _live.LiveApp):
 
     def help_credits(self):
         from linecast.maps.search import ATTRIBUTION
+
         lang = self.runtime.lang
         if self.month_view:
-            return ("Open-Meteo", *(_s(key, self.runtime) for key in (
-                "month_average", "month_rows", "month_missing", "month_extremes")), ATTRIBUTION)
+            return (
+                "Open-Meteo",
+                *(
+                    _s(key, self.runtime)
+                    for key in ("month_average", "month_rows", "month_missing", "month_extremes")
+                ),
+                ATTRIBUTION,
+            )
         observed = ((self.data or {}).get("current") or {}).get("observed")
-        return (forecast_attribution(lang),
-                observation_attribution(lang, observed["station"]) if observed else None,
-                alert_attribution(self.country, lang),
-                ATTRIBUTION)
+        return (
+            forecast_attribution(lang),
+            observation_attribution(lang, observed["station"]) if observed else None,
+            alert_attribution(self.country, lang),
+            ATTRIBUTION,
+        )
 
     def on_open(self, idx):
         if 0 <= idx < len(self.alerts):
             url = self.alerts[idx].get("url", "")
             if url:
                 import webbrowser
+
                 webbrowser.open(url)
 
 
@@ -646,8 +742,15 @@ def gather(lat, lng, country_code, runtime, geo_label="", stale=None):
     # The station's gauge, once the station is known
     fut_gauge = _submit(lambda: fetch_station_precipitation(fut_observed.result()))
     today = date.today()
-    fut_hist = _submit(fetch_historical, lat, lng, today,
-                       celsius=runtime.celsius, metric=runtime.metric, stale=stale)
+    fut_hist = _submit(
+        fetch_historical,
+        lat,
+        lng,
+        today,
+        celsius=runtime.celsius,
+        metric=runtime.metric,
+        stale=stale,
+    )
 
     # Alerts depend on geocode for country_code
     name, cc, addr = _settle(fut_geocode, "reverse geocode", ("", "", {}))
@@ -660,17 +763,22 @@ def gather(lat, lng, country_code, runtime, geo_label="", stale=None):
     if not geo_label or runtime.lang in GEOCODER_UNTRANSLATED:
         fut_name = _submit(reverse_geocode, lat, lng, lang=runtime.lang)
     fut_alerts = _submit(
-        fetch_alerts, lat, lng, cc or country_code,
-        lang=runtime.lang, address=addr,
+        fetch_alerts,
+        lat,
+        lng,
+        cc or country_code,
+        lang=runtime.lang,
+        address=addr,
     )
     # Canada publishes the air quality index it reports; fetched beside
     # the rest, and computed from the pollutants when it does not come.
     fut_aqhi = _submit(fetch_canada_aqhi, lat, lng) if (cc or country_code) == "CA" else None
 
-    localized, _cc, name_addr = (_settle(fut_name, "place name", ("", "", {}))
-                                 if fut_name else ("", "", {}))
+    localized, _cc, name_addr = (
+        _settle(fut_name, "place name", ("", "", {})) if fut_name else ("", "", {})
+    )
     if geo_label and not names_a_town(localized, name_addr):
-        localized = ""   # the county around a typed place is not its name
+        localized = ""  # the county around a typed place is not its name
     # A place no geocoder can name shows its coordinates, as radar and
     # maps do — never the timezone city, which can be a continent away
     # (issue #50).
@@ -681,16 +789,26 @@ def gather(lat, lng, country_code, runtime, geo_label="", stale=None):
         # Nothing is drawn without a forecast, not even from a stale
         # copy, so the rest is not waited for: a one-shot run would sit
         # out the archive's deadline only to say it has no weather
-        log_failure("weather", "dashboard", LookupError("no forecast"),
-                    fallback="the rest not waited for")
-        result.update(data=None, aqi=None, aqhi=None, historical=None,
-                      alerts=AlertList(status=ALERTS_UNAVAILABLE))
+        log_failure(
+            "weather", "dashboard", LookupError("no forecast"), fallback="the rest not waited for"
+        )
+        result.update(
+            data=None,
+            aqi=None,
+            aqhi=None,
+            historical=None,
+            alerts=AlertList(status=ALERTS_UNAVAILABLE),
+        )
         return result
     observation = _settle(fut_observed, "station observation", None, _OBSERVATION_PATIENCE)
-    gauge = (_settle(fut_gauge, "station precipitation", None, _OBSERVATION_PATIENCE)
-             if observation else None)
-    result["data"] = apply_canadian_indices(apply_observation(forecast, observation, gauge),
-                                            result["country_code"], runtime)
+    gauge = (
+        _settle(fut_gauge, "station precipitation", None, _OBSERVATION_PATIENCE)
+        if observation
+        else None
+    )
+    result["data"] = apply_canadian_indices(
+        apply_observation(forecast, observation, gauge), result["country_code"], runtime
+    )
     result["aqi"] = _settle(fut_aqi, "air quality", None)
     result["aqhi"] = _settle(fut_aqhi, "Canada's AQHI", None) if fut_aqhi else None
     # The live view can fill the climate scale in later, so it does not
@@ -709,9 +827,19 @@ def gather(lat, lng, country_code, runtime, geo_label="", stale=None):
         there = local_now(result["data"]).date()
         if there != today:
             again = _settle(
-                _submit(fetch_historical, lat, lng, there,
-                        celsius=runtime.celsius, metric=runtime.metric, stale=stale),
-                "historical averages", None, patience)
+                _submit(
+                    fetch_historical,
+                    lat,
+                    lng,
+                    there,
+                    celsius=runtime.celsius,
+                    metric=runtime.metric,
+                    stale=stale,
+                ),
+                "historical averages",
+                None,
+                patience,
+            )
             if again is not None:
                 result["historical"] = again
     # A feed that raised or ran out the deadline was not heard from.
@@ -739,6 +867,7 @@ def _main():
     # In a right-to-left language the whole dashboard reads from the
     # right, the hourly graph included: now is at the right edge
     from linecast.terminal import bidi as _bidi
+
     _bidi.set_mirror(True)
 
     # --search: geocode cities and exit
@@ -753,74 +882,112 @@ def _main():
     # its line on cancellation. gather bounds all providers with one deadline.
     from contextlib import nullcontext
     from linecast.terminal.spinner import Spinner
-    with (nullcontext() if runtime.json_mode or runtime.prose
-          else Spinner(_s("loading", runtime))):
+
+    with nullcontext() if runtime.json_mode or runtime.prose else Spinner(_s("loading", runtime)):
         result = gather(lat, lng, country_code, runtime, geo_label)
 
     location_name = result.get("name", "")
     final_country = result.get("country_code", "")
     data = result.get("data")
     alerts = result.get("alerts", [])
-    aqi_data = apply_national_index(result.get("aqi"), final_country, lat, lng,
-                                    canada=result.get("aqhi"))
+    aqi_data = apply_national_index(
+        result.get("aqi"), final_country, lat, lng, canada=result.get("aqhi")
+    )
     historical = result.get("historical")
 
     if data is None:
         from linecast._commands import say
         from linecast.cli_i18n import cs
+
         say(cs("weather_unavailable", runtime.lang), runtime.lang, sys.stderr)
         sys.exit(1)
 
     if runtime.json_mode:
         import json
         from linecast.weather.json import build_payload
+
         payload = build_payload(
-            data, location_name, final_country, runtime,
-            alerts=alerts, aqi_data=aqi_data, historical=historical,
+            data,
+            location_name,
+            final_country,
+            runtime,
+            alerts=alerts,
+            aqi_data=aqi_data,
+            historical=historical,
         )
         print(json.dumps(payload, ensure_ascii=False))
         return
 
     if runtime.oneline or runtime.prose:
         from linecast.terminal.oneline import emit
+
         if runtime.oneline:
             from linecast.weather.oneline import weather_oneline
+
             emit(weather_oneline(data, location_name, runtime))
         if runtime.prose:
             from linecast.weather.narrative import narrative_text
+
             emit(narrative_text(data, local_now(data), runtime))
         return
 
     if runtime.live:
         WeatherApp(
-            data, alerts, aqi_data, lat, lng, runtime,
-            location_name=location_name, historical=historical,
-            country=final_country, year_view=args.year, month_view=args.month,
+            data,
+            alerts,
+            aqi_data,
+            lat,
+            lng,
+            runtime,
+            location_name=location_name,
+            historical=historical,
+            country=final_country,
+            year_view=args.year,
+            month_view=args.month,
         ).run()
     elif args.month:
         from linecast.terminal.textwidth import calibrate_from_terminal
         from linecast.weather.hourly_history import fetch_month
         from linecast.weather.month import render_month
+
         now = local_now(data)
         with Spinner(_s("month_loading", runtime)):
             series, complete = fetch_month(lat, lng, now.date())
         calibrate_from_terminal()
         notice = "" if complete else _s("month_partial" if series else "month_unavailable", runtime)
-        _live.print_frame(render_month(
-            series, now.date().replace(day=1), runtime, lat, lng, location_name,
-            difference=args.month == "departure", now=now, notice=notice))
+        _live.print_frame(
+            render_month(
+                series,
+                now.date().replace(day=1),
+                runtime,
+                lat,
+                lng,
+                location_name,
+                difference=args.month == "departure",
+                now=now,
+                notice=notice,
+            )
+        )
     elif args.year:
         from linecast.terminal.textwidth import calibrate_from_terminal
         from linecast.weather.year import fetch_year, render_year, year_days
+
         today = local_now(data).date()
         with Spinner(_s("loading", runtime)):
             climate, archive = fetch_year(lat, lng, today, runtime)
         calibrate_from_terminal()
-        _live.print_frame(render_year(
-            climate, year_days(archive, data, today), runtime,
-            location_name=location_name, hint=install_banner()))
+        _live.print_frame(
+            render_year(
+                climate,
+                year_days(archive, data, today),
+                runtime,
+                location_name=location_name,
+                hint=install_banner(),
+            )
+        )
     else:
         from linecast.terminal.textwidth import calibrate_from_terminal
+
         calibrate_from_terminal()
         output, _alert_map = render_from_data(
             data,
@@ -830,5 +997,6 @@ def _main():
             aqi_data=aqi_data,
             historical=historical,
             notice=forecast_notice(data, runtime),
+            show_dewpoint=self.show_dewpoint,
         )
         _live.print_frame(output)
