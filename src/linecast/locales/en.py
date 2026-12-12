@@ -240,7 +240,7 @@ HELP = {
     "help_search": "search",
     "help_keys": "this list",
     "help_quit": "quit",
-    "dew_pt": "show dew pt.",
+    "help_dew": "toogle to dew point",
 }
 
 

@@ -17,9 +17,10 @@ from conftest import SRC
 @pytest.fixture
 def pipe():
     from linecast.terminal import term as _term
+
     r, w = os.pipe()
     yield r, w
-    _term._pending.clear()    # a byte put back must not reach the next test
+    _term._pending.clear()  # a byte put back must not reach the next test
     for fd in (r, w):
         try:
             os.close(fd)
@@ -43,9 +44,10 @@ class TestAdvertisedKeys:
     def _marks(self):
         from linecast.maps.ui import HELP_KEYS
         from linecast.terminal.help import CONTROLS
+
         marks = [mark for rows in CONTROLS.values() for mark, _ in rows]
         marks += [entry[0] for entry in HELP_KEYS if entry]
-        return marks + ["l", "/"]   # the weather and tides location menu
+        return marks + ["l", "/"]  # the weather and tides location menu
 
     def test_every_listed_key_decodes(self, pipe):
         dead = []
@@ -115,37 +117,49 @@ class TestTextMode:
         assert read_key(pipe[0], text=True) == "back"
 
     def test_mouse_still_decodes_while_typing(self, pipe):
-        assert _key(pipe, b"\033[<0;12;7M", text=True) == \
-            ("mouse", 0, 12, 7, False)
+        assert _key(pipe, b"\033[<0;12;7M", text=True) == ("mouse", 0, 12, 7, False)
 
 
 class TestNewBindings:
-    @pytest.mark.parametrize('key', 'wasdWSD')
+    @pytest.mark.parametrize("key", "wasdWSD")
     def test_pan_keys_and_shifted_actions_preserve_case(self, pipe, key):
-        assert _key(pipe, key.encode()) == 'key:' + key
-        assert _key(pipe, key.encode(), text=True) == 'char:' + key
+        assert _key(pipe, key.encode()) == "key:" + key
+        assert _key(pipe, key.encode(), text=True) == "char:" + key
 
     def test_moon_shortcut_and_question_mark(self, pipe):
-        assert _key(pipe, b'm') == 'key:m'
-        assert _key(pipe, b'M') == 'key:m'
-        assert _key(pipe, b'?') == 'key:?'
-        assert _key(pipe, b'?', text=True) == 'char:?'
+        assert _key(pipe, b"m") == "key:m"
+        assert _key(pipe, b"M") == "key:m"
+        assert _key(pipe, b"?") == "key:?"
+        assert _key(pipe, b"?", text=True) == "char:?"
 
     def test_new_maps_keys(self, pipe):
-        for data, action in ((b"v", "key:v"), (b"V", "key:v"),
-                             (b"p", "key:p"), (b"P", "key:p"),
-                             (b"d", "key:d"), (b"D", "key:D"),
-                             (b"l", "key:l"), (b"L", "key:l"),
-                             (b"r", "key:r"), (b"R", "key:r"),
-                             (b"/", "key:/"), (b"?", "key:?")):
+        for data, action in (
+            (b"v", "key:v"),
+            (b"V", "key:v"),
+            (b"p", "key:p"),
+            (b"P", "key:p"),
+            (b"d", "key:d"),
+            (b"D", "key:D"),
+            (b"l", "key:l"),
+            (b"L", "key:l"),
+            (b"r", "key:r"),
+            (b"R", "key:r"),
+            (b"/", "key:/"),
+            (b"?", "key:?"),
+        ):
             os.write(pipe[1], data)
             assert read_key(pipe[0]) == action
 
     def test_existing_bindings_untouched(self, pipe):
-        for data, action in ((b"q", "quit"), (b"o", "open"),
-                             (b" ", "reset"), (b"+", "key:+"),
-                             (b"t", "key:t"), (b"s", "key:s"),
-                             (b"\r", "key:enter")):
+        for data, action in (
+            (b"q", "quit"),
+            (b"o", "open"),
+            (b" ", "reset"),
+            (b"+", "key:+"),
+            (b"t", "key:t"),
+            (b"s", "key:s"),
+            (b"\r", "key:enter"),
+        ):
             os.write(pipe[1], data)
             assert read_key(pipe[0]) == action
 
@@ -185,6 +199,7 @@ class TestEscapeThenASequence:
     @pytest.mark.skipif(sys.platform == "win32", reason="POSIX wait")
     def test_a_byte_put_back_wakes_the_loop(self, pipe):
         from linecast.terminal import term as _term
+
         r, _w = pipe
         term = _term.LiveTerminal(r)
         _term.unread(b"\033")
@@ -202,40 +217,46 @@ class TestNonLatinLayouts:
             monkeypatch.delenv(var, raising=False)
         monkeypatch.setenv("LANG", "en_US.UTF-8")
 
-    @pytest.mark.parametrize("ch, action", [
-        ("ض", "quit"),       # Persian and Arabic, on q
-        ("م", "key:l"),      # Persian, on l: the location
-        ("ر", "key:v"),      # Persian, on v
-        ("ف", "key:t"),      # Persian, on t
-        ("۲", "key:2"),      # Persian digit, on 2
-        ("؟", "key:?"),      # Persian, shifted /
-        ("й", "quit"),       # Russian and Ukrainian, on q
-        ("д", "key:l"),      # Russian, on l
-        ("т", "reset"),      # Russian, on n
-        ("ς", "key:w"),      # Greek final sigma, on w
-        ("ρ", "key:r"),      # Greek, on r
-        ("ר", "key:r"),      # Hebrew, on r
-        ("ה", "key:v"),      # Hebrew, on v
-        ("ㅂ", "quit"),      # Korean Dubeolsik, on q
-        ("ๆ", "quit"),       # Thai Kedmanee, on q
-        ("ქ", "quit"),       # Georgian, on q
-        ("ճ", "quit"),       # Armenian, on q
-    ])
+    @pytest.mark.parametrize(
+        "ch, action",
+        [
+            ("ض", "quit"),  # Persian and Arabic, on q
+            ("م", "key:l"),  # Persian, on l: the location
+            ("ر", "key:v"),  # Persian, on v
+            ("ف", "key:t"),  # Persian, on t
+            ("۲", "key:2"),  # Persian digit, on 2
+            ("؟", "key:?"),  # Persian, shifted /
+            ("й", "quit"),  # Russian and Ukrainian, on q
+            ("д", "key:l"),  # Russian, on l
+            ("т", "reset"),  # Russian, on n
+            ("ς", "key:w"),  # Greek final sigma, on w
+            ("ρ", "key:r"),  # Greek, on r
+            ("ר", "key:r"),  # Hebrew, on r
+            ("ה", "key:v"),  # Hebrew, on v
+            ("ㅂ", "quit"),  # Korean Dubeolsik, on q
+            ("ๆ", "quit"),  # Thai Kedmanee, on q
+            ("ქ", "quit"),  # Georgian, on q
+            ("ճ", "quit"),  # Armenian, on q
+        ],
+    )
     def test_letters_act_as_their_latin_key(self, pipe, ch, action):
         assert _key(pipe, ch.encode()) == action
 
-    @pytest.mark.parametrize("ch, action", [
-        ("Й", "quit"),       # Russian shifted q
-        ("Ц", "key:W"),      # Russian shifted w keeps its capital
-        ("Ы", "key:S"),      # Russian shifted s
-        ("\u064b", "key:W"),  # Arabic fathatan, shifted w
-        ("ㅃ", "quit"),      # Korean shifted q
-    ])
+    @pytest.mark.parametrize(
+        "ch, action",
+        [
+            ("Й", "quit"),  # Russian shifted q
+            ("Ц", "key:W"),  # Russian shifted w keeps its capital
+            ("Ы", "key:S"),  # Russian shifted s
+            ("\u064b", "key:W"),  # Arabic fathatan, shifted w
+            ("ㅃ", "quit"),  # Korean shifted q
+        ],
+    )
     def test_shifted_positions(self, pipe, ch, action):
         assert _key(pipe, ch.encode()) == action
 
     def test_unbound_and_unknown_characters_still_dropped(self, pipe):
-        for ch in ("ק", "é", "東", "🌍"):  # Hebrew e; no layout here has the others
+        for ch in ("ק", "z", "東", "🌍"):  # Hebrew z; no layout here has the others
             os.write(pipe[1], ch.encode())
             assert read_key(pipe[0]) is None
 
@@ -265,6 +286,7 @@ class TestNudge:
         """nudge() reaches whichever wakeup the platform layer installed."""
         from linecast.terminal import live as _live
         from linecast.terminal import term as _term
+
         woken = []
 
         class FakeTerminal:
@@ -278,12 +300,14 @@ class TestNudge:
         _live.nudge()
         assert woken == [True]
 
-    @pytest.mark.skipif(sys.platform == "win32",
-                        reason="SIGWINCH is the POSIX wakeup; Windows polls")
+    @pytest.mark.skipif(
+        sys.platform == "win32", reason="SIGWINCH is the POSIX wakeup; Windows polls"
+    )
     def test_sigwinch_still_feeds_the_posix_wakeup(self):
         """A resize signal reaches the loop's wait as a repaint."""
         import signal
         from linecast.terminal import term as _term
+
         r, w = os.pipe()
         term = _term.LiveTerminal(r)
         term.install()
@@ -306,6 +330,7 @@ class TestNudge:
         import threading
         import types
         from linecast.terminal import term as _term
+
         r, w = os.pipe()
         term = _term.LiveTerminal(r)
         term.install()
@@ -316,7 +341,7 @@ class TestNudge:
         def write(fd, data):
             if fd == wake_w:
                 in_write.set()
-                time.sleep(0.2)   # close() is called meanwhile
+                time.sleep(0.2)  # close() is called meanwhile
                 events.append("write")
             return os.write(fd, data)
 
@@ -326,8 +351,9 @@ class TestNudge:
             return os.close(fd)
 
         names = {name: getattr(os, name) for name in dir(os) if not name.startswith("__")}
-        monkeypatch.setattr(_term, "os", types.SimpleNamespace(
-            **{**names, "write": write, "close": close}))
+        monkeypatch.setattr(
+            _term, "os", types.SimpleNamespace(**{**names, "write": write, "close": close})
+        )
         errors = []
 
         def nudge():
@@ -335,6 +361,7 @@ class TestNudge:
                 term.wake()
             except Exception as exc:
                 errors.append(exc)
+
         worker = threading.Thread(target=nudge)
         worker.start()
         try:
@@ -346,11 +373,12 @@ class TestNudge:
             os.close(w)
         assert errors == []
         assert events == ["write", "close"]
-        term.wake()   # and after the end, a nudge is nothing
+        term.wake()  # and after the end, a nudge is nothing
 
     def test_radar_frames_nudge_is_the_live_one(self):
         from linecast.terminal import live as _live
         from linecast.radar import frames
+
         assert frames._nudge is _live.nudge
 
 
@@ -386,12 +414,24 @@ def test_loop_exit_puts_the_sigwinch_handler_back(tmp_path):
     import select
     import subprocess
     import time
+
     master, slave = os.openpty()
-    env = dict(os.environ, LINECAST_THEME="off", LINECAST_THEME_POLL="0",
-               LINECAST_THEME_WATCH="", PYTHONPATH=SRC, T=str(tmp_path))
-    proc = subprocess.Popen([sys.executable, "-c", _LOOP_EXIT_CHILD],
-                            stdin=slave, stdout=slave, stderr=subprocess.PIPE,
-                            env=env, close_fds=True)
+    env = dict(
+        os.environ,
+        LINECAST_THEME="off",
+        LINECAST_THEME_POLL="0",
+        LINECAST_THEME_WATCH="",
+        PYTHONPATH=SRC,
+        T=str(tmp_path),
+    )
+    proc = subprocess.Popen(
+        [sys.executable, "-c", _LOOP_EXIT_CHILD],
+        stdin=slave,
+        stdout=slave,
+        stderr=subprocess.PIPE,
+        env=env,
+        close_fds=True,
+    )
     os.close(slave)
     seen = b""
     deadline = time.monotonic() + 15
@@ -404,7 +444,7 @@ def test_loop_exit_puts_the_sigwinch_handler_back(tmp_path):
                 except OSError:
                     break
             if b"\x1b[?1049h" in seen and b"." in seen:
-                os.write(master, b"q")   # the loop is up: quit it
+                os.write(master, b"q")  # the loop is up: quit it
                 seen = b""
         err = proc.communicate(timeout=5)[1]
     finally:
@@ -412,8 +452,7 @@ def test_loop_exit_puts_the_sigwinch_handler_back(tmp_path):
             proc.kill()
         os.close(master)
     result = json.loads(err.decode().strip().splitlines()[-1])
-    assert result == {"restored": True, "hits": 1, "running": False,
-                      "sizes": [0, 0]}, err
+    assert result == {"restored": True, "hits": 1, "running": False, "sizes": [0, 0]}, err
 
 
 _SUSPEND_CHILD = """
@@ -442,12 +481,24 @@ def test_ctrl_z_hands_the_terminal_back_before_stopping():
     import signal
     import subprocess
     import time
+
     master, slave = os.openpty()
-    env = dict(os.environ, LINECAST_THEME="off", LINECAST_THEME_POLL="0",
-               LINECAST_THEME_WATCH="", LINECAST_FRAME_SYNC="0", PYTHONPATH=SRC)
-    proc = subprocess.Popen([sys.executable, "-c", _SUSPEND_CHILD],
-                            stdin=slave, stdout=slave, stderr=subprocess.PIPE,
-                            env=env, close_fds=True)
+    env = dict(
+        os.environ,
+        LINECAST_THEME="off",
+        LINECAST_THEME_POLL="0",
+        LINECAST_THEME_WATCH="",
+        LINECAST_FRAME_SYNC="0",
+        PYTHONPATH=SRC,
+    )
+    proc = subprocess.Popen(
+        [sys.executable, "-c", _SUSPEND_CHILD],
+        stdin=slave,
+        stdout=slave,
+        stderr=subprocess.PIPE,
+        env=env,
+        close_fds=True,
+    )
     os.close(slave)
     seen, sent = b"", []
     deadline = time.monotonic() + 15
@@ -460,11 +511,14 @@ def test_ctrl_z_hands_the_terminal_back_before_stopping():
                 except OSError:
                     break
             if not sent and b"frame" in seen:
-                os.kill(proc.pid, signal.SIGTSTP)       # ctrl-Z
+                os.kill(proc.pid, signal.SIGTSTP)  # ctrl-Z
                 sent.append("tstp")
-            elif sent == ["tstp"] and b"frame" in seen.split(b"<stopped>", 1)[-1] \
-                    and b"<stopped>" in seen:
-                os.write(master, b"q")                   # repainted: quit
+            elif (
+                sent == ["tstp"]
+                and b"frame" in seen.split(b"<stopped>", 1)[-1]
+                and b"<stopped>" in seen
+            ):
+                os.write(master, b"q")  # repainted: quit
                 sent.append("q")
         err = proc.communicate(timeout=5)[1]
     finally:
@@ -479,5 +533,4 @@ def test_ctrl_z_hands_the_terminal_back_before_stopping():
     assert after.find(b"\033[?1049h") < after.find(b"frame")
     assert b"\033[?1003h" in after
     result = json.loads(err.decode().strip().splitlines()[-1])
-    assert result["stops"] == [True], err      # cooked while stopped
-
+    assert result["stops"] == [True], err  # cooked while stopped
