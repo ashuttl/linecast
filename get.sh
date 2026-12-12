@@ -1,5 +1,5 @@
 #!/bin/sh
-# linecast — weather, tides, the sun, the moon, and maps for the terminal
+# linecast — weather, tides, the sun, the moon, maps, and a planetarium for the terminal
 # https://github.com/ashuttl/linecast
 #
 # Quick start:  curl -sL URL | sh
