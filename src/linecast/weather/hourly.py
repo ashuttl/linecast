@@ -1580,7 +1580,6 @@ def render_hourly(
     # scrolling; --temp-range can widen that to the climate or the world.
     value_range = temperature_scale(runtime, historical, all_range, n_rows=n_braille_rows)
 
-    window_temps = window["temps"]
     window_precip = window["precip"]
     window_amount = window["precip_amount"]
     window_codes = window["codes"]

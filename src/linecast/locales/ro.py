@@ -112,6 +112,7 @@ HELP = {
     "help_search": "caută",
     "help_keys": "această listă",
     "help_quit": "ieși",
+    "help_dew": "toggle dew point",
 }
 
 

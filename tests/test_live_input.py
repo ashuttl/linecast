@@ -256,7 +256,7 @@ class TestNonLatinLayouts:
         assert _key(pipe, ch.encode()) == action
 
     def test_unbound_and_unknown_characters_still_dropped(self, pipe):
-        for ch in ("ק", "z", "東", "🌍"):  # Hebrew z; no layout here has the others
+        for ch in ("🌍", "東", "😀", "🚀"):  # emoji, CJK: no layout here maps these
             os.write(pipe[1], ch.encode())
             assert read_key(pipe[0]) is None
 

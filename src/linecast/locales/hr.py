@@ -142,6 +142,7 @@ HELP = {
     "help_search": "traži",
     "help_keys": "ovaj popis",
     "help_quit": "izlaz",
+    "help_dew": "toggle dew point",
 }
 
 

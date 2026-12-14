@@ -143,6 +143,7 @@ HELP = {
     "help_search": "quaere",
     "help_keys": "haec tabula",
     "help_quit": "exi",
+    "help_dew": "toggle dew point",
 }
 
 

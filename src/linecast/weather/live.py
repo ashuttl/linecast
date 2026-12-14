@@ -997,6 +997,5 @@ def _main():
             aqi_data=aqi_data,
             historical=historical,
             notice=forecast_notice(data, runtime),
-            show_dewpoint=self.show_dewpoint,
         )
         _live.print_frame(output)

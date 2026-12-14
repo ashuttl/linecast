@@ -97,7 +97,7 @@ CONTROLS = {
         ("o", "browser"),
         ("r", "refresh"),
         ("v", "weather_views"),
-        ("e", "dew_pt"),
+        ("e", "help_dew"),
     ],
     "weather_year": [("hover", "help_hover"), ("v", "weather_views"), ("c", "bar_colors")],
     "weather_month": [

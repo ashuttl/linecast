@@ -128,6 +128,7 @@ HELP = {
     "help_search": "جستجو",
     "help_keys": "همین فهرست",
     "help_quit": "خروج",
+    "help_dew": "toggle dew point",
 }
 
 

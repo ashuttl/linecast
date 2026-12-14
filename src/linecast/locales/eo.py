@@ -110,6 +110,7 @@ HELP = {
     "help_search": "serĉi",
     "help_keys": "ĉi tiu listo",
     "help_quit": "eliri",
+    "help_dew": "toggle dew point",
 }
 
 

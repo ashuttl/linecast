@@ -128,6 +128,7 @@ HELP = {
     "help_search": "поиск",
     "help_keys": "этот список",
     "help_quit": "выйти",
+    "help_dew": "toggle dew point",
 }
 
 

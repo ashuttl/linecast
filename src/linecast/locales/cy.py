@@ -135,6 +135,7 @@ HELP = {
     "help_search": "chwilio",
     "help_keys": "y rhestr hon",
     "help_quit": "gadael",
+    "help_dew": "toggle dew point",
 }
 
 

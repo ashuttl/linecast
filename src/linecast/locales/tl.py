@@ -141,6 +141,7 @@ HELP = {
     "help_search": "hanapin",
     "help_keys": "listahang ito",
     "help_quit": "umalis",
+    "help_dew": "toggle dew point",
 }
 
 

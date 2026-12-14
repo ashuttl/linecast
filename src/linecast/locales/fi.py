@@ -116,6 +116,7 @@ HELP = {
     "help_search": "hae",
     "help_keys": "tämä lista",
     "help_quit": "lopeta",
+    "help_dew": "toggle dew point",
 }
 
 
