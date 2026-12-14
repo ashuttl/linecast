@@ -107,6 +107,7 @@ def providers():
         ("ipinfo geolocation", "https://ipinfo.io/"),
         ("ipwho geolocation (fallback)", "https://ipwho.is/"),
         ("GeoJS geolocation (fallback)", "https://get.geojs.io/"),
+        ("IP2Location.io geolocation (fallback)", "https://api.ip2location.io/"),
         ("NOAA CO-OPS tides", "https://api.tidesandcurrents.noaa.gov/"),
         ("CHS tides", _root(CHS_BASE)),
         ("Queensland tides", _root(QLD_BASE)),

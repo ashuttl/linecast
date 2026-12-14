@@ -65,6 +65,23 @@ class GeolocationProviderChainTests(unittest.TestCase):
 
         self.assertEqual(self._get_location(fake), (5.5, -6.5, "GB"))
 
+    def test_ip2location_is_the_fourth_opinion(self):
+        def fake(url, headers=None, timeout=0):
+            if url == "https://api.ip2location.io/":
+                return {"ip": "8.8.8.8", "country_code": "US", "latitude": 37.38605,
+                        "longitude": -122.08385, "time_zone": "-08:00"}
+            raise OSError("down")
+
+        self.assertEqual(self._get_location(fake), (37.38605, -122.08385, "US"))
+
+    def test_ip2location_refusal_is_no_answer(self):
+        def fake(url, headers=None, timeout=0):
+            if url == "https://api.ip2location.io/":
+                return {"error": {"error_code": 10001, "error_message": "Limit reached."}}
+            raise OSError("down")
+
+        self.assertEqual(self._get_location(fake), (None, None, None))
+
     def test_ipwhois_refusal_arrives_as_http_200(self):
         def fake(url, headers=None, timeout=0):
             if url == "https://ipwho.is/":

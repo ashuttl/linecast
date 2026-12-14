@@ -31,16 +31,24 @@ def _parse_geojs(data):
     return float(data["latitude"]), float(data["longitude"]), data.get("country_code", "")
 
 
-# Tried in order; each is keyless. ipinfo.io answers first; ipwho.is and
-# GeoJS are the second opinions when it doesn't (issue #34).
+def _parse_ip2location(data):
+    if "error" in data:  # a refusal, such as the keyless daily limit
+        raise ValueError(data["error"].get("error_message") or "refused")
+    return float(data["latitude"]), float(data["longitude"]), data.get("country_code", "")
+
+
+# Tried in order; each is keyless. ipinfo.io answers first; ipwho.is,
+# GeoJS and IP2Location.io are the further opinions when it doesn't
+# (issue #34).
 PROVIDERS = (
     ("ipinfo", "https://ipinfo.io/json", _parse_ipinfo),
     ("ipwho.is", "https://ipwho.is/", _parse_ipwhois),
     ("GeoJS", "https://get.geojs.io/v1/ip/geo.json", _parse_geojs),
+    ("IP2Location.io", "https://api.ip2location.io/", _parse_ip2location),
 )
 # A source that has kept us this long without an answer gets company:
 # the next is asked beside it rather than after its timeout, so a
-# network that has stalled costs about one timeout rather than three.
+# network that has stalled costs about one timeout rather than four.
 # ipinfo answers well inside it, so a working network asks it alone.
 _HEDGE_S = 1.0
 

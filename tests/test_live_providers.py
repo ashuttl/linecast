@@ -139,9 +139,9 @@ def test_ipinfo_geolocation(failures):
     assert len(country or "") == 2
 
 
-@pytest.mark.parametrize("provider", ["ipwho.is", "GeoJS"])
+@pytest.mark.parametrize("provider", ["ipwho.is", "GeoJS", "IP2Location.io"])
 def test_geolocation_fallbacks(failures, provider):
-    # the second and third opinions, asked directly: get_location would
+    # the further opinions, asked directly: get_location would
     # only reach them with ipinfo down
     from linecast._http import fetch_json
     from linecast._location import PROVIDERS
