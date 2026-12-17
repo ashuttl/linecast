@@ -1062,8 +1062,30 @@ class TestReverseGeocodeName:
         assert self._name({"county": "Kennebec County", "state": "Maine",
                            "country_code": "us"}) == "Kennebec County, Maine"
 
+    def test_land_with_no_county_is_named_by_what_it_has(self):
+        for address, name in (
+            ({"state": "Yukon", "country": "Canada"}, "Yukon, Canada"),
+            ({"territory": "Northern Territory", "country": "Australia"},
+             "Northern Territory, Australia"),
+            ({"state_district": "Labrador", "state": "Newfoundland and Labrador",
+              "country": "Canada"}, "Labrador, Newfoundland and Labrador"),
+            ({"province": "Haima Province", "state": "Al Wusta Governorate",
+              "country": "Oman"}, "Haima Province, Al Wusta Governorate"),
+            ({"region": "Svalbard", "country": "Norway"}, "Svalbard, Norway"),
+            ({"country": "Vatican City"}, "Vatican City"),
+        ):
+            assert self._name(address) == name
+
+    def test_a_region_inside_a_county_is_not_its_state(self):
+        assert self._name({"region": "Conamara Municipal District", "county": "County Galway",
+                           "country": "Ireland"}) == "County Galway"
+
+    def test_a_town_in_a_territory_is_followed_by_it(self):
+        assert self._name({"city": "Alice Springs", "territory": "Northern Territory",
+                           "country": "Australia"}) == "Alice Springs, Northern Territory"
+
     def test_no_name_stays_empty(self):
-        assert self._name({"state": "Maine", "country_code": "us"}) == ""
+        assert self._name({}) == ""
 
 
 class TestResultLabel:

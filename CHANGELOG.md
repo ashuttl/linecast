@@ -8,7 +8,7 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
   - English: "Gusts to 39 mph tonight. Below freezing then, down to 31°." is now "Temperatures below freezing tonight, with gusts to 39 mph."
   - German: "Heute Nacht Böen bis 63 km/h. Dabei Frost bis −1 Grad." is now "Heute Nacht leichter Frost, dazu Böen bis 63 km/h."
   - French: "Rafales jusqu'à 63 km/h cette nuit. Gelées également, jusqu'à −1°." is now "Faibles gelées cette nuit, avec des rafales jusqu'à 63 km/h."
-- Location: A place outside any city or town is named by its county, such as Osceola County, Florida. It was shown as coordinates.
+- Location: More towns are named, such as Alice Springs and Celebration, Florida. A place outside any town is named by its county, state, or region, such as Osceola County, Florida or Yukon, Canada. Both could be shown as coordinates.
 - Doctor: `linecast doctor` shows the newest version on PyPI beside the one you are running. Suggested by [@ashugg](https://github.com/ashugg) in [#175](https://github.com/ashuttl/linecast/issues/175).
 
 ## 2.14.1 — 2026-12-05

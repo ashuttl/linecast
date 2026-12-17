@@ -31,6 +31,16 @@ def test_in_traditional_chinese_nominatim_names_a_typed_place():
     assert _label("Portland, Maine", "zh-HK", ("", "", {})) == ("Portland, Maine", ["zh-HK"])
 
 
+def test_a_county_does_not_replace_a_typed_place():
+    county = {"county": "奧西奧拉縣", "state": "佛羅里達州"}
+    asked = ("奧西奧拉縣, 佛羅里達州", "US", county)
+    assert _label("Celebration, Florida", "zh-Hant", asked)[0] == "Celebration, Florida"
+    assert _label("", "zh-Hant", asked)[0] == "奧西奧拉縣, 佛羅里達州"
+    # a town the closer look found is a name for it
+    assert _label("Celebration, Florida", "zh-Hant", ("慶祝城, 佛羅里達州", "US", county))[0] == (
+        "慶祝城, 佛羅里達州")
+
+
 def test_nothing_to_go_on_is_empty():
     assert _label("", "en", ("", "", {})) == ("", ["en"])
 
@@ -89,6 +99,64 @@ class TestReverseCache:
         def unasked(url, **_kw):
             raise AssertionError("asked again")
         assert self._ask(lat, lng, unasked)[0] == "Osceola County, Florida"
+
+    TOWN = {"address": {"town": "Celebration", **COUNTY["address"]}}
+
+    def _by_zoom(self, calls, closer):
+        def fetch(url, **_kw):
+            calls.append(url)
+            if "zoom=10" in url:
+                return self.COUNTY
+            if isinstance(closer, Exception):
+                raise closer
+            return closer
+        return fetch
+
+    def test_a_town_the_first_look_misses_is_found_closer(self):
+        calls = []
+        fetch = self._by_zoom(calls, self.TOWN)
+        for _ in range(2):
+            name, country, addr = self._ask(28.3251, -81.5331, fetch, lang="en")
+            assert (name, country) == ("Celebration, Florida", "US")
+            assert addr == self.COUNTY["address"]
+        assert len(calls) == 2   # the second lookup is the cache's
+
+    def test_no_town_closer_either_is_kept_too(self):
+        calls = []
+        for _ in range(2):
+            assert self._ask(28.3252, -81.5332, self._by_zoom(calls, self.COUNTY),
+                             lang="en")[0] == "Osceola County, Florida"
+        assert len(calls) == 2
+
+    def test_a_town_found_at_once_is_not_looked_for_again(self):
+        calls = []
+        self._ask(43.6771, -70.3711, lambda url, **kw: (calls.append(url), self.PAYLOAD)[1],
+                  lang="en")
+        assert len(calls) == 1
+
+    def test_a_lookup_for_the_country_does_not_look_closer(self):
+        calls = []
+        fetch = self._by_zoom(calls, self.TOWN)
+        assert self._ask(28.3253, -81.5333, fetch)[1] == "US"
+        assert len(calls) == 1
+        # and what it kept is added to when the name is wanted
+        assert self._ask(28.3253, -81.5333, fetch, town=True)[0] == "Celebration, Florida"
+        assert len(calls) == 2
+
+    def test_a_closer_look_that_fails_leaves_the_county(self):
+        with patch.object(_geocode, "_failed_at", None):
+            name, country, _addr = self._ask(
+                28.3254, -81.5334, self._by_zoom([], OSError("timed out")), lang="en")
+            assert (name, country) == ("Osceola County, Florida", "US")
+        # not kept as an answer: the next lookup asks again
+        assert self._ask(28.3254, -81.5334, self._by_zoom([], self.TOWN),
+                         lang="en")[0] == "Celebration, Florida"
+
+    def test_at_sea_there_is_no_closer_look(self):
+        calls = []
+        assert self._ask(30.0001, -45.0001, lambda url, **kw: (
+            calls.append(url), {"error": "Unable to geocode"})[1], lang="en") == ("", "", {})
+        assert len(calls) == 1
 
     def test_offline_with_nothing_kept_is_unnamed(self):
         def down(url, **_kw):

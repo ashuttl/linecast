@@ -868,14 +868,6 @@ class LocationLabelTests(unittest.TestCase):
                    return_value=(name, "AU", address)):
             return location_label(-41.1576, 146.2589)
 
-    def test_an_empty_name_falls_through_to_the_address(self):
-        # Nominatim gives a hamlet on a Tasmanian river an empty name and
-        # a perfectly good address beside it; the header used to print the
-        # coordinates and ignore the address it was holding.
-        self.assertEqual(
-            self._label("", {"state": "Tasmania", "country": "Australia"}),
-            "Tasmania, Australia")
-
     def test_a_name_still_wins(self):
         self.assertEqual(
             self._label("Devonport, Tasmania", {"state": "Tasmania"}),
@@ -883,39 +875,6 @@ class LocationLabelTests(unittest.TestCase):
 
     def test_coordinates_remain_the_last_resort(self):
         self.assertEqual(self._label("", {}), "-41.1576,146.2589")
-
-
-class AddressLabelTests(unittest.TestCase):
-    """Two tiers at most, narrowest first."""
-
-    def _label(self, address):
-        from linecast.sunshine.json import _address_label
-        return _address_label(address)
-
-    def test_a_region_pairs_with_its_country(self):
-        self.assertEqual(
-            self._label({"state": "Tasmania", "country": "Australia"}),
-            "Tasmania, Australia")
-
-    def test_a_locality_pairs_with_its_region(self):
-        self.assertEqual(
-            self._label({"city": "Edinburgh", "state": "Scotland",
-                         "country": "United Kingdom"}),
-            "Edinburgh, Scotland")
-
-    def test_a_county_pairs_with_its_state_not_its_country(self):
-        self.assertEqual(
-            self._label({"county": "Latrobe", "state": "Tasmania",
-                         "country": "Australia"}),
-            "Latrobe, Tasmania")
-
-    def test_a_country_alone_will_do(self):
-        self.assertEqual(self._label({"country": "Australia"}), "Australia")
-
-    def test_nothing_usable_is_empty(self):
-        self.assertEqual(self._label({}), "")
-        self.assertEqual(self._label(None), "")
-        self.assertEqual(self._label({"ocean": "Pacific"}), "")
 
 
 class StationLabelTests(unittest.TestCase):

@@ -77,7 +77,7 @@ def country_code(addr):
     return str(addr.get("country_code", "")).upper()
 
 
-def reverse_geocode(lat, lng, lang=None):
+def reverse_geocode(lat, lng, lang=None, town=None):
     """Reverse geocode coordinates to a display name via Nominatim. Cached.
 
     Returns (display_name, country_code, address) tuple. `lang` localizes
@@ -87,52 +87,80 @@ def reverse_geocode(lat, lng, lang=None):
     cache file, so a command that asks both ways, or a reader who moves
     between two places, finds each the next time; offline, an answer
     older than a day is still given.
+
+    `town` says to look closer when the answer has no town in it, which
+    is a second request.  Left out, it follows `lang`: a name in the
+    reader's language is one to show, and a lookup without one is after
+    the country or the address.
     """
+    if town is None:
+        town = bool(lang)
     key = location_cache_key(lat, lng)
     cache_file = cache_dir("weather") / (f"place_{key}_{lang}.json" if lang
                                          else f"place_{key}.json")
-    cached = read_cache(cache_file, 86400)  # 24h cache
-    if _same_place(cached, lat, lng, lang):
-        return _from_cache(cached)
-
-    global _failed_at
-    held = _failed_at is not None and time.monotonic() - _failed_at < _FAILURE_HOLD_S
-    try:
-        if held:
-            raise OSError("not asked again so soon after a failure")
-        url = (
-            f"https://nominatim.openstreetmap.org/reverse"
-            f"?lat={lat}&lon={lng}&format=json&zoom=10"
-        )
-        if lang:
-            url += f"&accept-language={accept_language(lang)}"
-        nominatim_throttle()
-        data = fetch_json(url, timeout=10)
-        addr = plain_values(data.get("address", {}))
-        country = country_code(addr)
-        display = _display_name(addr)
-    except Exception as exc:
-        if not held and unanswered(exc):
-            _failed_at = time.monotonic()
-        # Offline, a name from yesterday is still the place's name, and
-        # its address still matches the alert feeds' areas.
-        stale = read_stale(cache_file)
-        if _same_place(stale, lat, lng, lang):
+    found = read_cache(cache_file, 86400)  # 24h cache
+    if not _same_place(found, lat, lng, lang):
+        try:
+            addr = _ask_nominatim(lat, lng, lang, _ZOOM)
+        except Exception as exc:
+            # Offline, a name from yesterday is still the place's name, and
+            # its address still matches the alert feeds' areas.
+            stale = read_stale(cache_file)
+            if _same_place(stale, lat, lng, lang):
+                log_failure("location/geocoder", "reverse geocode", exc,
+                            url="nominatim.openstreetmap.org",
+                            fallback=f"stale cache {cache_file.name}")
+                return _from_cache(stale)
             log_failure("location/geocoder", "reverse geocode", exc,
-                        url="nominatim.openstreetmap.org",
-                        fallback=f"stale cache {cache_file.name}")
-            return _from_cache(stale)
-        log_failure("location/geocoder", "reverse geocode", exc,
-                    url="nominatim.openstreetmap.org", fallback="unnamed location")
-        return "", "", {}
+                        url="nominatim.openstreetmap.org", fallback="unnamed location")
+            return "", "", {}
+        found = {"lat": round(lat, 4), "lng": round(lng, 4), "lang": lang,
+                 "country_code": country_code(addr), "address": addr}
+        # the answer is in hand; keeping it is a separate, best-effort matter
+        write_cache(cache_file, found)
 
-    # the answer is in hand; keeping it is a separate, best-effort matter
-    write_cache(cache_file, {
-        "lat": round(lat, 4), "lng": round(lng, 4), "lang": lang,
-        "name": display, "country_code": country,
-        "address": addr,
-    })
-    return display, country, addr
+    addr = found.get("address")
+    if town and addr and not _settlement(addr) and "town" not in found:
+        try:
+            closer = _town_name(_ask_nominatim(lat, lng, lang, _TOWN_ZOOM))
+        except Exception as exc:
+            # not kept, so the next lookup asks again
+            log_failure("location/geocoder", "nearest town", exc,
+                        url="nominatim.openstreetmap.org", fallback="the county or state")
+        else:
+            found = {**found, "town": closer}
+            write_cache(cache_file, found)
+    return _from_cache(found)
+
+
+# The first look is at the scale of a city, which names a place by the
+# city around it and not by a hamlet inside it.  It misses towns with no
+# boundary of their own at that scale: Alice Springs, Broken Hill,
+# Celebration in Florida.  The second, where the first finds no town, is
+# close enough to have them.
+_ZOOM = 10
+_TOWN_ZOOM = 13
+
+
+def _ask_nominatim(lat, lng, lang, zoom):
+    """Nominatim's address for the coordinates; {} where it has none, as
+    at sea.  Raises when it doesn't answer."""
+    global _failed_at
+    if _failed_at is not None and time.monotonic() - _failed_at < _FAILURE_HOLD_S:
+        raise OSError("not asked again so soon after a failure")
+    url = (
+        f"https://nominatim.openstreetmap.org/reverse"
+        f"?lat={lat}&lon={lng}&format=json&zoom={zoom}"
+    )
+    if lang:
+        url += f"&accept-language={accept_language(lang)}"
+    try:
+        nominatim_throttle()
+        return plain_values(fetch_json(url, timeout=10).get("address", {}))
+    except Exception as exc:
+        if unanswered(exc):
+            _failed_at = time.monotonic()
+        raise
 
 
 def _same_place(cached, lat, lng, lang):
@@ -141,24 +169,47 @@ def _same_place(cached, lat, lng, lang):
             and cached.get("lng") == round(lng, 4) and cached.get("lang", None) == lang)
 
 
-def _display_name(addr):
-    """The name for a Nominatim address: the place, then its state.
+def _settlement(addr):
+    """The town in a Nominatim address, or "".  Small places are filed
+    under keys all the way down to hamlet (Fayette, Maine is one)."""
+    return (addr.get("city") or addr.get("town") or addr.get("village")
+            or addr.get("hamlet") or addr.get("municipality") or "")
 
-    Nominatim files small places under keys all the way down to hamlet
-    (Fayette, Maine is one).  Land outside any of them, as much of
-    Florida is, has only its county, and is named by that."""
-    name = (addr.get("city") or addr.get("town") or addr.get("village")
-            or addr.get("hamlet") or addr.get("municipality")
-            or addr.get("county") or "")
-    state = addr.get("state", "")
+
+def _state(addr):
+    # Australia's two mainland territories are not filed as states
+    return addr.get("state") or addr.get("territory") or ""
+
+
+def _town_name(addr):
+    """The town and its state, or "" for an address with no town."""
+    name, state = _settlement(addr), _state(addr)
     return f"{name}, {state}" if name and state else name
 
 
+def _area_name(addr):
+    """The name for land outside any town: its county and state, where it
+    has a county, and otherwise the two narrowest of its district, its
+    state and its country.  Much of the world has no county: the Yukon
+    is only "Yukon, Canada"."""
+    county, state = addr.get("county"), _state(addr)
+    if county:
+        return f"{county}, {state}" if state else county
+    parts = [addr.get("state_district") or addr.get("province"),
+             state or addr.get("region"), addr.get("country")]
+    return ", ".join(list(dict.fromkeys(p for p in parts if p))[:2])
+
+
+def names_a_town(name, addr):
+    """Whether reverse_geocode's *name* is a town's, and not that of the
+    county, state or country around a place outside one."""
+    return bool(name) and (bool(_settlement(addr)) or name != _area_name(addr))
+
+
 def _from_cache(cached):
-    # an answer kept before counties were names is named by its address
-    addr = plain_values(cached.get("address", {}))
-    return (plain_text(cached.get("name", "")) or _display_name(addr),
-            cached.get("country_code", ""), addr)
+    addr = plain_values(cached.get("address") or {})
+    name = _town_name(addr) or plain_text(cached.get("town") or "") or _area_name(addr)
+    return name, cached.get("country_code", ""), addr
 
 
 def place_label(lat, lng, label, lang):
@@ -168,15 +219,17 @@ def place_label(lat, lng, label, lang):
     --location, which names what was asked for.  Without one, or in a
     language the forward geocoder has no names in (GEOCODER_UNTRANSLATED),
     Nominatim names the coordinates in *lang*, and *label* stands when
-    it has no name.  "" when neither has one; the view says how to show
-    that."""
+    it has no town there: the county around a place is not the place
+    that was asked for.  "" when neither has a name; the view says how
+    to show that."""
     if label and lang not in GEOCODER_UNTRANSLATED:
         return label
     try:
-        return reverse_geocode(lat, lng, lang=lang)[0] or label or ""
+        name, _country, addr = reverse_geocode(lat, lng, lang=lang)
     except Exception as exc:
         log_failure("location/geocoder", "place name", exc, fallback="the typed label")
         return label or ""
+    return label if label and not names_a_town(name, addr) else name
 
 
 def plain_values(mapping):

@@ -51,7 +51,7 @@ def _cmd_set(query):
     latlng = _parse_latlng(query)
     if latlng is not None:
         lat, lng = latlng
-        name, country, _addr = reverse_geocode(lat, lng)
+        name, country, _addr = reverse_geocode(lat, lng, town=True)
         label = name or f"{lat:.4f},{lng:.4f}"
         lang = ""   # Nominatim's name in the place's own language
     else:

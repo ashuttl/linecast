@@ -370,6 +370,13 @@ class TestGather:
         result, _alerts = self._gather(geocode, "zh-Hant", "Warsaw, Mazovia, Poland")
         assert result["name"] == "Warsaw, Mazovia"
 
+    def test_traditional_chinese_keeps_the_label_over_a_county(self):
+        county = {"county": "奧西奧拉縣", "state": "佛羅里達州"}
+        result, _alerts = self._gather(
+            lambda lat, lng, lang=None: ("奧西奧拉縣, 佛羅里達州", "US", county),
+            "zh-Hant", "Celebration, Florida, United States")
+        assert result["name"] == "Celebration, Florida"
+
     def test_a_geocoder_that_raises_keeps_the_forecast_and_the_typed_name(self):
         with patch.object(_weather_live, "reverse_geocode", side_effect=OSError("down")), \
              patch.object(_weather_live, "fetch_forecast", return_value={"v": 1}), \

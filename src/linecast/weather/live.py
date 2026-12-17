@@ -21,7 +21,7 @@ from linecast._i18n import GEOCODER_UNTRANSLATED
 from linecast._runtime import WeatherRuntime, install_banner, place_for, set_current
 from linecast._parsers import refuse_view_flag, weather_parser
 from linecast._log import log_failure
-from linecast._geocode import reverse_geocode, print_search, without_country
+from linecast._geocode import names_a_town, reverse_geocode, print_search, without_country
 from linecast.weather.hourly import _prepare_hourly_window, time_scale
 from linecast.weather.historical import fetch_historical
 from linecast.weather.alert_feeds import ALERTS_UNAVAILABLE, AlertList, fetch_alerts
@@ -592,7 +592,10 @@ def gather(lat, lng, country_code, runtime, geo_label="", stale=None):
     # the rest, and computed from the pollutants when it does not come.
     fut_aqhi = _submit(fetch_canada_aqhi, lat, lng) if (cc or country_code) == "CA" else None
 
-    localized = _settle(fut_name, "place name", ("", "", {}))[0] if fut_name else ""
+    localized, _cc, name_addr = (_settle(fut_name, "place name", ("", "", {}))
+                                 if fut_name else ("", "", {}))
+    if geo_label and not names_a_town(localized, name_addr):
+        localized = ""   # the county around a typed place is not its name
     # A place no geocoder can name shows its coordinates, as radar and
     # maps do — never the timezone city, which can be a continent away
     # (issue #50).

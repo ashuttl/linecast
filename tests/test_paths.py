@@ -244,7 +244,7 @@ class TestUnwritableConfig:
 
     def test_location_command_ends_with_one_line(self, readonly_config, monkeypatch):
         monkeypatch.setattr(_geocode, "reverse_geocode",
-                            lambda lat, lng: ("Westbrook", "US", {}))
+                            lambda lat, lng, town=None: ("Westbrook", "US", {}))
         monkeypatch.setattr(sys, "argv", ["linecast location", "set", "43.7,-70.3"])
         with pytest.raises(SystemExit) as exc:
             location.main()
