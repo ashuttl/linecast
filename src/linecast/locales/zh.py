@@ -267,6 +267,7 @@ WEATHER = {
     "gusts_to": "{time}阵风可达{speed}",
     "with_gusts": "{sentence}，阵风可达{speed}",
     "freeze_tonight": "{time}气温降至冰点以下，最低{temp}",
+    "freeze_light": "{time}气温降至冰点以下",
     "feels_ahead_hot": "{time}体感温度将高达{temp}",
     "feels_ahead_hot_humid": "湿度大，{time}体感温度将高达{temp}",
     "feels_ahead_hot_sun": "受阳光影响，{time}体感温度将高达{temp}",

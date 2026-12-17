@@ -269,6 +269,7 @@ WEATHER = {
     "gusts_to": "{time}จะมีลมกระโชกแรงถึง {speed}",
     "with_gusts": "{sentence} พร้อมลมกระโชกแรงถึง {speed}",
     "freeze_tonight": "{time}อุณหภูมิจะลดลงต่ำกว่าจุดเยือกแข็ง ต่ำสุด {temp}",
+    "freeze_light": "{time}อุณหภูมิจะลดลงต่ำกว่าจุดเยือกแข็ง",
     "feels_ahead_hot": "{time}จะรู้สึกร้อนถึง {temp}",
     "feels_ahead_hot_humid": "ความชื้นสูงจะทำให้{time}รู้สึกร้อนถึง {temp}",
     "feels_ahead_hot_sun": "แดดจะทำให้{time}รู้สึกร้อนถึง {temp}",

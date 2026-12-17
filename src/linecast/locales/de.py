@@ -262,6 +262,7 @@ WEATHER = {
     "gusts_to": "{time} Böen bis {speed}",
     "with_gusts": "{sentence}, dazu Böen bis {speed}",
     "freeze_tonight": "{time} Frost bis {temp}",
+    "freeze_light": "{time} leichter Frost",
     "feels_ahead_hot": "{time} fühlt es sich wie {temp} an",
     "feels_ahead_hot_humid": "{time} fühlt es sich durch die hohe Luftfeuchtigkeit wie {temp} an",
     "feels_ahead_hot_sun": "{time} fühlt es sich in der Sonne wie {temp} an",

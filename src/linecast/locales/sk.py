@@ -352,6 +352,7 @@ WEATHER = {
     "with_gusts": "{sentence}, s nárazmi vetra do {speed}",
     # "Na" takes the accusative: na −1 stupeň, na −3 stupne, na −5 stupňov
     "freeze_tonight": "{time} teplota klesne pod bod mrazu, až na {temp}",
+    "freeze_light": "{time} teplota klesne pod bod mrazu",
     "feels_ahead_hot": "{time} pocitová teplota vystúpi až na {temp}",
     "feels_ahead_hot_humid": "{time} vysoká vlhkosť zvýši pocitovú teplotu až na {temp}",
     "feels_ahead_hot_sun": "{time} slnko zvýši pocitovú teplotu až na {temp}",

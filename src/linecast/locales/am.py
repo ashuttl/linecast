@@ -336,6 +336,7 @@ WEATHER = {
     "with_gusts": "{sentence}፤ እስከ {speed} የሚደርስ ኃይለኛ ንፋስም ይኖራል",
     # Frost, ውርጭ, which is right under °F and °C alike
     "freeze_tonight": "{time} ውርጭ ይኖራል፤ የሙቀት መጠኑ እስከ {temp} ይወርዳል",
+    "freeze_light": "{time} ውርጭ ይኖራል",
     "feels_ahead_hot": "{time} ሙቀቱ እስከ {temp} ድረስ ይሰማል",
     "feels_ahead_hot_humid": "{time} እርጥበቱ ሙቀቱ እስከ {temp} ድረስ እንዲሰማ ያደርጋል",
     "feels_ahead_hot_sun": "{time} ፀሐይዋ ሙቀቱ እስከ {temp} ድረስ እንዲሰማ ታደርጋለች",

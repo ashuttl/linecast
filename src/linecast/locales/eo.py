@@ -253,6 +253,7 @@ WEATHER = {
     "gusts_to": "Ekblovoj atingos {speed} {time}",
     "with_gusts": "{sentence}, kun ekblovoj ĝis {speed}",
     "freeze_tonight": "{time} frostos, kaj la temperaturo falos ĝis {temp}",
+    "freeze_light": "{time} frostos",
     "feels_ahead_hot": "{time} la sentata temperaturo altiĝos ĝis {temp}",
     "feels_ahead_hot_humid": "Pro la alta humideco la sentata temperaturo {time} altiĝos ĝis {temp}",
     "feels_ahead_hot_sun": "Pro la suno la sentata temperaturo {time} altiĝos ĝis {temp}",

@@ -39,6 +39,8 @@ WEATHER = {
                "feels_ahead_hot_humid": "com a humidade alta, a sensação térmica chegará a {temp} {time}",
                "gusts_to": "rajadas até {speed} {time}",
                "with_gusts": "{sentence}, com rajadas até {speed}",
+               # After a freeze, whose sentence may have said 'with' already
+               "with_gusts_freeze": "{sentence} e rajadas até {speed}",
                "this_evening": "ao fim da tarde",
                "this_evening_by": "ao fim da tarde",
                "then_later_morning": "a meio da manhã",

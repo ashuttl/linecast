@@ -259,6 +259,7 @@ WEATHER = {
     "gusts_to": "{time} windstoten tot {speed}",
     "with_gusts": "{sentence}, met windstoten tot {speed}",
     "freeze_tonight": "{time} vorst, tot {temp}",
+    "freeze_light": "{time} lichte vorst",
     "feels_ahead_hot": "{time} voelt het aan als {temp}",
     "feels_ahead_hot_humid": "{time} voelt het door de hoge luchtvochtigheid aan als {temp}",
     "feels_ahead_hot_sun": "{time} voelt het in de zon aan als {temp}",

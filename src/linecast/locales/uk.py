@@ -276,6 +276,7 @@ WEATHER = {
     "gusts_to": "{time} пориви вітру до {speed}",
     "with_gusts": "{sentence}, пориви вітру до {speed}",
     "freeze_tonight": "{time} температура опуститься нижче нуля, до {temp}",
+    "freeze_light": "{time} температура опуститься нижче нуля",
     "feels_ahead_hot": "{time} за відчуттями буде до {temp}",
     "feels_ahead_hot_humid": "Через високу вологість {time} за відчуттями буде до {temp}",
     "feels_ahead_hot_sun": "Через сонце {time} за відчуттями буде до {temp}",

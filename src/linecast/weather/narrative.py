@@ -45,8 +45,9 @@ The builders are called in this order:
    and ending, or starting (_precip_parts).  Gusts in the same part of
    the day ride on its sentence ("with_gusts") where the language has
    the form, and the sentence takes the higher salience of the two;
-   otherwise the strongest gusts in the 24 hours are a candidate of
-   their own (_gusts).
+   otherwise the strongest gusts in the 24 hours ride on the freeze's
+   sentence, if that is in the same part of the day, or are a candidate
+   of their own (_gusts).
 2. More precipitation within the 24 hours, after a break of three hours
    or more (more_later_sentence).
 3. The snow on the ground when the snow stops (_snow_sentence).
@@ -58,7 +59,8 @@ The builders are called in this order:
    tomorrow's high against today's, placed at noon tomorrow.
 6. Fog in the day ahead, and when it lifts (_fog).
 7. A lasting change in the sky, unless there is fog (_sky).
-8. A freeze tonight (_freeze).
+8. A freeze tonight (_freeze), with the gusts of the same part of the
+   day unless the precipitation has taken them.
 9. The felt temperature at the hottest or coldest hour ahead, when it
    is extreme (_feels_ahead).
 10. A turn in the week's highs after tomorrow (_highs_turn).
@@ -280,6 +282,8 @@ def narrative_text(data, now, runtime=None, trace=None):
     anchor = precip["run"][0][1] if kind == "starting" else now
     at = hours(anchor) if kind == "starting" else -1.0
     gusts, gale, gust_at, gust_speed = _gusts(hourly, now, runtime, daily=daily)
+    freeze, freeze_at = _freeze(hourly, current, now, runtime)
+    freeze_gusts = None
     if (gusts and precip["sentence"] and kind != "ending" and _has("with_gusts", runtime)
             and _period_phrase(gust_at, now, runtime) == _period_phrase(anchor, now, runtime)):
         # Wind in the same part of the day rides on the rain's sentence
@@ -294,7 +298,12 @@ def narrative_text(data, now, runtime=None, trace=None):
             lambda after: _precip_parts(hourly, now, runtime, daily, after,
                                         current)["sentence"],
             leaves=precip["last_named"])
-        if gusts:
+        if (gusts and freeze and _has("with_gusts", runtime)
+                and _period_phrase(gust_at, now, runtime)
+                == _period_phrase(freeze_at, now, runtime)):
+            # A windy night that freezes is one sentence, added below
+            freeze_gusts = gust_speed
+        elif gusts:
             add(5 if gale else 3, hours(gust_at), gust_at,
                 lambda after: _gusts(hourly, now, runtime, after, daily)[0])
     if precip["next"]:
@@ -336,10 +345,9 @@ def narrative_text(data, now, runtime=None, trace=None):
     if sky and not fog:
         add(3, hours(sky_at), sky_at,
             lambda after: _sky(hourly, now, runtime, kind, precip["end"], after)[0])
-    freeze, freeze_at = _freeze(hourly, current, now, runtime)
     if freeze:
-        add(4, hours(freeze_at), freeze_at,
-            lambda after: _freeze(hourly, current, now, runtime, after)[0])
+        add(5 if freeze_gusts and gale else 4, hours(freeze_at), freeze_at,
+            lambda after: _freeze(hourly, current, now, runtime, after, freeze_gusts)[0])
     if ahead:
         add(4, hours(ahead_at), ahead_at,
             lambda after: _feels_ahead(hourly, now, runtime, after, current)[0])
@@ -549,8 +557,8 @@ def _names_an_hour(dt, now):
 # The parts of today the paragraph has named, while it is being written:
 # (those the sentence before named, those this one has).  A sentence about
 # the same part of today as the one before it says so in the language's
-# own word, "then", rather than naming it again: "Below freezing tonight,
-# down to −2°.  Light snow likely then."  Tomorrow is carried the same way
+# own word, "then", rather than naming it again: "Fog tonight.  Light
+# snow likely then."  Tomorrow is carried the same way
 # by `after`; today's parts need this instead, because "tonight" names no
 # day for `after` to compare.
 _SAID = contextvars.ContextVar("parts_of_today_said", default=None)
@@ -2262,18 +2270,30 @@ def gusts_sentence(hourly, now, runtime=None, daily=None):
     return _gusts(hourly, now, runtime, daily=daily)[0]
 
 
+# A low this far down is worth its number.  Above it, "below freezing"
+# has said as much as "down to 31°" would.
+_FREEZE_HARD_F = 25
+_FREEZE_HARD_C = -4
+
+
 def freeze_sentence(hourly, current, now, runtime=None):
-    """"Below freezing tonight, down to 28°": when the air is above
-    freezing now and will not be by morning.  Said of the night ahead
-    only, through nine tomorrow morning, and not when it is freezing
-    already, which the header shows."""
+    """"Temperatures below freezing tonight, down to 22°": when the air
+    is above freezing now and will not be by morning.  The low is given
+    only when it is well below freezing (_FREEZE_HARD_F).  Said of the
+    night ahead only, through nine tomorrow morning, and not when it is
+    freezing already, which the header shows."""
     if runtime is None:
         runtime = current_runtime(WeatherRuntime)
     return _freeze(hourly, current, now, runtime)[0]
 
 
-def _freeze(hourly, current, now, runtime, after=None):
-    """The freeze sentence and the hour of the low."""
+def _freeze(hourly, current, now, runtime, after=None, gusts=None):
+    """The freeze sentence and the hour of the low.  `gusts` is the speed
+    of the gusts in the same part of the day, to be said with it.
+
+    After a sentence about the same part of the day, a language may
+    leave the time out ("_same") rather than say its "same_time" word:
+    "below freezing then" is not English."""
     if not _has("freeze_tonight", runtime):
         return "", None
     temps = hourly.get("temperature_2m") or []
@@ -2291,10 +2311,20 @@ def _freeze(hourly, current, now, runtime, after=None):
     i, dt = min(hours, key=lambda h: temps[h[0]])
     # Judged on the low as it is written: "below freezing, down to 32°"
     # would contradict itself
-    if round(temps[i]) >= freezing:
+    low = round(temps[i])
+    if low >= freezing:
         return "", None
-    return (_ucfirst(_s("freeze_tonight", runtime, temp=_degrees(temps[i], runtime, signed=True),
-                        time=_period_phrase(dt, now, runtime, after=after))), dt)
+    hard = low <= (_FREEZE_HARD_C if runtime.celsius else _FREEZE_HARD_F)
+    key = "freeze_tonight" if hard else "freeze_light"
+    time = _period_phrase(dt, now, runtime, after=after)
+    if (_has(key + "_same", runtime) and _has("same_time", runtime)
+            and time == _s("same_time", runtime)):
+        key += "_same"
+    sentence = _s(key, runtime, temp=_degrees(temps[i], runtime, signed=True), time=time)
+    if gusts:
+        with_gusts = "with_gusts_freeze" if _has("with_gusts_freeze", runtime) else "with_gusts"
+        sentence = _s(with_gusts, runtime, sentence=sentence, speed=gusts)
+    return _ucfirst(sentence), dt
 
 
 _theme.track_imports(globals(), "linecast.weather.style")

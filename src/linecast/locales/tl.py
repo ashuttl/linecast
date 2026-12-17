@@ -327,6 +327,7 @@ WEATHER = {
     "gusts_to": "Aabot sa {speed} ang bugso ng hangin {time}",
     "with_gusts": "{sentence}, na may bugso ng hangin na aabot sa {speed}",
     "freeze_tonight": "Magyeyelo {time}, at bababa ang temperatura hanggang {temp}",
+    "freeze_light": "Magyeyelo {time}",
     # PAGASA's heat index is "damang init" in the Filipino press; the
     # cold is the felt temperature, "damang temperatura"
     "feels_ahead_hot": "Aabot sa {temp} ang damang init {time}",

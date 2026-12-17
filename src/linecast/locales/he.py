@@ -308,6 +308,11 @@ WEATHER = {
     "gusts_to": "משבים עד {speed} {time}",
     "with_gusts": "{sentence}, עם משבים עד {speed}",
     "freeze_tonight": "מתחת לאפס {time}, עד {temp}",
+    "freeze_light": "מתחת לאפס {time}",
+    # After a sentence about the same part of the day, which the
+    # freeze then leaves unnamed
+    "freeze_tonight_same": "הטמפרטורות מתחת לאפס, עד {temp}",
+    "freeze_light_same": "הטמפרטורות מתחת לאפס",
     "feels_ahead_hot": "הטמפרטורה המורגשת תגיע ל־{temp} {time}",
     "feels_ahead_hot_humid": "בגלל הלחות, הטמפרטורה המורגשת תגיע ל־{temp} {time}",
     "feels_ahead_hot_sun": "בשמש, הטמפרטורה המורגשת תגיע ל־{temp} {time}",

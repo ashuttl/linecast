@@ -344,6 +344,7 @@ WEATHER = {
     "gusts_to": "Séideáin suas le {speed} {time}",
     "with_gusts": "{sentence}, le séideáin suas le {speed}",
     "freeze_tonight": "Beidh sé faoi bhun an reophointe {time}, síos go {temp}",
+    "freeze_light": "Beidh sé faoi bhun an reophointe {time}",
     "feels_ahead_hot": "Braithfidh sé chomh te le {temp} {time}",
     "feels_ahead_hot_humid": "De bharr na bogthaise, braithfidh sé chomh te le {temp} {time}",
     "feels_ahead_hot_sun": "De bharr na gréine, braithfidh sé chomh te le {temp} {time}",

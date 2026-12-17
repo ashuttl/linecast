@@ -275,6 +275,7 @@ WEATHER = {
     "gusts_to": "{time} nárazy větru až {speed}",
     "with_gusts": "{sentence}, nárazy větru až {speed}",
     "freeze_tonight": "{time} klesne teplota pod bod mrazu, až na {temp}",
+    "freeze_light": "{time} klesne teplota pod bod mrazu",
     "feels_ahead_hot": "{time} bude pocitově až {temp}",
     "feels_ahead_hot_humid": "Kvůli vysoké vlhkosti bude {time} pocitově až {temp}",
     "feels_ahead_hot_sun": "Kvůli slunci bude {time} pocitově až {temp}",

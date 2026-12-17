@@ -339,6 +339,7 @@ WEATHER = {
     "gusts_to": "{time} vėjo gūsiai iki {speed}",
     "with_gusts": "{sentence}, gūsiai iki {speed}",
     "freeze_tonight": "{time} šals, temperatūra nukris iki {temp}",
+    "freeze_light": "{time} šals",
     "feels_ahead_hot": "{time} juntamoji temperatūra pakils iki {temp}",
     "feels_ahead_hot_humid": "{time} dėl drėgmės juntamoji temperatūra pakils iki {temp}",
     "feels_ahead_hot_sun": "{time} dėl saulės juntamoji temperatūra pakils iki {temp}",

@@ -344,6 +344,7 @@ WEATHER = {
     "gusts_to": "{time} vēja brāzmas līdz {speed}",
     "with_gusts": "{sentence}, vēja brāzmas līdz {speed}",
     "freeze_tonight": "{time} sals līdz {temp}",
+    "freeze_light": "{time} sals",
     "feels_ahead_hot": "{time} pēc sajūtām būs pat {temp}",
     "feels_ahead_hot_humid": "Mitruma dēļ {time} pēc sajūtām būs pat {temp}",
     "feels_ahead_hot_sun": "Saules dēļ {time} pēc sajūtām būs pat {temp}",

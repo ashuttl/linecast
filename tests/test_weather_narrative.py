@@ -889,7 +889,7 @@ class TestTheClockInTheSentence:
                           "temperature_2m_max": [40]}}
         prose = " ".join(re.sub(r"\x1b\[[0-9;]*m", "", row)
                          for row in narrative_lines(data, dawn, 200, _runtime()))
-        assert prose == "Below freezing tonight, down to 30°. Light snow starting then."
+        assert prose == "Temperatures below freezing tonight. Light snow starting then."
 
     def test_the_second_sentence_about_the_night_says_so_in_its_own_words(self):
         # The same night again, in languages that put the time in
@@ -900,7 +900,7 @@ class TestTheClockInTheSentence:
         dawn = datetime(2026, 9, 22, 4, 26)
         codes = [0] * 21 + [71, 71, 71, 0]
         hourly = self._hourly(codes, dawn.replace(minute=0))
-        hourly["temperature_2m"] = [2] * 16 + [1] * 2 + [-2] * 2 + [-1] * 5
+        hourly["temperature_2m"] = [2] * 16 + [1] * 2 + [-6] * 2 + [-5] * 5
         hourly["precipitation_probability"] = [70 if c else 0 for c in codes]
         data = {"hourly": hourly, "current": {"temperature_2m": 2},
                 "daily": {"sunrise": ["2026-09-22T05:40"], "sunset": ["2026-09-22T19:55"],
@@ -911,16 +911,17 @@ class TestTheClockInTheSentence:
             return " ".join(re.sub(r"\x1b\[[0-9;]*m", "", row)
                             for row in narrative_lines(data, dawn, 400, rt))
 
-        assert prose("en") == "Below freezing tonight, down to −2°. Light snow likely then."
-        assert prose("de") == ("Heute Nacht Frost bis −2\u00a0Grad. "
+        assert prose("en") == ("Temperatures below freezing tonight, down to −6°. "
+                               "Light snow likely then.")
+        assert prose("de") == ("Heute Nacht Frost bis −6\u00a0Grad. "
                                "Dabei wahrscheinlich leichter Schneefall.")
-        assert prose("pl") == ("Dziś w nocy temperatura spadnie poniżej zera, do −2\u00a0stopni. "
+        assert prose("pl") == ("Dziś w nocy temperatura spadnie poniżej zera, do −6\u00a0stopni. "
                                "Wtedy też prawdopodobnie pojawi się słaby śnieg.")
         assert prose("ru") == ("Сегодня ночью температура опустится ниже нуля, "
-                               "до −2\u00a0градусов. "
+                               "до −6\u00a0градусов. "
                                "Небольшой снег, вероятно, начнётся тогда же.")
-        assert prose("fr") == "Gelées cette nuit, jusqu'à −2°. Neige légère probable également."
-        assert prose("ja") == ("今夜は氷点下まで冷え込み、最低−2度となるでしょう。"
+        assert prose("fr") == "Gelées cette nuit, jusqu'à −6°. Neige légère probable également."
+        assert prose("ja") == ("今夜は氷点下まで冷え込み、最低−6度となるでしょう。"
                                "同じ頃弱い雪となる見込みです。")
         # A language without the word names the night again
         assert "คืนนี้" in prose("th").rsplit("คาดว่า", 1)[-1]
@@ -931,7 +932,7 @@ class TestTheClockInTheSentence:
         hourly["time"].append((dawn.replace(minute=0) + timedelta(hours=25))
                               .isoformat(timespec="minutes"))
         hourly["precipitation_probability"] = [70 if c else 0 for c in hourly["weather_code"]]
-        assert prose("en") == ("Below freezing tonight, down to −2°. "
+        assert prose("en") == ("Temperatures below freezing tonight, down to −6°. "
                                "Light snow likely then, turning heavy later.")
         assert prose("de").count("abei") == 1, prose("de")
 
@@ -1340,26 +1341,85 @@ class TestMoreToSay:
 
     def test_below_freezing_tonight(self):
         from linecast.weather.narrative import freeze_sentence
-        temps = [40, 38, 36, 35, 34, 33, 32, 31, 29, 28, 28, 30, 34, 38]
+        temps = [40, 38, 36, 35, 34, 33, 32, 31, 27, 22, 22, 28, 34, 38]
         hourly = self._hourly(datetime(2026, 7, 15, 20), len(temps), temperature_2m=temps)
         now = datetime(2026, 7, 15, 20, 10)
         assert freeze_sentence(hourly, {"temperature_2m": 41}, now, _runtime()) == \
-            "Below freezing early tomorrow morning, down to 28°"
+            "Temperatures below freezing early tomorrow morning, down to 22°"
         # A proper minus sign, not a hyphen
         below = [t - 40 for t in temps]
         hourly = self._hourly(datetime(2026, 7, 15, 20), len(temps), temperature_2m=below)
         assert freeze_sentence(hourly, {"temperature_2m": 1}, now,
                                _runtime(celsius=True, metric=True)) == \
-            "Below freezing early tomorrow morning, down to −12°"
+            "Temperatures below freezing early tomorrow morning, down to −18°"
         celsius = [(t - 32) * 5 / 9 for t in temps]
         hourly = self._hourly(datetime(2026, 7, 15, 20), len(temps), temperature_2m=celsius)
         assert freeze_sentence(hourly, {"temperature_2m": 5}, now,
                                _runtime(lang="ja", celsius=True, metric=True)) == \
-            "明日の早朝には氷点下まで冷え込み、最低−2度となるでしょう"
+            "明日の早朝には氷点下まで冷え込み、最低−6度となるでしょう"
         # Hungarian's -ig goes on "fok", which every temperature ends in
         assert freeze_sentence(hourly, {"temperature_2m": 5}, now,
                                _runtime(lang="hu", celsius=True, metric=True)) == \
-            "Holnap kora reggel fagypont alá, −2\u00a0fokig süllyed a hőmérséklet"
+            "Holnap kora reggel fagypont alá, −6\u00a0fokig süllyed a hőmérséklet"
+
+    def test_a_light_freeze_goes_without_its_number(self):
+        from linecast.weather.narrative import freeze_sentence
+        now = datetime(2026, 7, 15, 20, 10)
+
+        def said(low, lang="en", **units):
+            hourly = self._hourly(datetime(2026, 7, 15, 20), 3, temperature_2m=[40, 36, low])
+            return freeze_sentence(hourly, {"temperature_2m": 40}, now,
+                                   _runtime(lang=lang, **units))
+
+        assert said(31) == said(26) == "Temperatures below freezing tonight"
+        assert said(25) == "Temperatures below freezing tonight, down to 25°"
+        metric = {"celsius": True, "metric": True}
+        assert said(-3, **metric) == "Temperatures below freezing tonight"
+        assert said(-4, **metric) == "Temperatures below freezing tonight, down to −4°"
+        assert said(-3, "de", **metric) == "Heute Nacht leichter Frost"
+        assert said(-4, "de", **metric) == "Heute Nacht Frost bis −4\u00a0Grad"
+
+    def _cold_night(self, low, gusts, lang="en", codes=None, **units):
+        """The paragraph at eight in the evening, freezing at eleven."""
+        evening = datetime(2026, 7, 15, 20)
+        n = 25
+        temps = [35, 34, 33, low] + [32] * (n - 4)
+        if units.get("celsius"):
+            temps = [(f - 32) * 5 / 9 for f in temps]
+        hourly = self._hourly(evening, n, temperature_2m=temps,
+                              weather_code=codes or [0] * n,
+                              wind_gusts_10m=gusts + [10] * (n - len(gusts)))
+        return narrative_text({"hourly": hourly, "daily": {},
+                               "current": {"temperature_2m": temps[0]}},
+                              evening + timedelta(minutes=10), _runtime(lang=lang, **units))
+
+    def test_a_windy_night_that_freezes_is_one_sentence(self):
+        # Westbrook, Maine, 16 December 2026: "Gusts to 39 mph tonight.
+        # Below freezing then, down to 31°."
+        gusts = [20, 36, 39, 30]
+        assert self._cold_night(31, gusts) == \
+            "Temperatures below freezing tonight, with gusts to 39\u00a0mph."
+        assert self._cold_night(18, gusts) == \
+            "Temperatures below freezing tonight, down to 18°, with gusts to 39\u00a0mph."
+        metric = {"celsius": True, "metric": True}
+        kmh = [32, 58, 63, 48]
+        assert self._cold_night(31, kmh, "de", **metric) == \
+            "Heute Nacht leichter Frost, dazu Böen bis 63\u00a0km/h."
+        # Not "con una mínima de −8°, con ráfagas"
+        assert self._cold_night(18, kmh, "es", **metric) == \
+            "Heladas esta noche, con una mínima de −8° y ráfagas de hasta 63\u00a0km/h."
+
+    def test_wind_at_another_hour_keeps_its_own_sentence(self):
+        assert self._cold_night(31, [39, 20, 20, 20]) == \
+            "Gusts to 39\u00a0mph this evening. Temperatures below freezing tonight."
+
+    def test_a_freeze_after_the_same_night_named_is_not_then(self):
+        # "Fog tonight.  Below freezing then" is not English
+        fog = [0, 0] + [45] * 23
+        assert self._cold_night(31, [5], codes=fog) == \
+            "Fog tonight. Temperatures below freezing."
+        assert self._cold_night(18, [5], codes=fog) == \
+            "Fog tonight. Temperatures below freezing, down to 18°."
 
     def test_a_low_that_rounds_to_freezing_is_not_below_it(self):
         # "Below freezing overnight, down to 32°" contradicts itself
@@ -1824,25 +1884,28 @@ class TestDegreesAsWords:
 
     def test_slavic_genitive_after_down_to(self):
         # "Down to" takes the genitive: one degree, and two and up
-        assert self._low("ru", -2).endswith(", до −2\u00a0градусов")
-        assert self._low("ru", -1) == (
-            "Сегодня днём температура опустится ниже нуля, до −1\u00a0градуса")
-        assert self._low("uk", -2) == (
-            "Сьогодні вдень температура опуститься нижче нуля, до −2\u00a0градусів")
-        assert self._low("pl", -2).endswith(", do −2\u00a0stopni")
-        assert self._low("pl", -1) == (
-            "Dziś po południu temperatura spadnie poniżej zera, do −1\u00a0stopnia")
+        assert self._low("ru", -22).endswith(", до −22\u00a0градусов")
+        assert self._low("ru", -21) == (
+            "Сегодня днём температура опустится ниже нуля, до −21\u00a0градуса")
+        assert self._low("uk", -22) == (
+            "Сьогодні вдень температура опуститься нижче нуля, до −22\u00a0градусів")
+        assert self._low("pl", -22).endswith(", do −22\u00a0stopni")
+        assert self._low("pl", -21) == (
+            "Dziś po południu temperatura spadnie poniżej zera, do −21\u00a0stopni")
 
     def test_icelandic_dative_for_the_difference_only(self):
         assert self._diff("is", 4) == "Í dag verður hámarkshitinn 4\u00a0stigum hærri en í gær"
         # Every number ending in 1 but 11 takes the singular
         assert self._diff("is", 21) == "Í dag verður hámarkshitinn 21\u00a0stigi hærri en í gær"
         assert self._diff("is", 11) == "Í dag verður hámarkshitinn 11\u00a0stigum hærri en í gær"
-        assert self._low("is", -2) == "Frost í dag eftir hádegi, niður í −2\u00a0stig"
+        assert self._low("is", -5) == "Frost í dag eftir hádegi, niður í −5\u00a0stig"
 
     def test_one_degree_and_twenty_degrees(self):
-        assert self._low("fi", -1) == "Tänä iltapäivänä pakkasta, alimmillaan −1\u00a0aste"
-        assert self._low("da", -1) == "Frost i eftermiddag, ned til −1\u00a0grad"
+        from linecast.weather.narrative import _degrees
+        for lang, one in (("fi", "−1\u00a0aste"), ("da", "−1\u00a0grad"),
+                          ("ru", "−1\u00a0градуса"), ("pl", "−1\u00a0stopnia")):
+            assert _degrees(-1, _runtime(lang=lang, celsius=True, metric=True),
+                            signed=True) == one
         assert self._diff("ro", 20) == (
             "Maxima de azi va fi cu 20\u00a0de grade mai ridicată decât cea de ieri")
         assert self._diff("ro", 4) == (

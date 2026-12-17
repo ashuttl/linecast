@@ -265,6 +265,7 @@ WEATHER = {
     "gusts_to": "Upepo mkali wa hadi {speed} unatarajiwa {time}",
     "with_gusts": "{sentence}, pamoja na upepo mkali wa hadi {speed}",
     "freeze_tonight": "Joto litashuka chini ya kiwango cha kuganda {time}, hadi {temp}",
+    "freeze_light": "Joto litashuka chini ya kiwango cha kuganda {time}",
     "feels_ahead_hot": "Joto litahisika kama {temp} {time}",
     "feels_ahead_hot_humid": "Unyevunyevu mwingi utafanya joto lihisike kama {temp} {time}",
     "feels_ahead_hot_sun": "Jua litafanya joto lihisike kama {temp} {time}",

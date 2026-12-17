@@ -335,6 +335,7 @@ WEATHER = {
     "gusts_to": "{time} ہوا کے جھکڑوں کی رفتار {speed} تک ہوگی",
     "with_gusts": "{sentence}، اور جھکڑوں کی رفتار {speed} تک ہوگی",
     "freeze_tonight": "{time} درجہ حرارت نقطہ انجماد سے نیچے، {temp} تک گر جائے گا",
+    "freeze_light": "{time} درجہ حرارت نقطہ انجماد سے نیچے گر جائے گا",
     "feels_ahead_hot": "{time} {temp} جتنی گرمی محسوس ہوگی",
     "feels_ahead_hot_humid": "{time} نمی کی وجہ سے {temp} جتنی گرمی محسوس ہوگی",
     "feels_ahead_hot_sun": "{time} دھوپ کی وجہ سے {temp} جتنی گرمی محسوس ہوگی",

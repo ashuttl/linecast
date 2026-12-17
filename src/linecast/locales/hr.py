@@ -328,6 +328,7 @@ WEATHER = {
     "gusts_to": "{time} udari vjetra do {speed}",
     "with_gusts": "{sentence}, s udarima vjetra do {speed}",
     "freeze_tonight": "{time} temperatura ispod nule, do {temp}",
+    "freeze_light": "{time} temperatura ispod nule",
     "feels_ahead_hot": "{time} će se činiti kao da je i {temp}",
     "feels_ahead_hot_humid": "Zbog vlažnog zraka će se {time} činiti kao da je i {temp}",
     "feels_ahead_hot_sun": "Zbog sunca će se {time} činiti kao da je i {temp}",

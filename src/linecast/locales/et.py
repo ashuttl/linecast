@@ -342,6 +342,7 @@ WEATHER = {
     "with_gusts": "{sentence}, tuul puhanguti kuni {speed}",
     # The freezing point, not zero, which is wrong in Fahrenheit
     "freeze_tonight": "{time} langeb temperatuur alla külmumispunkti, kuni {temp}",
+    "freeze_light": "{time} langeb temperatuur alla külmumispunkti",
     "feels_ahead_hot": "{time} on tajutav temperatuur kuni {temp}",
     "feels_ahead_hot_humid": "Õhuniiskuse tõttu on tajutav temperatuur {time} kuni {temp}",
     "feels_ahead_hot_sun": "Päikese tõttu on tajutav temperatuur {time} kuni {temp}",

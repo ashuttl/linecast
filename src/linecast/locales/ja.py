@@ -261,6 +261,7 @@ WEATHER = {
     "gusts_to": "{time}最大{speed}の突風が吹くでしょう",
     "with_gusts": "{sentence}。風も強まり、最大{speed}の突風が吹くでしょう",
     "freeze_tonight": "{time}は氷点下まで冷え込み、最低{temp}となるでしょう",
+    "freeze_light": "{time}は氷点下まで冷え込むでしょう",
     "feels_ahead_hot": "{time}は体感温度が{temp}まで上がる見込みです",
     "feels_ahead_hot_humid": "湿度が高く、{time}は体感温度が{temp}まで上がる見込みです",
     "feels_ahead_hot_sun": "日差しが強く、{time}は体感温度が{temp}まで上がる見込みです",

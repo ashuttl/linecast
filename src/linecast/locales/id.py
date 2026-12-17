@@ -262,6 +262,7 @@ WEATHER = {
     "gusts_to": "Embusan angin akan mencapai {speed} {time}",
     "with_gusts": "{sentence}, disertai embusan angin hingga {speed}",
     "freeze_tonight": "Suhu akan turun di bawah titik beku {time}, hingga {temp}",
+    "freeze_light": "Suhu akan turun di bawah titik beku {time}",
     "feels_ahead_hot": "Suhu akan terasa hingga {temp} {time}",
     "feels_ahead_hot_humid": "Kelembapan tinggi akan membuat suhu terasa hingga {temp} {time}",
     "feels_ahead_hot_sun": "Sinar matahari akan membuat suhu terasa hingga {temp} {time}",

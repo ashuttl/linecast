@@ -351,6 +351,7 @@ WEATHER = {
     "gusts_to": "Flatus {time} ad {speed} pervenient",
     "with_gusts": "{sentence}, flatibus usque ad {speed}",
     "freeze_tonight": "{time} gelu erit, temperatura usque ad {temp} descendet",
+    "freeze_light": "{time} gelu erit",
     "feels_ahead_hot": "{time} sentietur calor {temp}",
     "feels_ahead_hot_humid": "Propter humiditatem {time} sentietur calor {temp}",
     "feels_ahead_hot_sun": "Propter solem {time} sentietur calor {temp}",

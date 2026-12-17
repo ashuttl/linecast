@@ -262,6 +262,7 @@ WEATHER = {
     "gusts_to": "{time} porywy wiatru do {speed}",
     "with_gusts": "{sentence}, porywy wiatru do {speed}",
     "freeze_tonight": "{time} temperatura spadnie poniżej zera, do {temp}",
+    "freeze_light": "{time} temperatura spadnie poniżej zera",
     "feels_ahead_hot": "{time} temperatura odczuwalna sięgnie {temp}",
     "feels_ahead_hot_humid": "{time} wysoka wilgotność podniesie temperaturę odczuwalną do {temp}",
     "feels_ahead_hot_sun": "{time} słońce podniesie temperaturę odczuwalną do {temp}",

@@ -1051,12 +1051,12 @@ class TestAmharicWeather:
     def test_frost_reads_the_same_under_fahrenheit(self):
         from linecast.weather.narrative import freeze_sentence
         runtime = SimpleNamespace(lang="am", celsius=False, metric=False, use_24h=True)
-        temps = [40, 38, 36, 35, 34, 33, 32, 31, 29, 28, 30]
+        temps = [40, 38, 36, 35, 34, 33, 32, 31, 26, 22, 27]
         hourly = {"time": [f"2026-07-15T{(20 + k) % 24:02d}:00" if k < 4 else
                            f"2026-07-16T{(k - 4):02d}:00" for k in range(len(temps))],
                   "temperature_2m": temps}
         assert freeze_sentence(hourly, {"temperature_2m": 41}, datetime(2026, 7, 15, 20, 10),
-                               runtime) == "ነገ ማለዳ ውርጭ ይኖራል፤ የሙቀት መጠኑ እስከ 28\u00a0ዲግሪ ይወርዳል"
+                               runtime) == "ነገ ማለዳ ውርጭ ይኖራል፤ የሙቀት መጠኑ እስከ 22\u00a0ዲግሪ ይወርዳል"
 
     def test_past_precipitation_takes_the_institutes_verb(self):
         runtime = SimpleNamespace(lang="am", metric=True, precip_unit="mm")
@@ -1484,7 +1484,8 @@ class TestTablesComplete:
     # name, a unit spaced or spelled out in a sentence ("12 mm of
     # rain", "3 inches of snow"), rain likely in a part of the day
     # rather than from an hour, and Hungarian's showers and storms, which
-    # form rather than begin; and a month's name as a date bends it
+    # form rather than begin, a freeze in a part of the day already named
+    # and gusts said after one; and a month's name as a date bends it
     # (Russian's "16 рамадана"), for the Hijri, Hebrew and Solar Hijri
     # dates (_i18n.name_in_date).
     VARIANTS = {"linecast.sunshine.i18n": ("_dawn", "_dusk"),
@@ -1497,7 +1498,8 @@ class TestTablesComplete:
                                            "_diff", "_diff_one", "_diff_few", "_then",
                                            "_heavier", "_with", "_noon", "_prose", "_span",
                                            "_span_becoming", "_span_heavier", "_heavier_pl",
-                                           "_batchim", "_heavier_batchim", "_cold", "_zt")}
+                                           "_batchim", "_heavier_batchim", "_cold", "_zt",
+                                           "_same", "_freeze")}
 
     # Keys a language may leave out, and goes without: Thai has no
     # "at that time" that sits in every slot a part of the day takes

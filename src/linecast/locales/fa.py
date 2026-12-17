@@ -307,6 +307,7 @@ WEATHER = {
     # A clause of its own, so it reads whole after a subjunctive chance
     "with_gusts": "{sentence}؛ سرعت تندباد نیز به {speed} می\u200cرسد",
     "freeze_tonight": "{time} دمای هوا به زیر صفر می\u200cرسد و تا {temp} پایین می\u200cآید",
+    "freeze_light": "{time} دمای هوا به زیر صفر می\u200cرسد",
     "feels_ahead_hot": "{time} دمای احساسی تا {temp} بالا می\u200cرود",
     "feels_ahead_hot_humid": "{time} به دلیل رطوبت بالا، دمای احساسی تا {temp} بالا می\u200cرود",
     "feels_ahead_hot_sun": "{time} به دلیل تابش آفتاب، دمای احساسی تا {temp} بالا می\u200cرود",

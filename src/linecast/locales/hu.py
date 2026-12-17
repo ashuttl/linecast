@@ -338,6 +338,7 @@ WEATHER = {
     "gusts_to": "{time} {speed} széllökések várhatók",
     "with_gusts": "{sentence}, {speed} széllökésekkel",
     "freeze_tonight": "{time} fagypont alá, {temp}ig süllyed a hőmérséklet",
+    "freeze_light": "{time} fagypont alá süllyed a hőmérséklet",
     "feels_ahead_hot": "A hőérzet {time} akár {temp} is lehet",
     "feels_ahead_hot_humid": "A magas páratartalom miatt a hőérzet {time} akár {temp} is lehet",
     "feels_ahead_hot_sun": "A napsütés miatt a hőérzet {time} akár {temp} is lehet",

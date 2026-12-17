@@ -259,7 +259,10 @@ WEATHER = {
     "rain_run_heaviest_with": "{sentence}, principalmente {day}, com {with}",
     "gusts_to": "rajadas de até {speed} {time}",
     "with_gusts": "{sentence}, com rajadas de até {speed}",
+    # After a freeze, whose sentence may have said 'with' already
+    "with_gusts_freeze": "{sentence} e rajadas de até {speed}",
     "freeze_tonight": "geada {time}, com mínima de {temp}",
+    "freeze_light": "geada {time}",
     "feels_ahead_hot": "a sensação térmica chegará a {temp} {time}",
     "feels_ahead_hot_humid": "com a umidade alta, a sensação térmica chegará a {temp} {time}",
     "feels_ahead_hot_sun": "com o sol, a sensação térmica chegará a {temp} {time}",

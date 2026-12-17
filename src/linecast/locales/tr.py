@@ -265,6 +265,7 @@ WEATHER = {
     # A temperature always ends in "derece", so it takes the dative
     # as "dereceye" whatever the number.
     "freeze_tonight": "{time} don bekleniyor, sıcaklık {temp}ye kadar düşecek",
+    "freeze_light": "{time} don bekleniyor",
     "feels_ahead_hot": "{time} hissedilen sıcaklık {temp}ye kadar çıkacak",
     "feels_ahead_hot_humid": "Yüksek nem nedeniyle {time} hissedilen sıcaklık {temp}ye kadar çıkacak",
     "feels_ahead_hot_sun": "Güneş nedeniyle {time} hissedilen sıcaklık {temp}ye kadar çıkacak",

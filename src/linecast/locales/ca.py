@@ -339,8 +339,15 @@ WEATHER = {
     "rain_run_heaviest_with": "{sentence}, sobretot {day}, amb {with}",
     "gusts_to": "Ratxes de fins a {speed} {time}",
     "with_gusts": "{sentence}, amb ratxes de fins a {speed}",
+    # After a freeze, whose sentence may have said 'with' already
+    "with_gusts_freeze": "{sentence} i ratxes de fins a {speed}",
     # The temperature before "de mínima", so no "de" meets 1° or 11°
     "freeze_tonight": "Glaçada {time}, amb {temp} de mínima",
+    "freeze_light": "Glaçada {time}",
+    # After a sentence about the same part of the day, which the
+    # freeze then leaves unnamed
+    "freeze_tonight_same": "Temperatures per sota del punt de congelació, amb {temp} de mínima",
+    "freeze_light_same": "Temperatures per sota del punt de congelació",
     "feels_ahead_hot": "La sensació tèrmica pujarà fins a {temp} {time}",
     "feels_ahead_hot_humid": "La humitat farà pujar la sensació tèrmica fins a {temp} {time}",
     "feels_ahead_hot_sun": "El sol farà pujar la sensació tèrmica fins a {temp} {time}",

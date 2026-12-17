@@ -258,7 +258,10 @@ WEATHER = {
     "rain_run_heaviest_with": "{sentence}, εντονότερες {day} με {with}",
     "gusts_to": "Ριπές ανέμου έως {speed} {time}",
     "with_gusts": "{sentence}, με ριπές ανέμου έως {speed}",
+    # After a freeze, whose sentence may have said 'with' already
+    "with_gusts_freeze": "{sentence} και ριπές ανέμου έως {speed}",
     "freeze_tonight": "Παγετός {time}, με τη θερμοκρασία να πέφτει έως {temp}",
+    "freeze_light": "Παγετός {time}",
     "feels_ahead_hot": "Η αισθητή θερμοκρασία θα φτάσει έως και {temp} {time}",
     "feels_ahead_hot_humid": "Η υψηλή υγρασία θα αυξήσει την αισθητή θερμοκρασία έως και {temp} {time}",
     "feels_ahead_hot_sun": "Ο ήλιος θα αυξήσει την αισθητή θερμοκρασία έως και {temp} {time}",

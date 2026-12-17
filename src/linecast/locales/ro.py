@@ -256,6 +256,7 @@ WEATHER = {
     "gusts_to": "rafale de până la {speed} {time}",
     "with_gusts": "{sentence}, cu rafale de până la {speed}",
     "freeze_tonight": "îngheț {time}, până la {temp}",
+    "freeze_light": "îngheț {time}",
     "feels_ahead_hot": "temperatura resimțită va urca până la {temp} {time}",
     "feels_ahead_hot_humid": "din cauza umidității ridicate, temperatura resimțită va urca până la {temp} {time}",
     "feels_ahead_hot_sun": "din cauza soarelui, temperatura resimțită va urca până la {temp} {time}",

@@ -265,6 +265,7 @@ WEATHER = {
     "gusts_to": "rafales jusqu'à {speed} {time}",
     "with_gusts": "{sentence}, avec des rafales jusqu'à {speed}",
     "freeze_tonight": "gelées {time}, jusqu'à {temp}",
+    "freeze_light": "faibles gelées {time}",
     "feels_ahead_hot": "le ressenti montera jusqu'à {temp} {time}",
     "feels_ahead_hot_humid": "l'humidité fera monter le ressenti jusqu'à {temp} {time}",
     "feels_ahead_hot_sun": "le soleil fera monter le ressenti jusqu'à {temp} {time}",

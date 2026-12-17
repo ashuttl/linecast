@@ -320,6 +320,7 @@ WEATHER = {
     "gusts_to": "Hyrddiau hyd at {speed} {time}",
     "with_gusts": "{sentence}, gyda hyrddiau hyd at {speed}",
     "freeze_tonight": "O dan y rhewbwynt {time}, i lawr i {temp}",
+    "freeze_light": "O dan y rhewbwynt {time}",
     "feels_ahead_hot": "Bydd hi'n teimlo mor boeth â {temp} {time}",
     "feels_ahead_hot_humid": "Bydd y lleithder yn gwneud iddi deimlo mor boeth â {temp} {time}",
     "feels_ahead_hot_sun": "Bydd yr haul yn gwneud iddi deimlo mor boeth â {temp} {time}",

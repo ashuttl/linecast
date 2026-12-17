@@ -266,6 +266,7 @@ WEATHER = {
     "gusts_to": "{time} có gió giật tới {speed}",
     "with_gusts": "{sentence}, kèm gió giật tới {speed}",
     "freeze_tonight": "{time} nhiệt độ sẽ xuống dưới mức đóng băng, thấp nhất {temp}",
+    "freeze_light": "{time} nhiệt độ sẽ xuống dưới mức đóng băng",
     "feels_ahead_hot": "{time}, nhiệt độ cảm nhận sẽ lên tới {temp}",
     "feels_ahead_hot_humid": "{time}, độ ẩm cao sẽ khiến nhiệt độ cảm nhận lên tới {temp}",
     "feels_ahead_hot_sun": "{time}, nắng sẽ khiến nhiệt độ cảm nhận lên tới {temp}",

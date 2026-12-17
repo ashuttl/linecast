@@ -265,7 +265,10 @@ WEATHER = {
     "rain_run_heaviest_with": "{sentence}, eniten {day}, jolloin myös {with_art}",
     "gusts_to": "{time} puuskia jopa {speed}",
     "with_gusts": "{sentence}, puuskissa jopa {speed}",
+    # After a freeze, which is not a wind to have gusts in
+    "with_gusts_freeze": "{sentence} ja puuskia jopa {speed}",
     "freeze_tonight": "{time} pakkasta, alimmillaan {temp}",
+    "freeze_light": "{time} heikkoa pakkasta",
     "feels_ahead_hot": "Tuntuva lämpötila on {time} jopa {temp}",
     "feels_ahead_hot_humid": "Korkean ilmankosteuden vuoksi tuntuva lämpötila on {time} jopa {temp}",
     "feels_ahead_hot_sun": "Auringonpaisteessa tuntuva lämpötila on {time} jopa {temp}",

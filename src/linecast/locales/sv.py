@@ -260,6 +260,7 @@ WEATHER = {
     "gusts_to": "Vindbyar upp till {speed} {time}",
     "with_gusts": "{sentence}, med vindbyar upp till {speed}",
     "freeze_tonight": "Frost {time}, ner till {temp}",
+    "freeze_light": "Frost {time}",
     "feels_ahead_hot": "{time} känns det som {temp}",
     "feels_ahead_hot_humid": "{time} får den höga luftfuktigheten det att kännas som {temp}",
     "feels_ahead_hot_sun": "{time} får solen det att kännas som {temp}",

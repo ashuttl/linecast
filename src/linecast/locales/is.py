@@ -266,6 +266,7 @@ WEATHER = {
     "gusts_to": "Vindhviður allt að {speed} {time}",
     "with_gusts": "{sentence}, með vindhviðum allt að {speed}",
     "freeze_tonight": "Frost {time}, niður í {temp}",
+    "freeze_light": "Frost {time}",
     "feels_ahead_hot": "{time} finnst manni eins og hitinn sé allt að {temp}",
     "feels_ahead_hot_humid": "Vegna mikils raka finnst manni {time} eins og hitinn sé allt að {temp}",
     "feels_ahead_hot_sun": "Í sólinni finnst manni {time} eins og hitinn sé allt að {temp}",

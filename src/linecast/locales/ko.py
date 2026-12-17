@@ -262,6 +262,7 @@ WEATHER = {
     "gusts_to": "{time} 최대 {speed}의 돌풍이 불겠습니다",
     "with_gusts": "{sentence}. 최대 {speed}의 돌풍도 불겠습니다",
     "freeze_tonight": "{time} 영하로 떨어져 {temp}까지 내려가겠습니다",
+    "freeze_light": "{time} 영하로 떨어지겠습니다",
     "feels_ahead_hot": "{time} 체감온도가 {temp}까지 오르겠습니다",
     "feels_ahead_hot_humid": "습도가 높아 {time} 체감온도가 {temp}까지 오르겠습니다",
     "feels_ahead_hot_sun": "햇볕이 강해 {time} 체감온도가 {temp}까지 오르겠습니다",

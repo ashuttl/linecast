@@ -304,6 +304,7 @@ WEATHER = {
     "gusts_to": "هبات تصل إلى {speed} {time}",
     "with_gusts": "{sentence}، مع هبات تصل إلى {speed}",
     "freeze_tonight": "دون التجمد {time}، بانخفاض إلى {temp}",
+    "freeze_light": "دون التجمد {time}",
     "feels_ahead_hot": "ستصل الحرارة المحسوسة إلى {temp} {time}",
     "feels_ahead_hot_humid": "سترفع الرطوبة الحرارة المحسوسة إلى {temp} {time}",
     "feels_ahead_hot_sun": "سترفع الشمس الحرارة المحسوسة إلى {temp} {time}",

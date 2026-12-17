@@ -398,9 +398,9 @@ WEATHER = {
     "around": "around {time}",
     # Midday by its name, in either clock
     "around_noon": "around noon",
-    # A part of today the sentence before has just named: "Below
-    # freezing tonight, down to −2°.  Light snow likely then."  And
-    # the same part named twice in one sentence: "turning heavy later"
+    # A part of today the sentence before has just named: "Fog
+    # tonight.  Light snow likely then."  And the same part named
+    # twice in one sentence: "turning heavy later"
     "same_time": "then",
     "same_part_later": "later",
     "overnight": "overnight",
@@ -442,7 +442,13 @@ WEATHER = {
     "rain_run_heaviest_with": "{sentence}, heaviest {day} with {with}",
     "gusts_to": "Gusts to {speed} {time}",
     "with_gusts": "{sentence}, with gusts to {speed}",
-    "freeze_tonight": "Below freezing {time}, down to {temp}",
+    "freeze_tonight": "Temperatures below freezing {time}, down to {temp}",
+    # A freeze only a little below freezing goes without its number
+    "freeze_light": "Temperatures below freezing {time}",
+    # After a sentence about the same part of the day, which the
+    # freeze then leaves unnamed
+    "freeze_tonight_same": "Temperatures below freezing, down to {temp}",
+    "freeze_light_same": "Temperatures below freezing",
     "feels_ahead_hot": "It will feel as hot as {temp} {time}",
     "feels_ahead_hot_humid": "The humidity will make it feel as hot as {temp} {time}",
     "feels_ahead_hot_sun": "The sun will make it feel as hot as {temp} {time}",

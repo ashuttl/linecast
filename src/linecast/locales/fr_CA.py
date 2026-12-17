@@ -26,6 +26,7 @@ WEATHER = {
                "then_evening": "en soirée",
                "then_later_evening": "plus tard en soirée",
                "freeze_tonight": "gel {time}, jusqu'à {temp}",
+               "freeze_light": "gel {time}",
                "will_be_then": "Le maximum sera {comparison}",
                "tomorrow_subj": "Le maximum de demain",
                "today_subj": "Le maximum d'aujourd'hui",

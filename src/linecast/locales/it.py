@@ -263,6 +263,7 @@ WEATHER = {
     "gusts_to": "raffiche fino a {speed} {time}",
     "with_gusts": "{sentence}, con raffiche fino a {speed}",
     "freeze_tonight": "gelate {time}, fino a {temp}",
+    "freeze_light": "gelate {time}",
     "feels_ahead_hot": "la temperatura percepita salirà fino a {temp} {time}",
     "feels_ahead_hot_humid": "l’umidità elevata farà salire la temperatura percepita fino a {temp} {time}",
     "feels_ahead_hot_sun": "il sole farà salire la temperatura percepita fino a {temp} {time}",
