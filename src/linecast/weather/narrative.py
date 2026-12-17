@@ -360,8 +360,7 @@ def narrative_text(data, now, runtime=None, trace=None):
             add(2, hours(week_at), week_at,
                 lambda after: _next_rain(daily, now, runtime, hourly, after)[0])
     # The last day is the station's gauge where it has one, else the
-    # model's hours as they came: this hour's stamp holds what fell in the
-    # hour before it, which the station's weather now does not name
+    # model's hours as they came, without the station's weather now
     past, a_lot = _past_precip(data.get("hourly", {}), now, runtime,
                                data.get("observed_precipitation"))
     add(2, float("inf"), None, lambda after: past)
@@ -488,11 +487,15 @@ def _time_phrase(dt, now, runtime, after=None, same_sentence=False):
     becoming rain in the evening"."""
     lang = runtime.lang
     delta = (dt - now).total_seconds() / 3600
-    if delta < 1.5:
+    if delta < 0.75:
         return _s("shortly", runtime)
-    if delta < 2.5:
+    if delta < 1.5:
         return _s("in_about_an_hour", runtime)
-    if delta < 4:
+    # A couple of hours is said once in a sentence: "snow starting in a
+    # couple hours, then rain around 23:00"
+    again = (same_sentence and after is not None
+             and 1.5 <= (after - now).total_seconds() / 3600 < 4)
+    if delta < 4 and not again:
         return _s("in_a_couple_hours", runtime)
     if dt.date() == now.date():
         if dt.hour == 12 and _has("around_noon", runtime):
@@ -1611,9 +1614,9 @@ def _past_precip(hourly, now, runtime, station=None):
             dropped += 1
             bad = exc
             continue
-        # Each hour's figure is what fell in the hour before its stamp,
-        # so the last day is the 24 stamps after the start, up to this hour
-        if dt <= past_start or dt > current_hour:
+        # Each hour's figure is what falls from that hour to the next, so
+        # the last day is the 24 hours before this one
+        if dt < past_start or dt >= current_hour:
             continue
         # A null hour holds no measurable precipitation
         p = _at(precip, i) or 0

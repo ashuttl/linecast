@@ -86,11 +86,13 @@ def test_hover_line_tints_its_way_through_the_bar():
 
 def test_fixed_time_lines_stop_behind_the_bar():
     with patch.object(_color, "_COLOR_MODE", "truecolor"):
-        lines = _build_precip_blocks([5.0, 0.0, 5.0], [100] * 3, [61] * 3, 3, n_rows=1,
-                                     indicator_cols={0: (255, 255, 255), 1: (255, 255, 255)},
+        # Two dry hours, so the column between them is clear of the bar
+        lines = _build_precip_blocks([5.0, 0.0, 0.0, 5.0, 5.0], [100] * 5, [61] * 5, 5, n_rows=1,
+                                     indicator_cols={0: (255, 255, 255), 2: (255, 255, 255)},
                                      full=5.0)
-    assert _plain(lines[0]) == "█│█"
-    left, hair, right = _colors(lines[0])
+    row = _plain(lines[0])
+    assert row[0] == row[4] == "█" and row[2] == "│"
+    left, _, hair, _, right = _colors(lines[0])
     assert left == right == tuple(PRECIP_RAIN_RGB)
     assert hair == (255, 255, 255)
 

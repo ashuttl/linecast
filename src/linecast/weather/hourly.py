@@ -184,9 +184,20 @@ def _precip_columns(amounts, probs, weather_codes, graph_w, full):
     likely shower is solid and a long shot is a ghost of one.  Terminals
     with 16 colors or none cannot blend, so there the bar is always solid.
     A column with no forecast amount has height 0 whatever the probability.
+
+    An hour's amount falls from its sample to the next, so it is drawn
+    at its full height halfway between the two.
     """
-    col_amounts = interpolate(amounts, graph_w)
-    col_probs = interpolate(probs, graph_w) if probs else [100] * graph_w
+    def mid_hour(values):
+        last = len(values) - 1
+        for x in range(graph_w):
+            t = max(0.0, x / max(1, graph_w - 1) * last - 0.5)
+            lo = int(t)
+            hi = min(lo + 1, last)
+            yield values[lo] + (values[hi] - values[lo]) * (t - lo)
+
+    col_amounts = list(mid_hour(amounts))
+    col_probs = list(mid_hour(probs)) if probs else [100] * graph_w
     blend = color_mode() in ("truecolor", "256")
     columns = []
     for x in range(graph_w):
@@ -196,7 +207,7 @@ def _precip_columns(amounts, probs, weather_codes, graph_w, full):
             continue
         frac = math.sqrt(min(1.0, amount / full))
         code_t = x / max(1, graph_w - 1) * max(0, len(weather_codes) - 1)
-        code_i = max(0, min(len(weather_codes) - 1, int(round(code_t))))
+        code_i = max(0, min(len(weather_codes) - 1, int(code_t)))
         rgb = _precip_rgb(weather_codes[code_i] if weather_codes else 0)
         if blend:
             alpha = max(0.0, min(1.0, col_probs[x] / 100))

@@ -25,9 +25,9 @@ Today ↓18:11    Friday     ↑06:45             ↓18:12    Saturday   ↑06:4
     ↙30 ←30 ↙31 ↙25                                                     ↑33 ↑34 ↗42 ↗35 ↗35 →37 →26                     
 ▂▂▂▂▂▂▂▂▂▂▂▂▃▂▂▁▁                                       │               ▁▂▂▂▂▃▄▅▆▆▆▆▅▃▂▃▄▃▄▆▅▄▃▂▁                       
 ████████████████████▇▆▆▆▆▆▆▆▇▆▆▆▆▇▆▆▆▅▄▄▄▄▃▃▃▃▃▂▂▄▄▄▃▃▃▃▂▂▃▄▅▅▅▅▆▆▅▅▅▆▆██████████████████████████████▇▆▆▆▅▅▅▄▄▄▄▄▄▄▅▅▅▆▆
-│               │                                    ▂  ████                                   │                        
-│   ▁▆▃         │                                  ▁▇█▃▆████      ▃   ▂▆▅▃                     │                        
-│▃▃▃████▆▄      │                               ▁▅▇█████████▆▂▅▆▄▆██▃▆████▆   ▃▆▅         ▆█▅  │                        
+│               │                                     ▁ ▁████                                  │                        
+│    ▂▅▃        │                                   ▁██▁█████      ▃   ▃▆▅▃                    │                        
+│▁▃▃▃████▆▄     │                                ▃▆██████████▅▁▅▆▃▇█▇▃▆████▄   ▄▆▅         ▆█▄ │                        
 Light snow likely starting in a couple hours. Temperatures below freezing overnight. Tomorrow's high will be about the
 same as today's. Much warmer on Saturday, then cooler again on Sunday.
 

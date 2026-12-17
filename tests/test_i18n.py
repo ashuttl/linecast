@@ -1277,7 +1277,7 @@ class TestHungarianWeather:
         hourly = {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
                   "precipitation_probability": [90, 90, 0, 0, 0, 0],
                   "weather_code": [63, 63, 0, 0, 0, 0]}
-        assert "Az eső körülbelül egy óra múlva megszűnik" in (
+        assert "Az eső néhány óra múlva megszűnik" in (
             _precipitation_line(hourly, now, runtime))
 
     def test_a_run_of_days_takes_the_case_endings(self):
@@ -1347,7 +1347,7 @@ class TestSwahili:
             ):
                 hourly = {"time": times, "weather_code": codes,
                           "precipitation_probability": [70 if c else 0 for c in codes]}
-                when = "siku nzima" if codes == [code] * 3 else "baada ya muda mfupi"
+                when = "siku nzima" if codes == [code] * 3 else "baada ya muda wa saa moja hivi"
                 assert precipitation_sentence(hourly, now, runtime) == f"{desc} {suffix} {when}"
 
     def test_showers_are_spells_of_rain_and_take_ki_vi_agreement(self):
@@ -1356,8 +1356,8 @@ class TestSwahili:
         now = datetime(2026, 8, 24, 12, 10)
         times = [f"2026-08-24T{h:02d}:00" for h in range(12, 15)]
         for codes, expected in (
-            ([0, 81, 81], "Vipindi vya mvua vinatarajiwa kuanza baada ya muda mfupi"),
-            ([81, 0, 0], "Vipindi vya mvua vitaisha baada ya muda mfupi"),
+            ([0, 81, 81], "Vipindi vya mvua vinatarajiwa kuanza baada ya muda wa saa moja hivi"),
+            ([81, 0, 0], "Vipindi vya mvua vitaisha baada ya muda wa saa moja hivi"),
             ([81] * 3, "Vipindi vya mvua vitaendelea siku nzima"),
         ):
             hourly = {"time": times, "weather_code": codes,

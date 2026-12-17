@@ -77,11 +77,11 @@ def test_precipitation_subjects_work_in_all_three_forecast_branches(code):
     # Rain already falling takes the article; rain to come follows its verb
     desc = _PRECIP_DESCS_I18N["el"][code]
     assert precipitation_sentence(hourly([code, 0]), NOW, runtime()) == (
-        f"Οι {desc} θα σταματήσουν σύντομα")
+        f"Οι {desc} θα σταματήσουν σε μία ώρα περίπου")
     assert precipitation_sentence(hourly([code, code]), NOW, runtime()) == (
         f"Οι {desc} θα συνεχιστούν όλη την ημέρα")
     assert precipitation_sentence(hourly([0, code]), NOW, runtime()) == (
-        f"Σύντομα πιθανότατα θα αρχίσουν {desc}")
+        f"Σε μία ώρα περίπου πιθανότατα θα αρχίσουν {desc}")
 
 
 def test_intensifying_rain_crosses_midnight_without_losing_agreement():
@@ -91,11 +91,11 @@ def test_intensifying_rain_crosses_midnight_without_losing_agreement():
         "Οι ασθενείς βροχές θα ενταθούν γύρω στις 23:00 "
         "και θα σταματήσουν μέσα στη νύχτα")
     assert precipitation_sentence(hourly([61, 61, 65], now), now, runtime()) == (
-        "Οι ασθενείς βροχές θα ενταθούν σε μία ώρα περίπου "
+        "Οι ασθενείς βροχές θα ενταθούν σε δυο ώρες περίπου "
         "και θα συνεχιστούν όλη την ημέρα")
     # An hour of light rain at the edge of heavy rain is the heavy rain
     assert precipitation_sentence(hourly([0, 61, 65], now), now, runtime()) == (
-        "Σε μία ώρα περίπου πιθανότατα θα αρχίσουν ισχυρές βροχές")
+        "Σε δυο ώρες περίπου πιθανότατα θα αρχίσουν ισχυρές βροχές")
 
 
 @pytest.mark.parametrize("hour,phrase", [

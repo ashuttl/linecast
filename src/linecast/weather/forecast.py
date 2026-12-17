@@ -107,6 +107,42 @@ def wall_clock(data):
     return data
 
 
+# The hourly series Open-Meteo sums, or judges, over the hour before each
+# stamp.  The weather code is one of them only where it names something
+# falling; fog and cloud are the sky at the stamp itself.
+_HOUR_BEFORE = ("precipitation", "snowfall", "precipitation_probability")
+
+
+def precipitation_from_the_hour(data):
+    """The forecast with each hour's precipitation under the hour it
+    starts falling in.
+
+    Open-Meteo stamps what falls between ten and eleven 11:00, and the
+    temperature at eleven the same.  Everything that reads the hours
+    takes 10:00 to mean the hour from ten, so the precipitation, its
+    odds and its weather codes move up one.  The last hour has none to
+    take and holds None.  The series as they came stay under
+    "hourly_as_sent", for --json.
+    """
+    hourly = (data or {}).get("hourly")
+    if not isinstance(hourly, dict) or "hourly_as_sent" in data:
+        return data
+    moved = {key: [*hourly[key][1:], None] for key in _HOUR_BEFORE
+             if isinstance(hourly.get(key), list) and hourly[key]}
+    codes = hourly.get("weather_code")
+    if isinstance(codes, list) and codes:
+        def falling(code):
+            return code is not None and code >= 51
+
+        # A dry hour after a wet one takes the next stamp's sky, its own
+        # stamp naming only what had been falling
+        moved["weather_code"] = [after if falling(after) or falling(code) else code
+                                 for code, after in zip(codes, [*codes[1:], None])]
+    data["hourly_as_sent"] = {key: hourly[key] for key in moved}
+    data["hourly"] = {**hourly, **moved}
+    return data
+
+
 def _zone(data):
     """The forecast's zone, or the fixed offset it was stamped in where
     the machine does not know the zone, as local_now reads it."""
@@ -188,7 +224,8 @@ def fetch_forecast(lat: float, lng: float,
                    runtime: WeatherRuntime | None = None) -> dict[str, Any] | None:
     """Fetch hourly + daily forecast from Open-Meteo. Cached 1h, and
     only while it still says today is today. Its days carry the app's
-    sunrise and sunset (with_app_sun), not Open-Meteo's."""
+    sunrise and sunset (with_app_sun), not Open-Meteo's, and its hours
+    what falls from each hour on (precipitation_from_the_hour)."""
     if runtime is None:
         runtime = current_runtime(WeatherRuntime)
     # Each unit changes the numbers in the answer, so the file is named
@@ -215,11 +252,11 @@ def fetch_forecast(lat: float, lng: float,
         "&current=temperature_2m,apparent_temperature,weather_code,"
         "wind_speed_10m,wind_gusts_10m,relative_humidity_2m,dew_point_2m,cloud_cover,cloud_cover_high"
     )
-    return with_app_sun(wall_clock(fetch_json_cached(
+    return with_app_sun(precipitation_from_the_hour(wall_clock(fetch_json_cached(
         cache_file,
         3600,
         url,
         timeout=10,
         fallback=None,
         fresh=forecast_is_todays,
-    )), lat, lng)
+    ))), lat, lng)

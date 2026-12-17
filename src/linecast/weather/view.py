@@ -384,7 +384,8 @@ def _build_daily_tooltip(data, mouse_col, mouse_row, daily_start, daily_spans, c
             amount = ""
         wet = [(j, v) for j, v in hour_values("precipitation") if v > 0]
         first = when(wet[0][0]) if wet else None
-        last = when(wet[-1][0]) if wet else None
+        # The last wet hour runs to the next one, short of midnight
+        last = when(min(wet[-1][0] + (len(wet) > 1), hours[-1])) if wet else None
         # Through the day from one end to the other, with no more than an
         # hour's lull, as the forecast in words has it: showers in the
         # small hours and again at night are not a day of rain.

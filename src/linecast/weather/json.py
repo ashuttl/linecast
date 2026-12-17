@@ -56,6 +56,9 @@ def build_payload(data, location_name, country_code, runtime,
     cur_code = current.get("weather_code")
     cur_condition = sky_condition(cur_code, current.get("cloud_cover"))
     hourly = data.get("hourly") or {}
+    # Precipitation goes out as Open-Meteo stamps it, at the end of the
+    # hour it falls in
+    sent = {**hourly, **(data.get("hourly_as_sent") or {})}
     daily = data.get("daily") or {}
 
     # Hourly: everything from the current hour to the end of the forecast
@@ -65,15 +68,15 @@ def build_payload(data, location_name, country_code, runtime,
     start = _now_hour_index(h_times, now)
     hourly_out = []
     for i in range(start, len(h_times)):
-        code = _at(hourly.get("weather_code"), i)
+        code = _at(sent.get("weather_code"), i)
         condition = sky_condition(code, _at(hourly.get("cloud_cover"), i))
         hourly_out.append({
             "time": _at(h_times, i),
             "temperature": _at(hourly.get("temperature_2m"), i),
             "feels_like": _at(hourly.get("apparent_temperature"), i),
-            "precipitation_probability": _at(hourly.get("precipitation_probability"), i),
-            "precipitation": _at(hourly.get("precipitation"), i),
-            "snowfall": _at(hourly.get("snowfall"), i),
+            "precipitation_probability": _at(sent.get("precipitation_probability"), i),
+            "precipitation": _at(sent.get("precipitation"), i),
+            "snowfall": _at(sent.get("snowfall"), i),
             "weather_code": code,
             "icon": _icon(condition, runtime),
             "condition": _condition_name(condition, runtime),
