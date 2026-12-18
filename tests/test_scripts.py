@@ -10,6 +10,7 @@ without running any of them.
 
 import ast
 import importlib
+import importlib.util
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
@@ -58,3 +59,18 @@ def test_every_linecast_name_the_package_imports_exists():
     # until a user takes that path.
     missing = _missing(SRC)
     assert not missing, "linecast imports what it no longer has: " + "; ".join(missing)
+
+
+def test_sky_catalogue_prefix_uses_word_boundary():
+    path = SCRIPTS / "build_sky_catalogue.py"
+    spec = importlib.util.spec_from_file_location("build_sky_catalogue", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    assert "\x08" not in mod.CATALOGUE_PREFIX.pattern
+    assert mod.CATALOGUE_PREFIX.match("HD 12345")
+    assert mod.CATALOGUE_PREFIX.match("Gliese 581")
+    assert mod.CATALOGUE_PREFIX.match("Wolf 359")
+    assert mod.CATALOGUE_PREFIX.match("Wolfram") is None
+    assert mod.chart_name("Gliese star", "Sirius", (), False) is None
+    assert mod.chart_name("Bellatrix", "Sirius", (), False) == "Bellatrix"
