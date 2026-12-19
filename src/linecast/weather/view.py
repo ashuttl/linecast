@@ -93,17 +93,16 @@ def credit_row(cols, lang, country_code="", observed=None, runtime=None, tz_name
                controls=()):
     """The live view's last row: the data credit at the left, in ink
     fainter than the prose above it, and the help hint at the right.
-    The longest credit that leaves the help hint its room wins, and the
-    controls take what is left; a window too narrow for any shows the
-    hint alone."""
+    Prefer room for the primary control and help alongside a credit;
+    otherwise retain the credit/help fallback."""
     from linecast.terminal import help as _help
     from linecast.terminal.textwidth import visible_len
-    hint = _help.hint(lang, cols)
-    for credit in data_credits(country_code, lang, observed, runtime, tz_name):
-        if visible_len(credit) + 2 + visible_len(hint) <= cols:
-            return _help.footer(f"{DIM}{credit}{RESET}", cols, lang, controls=controls)
+    credits = data_credits(country_code, lang, observed, runtime, tz_name)
+    for hint in (_help.hint(lang, cols, controls=controls[:1]), _help.hint(lang, cols)):
+        for credit in credits:
+            if visible_len(credit) + 2 + visible_len(hint) <= cols:
+                return _help.footer(f"{DIM}{credit}{RESET}", cols, lang, controls=controls)
     return _help.footer("", cols, lang, controls=controls)
-
 
 def _build_hover_tooltip(data, mouse_col, mouse_row, hourly_start, hourly_end, cols, rows,
                          runtime, offset_minutes=0, now=None, strips=None):

@@ -116,6 +116,16 @@ class TestCreditRow:
         out = plain(weather.credit_row(17, 'en', ''))
         assert 'Open-Meteo' not in out and out.endswith('? help')
 
+    def test_primary_control_is_preferred_but_credit_survives_tight_width(self):
+        controls = (('v', 'hint_view'),)
+        hint = _help.hint('en', 35, controls=controls)
+        roomy = plain(weather.credit_row(35, 'en', 'IE', controls=controls))
+        assert roomy.startswith('Open-Meteo') and hint in roomy
+        assert 'Éireann' not in roomy and visible_len(roomy) == 35
+        tight = plain(weather.credit_row(20, 'en', 'IE', controls=controls))
+        assert tight.startswith('Open-Meteo') and tight.endswith('? help')
+        assert hint not in tight and visible_len(tight) == 20
+
     def test_the_credit_is_fainter_than_the_prose(self):
         from linecast.weather.style import DIM_RGB, MUTED_RGB
         from linecast.terminal import theme as _theme
