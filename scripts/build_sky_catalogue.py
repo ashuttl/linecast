@@ -306,7 +306,7 @@ SIMBAD = re.compile(
 GREEK_LETTERS = "αβγδεζηθικλμνξοπρστυφχψωΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ"
 # A variable star's designation: one or two capitals before the genitive.
 VARIABLE_PREFIX = re.compile(r"^[A-Z]{1,2} ")
-CATALOGUE_PREFIX = re.compile(r"^(hd|hip|hr|gj|gliese|sao|bd|cd|lhs|wolf|ross|luyten)", re.I)
+CATALOGUE_PREFIX = re.compile(r"^(hd|hip|hr|gj|gliese|sao|bd|cd|lhs|wolf|ross|luyten)\b", re.I)
 
 
 def chart_name(label, iau, genitives, component):
