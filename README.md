@@ -33,16 +33,53 @@ Seven live terminal apps built on free public data. Pure Python, no accounts or 
 
 ## Install
 
+linecast needs Python 3.10 or newer. On Windows, use Windows Terminal. Choose one way to install:
+
+Homebrew:
+
 ```sh
-brew install linecast        # Homebrew
-uv tool install linecast     # uv
-uvx linecast weather         # try it without installing
-curl -sL https://raw.githubusercontent.com/ashuttl/linecast/main/get.sh | sh   # with nothing but curl
+brew install linecast
 ```
 
-`pipx` and `pip` work too, and there are community packages in the [AUR](https://aur.archlinux.org/packages/linecast) and [nixpkgs](https://search.nixos.org/packages?channel=unstable&show=linecast). linecast needs Python 3.10 or newer. On Windows, use Windows Terminal.
+uv:
+
+```sh
+uv tool install linecast
+```
+
+To try it without installing, with uv:
+
+```sh
+uvx linecast weather
+```
+
+With nothing but curl:
+
+```sh
+curl -sL https://raw.githubusercontent.com/ashutt1/linecast/main/get.sh | sh
+```
+
+`pipx` and `pip` work too, and there are community packages in the [AUR](https://aur.archlinux.org/packages/linecast) and [nixpkgs](https://search.nixos.org/packages?channel=unstable&show=linecast).
 
 For a portable copy, download `linecast.pyz` from the latest [release](https://github.com/ashuttl/linecast/releases/latest) and run `python3 linecast.pyz weather`. On macOS or Linux, you can also make it executable with `chmod +x linecast.pyz` and put it on your PATH as `linecast`. It checks weekly for a newer release; use a package manager if you want it to manage updates.
+
+### First run
+
+If you installed linecast, open the live forecast:
+
+```sh
+linecast weather
+```
+
+Press `l` or click the place name to change location, then `/` to search. Press `?` for the keys and `q` to quit. Without a saved location, linecast guesses from your IP address, which can be off on a VPN or over SSH.
+
+To use a location for one run:
+
+```sh
+linecast weather --location "quebec"
+```
+
+To save a location for every view, see [Settings](#settings).
 
 ## Using it
 
