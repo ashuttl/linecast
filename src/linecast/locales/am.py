@@ -273,8 +273,19 @@ WEATHER = {
     # Whatever falls next, which need not be what fell before: "and at
     # that time there will be …", not "more of it"
     "more_later": "{time} ደግሞ {desc} ይኖራል",
-    # A deadline, from the "_by" forms: "እስከ ነገ ጠዋት ድረስ"
-    "snow_total": "{time} ወደ {amt} የሚጠጋ በረዶ ይጥላል",
+    # Sure rain over a span of hours does not "start" across it
+    "starting_sure_span": "{time} {desc} ይኖራል",
+    "starting_ending": "{sentence}፤ {time} ይቆማል",
+    # "4 ሴሜ ገደማ", standing where a sentence needs the amount alone
+    "snow_about": "{amt} ገደማ",
+    "snow_about_inch": "አንድ ኢንች ገደማ",
+    "snow_under_inch": "ከአንድ ኢንች ያነሰ",
+    # {time} is a deadline, from the "_by" forms: "እስከ ነገ ጠዋት ድረስ"
+    "snow_by": "{time} {amount} በረዶ ይጥላል",
+    "snow_first": "ከዚያ በፊት {amount} በረዶ ይጥላል",
+    "snow_more_ending": "{sentence}፤ እስከዚያ ድረስ ተጨማሪ {amount} ይጥላል",
+    "snow_more_by": "{sentence}፤ {time} ተጨማሪ {amount} ይጥላል",
+    "snow_in_all": "{sentence}፤ በአጠቃላይ {amount} ይሆናል",
     # Fog: BBC Amharic's ጭጋግ
     "fog_ending": "ጭጋጉ {time} ይጠፋል",
     "fog_continuing": "ጭጋጉ ቀኑን ሙሉ ይቆያል",
@@ -288,7 +299,22 @@ WEATHER = {
     # the press writes it (_timefmt): "ከቀኑ 9 ሰዓት አካባቢ"
     "around": "{time} አካባቢ",
     "around_noon": "እኩለ ቀን አካባቢ",
+    # Tomorrow's hours and a span of hours, for rain and snow: "ነገ
+    # ከጠዋቱ 1 ሰዓት እስከ ጠዋቱ 4 ሰዓት".  The hour a span starts on carries
+    # its own "ከ", and so must noon and midnight there
+    "around_tomorrow": "ነገ {time} አካባቢ",
+    "span_hours": "{start} እስከ {end}",
+    "span_hours_tomorrow": "ነገ {start} እስከ {end}",
+    # From the small hours into the morning: the Ethiopian day turns at
+    # dawn, so the start is tonight's and only the end is tomorrow's
+    "span_hours_overnight": "ዛሬ {start} እስከ ነገ {end}",
+    "noon": "እኩለ ቀን",
+    "midnight": "እኩለ ሌሊት",
+    "noon_from": "ከእኩለ ቀን",
+    "midnight_from": "ከእኩለ ሌሊት",
     "same_time": "በዚያው ጊዜ",
+    # The same as a deadline, for the snow that has fallen "by then"
+    "same_time_by": "እስከዚያ ድረስ",
     "same_part_later": "ቆየት ብሎ",
     "overnight": "በሌሊት",
     "early_tomorrow_morning": "ነገ ማለዳ",

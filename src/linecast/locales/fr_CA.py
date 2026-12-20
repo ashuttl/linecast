@@ -34,6 +34,7 @@ WEATHER = {
                "ending": "{desc} cessant {time}",
                "starting_sure": "{desc} débutant {time}",
                "starting_sure_becoming": "{desc} débutant {time}, puis {peak_art} {peak_time}",
+               "starting_ending": "{sentence}, cessant {time}",
                "overnight": "au cours de la nuit",
                "fog_ending": "brouillard se dissipant {time}",
                "fog_starting_ending": "brouillard {time}, se dissipant {end}",

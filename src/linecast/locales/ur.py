@@ -266,13 +266,27 @@ WEATHER = {
     "starting_heavier": "{time} {desc} شروع ہونے کا قوی امکان ہے، اور {peak_time} اس میں شدت آ سکتی ہے",
     "starting_chance_heavier": "{time} {desc} کا امکان ہے، اور {peak_time} اس میں شدت آ سکتی ہے",
     "starting_sure_heavier": "{desc} {time} شروع ہوگی اور {peak_time} اس میں شدت آ جائے گی",
+    # Over a span of hours the rain "ہوگی", it does not start.  The end
+    # after a start said apart is the spell's, سلسلہ, which carries the
+    # verb whatever the sentence was hedged with
+    "starting_sure_span": "{time} {desc} ہوگی",
+    "starting_ending": "{sentence}، اور یہ سلسلہ {time} تھم جائے گا",
     # More of whatever falls, which may be another kind than the one
     # that ended: "there will again be"
     "more_later": "{time} ایک بار پھر {desc} ہوگی",
-    # "By" a time is تک, which the "_by" forms carry, so the same_time
-    # word or a day can stand in the slot without it; متوقع agrees with
-    # nothing
-    "snow_total": "{time} تقریباً {amt} برف باری متوقع ہے",
+    # The snowfall, {amount} below, and the total on the sentence about
+    # the snow itself.  "By" a time is تک, which the "_by" forms carry,
+    # so the same_time word or a day can stand in the slot without it;
+    # متوقع agrees with nothing.  "In all" is مجموعی طور پر, کل being
+    # tomorrow
+    "snow_about": "تقریباً {amt}",
+    "snow_about_inch": "تقریباً ایک انچ",
+    "snow_under_inch": "ایک انچ سے کم",
+    "snow_by": "{time} {amount} برف باری متوقع ہے",
+    "snow_first": "پہلے {amount} برف باری متوقع ہے",
+    "snow_more_ending": "{sentence}، تب تک مزید {amount} متوقع ہے",
+    "snow_more_by": "{sentence}، {time} مزید {amount} متوقع ہے",
+    "snow_in_all": "{sentence}، مجموعی طور پر {amount} متوقع ہے",
     # Fog چھا جاتی ہے and چھٹ جاتی ہے
     "fog_ending": "دھند {time} چھٹ جائے گی",
     "fog_continuing": "دن بھر دھند چھائی رہے گی",
@@ -284,7 +298,22 @@ WEATHER = {
     "in_a_couple_hours": "دو تین گھنٹوں میں",
     "around": "{time} کے قریب",
     "around_noon": "دوپہر کے قریب",
+    # Tomorrow's hours and a span of hours in one day, بجے said once
+    # and the part of the day once where both hours share it: "کل صبح 7
+    # بجے کے قریب", "صبح 7 سے 10 بجے تک", "شام 5 سے رات 8 بجے تک".
+    # Midnight has its name.  Noon has it around the hour and at the end
+    # of a span, and not at the start, because the hours after it are
+    # دوپہر too and "دوپہر سے دوپہر 2 بجے تک" would say the word for two
+    # things
+    "around_tomorrow": "کل {time} کے قریب",
+    "around_noon_tomorrow": "کل دوپہر کے قریب",
+    "span_hours": "{from} سے {to} تک",
+    "span_hours_tomorrow": "کل {from} سے {to} تک",
+    "noon_to": "دوپہر",
+    "midnight": "آدھی رات",
     "same_time": "اسی دوران",
+    # The same as a deadline, for the snow that has fallen "by then"
+    "same_time_by": "تب تک",
     "same_part_later": "کچھ دیر بعد",
     # The parts of the day as the forecasts name them: صبح, دوپہر, سہ
     # پہر (the afternoon proper, which tomorrow's twelve to five is),

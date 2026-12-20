@@ -188,7 +188,30 @@ WEATHER = {
     "in_a_couple_hours": "tra un paio d’ore",
     "around": "verso le {time}",
     "around_noon": "verso mezzogiorno",
+    # One o'clock elides the article: "verso l’1"
+    "around_one": "verso l’{time}",
+    # Tomorrow's hours, and noon and midnight by name
+    "around_tomorrow": "domani verso le {time}",
+    "around_tomorrow_one": "domani verso l’{time}",
+    "around_midnight": "verso mezzanotte",
+    "around_noon_tomorrow": "domani verso mezzogiorno",
+    # A span of hours in one day.  Each hour carries its own
+    # preposition, which takes the article before a figure and not
+    # before a name: "dalle 7 alle 10", "dall’1 alle 3", "dalle 21 a
+    # mezzanotte", "da mezzogiorno alle 14"
+    "span_hours": "{start} {end}",
+    "span_hours_tomorrow": "domani {start} {end}",
+    "hour_from": "dalle {time}",
+    "hour_from_one": "dall’{time}",
+    "hour_to": "alle {time}",
+    "hour_to_one": "all’{time}",
+    "noon_from": "da mezzogiorno",
+    "noon_to": "a mezzogiorno",
+    "midnight_from": "da mezzanotte",
+    "midnight_to": "a mezzanotte",
     "same_time": "nelle stesse ore",
+    # After "entro", a deadline the sentence before has named
+    "same_time_by": "allora",
     "overnight": "durante la notte",
     "early_tomorrow_morning": "domani mattina presto",
     "tomorrow_morning": "domani mattina",
@@ -223,10 +246,23 @@ WEATHER = {
     "starting_chance_becoming": "possibile {desc} {time}, poi {peak} {peak_time}",
     "starting_sure": "{desc} in arrivo {time}",
     "starting_sure_becoming": "{desc} in arrivo {time}, poi {peak} {peak_time}",
+    # Over a span of hours nothing is "in arrivo": "pioggia dalle 15
+    # alle 18".  And the end of a run still to come, after its start
+    "starting_sure_span": "{desc} {time}",
+    "starting_ending": "{sentence}, in esaurimento {time}",
     "continuing_night": "{desc} per tutta la notte",
     "continuing_night_becoming": "{desc}, poi {peak} {peak_time} per il resto della notte",
     "more_later": "ancora {desc} {time}",
-    "snow_total": "circa {amt} di neve entro {time}",
+    # The snowfall as a sentence gives it, {amount} below; under an
+    # inch with the mark the other inches take
+    "snow_about": "circa {amt}",
+    "snow_about_inch": "circa 1″",
+    "snow_under_inch": "meno di 1″",
+    "snow_by": "{amount} di neve entro {time}",
+    "snow_first": "prima, {amount} di neve",
+    "snow_more_ending": "{sentence}, ancora {amount}",
+    "snow_more_by": "{sentence}, ancora {amount} entro {time}",
+    "snow_in_all": "{sentence}, {amount} in totale",
     "fog_ending": "nebbia in dissolvimento {time}",
     "fog_continuing": "nebbia per tutta la giornata",
     "fog_continuing_night": "nebbia per tutta la notte",

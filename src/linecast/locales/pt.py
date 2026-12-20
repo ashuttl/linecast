@@ -186,7 +186,23 @@ WEATHER = {
     "in_a_couple_hours": "daqui a duas ou três horas",
     "around": "por volta das {time}",
     "around_noon": "por volta do meio-dia",
+    # Tomorrow's hours, and a span of hours in one day.  Each end of
+    # the span carries its own article: "das 7h às 10h", "da 1h às 3h",
+    # "do meio-dia às 14h"
+    "around_tomorrow": "amanhã por volta das {time}",
+    "span_hours": "{start} {end}",
+    "span_hours_tomorrow": "amanhã {start} {end}",
+    "hour_from": "das {time}",
+    "hour_to": "às {time}",
+    "around_midnight": "por volta da meia-noite",
+    "around_noon_tomorrow": "amanhã por volta do meio-dia",
+    "noon_from": "do meio-dia",
+    "noon_to": "ao meio-dia",
+    "midnight_from": "da meia-noite",
+    "midnight_to": "à meia-noite",
     "same_time": "também",
+    # After "até", for a deadline the sentence before has named
+    "same_time_by": "lá",
     "overnight": "de madrugada",
     "early_tomorrow_morning": "amanhã cedo",
     "tomorrow_morning": "amanhã de manhã",
@@ -225,7 +241,20 @@ WEATHER = {
     "continuing_night": "{desc} durante toda a noite",
     "continuing_night_becoming": "{desc} e, {peak_time}, {peak} durante o resto da noite",
     "more_later": "{desc} novamente {time}",
-    "snow_total": "cerca de {amt} de neve acumulada até {time}",
+    # A snowfall as a sentence gives it, {amount} below
+    "snow_about": "cerca de {amt}",
+    "snow_about_inch": "cerca de uma polegada",
+    "snow_under_inch": "menos de uma polegada",
+    "snow_by": "{amount} de neve acumulada até {time}",
+    # Before the snow turns to rain, after the sentence that says when
+    "snow_first": "primeiro, {amount} de neve",
+    # The total on the sentence about the snow itself
+    "snow_more_ending": "{sentence}, após {amount} a mais",
+    "snow_more_by": "{sentence}, {amount} a mais até {time}",
+    "snow_in_all": "{sentence}, {amount} no total",
+    # The end after a start a span could not hold.  The gerund agrees
+    # with nothing, whatever the rain has turned into by then
+    "starting_ending": "{sentence}, terminando {time}",
     "fog_ending": "o nevoeiro se dissipará {time}",
     "fog_continuing": "nevoeiro durante todo o dia",
     "fog_continuing_night": "nevoeiro durante toda a noite",
@@ -291,6 +320,9 @@ WEATHER = {
     "starting_sure_heavier_pl": "{desc} {time}, que se intensificarão {peak_time}",
     "this_evening_by": "o fim da tarde",
     "around_one": "por volta da {time}",
+    "around_tomorrow_one": "amanhã por volta da {time}",
+    "hour_from_one": "da {time}",
+    "hour_to_one": "à {time}",
 }
 
 

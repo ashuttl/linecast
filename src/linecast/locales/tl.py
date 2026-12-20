@@ -269,9 +269,22 @@ WEATHER = {
     "starting_sure_heavier": "Magsisimula ang {desc} {time}, at lalakas {peak_time}",
     # More of whatever falls, which need not be what fell before it
     "more_later": "Muling magkakaroon ng {desc} {time}",
-    # "Mga" before a number is "about"; "ng", not the linker, so that
-    # "cm" and "pulgada" both read
-    "snow_total": "Mga {amt} ng niyebe ang maiipon hanggang {time}",
+    # Sure rain over a span of hours does not "start" across it
+    "starting_sure_span": "Magkakaroon ng {desc} {time}",
+    "starting_ending": "{sentence}, bago tumigil {time}",
+    # "Mga" before a number is "about"; "ng" after the amount, not the
+    # linker, so that "cm" and "pulgada" both read
+    "snow_about": "mga {amt}",
+    "snow_about_inch": "mga isang pulgada",
+    "snow_under_inch": "kulang sa isang pulgada",
+    # "Hanggang sa oras na iyon", for a deadline the sentence before has
+    # named
+    "same_time_by": "sa oras na iyon",
+    "snow_by": "{amount} ng niyebe ang maiipon hanggang {time}",
+    "snow_first": "{amount} ng niyebe muna ang maiipon",
+    "snow_more_ending": "{sentence}, matapos maipon ang {amount} pa",
+    "snow_more_by": "{sentence}, at {amount} pa ang maiipon hanggang {time}",
+    "snow_in_all": "{sentence}, {amount} sa kabuuan",
     # Fog: hamog, as the press writes Baguio's
     "fog_ending": "Mawawala ang hamog {time}",
     "fog_continuing": "Mahamog sa buong araw",
@@ -285,6 +298,14 @@ WEATHER = {
     # hapon"
     "around": "bandang {time}",
     "around_noon": "bandang tanghali",
+    # Tomorrow's hours and a span of hours, for rain and snow: "bukas
+    # mula alas-7 hanggang alas-10 ng umaga", the part of the day said
+    # once where both hours share it
+    "around_tomorrow": "bandang {time} bukas",
+    "span_hours": "mula {from} hanggang {end}",
+    "span_hours_tomorrow": "bukas mula {from} hanggang {end}",
+    "noon": "tanghali",
+    "midnight": "hatinggabi",
     "same_time": "sa oras na iyon",
     "same_part_later": "mamaya",
     # The small hours ahead, and the evening ahead, as "mamaya" says them

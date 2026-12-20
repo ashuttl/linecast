@@ -186,7 +186,25 @@ WEATHER = {
     "in_a_couple_hours": "peste câteva ore",
     "around": "în jurul orei {time}",
     "around_noon": "în jurul prânzului",
+    # Tomorrow's hours, and noon and midnight by name
+    "around_tomorrow": "mâine în jurul orei {time}",
+    "around_midnight": "în jurul miezului nopții",
+    "around_noon_tomorrow": "mâine în jurul prânzului",
+    # A span of hours in one day.  "Ora" goes with a figure and not
+    # with a name, so each hour carries its own words: "de la ora 7:00
+    # până la ora 10:00", "de la ora 21:00 până la miezul nopții", "de
+    # la prânz până la ora 14:00"
+    "span_hours": "{start} {end}",
+    "span_hours_tomorrow": "mâine {start} {end}",
+    "hour_from": "de la ora {time}",
+    "hour_to": "până la ora {time}",
+    "noon_from": "de la prânz",
+    "noon_to": "până la prânz",
+    "midnight_from": "de la miezul nopții",
+    "midnight_to": "până la miezul nopții",
     "same_time": "tot atunci",
+    # After "până", a deadline the sentence before has named
+    "same_time_by": "atunci",
     "overnight": "peste noapte",
     "early_tomorrow_morning": "mâine dimineață devreme",
     "tomorrow_morning": "mâine dimineață",
@@ -218,10 +236,21 @@ WEATHER = {
     "starting_chance_becoming": "posibil {desc} {time}, apoi {peak} {peak_time}",
     "starting_sure": "{desc} {time}",
     "starting_sure_becoming": "{desc} {time}, apoi {peak} {peak_time}",
+    # The end of a run still to come, after its start
+    "starting_ending": "{sentence}, până {time}",
     "continuing_night": "{desc} toată noaptea",
     "continuing_night_becoming": "{desc}, apoi {peak} {peak_time}, tot restul nopții",
     "more_later": "{desc_def} revine {time}",
-    "snow_total": "circa {amt} de zăpadă până {time}",
+    # The snowfall as a sentence gives it, {amount} below; under an
+    # inch with the mark the other inches take
+    "snow_about": "circa {amt}",
+    "snow_about_inch": "circa 1″",
+    "snow_under_inch": "mai puțin de 1″",
+    "snow_by": "{amount} de zăpadă până {time}",
+    "snow_first": "mai întâi {amount} de zăpadă",
+    "snow_more_ending": "{sentence}, după încă {amount}",
+    "snow_more_by": "{sentence}, încă {amount} până {time}",
+    "snow_in_all": "{sentence}, {amount} în total",
     "fog_ending": "ceața se risipește {time}",
     "fog_continuing": "ceață toată ziua",
     "fog_continuing_night": "ceață toată noaptea",

@@ -89,15 +89,28 @@ def test_the_bar_is_tallest_in_the_middle_of_its_hour():
 
 @pytest.mark.parametrize("minutes,phrase", [
     (20, "soon"), (44, "soon"), (45, "in about an hour"), (89, "in about an hour"),
-    (90, "in a couple hours"), (132, "in a couple hours"), (239, "in a couple hours"),
+    (90, "in a couple hours"), (132, "in a couple hours"), (149, "in a couple hours"),
+    # Past a couple of hours the clock says it better
+    (180, "around 15:00"), (239, "around 15:00"),
 ])
 def test_how_far_off_an_hour_is(minutes, phrase):
     noon = datetime(2026, 7, 15, 12)
     assert _time_phrase(noon + timedelta(minutes=minutes), noon, _runtime()) == phrase
 
 
+def test_a_couple_hours_reaches_further_where_the_other_word_is_overnight():
+    # Three hours off and past midnight: no clock hour for the sky or the
+    # fog, so "in a couple hours" still beats "overnight".  Rain and snow
+    # are given to the hour.
+    late = datetime(2026, 7, 15, 22)
+    one = late + timedelta(hours=3)
+    assert _time_phrase(one, late, _runtime()) == "in a couple hours"
+    assert _time_phrase(one, late, _runtime(), exact=True) == "around 01:00"
+    assert _time_phrase(late + timedelta(hours=5), late, _runtime()) == "overnight"
+
+
 def test_a_couple_hours_is_said_once_in_a_sentence():
     noon = datetime(2026, 7, 15, 12)
-    start, turn = noon + timedelta(hours=2), noon + timedelta(hours=3)
-    assert _time_phrase(turn, noon, _runtime(), after=start, same_sentence=True) == "around 15:00"
+    start, turn = noon + timedelta(minutes=90), noon + timedelta(hours=2)
+    assert _time_phrase(turn, noon, _runtime(), after=start, same_sentence=True) == "around 14:00"
     assert _time_phrase(turn, noon, _runtime(), after=start) == "in a couple hours"

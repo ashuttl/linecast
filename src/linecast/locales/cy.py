@@ -235,9 +235,9 @@ WEATHER = {
     "continuing_becoming": "{desc} ar hyn o bryd, yn troi'n {peak_art} {peak_time} ac yn parhau drwy'r dydd",
     "starting": "{desc} yn debygol o ddechrau {time}",
     "starting_becoming": "{desc} yn debygol o ddechrau {time}, yna {peak} {peak_time}",
-    "starting_span": "{desc} yn debygol {time}",
-    "starting_span_becoming": "{desc} yn debygol {time}, yna {peak} {peak_time}",
-    "starting_span_heavier": "{desc} yn debygol {time}, gan drymhau {peak_time}",
+    "starting_span": "Mae'n debygol y bydd {desc} {time}",
+    "starting_span_becoming": "Mae'n debygol y bydd {desc} {time}, yna {peak} {peak_time}",
+    "starting_span_heavier": "Mae'n debygol y bydd {desc} {time}, gan drymhau {peak_time}",
     "starting_chance": "Siawns o {desc_art} {time}",
     "starting_chance_becoming": "Siawns o {desc_art} {time}, yna {peak} {peak_time}",
     "starting_sure": "{desc} yn dechrau {time}",
@@ -250,9 +250,24 @@ WEATHER = {
     "starting_heavier": "{desc} yn debygol o ddechrau {time}, gan drymhau {peak_time}",
     "starting_chance_heavier": "Siawns o {desc_art} {time}, gan drymhau {peak_time}",
     "starting_sure_heavier": "{desc} yn dechrau {time}, gan drymhau {peak_time}",
+    # Rain over a span of hours has no "yn dechrau": "glaw o 15:00 tan
+    # 18:00".  The end after a start said on its own is a verbnoun, which
+    # agrees with nothing: "yn dechrau cyn hir, cyn dod i ben tua 18:00"
+    "starting_sure_span": "{desc} {time}",
+    "starting_ending": "{sentence}, cyn dod i ben {time}",
     "more_later": "Rhagor o {desc_art} {time}",
+    # The amount takes "rhyw", so that "tua" is not said twice beside an
+    # hour: "tua 02:00 ar ôl rhyw 7 cm yn rhagor".  "Rhyw" softens:
+    # modfedd, "rhyw fodfedd"
+    "snow_about": "rhyw {amt}",
+    "snow_about_inch": "rhyw fodfedd",
+    "snow_under_inch": "llai na modfedd",
     # The deadline is in the "_by" forms below, "erbyn heno"
-    "snow_total": "Tua {amt} o eira {time}",
+    "snow_by": "{amount} o eira {time}",
+    "snow_first": "{amount} o eira yn gyntaf",
+    "snow_more_ending": "{sentence} ar ôl {amount} yn rhagor",
+    "snow_more_by": "{sentence}, {amount} yn rhagor {time}",
+    "snow_in_all": "{sentence}, {amount} i gyd",
     "fog_ending": "Niwl yn clirio {time}",
     "fog_continuing": "Niwl drwy'r dydd",
     "fog_continuing_night": "Niwl drwy'r nos",
@@ -264,7 +279,20 @@ WEATHER = {
     "around": "tua {time}",
     # "Tua" aspirates: canol, chanol
     "around_noon": "tua chanol dydd",
+    "around_midnight": "tua chanol nos",
+    "around_noon_tomorrow": "tua chanol dydd yfory",
+    # Tomorrow's hours and a span of hours.  "O" and "tan" soften where
+    # "tua" aspirates: "o ganol dydd", "tan ganol nos"
+    "around_tomorrow": "tua {time} yfory",
+    "span_hours": "o {start} tan {end}",
+    "span_hours_tomorrow": "o {start} tan {end} yfory",
+    "noon_from": "ganol dydd",
+    "noon_to": "ganol dydd",
+    "midnight_from": "ganol nos",
+    "midnight_to": "ganol nos",
     "same_time": "bryd hynny",
+    # The same as a deadline, for the snow that has fallen "by then"
+    "same_time_by": "erbyn hynny",
     "same_part_later": "yn ddiweddarach",
     "overnight": "dros nos",
     # A time said as an adverb takes the soft mutation: bore, "fore

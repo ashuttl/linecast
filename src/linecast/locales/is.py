@@ -190,7 +190,21 @@ WEATHER = {
     "in_a_couple_hours": "eftir nokkrar klukkustundir",
     "around": "um {time}",
     "around_noon": "um hádegi",
+    # Tomorrow's hours by the clock, and a span of hours in one day,
+    # its "kl." said once: "frá kl. 7 til 10".  Noon and midnight are
+    # as "um" and "frá" take them; "til" wants the genitive
+    "around_tomorrow": "um {time} á morgun",
+    "around_noon_tomorrow": "um hádegi á morgun",
+    "around_midnight": "um miðnætti",
+    "span_hours": "frá {start} til {to}",
+    "span_hours_tomorrow": "á morgun frá {start} til {to}",
+    "noon_from": "hádegi",
+    "noon_to": "hádegis",
+    "midnight_from": "miðnætti",
+    "midnight_to": "miðnættis",
     "same_time": "um sama leyti",
+    # After the word for "by": the snow that is down by then
+    "same_time_by": "þá",
     "overnight": "í nótt",
     "early_tomorrow_morning": "snemma í fyrramálið",
     "tomorrow_morning": "á morgun fyrir hádegi",
@@ -228,7 +242,17 @@ WEATHER = {
     "continuing_night": "{desc} alla nóttina",
     "continuing_night_becoming": "{desc}, {peak} {peak_time} og út nóttina",
     "more_later": "{desc} aftur {time}",
-    "snow_total": "{time} verður kominn um það bil {amt} snjór",
+    # The end of rain still to come, said after its start
+    "starting_ending": "{sentence}, en styttir upp {time}",
+    # The snowfall on the sentence about the snow; the inch keeps its mark
+    "snow_about": "um það bil {amt}",
+    "snow_about_inch": "um það bil 1″",
+    "snow_under_inch": "innan við 1″",
+    "snow_by": "{time} verður kominn {amount} jafnfallinn snjór",
+    "snow_first": "Fyrst fellur {amount} snjór",
+    "snow_more_ending": "{sentence}, {amount} til viðbótar fram að því",
+    "snow_more_by": "{sentence}, og {time} verður kominn {amount} snjór til viðbótar",
+    "snow_in_all": "{sentence}, alls {amount}",
     # "Þokunni léttir" takes the dative, so the clause after the
     # comma, with nothing to carry it, uses the impersonal "léttir
     # til" the sky sentence uses.
@@ -307,7 +331,7 @@ PRECIP = {
     61: "lítils háttar rigning", 63: "rigning", 65: "mikil rigning",
     66: "frostrigning", 67: "frostrigning",
     71: "lítils háttar snjókoma", 73: "snjókoma", 75: "mikil snjókoma", 77: "snjókorn",
-    80: "stöku skúrir", 81: "skúrir", 82: "miklar skúrir",
+    80: "dálitlar skúrir", 81: "skúrir", 82: "miklar skúrir",
     85: "él", 86: "dimm él",
     95: "þrumuveður", 96: "þrumuveður", 99: "þrumuveður",
 }

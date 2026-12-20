@@ -45,6 +45,8 @@ WEATHER = {
                "this_evening_by": "ao fim da tarde",
                "then_later_morning": "a meio da manhã",
                "then_later_afternoon": "a meio da tarde",
+               # Portugal's "a terminar" where Brazil says "terminando"
+               "starting_ending": "{sentence}, a terminar {time}",
                "loading": "A carregar",
                "month_loading": "A carregar o histórico horário…",
 }

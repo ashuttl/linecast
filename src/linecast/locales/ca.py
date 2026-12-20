@@ -282,11 +282,26 @@ WEATHER = {
                                    "intensificar-se {peak_time}"),
     "starting_sure_heavier": "{desc_def} començarà {time} i s'intensificarà {peak_time}",
     "starting_sure_heavier_pl": "{desc_def} començaran {time} i s'intensificaran {peak_time}",
+    # Over a span of hours nothing begins: "Hi haurà pluja de 15 h a
+    # 18 h".  The end of a run still to come is "fins", which agrees
+    # with nothing, whatever the rain has turned into by then
+    "starting_sure_span": "Hi haurà {desc} {time}",
+    "starting_ending": "{sentence}, fins {time}",
     # More of whatever falls, which need not be what fell before it
     "more_later": "Tornarà a haver-hi {desc} {time}",
-    # "Aproximadament" rather than "uns", which would be plural before
-    # 1 cm, or "prop de", which would elide before 1 and 11
-    "snow_total": "Aproximadament {amt} de neu fins {time}",
+    # The snowfall as a sentence gives it, {amount} below:
+    # "aproximadament" rather than "uns", which would be plural before
+    # 1 cm, or "prop de", which would elide before 1 and 11.  "Després
+    # de caure'n" keeps "de" away from the amount, which would elide
+    # before "aproximadament" and not before "menys"
+    "snow_about": "aproximadament {amt}",
+    "snow_about_inch": "aproximadament una polzada",
+    "snow_under_inch": "menys d'una polzada",
+    "snow_by": "{amount} de neu fins {time}",
+    "snow_first": "abans, {amount} de neu",
+    "snow_more_ending": "{sentence} després de caure'n {amount} més",
+    "snow_more_by": "{sentence}, {amount} més fins {time}",
+    "snow_in_all": "{sentence}, {amount} en total",
     # Fog: Meteocat's boira, which s'esvaeix
     "fog_ending": "La boira s'esvairà {time}",
     "fog_continuing": "Boira persistent tot el dia",
@@ -299,7 +314,27 @@ WEATHER = {
     "around": "cap a les {time}",
     "around_one": "cap a la {time}",
     "around_noon": "cap al migdia",
+    # Tomorrow's hours, and noon and midnight by name
+    "around_tomorrow": "demà cap a les {time}",
+    "around_tomorrow_one": "demà cap a la {time}",
+    "around_midnight": "cap a mitjanit",
+    "around_noon_tomorrow": "demà cap al migdia",
+    # A span of hours in one day, the symbol said once.  Each hour
+    # carries its own preposition and article, which one o'clock and
+    # the names take differently: "de les 7 a les 10 h", "de la 1 a
+    # les 3 h", "del migdia a les 14 h", "de les 21 h a mitjanit"
+    "span_hours": "{from} {end}",
+    "span_hours_tomorrow": "demà {from} {end}",
+    "hour_from": "de les {time}",
+    "hour_from_one": "de la {time}",
+    "hour_to": "a les {time}",
+    "hour_to_one": "a la {time}",
+    "noon_from": "del migdia",
+    "noon_to": "al migdia",
+    "midnight_from": "de mitjanit",
+    "midnight_to": "a mitjanit",
     "same_time": "llavors",
+    "same_time_by": "llavors",
     "same_part_later": "més tard",
     # Meteocat's parts of the day: matinada (midnight to dawn), matí,
     # migdia, tarda, vespre and nit

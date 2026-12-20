@@ -194,7 +194,23 @@ WEATHER = {
     "in_a_couple_hours": "birkaç saat içinde",
     "around": "saat {time} civarında",
     "around_noon": "öğle saatlerinde",
+    # Tomorrow's hours and a span of hours, for rain and snow: "yarın
+    # saat 07:00 ile 10:00 arasında".  "ile … arasında" needs no case
+    # ending on either hour, and "saat" goes with the figure, so that
+    # midnight can stand in its place: "gece yarısı ile 03:00 arasında"
+    "around_tomorrow": "yarın saat {time} civarında",
+    "hour_from": "saat {time}",
+    "span_hours": "{start} ile {end} arasında",
+    "span_hours_tomorrow": "yarın {start} ile {end} arasında",
+    # Noon and midnight by name around them, and midnight at either
+    # end of a span; noon in a span stays "12:00"
+    "around_midnight": "gece yarısı civarında",
+    "around_noon_tomorrow": "yarın öğle saatlerinde",
+    "midnight_from": "gece yarısı",
+    "midnight_to": "gece yarısı",
     "same_time": "aynı saatlerde",
+    # The same as a deadline, for the snow that has fallen "by then"
+    "same_time_by": "o zamana kadar",
     "overnight": "gece saatlerinde",
     "early_tomorrow_morning": "yarın sabah erken saatlerde",
     "tomorrow_morning": "yarın sabah",
@@ -228,7 +244,21 @@ WEATHER = {
     "continuing_night": "{desc} gece boyunca sürecek",
     "continuing_night_becoming": "{desc} {peak_time} {peak_art} dönüşecek ve gece boyunca sürecek",
     "more_later": "{time} yeniden {desc} bekleniyor",
-    "snow_total": "{time} yaklaşık {amt} kar birikecek",
+    # Over a span of hours, or likely in a part of the day, nothing
+    # "starts": "saat 17:00 ile 20:00 arasında yağmur bekleniyor"
+    "starting_span": "{time} {desc} olasılığı yüksek",
+    "starting_span_becoming": "{desc} muhtemelen {time} başlayacak, {peak_time} {peak_art} dönüşecek",
+    "starting_span_heavier": "{desc} muhtemelen {time} başlayacak, {peak_time} şiddetlenecek",
+    "starting_sure_span": "{time} {desc} bekleniyor",
+    "starting_ending": "{sentence} ve {time} sona erecek",
+    "snow_about": "yaklaşık {amt}",
+    "snow_about_inch": "yaklaşık 1″",
+    "snow_under_inch": "1\u00a0inçten az",
+    "snow_by": "{time} {amount} kar birikecek",
+    "snow_first": "Öncesinde {amount} kar birikecek",
+    "snow_more_ending": "{sentence}, o zamana kadar {amount} daha birikecek",
+    "snow_more_by": "{sentence}, {time} {amount} daha birikecek",
+    "snow_in_all": "{sentence}, toplamda {amount} birikecek",
     "fog_ending": "Sis {time} dağılacak",
     "fog_continuing": "Sis gün boyunca sürecek",
     "fog_continuing_night": "Sis gece boyunca sürecek",

@@ -273,12 +273,25 @@ WEATHER = {
     "starting_heavier": "{time} hakkab tõenäoliselt sadama {desc_art}, {peak_time} sadu tugevneb",
     "starting_chance_heavier": "{time} võib sadada {desc_art}, {peak_time} sadu tugevneb",
     "starting_sure_heavier": "{time} hakkab sadama {desc_art}, {peak_time} sadu tugevneb",
+    # Over a span of hours it falls, with no beginning to name.  The
+    # end after a start said apart is the forecasts' "sadu lakkab"
+    "starting_sure_span": "{time} sajab {desc_art}",
+    "starting_ending": "{sentence}, sadu lakkab {time}",
     # After a break the next run may be another kind, so it is not
     # "again" of what fell before
     "more_later": "Pärast vaheaega hakkab {time} sadama {desc_art}",
-    # "Õhtuks sajab umbes 5 cm lund": by a time is its translative, the
-    # "_by" parts of the day below
-    "snow_total": "{time} sajab umbes {amt} lund",
+    # The amount a sentence gives, {amount} below.  "Ligikaudu", as the
+    # hour beside it has taken "umbes"
+    "snow_about": "ligikaudu {amt}",
+    "snow_about_inch": "ligikaudu toll",
+    "snow_under_inch": "alla tolli",
+    # "Õhtuks sajab ligikaudu 5 cm lund": by a time is its translative,
+    # the "_by" parts of the day below
+    "snow_by": "{time} sajab {amount} lund",
+    "snow_first": "esmalt sajab {amount} lund",
+    "snow_more_ending": "{sentence}, enne seda lisandub {amount} lund",
+    "snow_more_by": "{sentence}, {time} lisandub {amount}",
+    "snow_in_all": "{sentence}, kokku {amount}",
     "fog_ending": "Udu hajub {time}",
     "fog_continuing": "Udu püsib kogu päeva",
     "fog_continuing_night": "Udu püsib kogu öö",
@@ -289,7 +302,21 @@ WEATHER = {
     "in_a_couple_hours": "paari tunni pärast",
     "around": "umbes {time}",
     "around_noon": "keskpäeva paiku",
+    # Tomorrow's hours and a span of them, the dash of "kell 15–18" read
+    # out: "kell 15 kuni 18".  Noon and midnight by their names, as
+    # "keskpäeva paiku" has it, from them in the elative and until them
+    # in the terminative "kuni" takes
+    "around_tomorrow": "homme umbes {time}",
+    "around_noon_tomorrow": "homme keskpäeva paiku",
+    "around_midnight": "kesköö paiku",
+    "span_hours": "{start} kuni {to}",
+    "span_hours_tomorrow": "homme {start} kuni {to}",
+    "noon_from": "keskpäevast",
+    "noon_to": "keskpäevani",
+    "midnight_from": "keskööst",
+    "midnight_to": "keskööni",
     "same_time": "siis",
+    "same_time_by": "selleks ajaks",
     "same_part_later": "hiljem",
     "overnight": "öösel",
     "early_tomorrow_morning": "homme varahommikul",

@@ -37,6 +37,11 @@ WEATHER = {
                "tomorrow_morning": "明早",
                "tomorrow_afternoon": "明日下午",
                "tomorrow_evening": "明日傍晚",
+               "around_tomorrow": "明日{time}左右",
+               "around_noon_tomorrow": "明日中午前後",
+               # 上下午相同只寫一次：「上午7時至10時」
+               "span_hours": "{start}至{to}",
+               "span_hours_tomorrow": "明日{start}至{to}",
                "this_morning": "今早",
                "this_afternoon": "今日下午",
                "this_evening": "今日傍晚",

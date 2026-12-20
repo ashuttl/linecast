@@ -214,7 +214,20 @@ WEATHER = {
     "starting_sure_heavier": "{time}{desc}になり、{peak_time}強まるでしょう",
     "continuing_night_heavier": "{desc}は{peak_time}強まり、一晩中続くでしょう",
     "more_later": "{time}は再び{desc}となる見込みです",
-    "snow_total": "{time}は約{amt}の積雪となる見込みです",
+    # 時間帯で言う本降りは「となる」: 「17時から20時にかけて雨となるでしょう」
+    "starting_sure_span": "{time}{desc}となるでしょう",
+    # やむ時刻は文を分けて添える: 「約1時間後に雨となる見込みです。23時頃には
+    # やむでしょう」
+    "starting_ending": "{sentence}。{time}はやむでしょう",
+    # 降雪量。雪の文のあとに一文で添える
+    "snow_about": "約{amt}",
+    "snow_about_inch": "約1インチ",
+    "snow_under_inch": "1インチ未満",
+    "snow_by": "{time}は降雪量が{amount}となる見込みです",
+    "snow_first": "降雪量は{amount}の見込みです",
+    "snow_more_ending": "{sentence}。それまでにさらに{amount}の雪が降る見込みです",
+    "snow_more_by": "{sentence}。{time}はさらに{amount}の雪が積もる見込みです",
+    "snow_in_all": "{sentence}。降雪量は{amount}の見込みです",
     "fog_ending": "霧は{time}晴れる見込みです",
     "fog_continuing": "霧は一日中続くでしょう",
     "fog_continuing_night": "霧は一晩中続くでしょう",
@@ -225,7 +238,17 @@ WEATHER = {
     "in_a_couple_hours": "数時間後に",
     "around": "{time}頃に",
     "around_noon": "昼頃に",
+    # 明日の時刻と、同じ日のうちの時間帯。真夜中は「日付が変わる頃」、
+    # 時間帯の端では「0時」のまま
+    "around_tomorrow": "明日の{time}頃に",
+    "around_noon_tomorrow": "明日の昼頃に",
+    "around_midnight": "日付が変わる頃に",
+    "span_hours": "{start}から{end}にかけて",
+    "span_hours_tomorrow": "明日の{start}から{end}にかけて",
+    "noon": "正午",
     "same_time": "同じ頃",
+    # 「…までに」の位置に入る「その頃に（は）」
+    "same_time_by": "その頃に",
     "overnight": "夜のうちに",
     "early_tomorrow_morning": "明日の早朝に",
     "tomorrow_morning": "明日の朝に",

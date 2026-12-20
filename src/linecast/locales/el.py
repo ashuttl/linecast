@@ -189,7 +189,28 @@ WEATHER = {
     "around": "γύρω στις {time}",
     "around_noon": "γύρω στο μεσημέρι",
     "around_one": "γύρω στη {time}",
+    "around_midnight": "γύρω στα μεσάνυχτα",
+    "around_noon_tomorrow": "αύριο γύρω στο μεσημέρι",
+    # Tomorrow's hours, and a span of hours.  Each figure takes its
+    # article, the singular at one o'clock, "από τη 1:00 έως τις 3:00";
+    # the part of the day two worded hours share is said once, "από τις
+    # 7 έως τις 10 το πρωί"; and noon and midnight bring their own
+    # article, "έως τα μεσάνυχτα".
+    "around_tomorrow": "αύριο γύρω στις {time}",
+    "around_tomorrow_one": "αύριο γύρω στη {time}",
+    "span_hours": "από {from} έως {end}",
+    "span_hours_tomorrow": "αύριο από {from} έως {end}",
+    "hour_from": "τις {time}",
+    "hour_from_one": "τη {time}",
+    "hour_to": "τις {time}",
+    "hour_to_one": "τη {time}",
+    "noon_from": "το μεσημέρι",
+    "noon_to": "το μεσημέρι",
+    "midnight_from": "τα μεσάνυχτα",
+    "midnight_to": "τα μεσάνυχτα",
     "same_time": "επίσης",
+    # After "έως": "περίπου 5 cm χιονιού έως τότε"
+    "same_time_by": "τότε",
     "overnight": "μέσα στη νύχτα",
     "early_tomorrow_morning": "αύριο νωρίς το πρωί",
     "tomorrow_morning": "αύριο το πρωί",
@@ -223,8 +244,24 @@ WEATHER = {
     "starting_sure_becoming": "{time} θα αρχίσουν {desc}, που θα εξελιχθούν σε {peak} {peak_time}",
     "continuing_night": "Οι {desc} θα συνεχιστούν όλη τη νύχτα",
     "continuing_night_becoming": "Οι {desc} θα εξελιχθούν σε {peak} {peak_time} και τα φαινόμενα θα συνεχιστούν όλη τη νύχτα",
+    # Over a span of hours, or likely in a part of the day, the rain
+    # occurs rather than starts: "από 15:00 έως 18:00 θα σημειωθούν
+    # βροχές"
+    "starting_span": "{time} πιθανότατα θα σημειωθούν {desc}",
+    "starting_span_becoming": "{time} πιθανότατα θα σημειωθούν {desc}, που θα εξελιχθούν σε {peak} {peak_time}",
+    "starting_span_heavier": "{time} πιθανότατα θα σημειωθούν {desc}, που θα ενταθούν {peak_time}",
+    "starting_sure_span": "{time} θα σημειωθούν {desc}",
+    # The end, after a start said on its own; every noun is plural
+    "starting_ending": "{sentence} και θα σταματήσουν {time}",
     "more_later": "Νέες {desc} {time}",
-    "snow_total": "Περίπου {amt} χιονιού έως {time}",
+    "snow_about": "περίπου {amt}",
+    "snow_about_inch": "περίπου μία ίντσα",
+    "snow_under_inch": "λιγότερο από μία ίντσα",
+    "snow_by": "{amount} χιονιού έως {time}",
+    "snow_first": "Αρχικά {amount} χιονιού",
+    "snow_more_ending": "{sentence}, αφήνοντας ακόμη {amount} χιονιού",
+    "snow_more_by": "{sentence}, ακόμη {amount} έως {time}",
+    "snow_in_all": "{sentence}, συνολικά {amount}",
     "fog_ending": "Η ομίχλη θα διαλυθεί {time}",
     "fog_continuing": "Ομίχλη όλη την ημέρα",
     "fog_continuing_night": "Ομίχλη όλη τη νύχτα",

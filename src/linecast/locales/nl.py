@@ -187,7 +187,17 @@ WEATHER = {
     "in_a_couple_hours": "over een paar uur",
     "around": "rond {time}",
     "around_noon": "rond het middaguur",
+    # Tomorrow's hours by the clock, and a span of hours in one day,
+    # its "uur" said once: "van 7 tot 10 uur".
+    # Noon carries its article, which every slot it fills wants
+    "around_tomorrow": "morgen rond {time}",
+    "span_hours": "van {from} tot {end}",
+    "span_hours_tomorrow": "morgen van {from} tot {end}",
+    "noon": "het middaguur",
+    "midnight": "middernacht",
     "same_time": "daarbij",
+    # After the word for "by": the snow that is down by then
+    "same_time_by": "dan",
     "overnight": "vannacht",
     "early_tomorrow_morning": "morgen vroeg",
     "tomorrow_morning": "morgenochtend",
@@ -224,7 +234,17 @@ WEATHER = {
     "continuing_night": "De hele nacht {desc}",
     "continuing_night_becoming": "Eerst {desc}, {peak_time} {peak} voor de rest van de nacht",
     "more_later": "{time} opnieuw {desc}",
-    "snow_total": "{time} ligt er ongeveer {amt} sneeuw",
+    # The end of rain still to come, said after its start
+    "starting_ending": "{sentence}, {time} weer droog",
+    # The snowfall on the sentence about the snow; the inch keeps its mark
+    "snow_about": "ongeveer {amt}",
+    "snow_about_inch": "ongeveer 1″",
+    "snow_under_inch": "minder dan 1″",
+    "snow_by": "{time} ligt er {amount} sneeuw",
+    "snow_first": "Eerst valt er {amount} sneeuw",
+    "snow_more_ending": "{sentence}, tot die tijd komt er {amount} bij",
+    "snow_more_by": "{sentence}, tot {time} komt er {amount} bij",
+    "snow_in_all": "{sentence}, in totaal {amount}",
     "fog_ending": "De mist trekt {time} op",
     "fog_continuing": "De hele dag mist",
     "fog_continuing_night": "De hele nacht mist",

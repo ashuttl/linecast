@@ -272,9 +272,25 @@ WEATHER = {
     "starting_chance_heavier_pl": "{time} iespējami {desc}, kas {peak_time} var pastiprināties",
     "starting_chance_heavier_fpl": "{time} iespējamas {desc}, kas {peak_time} var pastiprināties",
     "starting_sure_heavier": "{desc} sāksies {time} un {peak_time} pastiprināsies",
+    # Over a span of hours it is LVĢMC's "gaidāms", which agrees with
+    # the noun as "iespējams" does.  The end after a start said apart
+    # has a verb that agrees with nothing
+    "starting_sure_span": "{time} gaidāms {desc}",
+    "starting_sure_span_pl": "{time} gaidāmi {desc}",
+    "starting_sure_span_fpl": "{time} gaidāmas {desc}",
+    "starting_ending": "{sentence}, bet {time} mitēsies",
     "more_later": "{desc} atsāksies {time}",
+    # The amount a sentence gives, {amount} below, as the subject of
+    # uzsnigs or alone after "kopā"
+    "snow_about": "apmēram {amt}",
+    "snow_about_inch": "apmēram colla",
+    "snow_under_inch": "mazāk par collu",
     # {time} is a deadline here, the "_by" forms below
-    "snow_total": "{time} uzsnigs apmēram {amt} sniega",
+    "snow_by": "{time} uzsnigs {amount} sniega",
+    "snow_first": "vispirms uzsnigs {amount} sniega",
+    "snow_more_ending": "{sentence}, līdz tam uzsnigs vēl {amount}",
+    "snow_more_by": "{sentence}, {time} uzsnigs vēl {amount}",
+    "snow_in_all": "{sentence}, kopā {amount}",
     # Fog: LVĢMC's migla, which veidojas and izklīst
     "fog_ending": "Migla izklīdīs {time}",
     "fog_continuing": "Migla saglabāsies visu dienu",
@@ -286,7 +302,21 @@ WEATHER = {
     "in_a_couple_hours": "pēc pāris stundām",
     "around": "ap {time}",
     "around_noon": "ap pusdienlaiku",
+    # Tomorrow's hours and a span of them, "plkst." said once: "no
+    # plkst. 15 līdz 18".  Noon and midnight by their names, in the
+    # accusative after "ap", the genitive after "no" and the dative
+    # after "līdz"
+    "around_tomorrow": "rīt ap {time}",
+    "around_noon_tomorrow": "rīt ap pusdienlaiku",
+    "around_midnight": "ap pusnakti",
+    "span_hours": "no {start} līdz {to}",
+    "span_hours_tomorrow": "rīt no {start} līdz {to}",
+    "noon_from": "pusdienlaika",
+    "noon_to": "pusdienlaikam",
+    "midnight_from": "pusnakts",
+    "midnight_to": "pusnaktij",
     "same_time": "tad",
+    "same_time_by": "līdz tam",
     "same_part_later": "vēlāk",
     "overnight": "naktī",
     "early_tomorrow_morning": "rīt agri no rīta",
@@ -390,7 +420,7 @@ CONDITIONS = {
     61: "Neliels lietus", 63: "Lietus", 65: "Stiprs lietus",
     66: "Sasalstošs lietus", 67: "Sasalstošs lietus",
     71: "Neliels sniegs", 73: "Sniegs", 75: "Stiprs sniegs", 77: "Sniega graudi",
-    80: "Īslaicīgs lietus", 81: "Lietusgāzes", 82: "Stipras lietusgāzes",
+    80: "Īslaicīgs lietus", 81: "Īslaicīgs lietus", 82: "Stipras lietusgāzes",
     85: "Īslaicīgs sniegs", 86: "Stiprs īslaicīgs sniegs",
     95: "Pērkona negaiss", 96: "Pērkona negaiss", 99: "Pērkona negaiss",
     "mostly_cloudy": "Mākoņains",
@@ -405,13 +435,13 @@ PRECIP = {
     61: "neliels lietus", 63: "lietus", 65: "stiprs lietus",
     66: "sasalstošs lietus", 67: "sasalstošs lietus",
     71: "neliels sniegs", 73: "sniegs", 75: "stiprs sniegs", 77: "sniega graudi",
-    80: "īslaicīgs lietus", 81: "lietusgāzes", 82: "stipras lietusgāzes",
+    80: "īslaicīgs lietus", 81: "īslaicīgs lietus", 82: "stipras lietusgāzes",
     85: "īslaicīgs sniegs", 86: "stiprs īslaicīgs sniegs",
     95: "pērkona negaiss", 96: "pērkona negaiss", 99: "pērkona negaiss",
 }
 
 
-PRECIP_CLASSES = {"_fpl": {81, 82}, "_pl": {77}}
+PRECIP_CLASSES = {"_fpl": {82}, "_pl": {77}}
 
 
 # The locative a turn takes, "pāries lietū", "pāries lietusgāzēs"
@@ -421,7 +451,7 @@ PRECIP_PARTITIVES = {
     61: "nelielā lietū", 63: "lietū", 65: "stiprā lietū",
     66: "sasalstošā lietū", 67: "sasalstošā lietū",
     71: "nelielā sniegā", 73: "sniegā", 75: "stiprā sniegā", 77: "sniega graudos",
-    80: "īslaicīgā lietū", 81: "lietusgāzēs", 82: "stiprās lietusgāzēs",
+    80: "īslaicīgā lietū", 81: "īslaicīgā lietū", 82: "stiprās lietusgāzēs",
     85: "īslaicīgā sniegā", 86: "stiprā īslaicīgā sniegā",
     95: "pērkona negaisā", 96: "pērkona negaisā", 99: "pērkona negaisā",
 }

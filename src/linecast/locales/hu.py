@@ -276,10 +276,24 @@ WEATHER = {
     "starting_chance_heavier": "{time} {desc} előfordulhat, majd {peak_time} felerősödik",
     "starting_sure_heavier": "{time} {desc} kezdődik, majd {peak_time} felerősödik",
     "starting_sure_heavier_zt": "{time} {desc} alakul ki, majd {peak_time} felerősödik",
+    # Over a span of hours nothing begins or forms: it is expected,
+    # "17 óra és 20 óra között eső várható".  The end after a start said
+    # apart follows "és", as a turn before it has taken "majd"
+    "starting_sure_span": "{time} {desc} várható",
+    "starting_ending": "{sentence}, és {time} megszűnik",
     "more_later": "{time} újabb {desc} várható",
-    # "Estére körülbelül 5 cm hó hullhat": by a time is its -ra/-re form,
+    # The amount a sentence gives, {amount} below.  "Mintegy", as the
+    # hour beside it has taken "körül"
+    "snow_about": "mintegy {amt}",
+    "snow_about_inch": "mintegy egy hüvelyk",
+    "snow_under_inch": "kevesebb mint egy hüvelyk",
+    # "Estére mintegy 5 cm hó hullhat": by a time is its -ra/-re form,
     # the "_by" parts of the day below
-    "snow_total": "{time} körülbelül {amt} hó hullhat",
+    "snow_by": "{time} {amount} hó hullhat",
+    "snow_first": "kezdetben {amount} hó hullhat",
+    "snow_more_ending": "{sentence}, addig még {amount} hó hullhat",
+    "snow_more_by": "{sentence}, {time} még {amount} hó hullhat",
+    "snow_in_all": "{sentence}, összesen {amount}",
     "fog_ending": "A köd {time} feloszlik",
     "fog_continuing": "A köd egész nap megmarad",
     "fog_continuing_night": "A köd egész éjjel megmarad",
@@ -290,7 +304,17 @@ WEATHER = {
     "in_a_couple_hours": "néhány óra múlva",
     "around": "{time} körül",
     "around_noon": "dél körül",
+    # Tomorrow's hours and a span of them, "óra" said once: "17 és 20
+    # óra között".  "Körül" and "között" stand after the bare word, so
+    # noon and midnight go by their names: "dél körül", "21 óra és
+    # éjfél között"
+    "around_tomorrow": "holnap {time} körül",
+    "span_hours": "{from} és {end} között",
+    "span_hours_tomorrow": "holnap {from} és {end} között",
+    "noon": "dél",
+    "midnight": "éjfél",
     "same_time": "ekkor",
+    "same_time_by": "addigra",
     "same_part_later": "később",
     "overnight": "éjjel",
     "early_tomorrow_morning": "holnap kora reggel",

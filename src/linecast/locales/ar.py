@@ -201,6 +201,8 @@ WEATHER = {
     "precip_inch": "″",
     "metric_unit_sep_prose": " ",
     "precip_inch_prose": "{n} بوصة",
+    # Three to ten take the plural: "3 بوصات"
+    "precip_inch_prose_few": "{n} بوصات",
     "sentence_end": ".",
     "sentence_join": ". ",
     "until": "حتى {time}",
@@ -234,9 +236,12 @@ WEATHER = {
     "highs_much_cooler": "انخفاض ملحوظ في درجات الحرارة {day}",
     "highs_then_cooler": "{change}، ثم انخفاض من جديد {then}",
     "highs_then_warmer": "{change}، ثم ارتفاع من جديد {then}",
-    "ending": "{desc} حتى {time}",
+    # What falls now stops, توقف, at a time of any kind: "قريبا", "بعد
+    # نحو ساعة", "قرابة 02:00".  After a turn the end is the
+    # precipitation's, الهطول, as it is after a start
+    "ending": "توقف هطول {desc} {time}",
     "continuing": "{desc} طوال اليوم",
-    "ending_becoming": "{desc} الآن، ثم {peak} {peak_time}، حتى {time}",
+    "ending_becoming": "{desc} الآن، ثم {peak} {peak_time}، ويتوقف الهطول {time}",
     "continuing_becoming": "{desc} الآن، ثم {peak} {peak_time} وحتى نهاية اليوم",
     "starting": "من المرجح بدء هطول {desc} {time}",
     "starting_becoming": "من المرجح بدء هطول {desc} {time}، ثم {peak} {peak_time}",
@@ -249,14 +254,30 @@ WEATHER = {
     "starting_sure_becoming": "بدء هطول {desc} {time}، ثم {peak} {peak_time}",
     "continuing_night": "{desc} طوال الليل",
     "continuing_night_becoming": "{desc} الآن، ثم {peak} {peak_time} وطوال الليل",
-    "ending_heavier": "{desc} الآن، مع اشتداد الهطول {peak_time}، حتى {time}",
+    "ending_heavier": "{desc} الآن، مع اشتداد الهطول {peak_time} وتوقفه {time}",
     "continuing_heavier": "{desc} الآن، مع اشتداد الهطول {peak_time} وحتى نهاية اليوم",
     "continuing_night_heavier": "{desc} الآن، مع اشتداد الهطول {peak_time} وطوال الليل",
     "starting_heavier": "من المرجح بدء هطول {desc} {time}، مع اشتداد الهطول {peak_time}",
     "starting_chance_heavier": "احتمال هطول {desc} {time}، مع اشتداد الهطول {peak_time}",
     "starting_sure_heavier": "بدء هطول {desc} {time}، مع اشتداد الهطول {peak_time}",
-    "more_later": "المزيد من {desc} {time}",
-    "snow_total": "نحو {amt} من الثلوج بحلول {time}",
+    # Over a span of hours nothing "starts": "أمطار من 17:00 إلى 20:00".  The
+    # end after a start said apart is the precipitation's, الهطول, so
+    # the verb agrees with no noun: "…، ويتوقف الهطول قرابة 23:00"
+    "starting_sure_span": "{desc} {time}",
+    "starting_ending": "{sentence}، ويتوقف الهطول {time}",
+    # Again, مجددا, and not "more of" it, which would want the noun
+    # definite
+    "more_later": "هطول {desc} مجددا {time}",
+    # The snowfall, {amount} below, and the total on the sentence about
+    # the snow itself; إضافية agrees with سم and with بوصة alike
+    "snow_about": "نحو {amt}",
+    "snow_about_inch": "نحو بوصة",
+    "snow_under_inch": "أقل من بوصة",
+    "snow_by": "{amount} من الثلوج حتى {time}",
+    "snow_first": "{amount} من الثلوج أولا",
+    "snow_more_ending": "{sentence}، إثر تراكم {amount} إضافية",
+    "snow_more_by": "{sentence}، بتراكم {amount} إضافية حتى {time}",
+    "snow_in_all": "{sentence}، بسماكة {amount}",
     "fog_ending": "انقشاع الضباب {time}",
     "fog_continuing": "ضباب طوال اليوم",
     "fog_continuing_night": "ضباب طوال الليل",
@@ -267,7 +288,16 @@ WEATHER = {
     "in_a_couple_hours": "بعد نحو ساعتين",
     "around": "قرابة {time}",
     "around_noon": "قرابة الظهر",
+    # Tomorrow's hours and a span of hours in one day, the day first as
+    # in "غدا صباحا": "غدا قرابة 07:00", "غدا من 07:00 إلى 10:00"
+    "around_tomorrow": "غدا قرابة {time}",
+    "span_hours": "من {start} إلى {end}",
+    "span_hours_tomorrow": "غدا من {start} إلى {end}",
+    "noon": "الظهر",
+    "midnight": "منتصف الليل",
     "same_time": "حينها",
+    # After حتى: "حتى ذلك الحين"
+    "same_time_by": "ذلك الحين",
     "same_part_later": "لاحقا",
     "overnight": "خلال الليل",
     "early_tomorrow_morning": "غدا في الصباح الباكر",

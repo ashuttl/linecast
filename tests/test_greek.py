@@ -48,7 +48,10 @@ def test_greek_tables_keep_format_fields_and_weather_codes():
     formatter = Formatter()
 
     def fields(text):
-        return {f for _, f, _, _ in formatter.parse(text) if f}
+        # A span's hours are the one slot with or without the word the
+        # two share: "από 7 έως 10 το πρωί"
+        same = {"from": "start", "to": "end"}
+        return {same.get(f, f) for _, f, _, _ in formatter.parse(text) if f}
 
     for module, name, table in TestTablesComplete()._tables():
         for key, english in table["en"].items():
@@ -88,8 +91,7 @@ def test_intensifying_rain_crosses_midnight_without_losing_agreement():
     now = NOW.replace(hour=19)
     ending = hourly([61, 61, 61, 61, 65, 65, 0], now)
     assert precipitation_sentence(ending, now, runtime()) == (
-        "Οι ασθενείς βροχές θα ενταθούν γύρω στις 23:00 "
-        "και θα σταματήσουν μέσα στη νύχτα")
+        "Οι ασθενείς βροχές θα ενταθούν γύρω στις 23:00 και θα σταματήσουν γύρω στη 1:00")
     assert precipitation_sentence(hourly([61, 61, 65], now), now, runtime()) == (
         "Οι ασθενείς βροχές θα ενταθούν σε δυο ώρες περίπου "
         "και θα συνεχιστούν όλη την ημέρα")

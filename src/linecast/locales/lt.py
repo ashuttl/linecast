@@ -274,9 +274,23 @@ WEATHER = {
     "starting_heavier": "{time} tikriausiai prasidės {desc}, {peak_time} krituliai sustiprės",
     "starting_chance_heavier": "{time} gali prasidėti {desc}, {peak_time} krituliai gali sustiprėti",
     "starting_sure_heavier": "{time} prasidės {desc}, {peak_time} krituliai sustiprės",
+    # Over a span of hours nothing begins: "nuo 15 val. iki 18 val. bus
+    # lietus".  The end after a start said apart keeps its hour before
+    # the verb: "…prasidės lietus, apie 23 val. baigsis"
+    "starting_sure_span": "{time} bus {desc}",
+    "starting_ending": "{sentence}, {time} baigsis",
     "more_later": "{time} vėl prasidės {desc}",
-    # The amount before "sniego", so the sentence does not end on "col."
-    "snow_total": "{time} iškris apie {amt} sniego",
+    # The amount a sentence gives, {amount} below.  "Maždaug", as the
+    # hour beside it has taken "apie"; the inch stays abbreviated, as
+    # {amt} is, and "sniego" still closes the clause after it
+    "snow_about": "maždaug {amt}",
+    "snow_about_inch": "maždaug 1 col.",
+    "snow_under_inch": "mažiau nei 1 col.",
+    "snow_by": "{time} iškris {amount} sniego",
+    "snow_first": "iš pradžių iškris {amount} sniego",
+    "snow_more_ending": "{sentence}, iki tol dar iškris {amount} sniego",
+    "snow_more_by": "{sentence}, {time} dar iškris {amount} sniego",
+    "snow_in_all": "{sentence}, iš viso iškris {amount} sniego",
     # Fog: LHMT's rūkas, which susidaro and išsisklaido
     "fog_ending": "{time} rūkas išsisklaidys",
     "fog_continuing": "Rūkas laikysis visą dieną",
@@ -288,7 +302,20 @@ WEATHER = {
     "in_a_couple_hours": "po poros valandų",
     "around": "apie {time}",
     "around_noon": "apie vidurdienį",
+    # Tomorrow's hours and a span of them, the hour's word said once:
+    # "nuo 15 iki 18 val.".  Noon and midnight by their names, in the
+    # accusative after "apie" and the genitive after "nuo" and "iki"
+    "around_tomorrow": "rytoj apie {time}",
+    "around_noon_tomorrow": "rytoj apie vidurdienį",
+    "around_midnight": "apie vidurnaktį",
+    "span_hours": "nuo {from} iki {end}",
+    "span_hours_tomorrow": "rytoj nuo {from} iki {end}",
+    "noon_from": "vidurdienio",
+    "noon_to": "vidurdienio",
+    "midnight_from": "vidurnakčio",
+    "midnight_to": "vidurnakčio",
     "same_time": "tuo metu",
+    "same_time_by": "iki tol",
     "same_part_later": "vėliau",
     "overnight": "naktį",
     "early_tomorrow_morning": "rytoj anksti ryte",

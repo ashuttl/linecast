@@ -187,7 +187,16 @@ WEATHER = {
     "in_a_couple_hours": "om et par timer",
     "around": "omkring {time}",
     "around_noon": "omkring middag",
+    # Tomorrow's hours by the clock, and a span of hours in one day,
+    # its "kl." said once: "fra kl. 7 til 10"
+    "around_tomorrow": "i morgen omkring {time}",
+    "span_hours": "fra {start} til {to}",
+    "span_hours_tomorrow": "i morgen fra {start} til {to}",
+    "noon": "middag",
+    "midnight": "midnat",
     "same_time": "samtidig",
+    # After the word for "by": the snow that is down by then
+    "same_time_by": "da",
     "overnight": "i nat",
     "early_tomorrow_morning": "i morgen tidlig",
     "tomorrow_morning": "i morgen formiddag",
@@ -225,7 +234,18 @@ WEATHER = {
     "continuing_night": "{desc} hele natten",
     "continuing_night_becoming": "{desc}, {peak_time} overgående til {peak}, der varer resten af natten",
     "more_later": "{desc} igen {time}",
-    "snow_total": "{time} ligger der omkring {amt} sne",
+    # The end of rain still to come, said after its start
+    "starting_ending": "{sentence}, tørt igen {time}",
+    # The snowfall on the sentence about the snow: "omtrent", so that
+    # "omkring" is left to the hour.  The inch keeps its mark
+    "snow_about": "omtrent {amt}",
+    "snow_about_inch": "omtrent 1″",
+    "snow_under_inch": "under 1″",
+    "snow_by": "{time} ligger der {amount} sne",
+    "snow_first": "Først falder der {amount} sne",
+    "snow_more_ending": "{sentence} efter yderligere {amount}",
+    "snow_more_by": "{sentence}, yderligere {amount} inden {time}",
+    "snow_in_all": "{sentence}, i alt {amount}",
     "fog_ending": "Tågen letter {time}",
     "fog_continuing": "Tåge hele dagen",
     "fog_continuing_night": "Tåge hele natten",

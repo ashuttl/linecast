@@ -50,7 +50,9 @@ The builders are called in this order:
    of their own (_gusts).
 2. More precipitation within the 24 hours, after a break of three hours
    or more (more_later_sentence).
-3. The snow on the ground when the snow stops (_snow_sentence).
+3. The snow on the ground when the snow stops (_snow_sentence), unless
+   the run is snow from end to end: its total then rides on the
+   precipitation sentence, which takes the higher salience of the two.
 4. Why it feels warmer or colder now than the thermometer reads
    (_feels), unless the sentence about the felt temperature ahead names
    the same cause.
@@ -96,6 +98,13 @@ the last day is a footnote at the end.  The feeling now goes just ahead
 of the comparison about today: after "Today's high", "the humidity is
 making it feel warmer" would read as though it were about the high.
 
+Rain and snow inside the day ahead are said to the hour, tomorrow's
+hours as today's, and a run that stops inside the day says when: "Rain
+likely from 3pm to 6pm", "Snow starting around 7am tomorrow, then rain
+around 1pm, ending around 6pm" (_by_the_clock, _span_phrase).  A chance
+keeps to a part of the day and names no end, and so does everything
+that is not on the hour: the sky, the fog, the wind.
+
 As the paragraph is written, a sentence about the same later day as the
 one before it is passed that sentence's last hour as `after`, and
 _time_phrase and _period_phrase leave out the second "tomorrow": "Gusts
@@ -131,6 +140,7 @@ comparative_sentence is also the "summary" in weather --json.
 import contextvars
 import functools
 import math
+import re
 from datetime import datetime, timedelta
 
 from linecast.terminal import theme as _theme
@@ -216,7 +226,12 @@ def _prose_inches(n, runtime):
     """A number of inches as a sentence writes it: "3 inches" where the
     language spells the unit out, "3″" where it keeps the mark."""
     if _has("precip_inch_prose", runtime):
-        return _s("precip_inch_prose", runtime, n=n)
+        # The unit in the form its count takes: Arabic "3 بوصات"
+        try:
+            form = _number_form(float(str(n).replace(",", ".")), runtime, "precip_inch_prose")
+        except ValueError:
+            form = ""
+        return _s("precip_inch_prose" + form, runtime, n=n)
     return f"{n}{_s('precip_inch', runtime)}"
 
 
@@ -284,20 +299,23 @@ def narrative_text(data, now, runtime=None, trace=None):
     gusts, gale, gust_at, gust_speed = _gusts(hourly, now, runtime, daily=daily)
     freeze, freeze_at = _freeze(hourly, current, now, runtime)
     freeze_gusts = None
+    snow, heavy, snow_on = _snow_sentence(precip, hourly, now, runtime)
+
+    def precip_text(after):
+        # The snow's total rides on the sentence about the snow
+        text = _precip_parts(hourly, now, runtime, daily, after, current)["sentence"]
+        return snow_on(text) if text and snow_on else text
+
+    precip_salience = max(precip["salience"], 5 if snow_on and heavy else 0)
     if (gusts and precip["sentence"] and kind != "ending" and _has("with_gusts", runtime)
             and _period_phrase(gust_at, now, runtime) == _period_phrase(anchor, now, runtime)):
         # Wind in the same part of the day rides on the rain's sentence
-        add(max(precip["salience"], 5 if gale else 3), at, anchor,
-            lambda after: _s(
-                "with_gusts", runtime, speed=gust_speed,
-                sentence=_precip_parts(hourly, now, runtime, daily, after,
-                                       current)["sentence"]),
+        add(max(precip_salience, 5 if gale else 3), at, anchor,
+            lambda after: _s("with_gusts", runtime, speed=gust_speed,
+                             sentence=precip_text(after)),
             leaves=precip["last_named"])
     else:
-        add(precip["salience"], at, anchor,
-            lambda after: _precip_parts(hourly, now, runtime, daily, after,
-                                        current)["sentence"],
-            leaves=precip["last_named"])
+        add(precip_salience, at, anchor, precip_text, leaves=precip["last_named"])
         if (gusts and freeze and _has("with_gusts", runtime)
                 and _period_phrase(gust_at, now, runtime)
                 == _period_phrase(freeze_at, now, runtime)):
@@ -309,8 +327,8 @@ def narrative_text(data, now, runtime=None, trace=None):
     if precip["next"]:
         add(3, hours(precip["next"][1]), precip["next"][1],
             lambda after: more_later_sentence(precip, now, runtime, after))
-    snow, heavy = _snow_sentence(precip, hourly, now, runtime)
-    add(5 if heavy else 4, at + 0.01, anchor, lambda after: snow)
+    if not snow_on:
+        add(5 if heavy else 4, at + 0.01, anchor, lambda after: snow)
 
     comparison, big = _comparison(daily, now, runtime)
     feels, feels_cause = _feels(current, daily, now, runtime)
@@ -479,23 +497,150 @@ def _day_part(hour):
     return sum(hour >= edge for edge in _DAY_PARTS)
 
 
-def _time_phrase(dt, now, runtime, after=None, same_sentence=False):
+# "In a couple hours" reaches this far where the clock can name the hour
+# instead, and to four hours where it cannot: three and a half hours off
+# is "around 4pm", and "in a couple hours" only where the other word for
+# it is "overnight".
+_COUPLE_HOURS = 2.5
+_COUPLE_HOURS_UNNAMED = 4
+
+
+def _by_the_clock(dt, now, runtime, exact=False):
+    """Whether an hour past the first couple is named by the clock,
+    "around 3pm", rather than by its part of the day.  Today's hours
+    are.  With `exact`, tomorrow's are too, where the language has the
+    words: rain and snow inside the day ahead are said to the hour, as
+    the chart above the paragraph shows them.  The small hours take the
+    clock only from noon on, when "around 3am" can be no other night."""
+    if dt.date() == now.date():
+        return True
+    if not exact or not _has("around_tomorrow", runtime):
+        return False
+    if dt.date() != (now + timedelta(days=1)).date():
+        return False
+    return dt.hour >= 5 or now.hour >= 12
+
+
+def _couple_hours(dt, now, runtime, exact=False):
+    """How far ahead "in a couple hours" reaches for `dt`."""
+    return _COUPLE_HOURS if _by_the_clock(dt, now, runtime, exact) else _COUPLE_HOURS_UNNAMED
+
+
+def _hour_name(hour, runtime, slot=None):
+    """An hour as a sentence names it: "3pm", "15:00", and noon and
+    midnight by their names where the language has them.  A language
+    whose name takes another form at each end of a span carries it for
+    the `slot`, "from" or "to": "frá hádegi", "til hádegis"."""
+    name = _noon_or_midnight(hour, runtime, slot)
+    if name:
+        return name
+    from linecast._timefmt import fmt_hour_phrase
+    return fmt_hour_phrase(hour, sentence_24h(runtime), runtime.lang, span_end=slot == "to")
+
+
+def _noon_or_midnight(hour, runtime, slot=None):
+    """Noon's or midnight's name for `hour`, in the form the `slot` of a
+    span takes where the language has one, or "" for any other hour and
+    where the language gives these as figures."""
+    for name, at in (("noon", 12), ("midnight", 0)):
+        if hour % 24 == at:
+            if slot and _has(f"{name}_{slot}", runtime):
+                return _s(f"{name}_{slot}", runtime)
+            if _has(name, runtime):
+                return _s(name, runtime)
+    return ""
+
+
+def _around_hour(dt, runtime, tomorrow=False):
+    """ "Around 3pm", "around 7am tomorrow".  Noon and midnight go by
+    name: as a phrase of their own where the name does not fit the words
+    around a figure ("hacia las 14:00", but "hacia el mediodía"), and
+    otherwise as the bare name in the hour's place."""
+    if dt.hour == 0 and _has("around_midnight", runtime):
+        # Midnight is the end of the night at hand, whatever the date
+        return _s("around_midnight", runtime)
+    if dt.hour == 12:
+        if tomorrow and _has("around_noon_tomorrow", runtime):
+            return _s("around_noon_tomorrow", runtime)
+        if not tomorrow and _has("around_noon", runtime):
+            return _s("around_noon", runtime)
+    return _s("around_tomorrow" if tomorrow else "around", runtime,
+              time=_hour_name(dt.hour, runtime))
+
+
+# An hour as the clock writes it: what stands before the figure, the
+# figure, and what stands after
+_HOUR_WORDS = re.compile(r"^(\D*)(\d(?:.*\d)?)(\D*)$", re.S)
+
+
+def _span_hours(start, end, runtime):
+    """The two hours of a span, for the template's slots.  {start} and
+    {end} are each whole.  {from} is the start without the word that
+    follows both figures, and {to} the end without the word that leads
+    both, for the languages that say it once: "von 7 bis 10 Uhr", "fra
+    kl. 7 til 10", "上午7時至10時".
+
+    Where the word before a figure is not the word before a name, or
+    changes with the figure, the language carries it with the hour as
+    "hour_from" and "hour_to", and its names carry their own: "dalle 7
+    alle 10", "dall'1 alle 3", "da mezzanotte alle 3"."""
+    words = {"start": _hour_name(start, runtime, "from"),
+             "end": _hour_name(end, runtime, "to")}
+    # A name the hour at the other end already says is a figure too:
+    # "από τις 12 έως τις 2 το μεσημέρι", not "from noon to 2 at noon"
+    named = {"start": bool(_noon_or_midnight(start, runtime, "from")),
+             "end": bool(_noon_or_midnight(end, runtime, "to"))}
+    from linecast._timefmt import fmt_hour_phrase
+    for slot, other, hour in (("start", "end", start), ("end", "start", end)):
+        if named[slot] and not named[other] and words[slot] in words[other]:
+            words[slot] = fmt_hour_phrase(hour, sentence_24h(runtime), runtime.lang,
+                                          span_end=slot == "end")
+            named[slot] = False
+    words["from"], words["to"] = words["start"], words["end"]
+    first, last = _HOUR_WORDS.match(words["start"]), _HOUR_WORDS.match(words["end"])
+    if first and last:
+        if first[3] and first[3] == last[3]:
+            words["from"] = first[1] + first[2]
+        if first[1] and first[1] == last[1]:
+            words["to"] = last[2] + last[3]
+    for slot, end_of, key in (("start", "start", "hour_from"), ("from", "start", "hour_from"),
+                              ("end", "end", "hour_to"), ("to", "end", "hour_to")):
+        if _has(key, runtime) and not named[end_of]:
+            words[slot] = _s(key, runtime, time=words[slot])
+    return words
+
+
+def _tomorrow_is_said(dt, now, after, same_sentence=False):
+    """Whether a clock hour of tomorrow can go without the day, `after`
+    having named it.  In the same sentence it can.  After another
+    sentence it can only when the hour has gone by today: "Tomorrow's
+    high will be about the same.  Rain starting around 8pm" is tonight's
+    rain to anyone reading it at two."""
+    if after is None or after.date() != dt.date() or not _names_the_day(after, now):
+        return False
+    return same_sentence or dt.hour <= now.hour
+
+
+def _time_phrase(dt, now, runtime, after=None, same_sentence=False, exact=False):
     """When something happens, as a person would say it: "shortly", "around
     3pm", "tomorrow afternoon".  With `after`, the hour named just before
     -- in this sentence when `same_sentence`, otherwise in the one before
     it -- a second "tomorrow" is left out: "starting tomorrow afternoon,
-    becoming rain in the evening"."""
+    becoming rain in the evening".  With `exact`, tomorrow's hours are
+    named as today's are, "around 7am tomorrow" (_by_the_clock)."""
     lang = runtime.lang
     delta = (dt - now).total_seconds() / 3600
     if delta < 0.75:
         return _s("shortly", runtime)
     if delta < 1.5:
         return _s("in_about_an_hour", runtime)
-    # A couple of hours is said once in a sentence: "snow starting in a
-    # couple hours, then rain around 23:00"
+    # A couple of hours is said once in a sentence, and not after "in
+    # about an hour", which it would only count on from: "snow starting
+    # in a couple hours, then rain around 23:00"
     again = (same_sentence and after is not None
-             and 1.5 <= (after - now).total_seconds() / 3600 < 4)
-    if delta < 4 and not again:
+             and 0.75 <= (after - now).total_seconds() / 3600
+             < _couple_hours(after, now, runtime, exact))
+    if delta < _couple_hours(dt, now, runtime, exact) and not again:
         return _s("in_a_couple_hours", runtime)
     if dt.date() == now.date():
         if dt.hour == 12 and _has("around_noon", runtime):
@@ -504,6 +649,11 @@ def _time_phrase(dt, now, runtime, after=None, same_sentence=False):
         return _s("around", runtime,
                   time=fmt_hour_phrase(dt.hour, sentence_24h(runtime), lang))
     tomorrow = (now + timedelta(days=1)).date()
+    if dt.date() == tomorrow and _by_the_clock(dt, now, runtime, exact):
+        # The small hours belong to the night at hand and need no day;
+        # neither does an hour of a tomorrow already named
+        said = dt.hour < 5 or _tomorrow_is_said(dt, now, after, same_sentence)
+        return _around_hour(dt, runtime, tomorrow=not said)
     if dt.date() == tomorrow:
         if dt.hour < 5:
             # Read before dawn, the hours after midnight tomorrow belong
@@ -551,10 +701,41 @@ def _time_phrase(dt, now, runtime, after=None, same_sentence=False):
     return _s("on_day", runtime, day=day_names[dt.weekday()])
 
 
-def _names_an_hour(dt, now):
+def _names_an_hour(dt, now, runtime, exact=False):
     """Whether _time_phrase names `dt` as a moment -- "soon", "in a
     couple hours", "around 3pm" -- rather than a part of a day."""
-    return (dt - now).total_seconds() < 4 * 3600 or dt.date() == now.date()
+    return ((dt - now).total_seconds() < _couple_hours(dt, now, runtime, exact) * 3600
+            or _by_the_clock(dt, now, runtime, exact))
+
+
+def _span_phrase(start, end, now, runtime, after=None):
+    """The hours something lasts, when both fall in one day and the clock
+    names them: "from 3pm to 6pm", "from 7am to 11am tomorrow".  "" when
+    it starts too soon to give an hour, runs from one day into the next,
+    or the language has no words for it; the sentence then names the
+    start and the end apart.  Midnight closes the day it ends."""
+    if not _has("span_hours", runtime):
+        return ""
+    if (start - now).total_seconds() < _COUPLE_HOURS * 3600:
+        return ""
+    tomorrow = (now + timedelta(days=1)).date()
+    to_midnight = end.hour == 0 and end.date() == start.date() + timedelta(days=1)
+    if not _by_the_clock(start, now, runtime, exact=True):
+        return ""
+    if not to_midnight and (end.date() != start.date()
+                            or not _by_the_clock(end, now, runtime, exact=True)):
+        return ""
+    hours = _span_hours(start.hour, end.hour, runtime)
+    # Both in the small hours is the night at hand, as one hour of it is
+    if (start.date() == tomorrow and not to_midnight and end.hour >= 5
+            and not _tomorrow_is_said(start, now, after)
+            and _has("span_hours_tomorrow", runtime)):
+        # Where the day turns at dawn, tomorrow's small hours are still
+        # tonight's, and "tomorrow at 2 in the night" is the night after
+        if start.hour < 5 <= now.hour and _has("span_hours_overnight", runtime):
+            return _s("span_hours_overnight", runtime, **hours)
+        return _s("span_hours_tomorrow", runtime, **hours)
+    return _s("span_hours", runtime, **hours)
 
 
 # The parts of today the paragraph has named, while it is being written:
@@ -567,7 +748,7 @@ def _names_an_hour(dt, now):
 _SAID = contextvars.ContextVar("parts_of_today_said", default=None)
 
 
-def _part_of_day(key, runtime, form=None):
+def _part_of_day(key, runtime, form=None, then="same_time"):
     """The phrase for a part of today, `key`, in `form` (a declined form
     of it) where given: or the language's "same_time" word when the
     sentence before named the same part.  The word is said once in a
@@ -583,9 +764,9 @@ def _part_of_day(key, runtime, form=None):
             return _s("same_part_later", runtime)
         now_said.add(key)
         if (key in before and _SAME_SAID not in now_said
-                and _has("same_time", runtime)):
+                and _has(then, runtime)):
             now_said.add(_SAME_SAID)
-            return _s("same_time", runtime)
+            return _s(then, runtime)
     return _s(form or key, runtime)
 
 
@@ -605,8 +786,16 @@ def _period_phrase(dt, now, runtime, by=False, after=None):
 
     def phrase(key):
         # "By" a time takes its own form where the language declines it
+        # And "by then" is the language's "same_time_by": "bis dahin",
+        # not "bis dabei".  Without one, a language whose parts of the
+        # day decline says its "then", the deadline being in the form
+        # and not in a word before it, and any other names the part of
+        # the day again.
         if by and _has(key + "_by", runtime):
-            return _part_of_day(key, runtime, key + "_by")
+            then = "same_time_by" if _has("same_time_by", runtime) else "same_time"
+            return _part_of_day(key, runtime, key + "_by", then=then)
+        if by:
+            return _part_of_day(key, runtime, then="same_time_by")
         return _part_of_day(key, runtime)
 
     if dt.date() == now.date():
@@ -1312,7 +1501,8 @@ def _precip_parts(hourly, now, runtime, daily=None, after=None, current=None):
     built from, for the sentences that follow it: the run of wet hours,
     when it ends, the next run after that, and the hour window."""
     parts = {"sentence": "", "kind": "", "run": [], "end": None, "next": None,
-             "window": [], "salience": 0, "desc": None, "codes": [], "last_named": None}
+             "window": [], "salience": 0, "desc": None, "codes": [], "last_named": None,
+             "until": None, "turn": None}
     lang = runtime.lang
     precip_prob = hourly.get("precipitation_probability", [])
     codes = hourly.get("weather_code", [])
@@ -1380,13 +1570,21 @@ def _precip_parts(hourly, now, runtime, daily=None, after=None, current=None):
         amount = _at(amounts, idx) or 0
         return amount, _PRECIP_RANK.get(_at(codes, idx, 0), 0)
 
-    def sentence(key, run, end=None, start=None, open_ended=False, **words):
+    def sentence(key, run, end=None, start=None, open_ended=False, until=None,
+                 hedge=None, **words):
         """The template for `key`, or its "becoming" form when the run
         has an hour heavier than its first worth naming.  The hours are
         phrased in the order the sentence says them, so "tomorrow" is
         said once: the start, then the turn; or the turn, then the end.
         The last hour named is left in parts["last_named"] for the
-        sentence that follows."""
+        sentence that follows.
+
+        A run still to come is given with `start`, its `hedge` ("chance",
+        "likely" or "sure") and, when it stops inside the day, `until`.
+        Its hours are named as far as its odds are worth: a chance keeps
+        to a part of the day and says no end, and rain that is likely
+        says both, "from 3pm to 6pm"."""
+        exact = hedge != "chance"
         peak = _peak_hour(run, amounts, codes, desc, open_ended)
         # The hour whose noun the sentence opens with, for agreement.
         # What is falling now is named, however soon it turns: "heavy
@@ -1406,8 +1604,29 @@ def _precip_parts(hourly, now, runtime, daily=None, after=None, current=None):
                 noun = peak[0]
                 start = peak[1]
             peak = None
+        # The hour the sentence names a turn at, for the snow's sentence
+        parts["turn"] = peak[1] if peak else None
+        span = ""
         if start is not None:
-            words["time"] = _time_phrase(start, now, runtime, after=after)
+            if until is not None and not peak and exact:
+                span = _span_phrase(start, until, now, runtime, after)
+            words["time"] = span or _time_phrase(start, now, runtime, after=after,
+                                                 exact=exact)
+            # The hedge follows the best hour of the run: how likely it
+            # is to rain at all, not how sure the first drop's hour is.
+            if hedge == "chance" and _has("starting_chance", runtime):
+                key = "starting_chance"
+            elif hedge == "sure" and _has("starting_sure", runtime):
+                key = "starting_sure"
+                if span and _has("starting_sure_span", runtime):
+                    key = "starting_sure_span"
+            elif ((span or not _names_an_hour(start, now, runtime, exact))
+                    and _has("starting_span", runtime)):
+                # Likely in a part of the day, or over a span of hours,
+                # needs no "starting": "light drizzle likely in the
+                # evening".  Before an hour it does, or the rain would
+                # seem to fall in that hour alone
+                key = "starting_span"
         if peak:
             # Rain that turns heavy is the same rain, harder: a language
             # that says so in its own way ("雨が強まり", not "雨が強い雨と
@@ -1427,13 +1646,25 @@ def _precip_parts(hourly, now, runtime, daily=None, after=None, current=None):
             words.update(peak=desc(peak[0]),
                          peak_art=_precip_partitives(lang).get(peak_code, desc(peak[0])),
                          peak_time=_time_phrase(peak[1], now, runtime, after=start,
-                                                same_sentence=True))
+                                                same_sentence=True, exact=exact))
         if end is not None:
             words["time"] = _time_phrase(end, now, runtime, after=peak[1] if peak else None,
-                                         same_sentence=True)
+                                         same_sentence=True, exact=True)
         parts["last_named"] = end or (peak[1] if peak else None) or start
-        return _ucfirst(_precip_s(key, _at(codes, noun, 0), runtime,
-                                  **words))
+        text = _precip_s(key, _at(codes, noun, 0), runtime, **words)
+        if span:
+            parts["last_named"] = until
+        elif (start is not None and until is not None and exact
+                and _names_an_hour(until, now, runtime, exact=True)
+                and _has("starting_ending", runtime)):
+            # The end, where the start and the end could not be said as
+            # one span: "starting soon, ending around 6pm"
+            last = peak[1] if peak else start
+            text = _precip_s("starting_ending", _at(codes, noun, 0), runtime, sentence=text,
+                             time=_time_phrase(until, now, runtime, after=last,
+                                               same_sentence=True, exact=True))
+            parts["last_named"] = until
+        return _ucfirst(text)
 
     if is_precip(first_idx):
         run, end_n = run_from(0)
@@ -1482,20 +1713,13 @@ def _precip_parts(hourly, now, runtime, daily=None, after=None, current=None):
     parts["run"] = run
     parts["kind"] = "starting"
     parts["salience"] = salience(run)
-    # The hedge follows the best hour of the run: how likely it is to
-    # rain at all, not how sure the first drop's hour is.
-    key = "starting"
-    if best < _PRECIP_CHANCE_BELOW and _has("starting_chance", runtime):
-        key = "starting_chance"
-    elif best >= _PRECIP_LIKELY_BELOW and _has("starting_sure", runtime):
-        key = "starting_sure"
-    elif not _names_an_hour(dt, now) and _has("starting_span", runtime):
-        # Likely in a part of the day needs no "starting": "light
-        # drizzle likely in the evening".  Before an hour it does, or
-        # the rain would seem to fall in that hour alone
-        key = "starting_span"
-    parts["sentence"] = sentence(key, run, start=dt, desc=desc(i),
-                                 open_ended=end_n is None)
+    hedge = ("chance" if best < _PRECIP_CHANCE_BELOW
+             else "sure" if best >= _PRECIP_LIKELY_BELOW else "likely")
+    if end_n is not None:
+        parts["until"] = window[end_n][1]
+    parts["sentence"] = sentence("starting", run, start=dt, desc=desc(i),
+                                 open_ended=end_n is None, until=parts["until"],
+                                 hedge=hedge)
     return parts
 
 
@@ -1523,7 +1747,8 @@ def more_later_sentence(parts, now, runtime, after=None):
     codes = parts["codes"]
     return _ucfirst(_precip_s("more_later", _at(codes, i, 0), runtime,
                               desc=parts["desc"](i),
-                              time=_time_phrase(dt, now, runtime, after=after)))
+                              time=_time_phrase(dt, now, runtime, after=after,
+                                                exact=True)))
 
 
 def snow_total_sentence(hourly, now, runtime=None, daily=None, current=None):
@@ -1534,6 +1759,27 @@ def snow_total_sentence(hourly, now, runtime=None, daily=None, current=None):
     return _snow_sentence(parts, hourly, now, runtime)[0]
 
 
+# Under this many inches the snow is "less than an inch", and under the
+# next "about an inch": a figure after "about" is a whole one.
+_SNOW_UNDER_INCH = 0.75
+_SNOW_ABOUT_INCH = 1.5
+
+
+def _snow_amount(total_cm, runtime):
+    """A snowfall as a sentence gives it: "about 3 inches", "less than
+    an inch", "about 8 cm"."""
+    if runtime.metric:
+        # "About" and a decimal do not go together; whole centimetres
+        return _s("snow_about", runtime,
+                  amt=f"{total_cm:.0f}{_prose_sep(runtime)}{_s('unit_cm', runtime)}")
+    inches = total_cm / 2.54
+    if inches < _SNOW_UNDER_INCH and _has("snow_under_inch", runtime):
+        return _s("snow_under_inch", runtime)
+    if inches < _SNOW_ABOUT_INCH and _has("snow_about_inch", runtime):
+        return _s("snow_about_inch", runtime)
+    return _s("snow_about", runtime, amt=_prose_inches(f"{inches:.0f}", runtime))
+
+
 def _snow_cm(total, runtime):
     """A snowfall total in centimetres.  Open-Meteo converts snowfall with
     the rain: in cm, or in inches when the request asks for inches."""
@@ -1541,9 +1787,22 @@ def _snow_cm(total, runtime):
 
 
 def _snow_sentence(parts, hourly, now, runtime):
+    """(sentence, heavy, fold) for the snow the coming run leaves: the
+    sentence that says it alone, whether it is a lot, and, where the
+    precipitation sentence is about the same snow, a function that
+    writes the total onto that sentence instead.
+
+    A run that is snow from its first hour to its last has one thing to
+    say, and the total rides on it: "Snow ending around 11pm after about
+    3 inches more", "Snow likely from 7am to 11am tomorrow, less than an
+    inch in all".  Said apart, the total would name the snow and its
+    hour a second time.  Snow that turns to rain keeps its own sentence,
+    "About 2 inches of snow first", and so does snow that has not
+    stopped by the end of a day still to come, with the hour it is
+    counted to."""
     run = parts["run"]
-    if not run or not _has("snow_total", runtime):
-        return "", False
+    if not run or not _has("snow_by", runtime):
+        return "", False, None
     codes = hourly.get("weather_code", [])
     snowfall = hourly.get("snowfall") or []
     snowy = [k for k, (i, _) in enumerate(run) if i < len(codes) and codes[i] in _SNOW_CODES]
@@ -1551,26 +1810,45 @@ def _snow_sentence(parts, hourly, now, runtime):
     # of rain is not a snowfall, but snow that turns to rain is one
     # however long the rain goes on after it
     if not snowy or len(snowy) * 2 < snowy[-1] - snowy[0] + 1:
-        return "", False
+        return "", False, None
     total_cm = _snow_cm(sum(_at(snowfall, i) or 0 for i, _ in run),
                         runtime)
     if total_cm < 1:
-        return "", False
-    if runtime.metric:
-        # "About" and a decimal do not go together; whole centimetres
-        amt = f"{total_cm:.0f}{_prose_sep(runtime)}{_s('unit_cm', runtime)}"
-    else:
-        inches = total_cm / 2.54
-        n = f"{inches:.0f}" if inches >= 2 else fmt_decimal(inches, 1, runtime)
-        amt = _prose_inches(n, runtime)
+        return "", False, None
     # Snow that turns to rain is done piling up when it turns: "about 3
     # inches of snow by early afternoon", not by the evening the rain
     # ends in
     last = snowy[-1]
     end = run[last + 1][1] if last + 1 < len(run) else parts["end"] or run[-1][1]
-    return (_ucfirst(_s("snow_total", runtime, amt=amt,
-                        time=_period_phrase(end, now, runtime, by=True))),
-            total_cm >= 10)
+    heavy = total_cm >= 10
+    amount = _snow_amount(total_cm, runtime)
+
+    def by():
+        return _period_phrase(end, now, runtime, by=True)
+
+    if (amount and snowy[0] == 0 and parts["turn"] and parts["turn"] > run[last][1]
+            and _has("snow_first", runtime)):
+        # Snow that turns to rain: the sentence before has said when
+        alone = _s("snow_first", runtime, amount=amount)
+    else:
+        alone = _s("snow_by", runtime, amount=amount, time=by())
+    fold = None
+    if amount and snowy[0] == 0 and last == len(run) - 1:
+        kind = parts["kind"]
+        key = None
+        if kind == "ending":
+            # The sentence has just named the hour it is all down by
+            key = "snow_more_ending"
+        elif kind == "continuing":
+            key = "snow_more_by"
+        elif kind == "starting" and parts["until"]:
+            key = "snow_in_all"
+        if key and _has(key, runtime):
+            words = {"time": by()} if key == "snow_more_by" else {}
+
+            def fold(sentence):
+                return _s(key, runtime, sentence=sentence, amount=amount, **words)
+    return _ucfirst(alone), heavy, fold
 
 
 def past_precip_sentence(hourly, now, runtime, station=None):

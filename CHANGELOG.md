@@ -9,6 +9,13 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
   - German: "Heute Nacht Böen bis 63 km/h. Dabei Frost bis −1 Grad." is now "Heute Nacht leichter Frost, dazu Böen bis 63 km/h."
   - French: "Rafales jusqu'à 63 km/h cette nuit. Gelées également, jusqu'à −1°." is now "Faibles gelées cette nuit, avec des rafales jusqu'à 63 km/h."
 - Weather: Rain and snow are given for the hour they fall in. The forecast in words, the hourly chart, and the day's popup had them an hour late. The hourly values in `--json` are unchanged, and stay as Open-Meteo stamps them, at the end of the hour.
+- Weather: The forecast in words gives rain and snow in the day ahead to the hour, and says when they stop. A chance of rain is still given by the part of the day.
+  - "Light rain starting tomorrow afternoon." is now "Light rain from 1pm to 7pm tomorrow."
+  - "Light rain likely starting soon." is now "Light rain likely starting soon, ending around 4pm."
+- Weather: The snow total is part of the sentence about the snow, and under an inch is given in words. "Snow likely tomorrow morning. About 0.4 inches of snow by tomorrow morning." is now "Snow likely from 7am to 10am tomorrow, less than an inch in all."
+- Weather: The forecast in words names noon and midnight in more languages, and Arabic and Hebrew write the hour as "17:00" where they wrote "17h".
+- Weather: The forecast in words is corrected in several languages. Polish says that snow will last the night where it could be read as lying on the ground, Latvian calls moderate showers "īslaicīgs lietus" and keeps "lietusgāzes" for heavy ones, Icelandic calls light showers "dálitlar skúrir", and Indonesian writes the hour as "pukul 07.00". Swahili and Amharic, whose day turns at dawn, give tomorrow's small hours as tonight's.
+- Weather: "In a couple hours" in the forecast means up to two and a half hours away, and the hour is named after that. It could mean four hours.
 - Weather: "In about an hour" in the forecast means 45 to 90 minutes away. It could mean two and a half hours.
 - Location: More towns are named, such as Alice Springs and Celebration, Florida. A place outside any town is named by its county, state, or region, such as Osceola County, Florida or Yukon, Canada. Both could be shown as coordinates.
 - Doctor: `linecast doctor` shows the newest version on PyPI beside the one you are running. Suggested by [@ashugg](https://github.com/ashugg) in [#175](https://github.com/ashuttl/linecast/issues/175).

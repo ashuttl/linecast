@@ -192,7 +192,16 @@ WEATHER = {
     "in_a_couple_hours": "dans quelques heures",
     "around": "vers {time}",
     "around_noon": "vers midi",
+    # Tomorrow's hours, and a span of hours in one day: "demain vers
+    # 7 h", "de 15 h à 18 h", "demain de midi à 14 h"
+    "around_tomorrow": "demain vers {time}",
+    "span_hours": "de {start} à {end}",
+    "span_hours_tomorrow": "demain de {start} à {end}",
+    "noon": "midi",
+    "midnight": "minuit",
     "same_time": "également",
+    # After "d'ici", a deadline the sentence before has named
+    "same_time_by": "là",
     "overnight": "dans la nuit",
     "early_tomorrow_morning": "tôt demain matin",
     "tomorrow_morning": "demain matin",
@@ -227,10 +236,25 @@ WEATHER = {
     "starting_chance_becoming": "risque de {desc} {time}, puis {peak_art} {peak_time}",
     "starting_sure": "{desc} {time}",
     "starting_sure_becoming": "{desc} {time}, puis {peak_art} {peak_time}",
+    # Over a span of hours, in words of its own so that Canada's
+    # "débutant" stays out of it: "Pluie de 15 h à 18 h".  And the end
+    # of a run still to come, after its start: the infinitive agrees
+    # with nothing, whatever the rain has turned into by then
+    "starting_sure_span": "{desc} {time}",
+    "starting_ending": "{sentence}, avant de cesser {time}",
     "continuing_night": "{desc} toute la nuit",
     "continuing_night_becoming": "{desc}, puis {peak_art} {peak_time} pour le reste de la nuit",
     "more_later": "{desc_def} reviendra {time}",
-    "snow_total": "environ {amt} de neige d'ici {time}",
+    # The snowfall as a sentence gives it, {amount} below; under an
+    # inch with the mark the other inches take
+    "snow_about": "environ {amt}",
+    "snow_about_inch": "environ 1″",
+    "snow_under_inch": "moins de 1″",
+    "snow_by": "{amount} de neige d'ici {time}",
+    "snow_first": "{amount} de neige d'abord",
+    "snow_more_ending": "{sentence} après {amount} de plus",
+    "snow_more_by": "{sentence}, {amount} de plus d'ici {time}",
+    "snow_in_all": "{sentence}, {amount} au total",
     "fog_ending": "le brouillard se dissipera {time}",
     "fog_continuing": "brouillard persistant toute la journée",
     "fog_continuing_night": "brouillard persistant toute la nuit",

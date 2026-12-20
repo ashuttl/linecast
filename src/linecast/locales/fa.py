@@ -232,24 +232,41 @@ WEATHER = {
     "ending_becoming": "{desc} {peak_time} به {peak} تبدیل می\u200cشود و {time} قطع می\u200cشود",
     "continuing_becoming": "{desc} {peak_time} به {peak} تبدیل می\u200cشود و تا پایان روز ادامه دارد",
     "starting": "{desc} احتمالاً {time} آغاز می\u200cشود",
-    "starting_becoming": "{desc} احتمالاً {time} آغاز می\u200cشود و {peak_time} به {peak} تبدیل می\u200cشود",
+    "starting_becoming": "{desc} احتمالاً {time} آغاز می\u200cشود، سپس {peak_time} به {peak} تبدیل می\u200cشود",
+    # Likely over a span of hours, or in a part of the day, nothing
+    # "آغاز می\u200cشود": "از ساعت 17 تا ساعت 20 احتمال باران زیاد است".
+    # احتمال is the subject there, so what follows names its own, بارش
+    "starting_span": "{time} احتمال {desc} زیاد است",
+    "starting_span_becoming": "{time} احتمال {desc} زیاد است، سپس {peak_time} بارش به {peak} تبدیل می\u200cشود",
+    "starting_span_heavier": "{time} احتمال {desc} زیاد است، سپس {peak_time} بارش شدت می\u200cگیرد",
     # A chance takes the subjunctive: "احتمال دارد باران … آغاز شود"
     "starting_chance": "احتمال دارد {desc} {time} آغاز شود",
-    "starting_chance_becoming": "احتمال دارد {desc} {time} آغاز شود و {peak_time} به {peak} تبدیل شود",
+    "starting_chance_becoming": "احتمال دارد {desc} {time} آغاز شود، سپس {peak_time} به {peak} تبدیل شود",
     "starting_sure": "{desc} {time} آغاز می\u200cشود",
-    "starting_sure_becoming": "{desc} {time} آغاز می\u200cشود و {peak_time} به {peak} تبدیل می\u200cشود",
+    "starting_sure_becoming": "{desc} {time} آغاز می\u200cشود، سپس {peak_time} به {peak} تبدیل می\u200cشود",
     "continuing_night": "{desc} در تمام طول شب ادامه دارد",
     "continuing_night_becoming": "{desc} {peak_time} به {peak} تبدیل می\u200cشود و تا پایان شب ادامه دارد",
     "ending_heavier": "{desc} {peak_time} شدت می\u200cگیرد و {time} قطع می\u200cشود",
     "continuing_heavier": "{desc} {peak_time} شدت می\u200cگیرد و تا پایان روز ادامه دارد",
     "continuing_night_heavier": "{desc} {peak_time} شدت می\u200cگیرد و تا پایان شب ادامه دارد",
-    "starting_heavier": "{desc} احتمالاً {time} آغاز می\u200cشود و {peak_time} شدت می\u200cگیرد",
-    "starting_chance_heavier": "احتمال دارد {desc} {time} آغاز شود و {peak_time} شدت بگیرد",
-    "starting_sure_heavier": "{desc} {time} آغاز می\u200cشود و {peak_time} شدت می\u200cگیرد",
+    "starting_heavier": "{desc} احتمالاً {time} آغاز می\u200cشود، سپس {peak_time} شدت می\u200cگیرد",
+    "starting_chance_heavier": "احتمال دارد {desc} {time} آغاز شود، سپس {peak_time} شدت بگیرد",
+    "starting_sure_heavier": "{desc} {time} آغاز می\u200cشود، سپس {peak_time} شدت می\u200cگیرد",
+    "starting_sure_span": "{time} {desc} پیش\u200cبینی می\u200cشود",
+    "starting_ending": "{sentence} و بارش {time} قطع می\u200cشود",
     "more_later": "{time} دوباره {desc} پیش\u200cبینی می\u200cشود",
-    # "By" a time is "تا": the "_by" forms carry it, so the "same_time"
-    # word can stand in the slot without it
-    "snow_total": "{time} حدود {amt} برف می\u200cبارد",
+    # The snowfall, {amount} below.  "By" a time is "تا": the "_by"
+    # forms carry it, so the "same_time" word can stand in the slot
+    # without it.  The total still to come has no verb, so it reads
+    # whole after a subjunctive chance
+    "snow_about": "حدود {amt}",
+    "snow_about_inch": "حدود یک اینچ",
+    "snow_under_inch": "کمتر از یک اینچ",
+    "snow_by": "{time} {amount} برف می\u200cبارد",
+    "snow_first": "ابتدا {amount} برف می\u200cبارد",
+    "snow_more_ending": "{sentence} و تا آن زمان {amount} دیگر می\u200cبارد",
+    "snow_more_by": "{sentence} و {time} {amount} دیگر می\u200cبارد",
+    "snow_in_all": "{sentence}، در مجموع {amount}",
     "fog_ending": "مه {time} برطرف می\u200cشود",
     "fog_continuing": "مه در تمام طول روز ادامه دارد",
     "fog_continuing_night": "مه در تمام طول شب ادامه دارد",
@@ -260,7 +277,16 @@ WEATHER = {
     "in_a_couple_hours": "تا چند ساعت دیگر",
     "around": "حدود {time}",
     "around_noon": "حدود ظهر",
+    # Tomorrow's hours and a span of hours in one day, ساعت said once:
+    # "فردا حدود ساعت 7", "از ساعت 17 تا 20", "از ساعت 21 تا نیمه\u200cشب"
+    "around_tomorrow": "فردا حدود {time}",
+    "span_hours": "از {start} تا {to}",
+    "span_hours_tomorrow": "فردا از {start} تا {to}",
+    "noon": "ظهر",
+    "midnight": "نیمه\u200cشب",
     "same_time": "در همان ساعات",
+    # The same as a deadline, for the snow that has fallen "by then"
+    "same_time_by": "تا آن زمان",
     "same_part_later": "کمی بعد",
     # The small hours are "پس از نیمه\u200cشب"; the evening is "عصر", and
     # later in it the night, "شب"

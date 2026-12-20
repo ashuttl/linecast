@@ -275,9 +275,24 @@ WEATHER = {
     # What comes after a break need not be what fell before it, so it
     # comes, not "again"; and a sentence may stand between the two, so
     # not "after that" either
+    # Rain over a span of hours is there, it does not start: "beidh
+    # báisteach ann ó 15:00 go dtí 18:00".  The end after a start said
+    # on its own is a verbal noun, which agrees with nothing and stands
+    # as well after "is dócha go" as after a plain future
+    "starting_sure_span": "Beidh {desc} ann {time}",
+    "starting_ending": "{sentence}, ag glanadh {time}",
     "more_later": "Tiocfaidh {desc} {time}",
+    # The amount takes "tuairim is", so that "thart ar" is not said
+    # twice beside an hour: "thart ar 02:00 tar éis tuairim is 7 cm eile"
+    "snow_about": "tuairim is {amt}",
+    "snow_about_inch": "tuairim is orlach",
+    "snow_under_inch": "níos lú ná orlach",
     # The deadline is in the "_by" forms below, "faoi thráthnóna"
-    "snow_total": "Titfidh thart ar {amt} sneachta {time}",
+    "snow_by": "Titfidh {amount} sneachta {time}",
+    "snow_first": "Titfidh {amount} sneachta ar dtús",
+    "snow_more_ending": "{sentence} tar éis {amount} eile",
+    "snow_more_by": "{sentence}, {amount} eile {time}",
+    "snow_in_all": "{sentence}, {amount} san iomlán",
     "fog_ending": "Scaipfidh an ceo {time}",
     "fog_continuing": "Beidh ceo ann i rith an lae",
     "fog_continuing_night": "Beidh ceo ann i rith na hoíche",
@@ -289,7 +304,20 @@ WEATHER = {
     "around": "thart ar {time}",
     # "Ar" lenites: meán, "thart ar mheán lae"
     "around_noon": "thart ar mheán lae",
+    "around_midnight": "thart ar mheán oíche",
+    "around_noon_tomorrow": "thart ar mheán lae amárach",
+    # Tomorrow's hours and a span of hours.  "Ó" lenites as "ar" does,
+    # and "go dtí" does not: "ó mheán lae", "go dtí meán oíche"
+    "around_tomorrow": "thart ar {time} amárach",
+    "span_hours": "ó {start} go dtí {end}",
+    "span_hours_tomorrow": "ó {start} go dtí {end} amárach",
+    "noon_from": "mheán lae",
+    "noon_to": "meán lae",
+    "midnight_from": "mheán oíche",
+    "midnight_to": "meán oíche",
     "same_time": "an uair sin",
+    # The same as a deadline, for the snow that has fallen "by then"
+    "same_time_by": "faoin am sin",
     "same_part_later": "níos déanaí",
     "overnight": "thar oíche",
     # The afternoon is "iarnóin" and the evening "tráthnóna", as the

@@ -239,8 +239,9 @@ WEATHER = {
     # Precipitation line.  The verbs are in the future, which does not
     # mark gender, so only the plural nouns (prehánky, búrky, snehové
     # zrná) need a form of their own, "_pl".  What sets in comes last,
-    # where Slovak puts new information: "Okolo 16:00 pravdepodobne
-    # začne dážď".  A turn is "prejde do" and the genitive: "prejde do
+    # where Slovak puts new information: "Okolo 16:00 sa
+    # pravdepodobne začne dážď", with the "sa" of a thing that begins
+    # by itself.  A turn is "prejde do" and the genitive: "prejde do
     # dažďa".  After a turn, the end is of the precipitation, "zrážky
     # ustanú", as SHMÚ's "ustávanie zrážok".
     "ending": "{desc} ustane {time}",
@@ -251,10 +252,10 @@ WEATHER = {
     "ending_becoming_pl": "{desc} {peak_time} prejdú {peak_art} a zrážky ustanú {time}",
     "continuing_becoming": "{desc} {peak_time} prejde {peak_art} a zrážky potrvajú celý deň",
     "continuing_becoming_pl": "{desc} {peak_time} prejdú {peak_art} a zrážky potrvajú celý deň",
-    "starting": "{time} pravdepodobne začne {desc}",
-    "starting_pl": "{time} pravdepodobne začnú {desc}",
-    "starting_becoming": "{time} pravdepodobne začne {desc} a {peak_time} prejde {peak_art}",
-    "starting_becoming_pl": "{time} pravdepodobne začnú {desc} a {peak_time} prejdú {peak_art}",
+    "starting": "{time} sa pravdepodobne začne {desc}",
+    "starting_pl": "{time} sa pravdepodobne začnú {desc}",
+    "starting_becoming": "{time} sa pravdepodobne začne {desc} a {peak_time} prejde {peak_art}",
+    "starting_becoming_pl": "{time} sa pravdepodobne začnú {desc} a {peak_time} prejdú {peak_art}",
     # In a part of the day, the noun alone, as SHMÚ writes it: "Večer
     # pravdepodobne slabé mrholenie"
     "starting_span": "{time} pravdepodobne {desc}",
@@ -265,12 +266,12 @@ WEATHER = {
     "starting_chance_becoming": "{time} možno {desc}, {peak_time} {peak}",
     "starting_chance_heavier": "{time} možno {desc}, {peak_time} môže zosilnieť",
     "starting_chance_heavier_pl": "{time} možno {desc}, {peak_time} môžu zosilnieť",
-    "starting_sure": "{time} začne {desc}",
-    "starting_sure_pl": "{time} začnú {desc}",
-    "starting_sure_becoming": "{time} začne {desc} a {peak_time} prejde {peak_art}",
-    "starting_sure_becoming_pl": "{time} začnú {desc} a {peak_time} prejdú {peak_art}",
-    "starting_sure_heavier": "{time} začne {desc} a {peak_time} zosilnie",
-    "starting_sure_heavier_pl": "{time} začnú {desc} a {peak_time} zosilnejú",
+    "starting_sure": "{time} sa začne {desc}",
+    "starting_sure_pl": "{time} sa začnú {desc}",
+    "starting_sure_becoming": "{time} sa začne {desc} a {peak_time} prejde {peak_art}",
+    "starting_sure_becoming_pl": "{time} sa začnú {desc} a {peak_time} prejdú {peak_art}",
+    "starting_sure_heavier": "{time} sa začne {desc} a {peak_time} zosilnie",
+    "starting_sure_heavier_pl": "{time} sa začnú {desc} a {peak_time} zosilnejú",
     "continuing_night": "{desc} potrvá celú noc",
     "continuing_night_pl": "{desc} potrvajú celú noc",
     "continuing_night_becoming": "{desc} {peak_time} prejde {peak_art} a zrážky potrvajú celú noc",
@@ -281,10 +282,22 @@ WEATHER = {
     "continuing_heavier_pl": "{desc} {peak_time} zosilnejú a potrvajú celý deň",
     "continuing_night_heavier": "{desc} {peak_time} zosilnie a potrvá celú noc",
     "continuing_night_heavier_pl": "{desc} {peak_time} zosilnejú a potrvajú celú noc",
-    "starting_heavier": "{time} pravdepodobne začne {desc} a {peak_time} zosilnie",
-    "starting_heavier_pl": "{time} pravdepodobne začnú {desc} a {peak_time} zosilnejú",
+    "starting_heavier": "{time} sa pravdepodobne začne {desc} a {peak_time} zosilnie",
+    "starting_heavier_pl": "{time} sa pravdepodobne začnú {desc} a {peak_time} zosilnejú",
     "more_later": "{time} opäť {desc}",
-    "snow_total": "{time} napadne asi {amt} snehu",
+    # Over a span of hours nothing "začne"; and the end is of the
+    # precipitation, as in "ending_becoming": the sentence may have
+    # turned from one noun to another by then
+    "starting_sure_span": "{time} {desc}",
+    "starting_ending": "{sentence}, zrážky ustanú {time}",
+    "snow_about": "asi {amt}",
+    "snow_about_inch": "asi palec",
+    "snow_under_inch": "menej ako palec",
+    "snow_by": "{time} napadne {amount} snehu",
+    "snow_first": "najprv napadne {amount} snehu",
+    "snow_more_ending": "{sentence}, napadne ešte {amount}",
+    "snow_more_by": "{sentence}, {time} napadne ešte {amount}",
+    "snow_in_all": "{sentence}, spolu {amount}",
     # Fog "sa rozpustí", as a Slovak forecast has it lifting
     "fog_ending": "Hmla sa rozpustí {time}",
     "fog_continuing": "Hmla sa udrží celý deň",
@@ -297,7 +310,16 @@ WEATHER = {
     "in_a_couple_hours": "o pár hodín",
     "around": "okolo {time}",
     "around_noon": "okolo poludnia",
+    # "Okolo", "od" and "do" all take the genitive, so one form of noon
+    # and midnight serves every slot: "od poludnia do 14:00"
+    "around_tomorrow": "zajtra okolo {time}",
+    "span_hours": "od {start} do {end}",
+    "span_hours_tomorrow": "zajtra od {start} do {end}",
+    "noon": "poludnia",
+    "midnight": "polnoci",
     "same_time": "vtedy",
+    # The same as a deadline, for the snow that has fallen "by then"
+    "same_time_by": "dovtedy",
     "same_part_later": "neskôr",
     "overnight": "v noci",
     # The small hours to eight are "ráno"; eight to noon "dopoludnia"

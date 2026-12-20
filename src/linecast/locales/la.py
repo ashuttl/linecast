@@ -266,6 +266,9 @@ WEATHER = {
                                     "in {peak_art} vertentur"),
     "starting_sure": "{desc} {time} incipiet",
     "starting_sure_pl": "{desc} {time} incipient",
+    # Over a span of hours the rain is there, it does not begin
+    "starting_sure_span": "{desc} {time} erit",
+    "starting_sure_span_pl": "{desc} {time} erunt",
     "starting_sure_becoming": "{desc} {time} incipiet, deinde {peak_time} in {peak_art} vertetur",
     "starting_sure_becoming_pl": ("{desc} {time} incipient, deinde {peak_time} "
                                   "in {peak_art} vertentur"),
@@ -293,8 +296,23 @@ WEATHER = {
     "starting_sure_heavier_pl": "{desc} {time} incipient et {peak_time} ingravescent",
     "more_later": "{desc} {time} redibit",
     "more_later_pl": "{desc} {time} redibunt",
-    # The future perfect says "by": by then so much will have fallen
-    "snow_total": "{time} fere {amt} nivis ceciderint",
+    # A snowfall as a sentence gives it, {amount} below, always in the
+    # nominative: the units come so ("3 unciae") and "minus uncia" has
+    # the ablative of comparison.  No verb agrees with it, since it is
+    # singular for an inch and plural for the rest: the sum is the
+    # subject, or the amount stands alone
+    "snow_about": "fere {amt}",
+    "snow_about_inch": "fere uncia",
+    "snow_under_inch": "minus uncia",
+    "snow_by": "summa nivis {time} {amount} erit",
+    "snow_first": "primo {amount} nivis",
+    "snow_more_ending": "{sentence}, antea {amount} amplius",
+    "snow_more_by": "{sentence}, {time} {amount} amplius",
+    "snow_in_all": "{sentence}, summa {amount}",
+    # The end after a start a span could not hold.  The subject is
+    # still the noun the sentence opened with: it turns "in pluviam"
+    "starting_ending": "{sentence}, {time} desinet",
+    "starting_ending_pl": "{sentence}, {time} desinent",
     "fog_ending": "Nebula {time} discutietur",
     "fog_continuing": "Nebula per totum diem manebit",
     "fog_continuing_night": "Nebula per totam noctem manebit",
@@ -306,7 +324,17 @@ WEATHER = {
     "in_a_couple_hours": "post duas fere horas",
     "around": "circa {time}",
     "around_noon": "circa meridiem",
+    # Tomorrow's hours, and a span of hours in one day.  "Inter" takes
+    # the accusative as "circa" does, so noon and midnight have one
+    # form for every slot
+    "around_tomorrow": "cras circa {time}",
+    "span_hours": "inter {start} et {end}",
+    "span_hours_tomorrow": "cras inter {start} et {end}",
+    "noon": "meridiem",
+    "midnight": "mediam noctem",
     "same_time": "tum",
+    # A deadline the sentence before has named: by that time
+    "same_time_by": "ad id tempus",
     "same_part_later": "postea",
     "overnight": "noctu",
     "early_tomorrow_morning": "cras primo mane",

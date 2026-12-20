@@ -263,7 +263,19 @@ WEATHER = {
     "continuing_night_heavier": "{desc} će se {peak_time} pojačati i potrajati cijelu noć",
     "starting_heavier": "{desc} će vjerojatno početi {time}, a {peak_time} će se pojačati",
     "more_later": "{time} ponovno {desc}",
-    "snow_total": "{time} će napadati oko {amt} snijega",
+    # Over a span of hours nothing "će početi"; and the end is of the
+    # precipitation, as in "ending_becoming": the sentence may have
+    # turned from one noun to another by then
+    "starting_sure_span": "{time} {desc}",
+    "starting_ending": "{sentence}, oborina će prestati {time}",
+    "snow_about": "oko {amt}",
+    "snow_about_inch": "oko jednog inča",
+    "snow_under_inch": "manje od jednog inča",
+    "snow_by": "{time} će napadati {amount} snijega",
+    "snow_first": "najprije će napadati {amount} snijega",
+    "snow_more_ending": "{sentence}, a napadat će još {amount}",
+    "snow_more_by": "{sentence}, a {time} će napadati još {amount}",
+    "snow_in_all": "{sentence}, ukupno {amount}",
     "fog_ending": "Magla će se razići {time}",
     "fog_continuing": "Magla će se zadržati cijeli dan",
     "fog_continuing_night": "Magla će se zadržati cijelu noć",
@@ -274,7 +286,17 @@ WEATHER = {
     "in_a_couple_hours": "za nekoliko sati",
     "around": "oko {time}",
     "around_noon": "oko podneva",
+    # "Oko", "od" and "do" all take the genitive, so one form of noon
+    # and midnight serves every slot: "od podneva do 14 h"
+    "around_tomorrow": "sutra oko {time}",
+    # The "h" is said once, after the second hour: "od 7 do 10 h"
+    "span_hours": "od {from} do {end}",
+    "span_hours_tomorrow": "sutra od {from} do {end}",
+    "noon": "podneva",
+    "midnight": "ponoći",
     "same_time": "tada",
+    # The same as a deadline, for the snow that has fallen "by then"
+    "same_time_by": "do tada",
     "same_part_later": "kasnije",
     "overnight": "tijekom noći",
     # The small hours to eight are "ujutro"; eight to noon "prijepodne"

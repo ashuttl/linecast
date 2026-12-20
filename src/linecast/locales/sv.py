@@ -187,6 +187,16 @@ WEATHER = {
     "in_a_couple_hours": "om ett par timmar",
     "around": "runt {time}",
     "around_noon": "vid lunchtid",
+    # Tomorrow's hours by the clock, and a span of hours in one day,
+    # its "kl." said once: "från kl. 7 till 10".  Noon is "vid
+    # lunchtid", never "runt" it
+    "around_tomorrow": "i morgon runt {time}",
+    "span_hours": "från {start} till {to}",
+    "span_hours_tomorrow": "i morgon från {start} till {to}",
+    "around_noon_tomorrow": "i morgon vid lunchtid",
+    "noon_from": "lunchtid",
+    "noon_to": "lunchtid",
+    "midnight": "midnatt",
     "same_time": "samtidigt",
     "overnight": "i natt",
     "early_tomorrow_morning": "i morgon bitti",
@@ -225,7 +235,18 @@ WEATHER = {
     "continuing_night": "{desc} hela natten",
     "continuing_night_becoming": "{desc}, {peak_time} övergående i {peak} som håller i sig resten av natten",
     "more_later": "{desc} igen {time}",
-    "snow_total": "{time} ligger det ungefär {amt} snö",
+    # The end of rain still to come, said after its start
+    "starting_ending": "{sentence}, uppehåll igen {time}",
+    # The snowfall on the sentence about the snow: "cirka", which no
+    # time phrase beside it uses.  The inch keeps its mark
+    "snow_about": "cirka {amt}",
+    "snow_about_inch": "cirka 1″",
+    "snow_under_inch": "under 1″",
+    "snow_by": "{time} ligger det {amount} snö",
+    "snow_first": "Först faller {amount} snö",
+    "snow_more_ending": "{sentence} efter ytterligare {amount}",
+    "snow_more_by": "{sentence}, ytterligare {amount} till {time}",
+    "snow_in_all": "{sentence}, totalt {amount}",
     "fog_ending": "Dimman lättar {time}",
     "fog_continuing": "Dimma hela dagen",
     "fog_continuing_night": "Dimma hela natten",

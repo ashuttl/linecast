@@ -308,9 +308,9 @@ class TestPrecipitationPeak:
         codes = [51, 51, 53, 61, 63, 65, 63, 61, 0, 0]
         amounts = [0.01, 0.01, 0.02, 0.1, 0.2, 0.34, 0.2, 0.05, 0, 0]
         assert self._sentence(self._hourly(codes, amounts)) == \
-            "Light drizzle now, becoming heavy rain around 23:00, ending overnight"
+            "Light drizzle now, becoming heavy rain around 23:00, ending around 02:00"
         assert self._sentence(self._hourly(codes, amounts), use_24h=False) == \
-            "Light drizzle now, becoming heavy rain around 11pm, ending overnight"
+            "Light drizzle now, becoming heavy rain around 11pm, ending around 2am"
 
     def test_a_turn_to_rain_is_when_the_rain_begins(self):
         # Kathmandu: light drizzle now, light rain from 21:00, and the
@@ -319,7 +319,7 @@ class TestPrecipitationPeak:
         codes = [51, 51, 53, 61, 61, 63, 63, 63, 63, 63]
         amounts = [0.01, 0.01, 0.02, 0.05, 0.06, 0.12, 0.14, 0.12, 0.1, 0.1]
         assert self._sentence(self._hourly(codes, amounts)) == \
-            "Light drizzle now, becoming rain in a couple hours and lasting through the day"
+            "Light drizzle now, becoming rain around 21:00 and lasting through the day"
 
     def test_a_turn_two_hours_off_is_not_what_is_falling_now(self):
         # Tokyo: drizzle now, rain from the hour after next.  The header
@@ -339,11 +339,11 @@ class TestPrecipitationPeak:
         codes = [63, 63, 63, 65, 65, 65, 63, 61, 0, 0]
         amounts = [0.1, 0.1, 0.1, 0.3, 0.34, 0.3, 0.2, 0.05, 0, 0]
         assert self._sentence(self._hourly(codes, amounts), lang="ja") == \
-            "雨は数時間後に強まり、夜のうちにやむでしょう"
+            "雨は21時頃に強まり、2時頃にやむでしょう"
         codes = [51, 51, 53, 61, 63, 65, 63, 61, 0, 0]
         amounts = [0.01, 0.01, 0.02, 0.1, 0.2, 0.34, 0.2, 0.05, 0, 0]
         assert self._sentence(self._hourly(codes, amounts), lang="ja") == \
-            "霧雨は23時頃に強い雨に変わり、夜のうちにやむでしょう"
+            "霧雨は23時頃に強い雨に変わり、2時頃にやむでしょう"
 
     def test_rain_that_freezes_has_not_just_turned_heavy(self):
         # And three hours of ice are weather, not a flip near freezing,
@@ -351,27 +351,27 @@ class TestPrecipitationPeak:
         codes = [61, 61, 61, 67, 67, 67, 61, 61, 0, 0]
         amounts = [0.1, 0.1, 0.1, 0.3, 0.34, 0.3, 0.2, 0.05, 0, 0]
         assert self._sentence(self._hourly(codes, amounts)) == \
-            "Light rain now, becoming freezing rain in a couple hours, ending overnight"
+            "Light rain now, becoming freezing rain around 21:00, ending around 02:00"
 
     def test_midday_is_noon(self):
         codes = [0, 0, 0, 0, 0, 61, 61, 61, 0]
         hourly = self._hourly(codes, start=7)
         from linecast.weather.narrative import precipitation_sentence
         assert precipitation_sentence(hourly, datetime(2026, 9, 17, 7, 10), _runtime()) == \
-            "Light rain starting around noon"
+            "Light rain from noon to 15:00"
 
     def test_a_run_that_keeps_its_name_reads_as_before(self):
         codes = [61, 61, 61, 61, 0]
         amounts = [0.05, 0.08, 0.06, 0.04, 0]
         assert self._sentence(self._hourly(codes, amounts)) == \
-            "Light rain ending in a couple hours"
+            "Light rain ending around 22:00"
 
     def test_the_peak_is_the_hour_with_the_most_rain_as_the_bar_draws_it(self):
         # Heavy showers at 22:00 carry less water than the heavy rain at 23:00
         codes = [61, 61, 61, 61, 82, 65, 63, 0]
         amounts = [0.05, 0.05, 0.05, 0.05, 0.1, 0.4, 0.2, 0]
         assert self._sentence(self._hourly(codes, amounts)) == \
-            "Light rain now, turning heavy around 23:00, ending overnight"
+            "Light rain now, turning heavy around 23:00, ending around 01:00"
 
     def test_a_shade_of_the_same_thing_is_not_a_turn(self):
         # Light rain to rain, light drizzle to drizzle: nobody says it
@@ -401,7 +401,7 @@ class TestPrecipitationPeak:
     def test_without_amounts_the_heaviest_code_is_the_peak(self):
         codes = [51, 53, 63, 65, 63, 0]
         assert self._sentence(self._hourly(codes)) == \
-            "Light drizzle now, becoming heavy rain in a couple hours, ending around 23:00"
+            "Light drizzle now, becoming heavy rain around 21:00, ending around 23:00"
 
     def test_a_let_up_is_not_called_a_turn(self):
         # More water later, but a lighter code: the run stays "rain"
@@ -415,71 +415,74 @@ class TestPrecipitationPeak:
         # wettest hour of the lot a plain shower after midnight
         codes = [0, 0, 80, 80, 80, 95, 80, 95, 0]
         amounts = [0, 0, 0.1, 0.8, 0.6, 1.2, 2.1, 1.2, 0]
-        assert self._sentence(self._hourly(codes, amounts)) == \
-            "Light showers starting in a couple hours, then thunderstorms around 23:00"
+        assert self._sentence(self._hourly(codes, amounts)) == (
+            "Light showers starting in a couple hours, then thunderstorms around 23:00, ending "
+            "around 02:00")
         assert self._sentence(self._hourly(codes, amounts), lang="ja") == \
-            "数時間後に弱いにわか雨、23時頃に雷雨となるでしょう"
+            "数時間後に弱いにわか雨、23時頃に雷雨となるでしょう。2時頃にはやむでしょう"
 
     def test_thunder_at_the_end_of_a_long_rain_is_named(self):
         # Moscow: light rain all evening, 4.2mm of plain rain at 23:00 --
         # the same rain, harder, and so no turn -- and thunder behind it
         codes = [0, 61, 61, 61, 61, 63, 61, 95, 61, 0]
         amounts = [0, 0.1, 0.1, 0.3, 0.8, 4.2, 2.2, 2.7, 0.8, 0]
-        assert self._sentence(self._hourly(codes, amounts)) == \
-            "Light rain starting in about an hour, then thunderstorms overnight"
+        assert self._sentence(self._hourly(codes, amounts)) == (
+            "Light rain starting in about an hour, then thunderstorms around 01:00, ending around "
+            "03:00")
 
     def test_drizzle_behind_showers_is_a_let_up_not_a_turn(self):
         # Mumbai: showers now, heavy drizzle after them.  Heavy drizzle ranks
         # above a light shower and is still the weather easing.
         codes = [80, 81, 55, 53, 55, 51, 0, 0]
         amounts = [1.8, 2.5, 1.1, 0.7, 1.1, 0.1, 0, 0]
-        assert self._sentence(self._hourly(codes, amounts)) == "Light showers ending overnight"
+        assert self._sentence(self._hourly(codes, amounts)) == \
+            "Light showers ending around midnight"
 
     def test_a_run_through_the_day_can_still_turn_heavy(self):
         codes = [61] * 10 + [65] * 10 + [61] * 6
         assert self._sentence(self._hourly(codes)) == \
-            "Light rain now, turning heavy overnight and lasting through the day"
+            "Light rain now, turning heavy around 04:00 and lasting through the day"
 
     def test_swahili_drizzle_keeps_its_noun_class_when_it_turns_to_rain(self):
         codes = [51, 53, 63, 65, 63, 0]
         assert self._sentence(self._hourly(codes), lang="sw", use_24h=True) == (
-            "Manyunyu mepesi yatageuka kuwa mvua kubwa baada ya muda wa saa mbili au tatu "
-            "na kuisha karibu saa tano usiku")
+            "Manyunyu mepesi yatageuka kuwa mvua kubwa karibu saa tatu usiku na kuisha karibu saa "
+            "tano usiku")
 
     def test_rain_that_starts_light_says_when_it_turns_heavy(self):
         # Dry now, light rain from 21:00 building to heavy rain at 02:00
         codes = [0, 0, 0, 61, 61, 63, 63, 65, 65, 63, 0]
         amounts = [0, 0, 0, 0.02, 0.05, 0.1, 0.15, 0.3, 0.25, 0.1, 0]
         assert self._sentence(self._hourly(codes, amounts)) == \
-            "Light rain starting in a couple hours, turning heavy overnight"
+            "Light rain starting around 21:00, turning heavy around 01:00, ending around 04:00"
 
     def test_rain_that_starts_and_stays_light_reads_as_before(self):
         codes = [0, 0, 0, 0, 61, 61, 61, 0]
         amounts = [0, 0, 0, 0, 0.05, 0.05, 0.05, 0]
         assert self._sentence(self._hourly(codes, amounts)) == \
-            "Light rain starting in a couple hours"
+            "Light rain starting around 22:00, ending around 01:00"
 
     def test_swahili_drizzle_that_starts_later_keeps_its_noun_class_when_it_turns(self):
         codes = [0, 0, 0, 0, 51, 53, 65, 0]
         # One hour of heavy rain at the end of the run is not a turn, and
         # eighty percent needs no "huenda"
         assert self._sentence(self._hourly(codes), lang="sw", use_24h=True) == (
-            "Manyunyu mepesi yataanza baada ya muda wa saa mbili au tatu")
+            "Manyunyu mepesi yataanza karibu saa nne usiku, kisha kuisha karibu saa saba usiku")
 
     def test_a_turn_needs_two_hours_unless_the_day_cuts_it_off(self):
         # Heavy rain for the run's last hour goes unmentioned...
         codes = [61, 61, 61, 65, 0]
-        assert self._sentence(self._hourly(codes)) == "Light rain ending in a couple hours"
+        assert self._sentence(self._hourly(codes)) == "Light rain ending around 22:00"
         # ...unless the run only ends because the window does
         codes = [61] * 23 + [65]
         assert self._sentence(self._hourly(codes)) == \
-            "Light rain now, turning heavy tomorrow evening and lasting through the day"
+            "Light rain now, turning heavy around 17:00 tomorrow and lasting through the day"
 
     def test_a_turn_in_the_next_hour_still_names_what_is_falling_now(self):
         # Santiago: drizzle now, showers from the next hour, dry by three
         codes = [53, 81, 81, 81, 0]
         assert self._sentence(self._hourly(codes)) == \
-            "Drizzle now, becoming showers in about an hour, ending in a couple hours"
+            "Drizzle now, becoming showers in about an hour, ending around 22:00"
 
     def test_heavy_drizzle_turning_to_rain_is_a_turn(self):
         # Westbrook just after midnight: heavy drizzle now, light rain
@@ -498,8 +501,10 @@ class TestPrecipitationPeak:
     def test_an_hour_of_drizzle_at_the_edge_of_a_storm_is_the_storm(self):
         # Lagos: drizzle at eleven, thunder from noon
         codes = [0, 0, 0, 0, 51, 95, 95, 95, 0]
-        assert self._sentence(self._hourly(codes)) == "Thunderstorms starting around 23:00"
-        assert self._sentence(self._hourly(codes), lang="ja") == "23時頃に雷雨になるでしょう"
+        assert self._sentence(self._hourly(codes)) == \
+            "Thunderstorms starting around 23:00, ending around 02:00"
+        assert self._sentence(self._hourly(codes), lang="ja") == \
+            "23時頃に雷雨になるでしょう。2時頃にはやむでしょう"
 
 
 class TestWhatLands:
@@ -519,50 +524,51 @@ class TestWhatLands:
         codes = [75, 75, 75, 75, 63, 63, 63, 63, 0]
         amounts = [0.12] * 8 + [0]
         assert self._sentence(codes, amounts) == \
-            "Heavy snow now, becoming rain in a couple hours, ending overnight"
+            "Heavy snow now, becoming rain around 22:00, ending around 02:00"
         assert self._sentence(codes, amounts, lang="ja") == \
-            "強い雪は数時間後に雨に変わり、夜のうちにやむでしょう"
+            "強い雪は22時頃に雨に変わり、2時頃にやむでしょう"
         assert self._sentence(codes, amounts, lang="de", metric=True) == \
-            "Starker Schneefall, in ein paar Stunden Regen, in der Nacht abklingend"
+            "Starker Schneefall, gegen 22 Uhr Regen, gegen 2 Uhr abklingend"
         codes = [73, 73, 73, 73, 63, 63, 63, 63, 0]
         assert self._sentence(codes, [0.06] * 4 + [0.12] * 4 + [0]) == \
-            "Snow now, becoming rain in a couple hours, ending overnight"
+            "Snow now, becoming rain around 22:00, ending around 02:00"
 
     def test_rain_turning_to_snow_at_the_same_grade(self):
         codes = [63, 63, 63, 63, 73, 73, 73, 73, 0]
         assert self._sentence(codes, [0.12] * 4 + [0.06] * 4 + [0]) == \
-            "Rain now, becoming snow in a couple hours, ending overnight"
+            "Rain now, becoming snow around 22:00, ending around 02:00"
 
     def test_freezing_rain_turning_to_rain_is_the_ice_ending(self):
         codes = [66, 66, 66, 66, 63, 63, 63, 63, 0]
         assert self._sentence(codes, [0.06] * 4 + [0.12] * 4 + [0]) == \
-            "Freezing rain now, becoming rain in a couple hours, ending overnight"
+            "Freezing rain now, becoming rain around 22:00, ending around 02:00"
 
     def test_a_flip_near_freezing_is_not_a_turn(self):
         # An hour of snow in the rain, rain and snow by turns, and two
         # hours of snow at the front of a night of rain
         assert self._sentence([63, 63, 73, 63, 63, 63, 0],
-                              [0.12, 0.12, 0.06, 0.12, 0.12, 0.12, 0]) == "Rain ending overnight"
-        assert self._sentence([63, 73, 73, 63, 73, 63, 73, 73, 63, 0]) == "Rain ending overnight"
+                              [0.12, 0.12, 0.06, 0.12, 0.12, 0.12, 0]) == \
+            "Rain ending around midnight"
+        assert self._sentence([63, 73, 73, 63, 73, 63, 73, 73, 63, 0]) == "Rain ending around 03:00"
         assert self._sentence([61, 73, 73] + [61] * 8 + [0]) == \
-            "Light rain ending early tomorrow morning"
+            "Light rain ending around 05:00 tomorrow"
 
     def test_the_turn_is_where_the_new_weather_holds(self):
         # A flip to rain at seven, snow again, and rain from ten on
         assert self._sentence([73, 63, 73, 73, 63, 63, 63, 63, 0]) == \
-            "Snow now, becoming rain in a couple hours, ending overnight"
+            "Snow now, becoming rain around 22:00, ending around 02:00"
 
     def test_a_change_in_what_lands_comes_before_rain_turning_heavy(self):
         codes = [61, 65, 65, 61, 73, 73, 73, 73, 0]
         amounts = [0.05, 0.3, 0.3, 0.05, 0.06, 0.06, 0.06, 0.06, 0]
         assert self._sentence(codes, amounts) == \
-            "Light rain now, becoming snow in a couple hours, ending overnight"
+            "Light rain now, becoming snow around 22:00, ending around 02:00"
 
     def test_of_two_turns_the_sooner(self):
         # Snow, then freezing rain all evening, then two hours of rain
         codes = [73, 66, 66, 66, 66, 66, 66, 63, 63, 0]
         assert self._sentence(codes) == \
-            "Snow now, becoming freezing rain in about an hour, ending overnight"
+            "Snow now, becoming freezing rain in about an hour, ending around 03:00"
 
     def test_portland_in_march_2024(self):
         # Open-Meteo's hours for Portland, Maine, the afternoon the snow
@@ -576,29 +582,30 @@ class TestWhatLands:
         hourly = {"time": times, "weather_code": codes, "precipitation": amounts,
                   "precipitation_probability": [90 if c else 5 for c in codes]}
         assert precipitation_sentence(hourly, datetime(2024, 3, 23, 14, 10), _runtime()) == \
-            "Snow now, becoming freezing rain in a couple hours, ending overnight"
+            "Snow now, becoming freezing rain around 17:00, ending around midnight"
 
     def test_at_the_edge_of_a_storm_the_storm_carries_the_water(self):
         # Two hours of snow ahead of the rain are said
         assert self._sentence([0, 0, 73, 73, 63, 63, 63, 0, 0],
                               [0, 0, 0.06, 0.06, 0.12, 0.12, 0.12, 0, 0]) == \
-            "Snow starting in a couple hours, then rain around 22:00"
+            "Snow starting in a couple hours, then rain around 22:00, ending around 01:00"
         # One hour of it is the rain's edge...
         assert self._sentence([0, 0, 0, 73, 63, 63, 63, 63, 0],
                               [0, 0, 0, 0.06, 0.12, 0.12, 0.12, 0.12, 0]) == \
-            "Rain starting in a couple hours"
+            "Rain starting around 22:00, ending around 02:00"
         # ...unless it is wetter than what follows
         assert self._sentence([0, 0, 0, 73, 53, 53, 0, 0],
                               [0, 0, 0, 0.07, 0.03, 0.01, 0, 0]) == \
-            "Snow starting in a couple hours"
+            "Snow from 21:00 to midnight"
 
-    def test_snow_that_turns_to_rain_is_done_piling_up_when_it_turns(self):
+    def test_snow_that_turns_to_rain_is_counted_to_the_turn(self):
+        # The sentence before it has said when the snow turns to rain
         from linecast.weather.narrative import snow_total_sentence
         codes = [73] * 4 + [63] * 4 + [0] * 4
         hourly = self._hourly(codes, [0.06] * 4 + [0.12] * 4 + [0] * 4)
         hourly["snowfall"] = [0.9] * 4 + [0] * 8
         assert snow_total_sentence(hourly, self.EVENING, _runtime()) == \
-            "About 4 inches of snow by tonight"
+            "About 4 inches of snow first"
 
     def test_the_snow_total_stands_however_long_the_rain_goes_on(self):
         from linecast.weather.narrative import snow_total_sentence
@@ -606,7 +613,7 @@ class TestWhatLands:
         hourly = self._hourly(codes, [0.06] * 4 + [0.12] * 8)
         hourly["snowfall"] = [0.9] * 4 + [0] * 8
         assert snow_total_sentence(hourly, self.EVENING, _runtime()) == \
-            "About 4 inches of snow by tonight"
+            "About 4 inches of snow first"
         # but snow here and there in a day of rain is not a snowfall
         codes = [73, 63, 63, 63, 63, 73, 63, 63, 63, 63, 63, 73]
         hourly = self._hourly(codes, [0.1] * 12)
@@ -630,17 +637,17 @@ class TestHedges:
         return precipitation_sentence(hourly, self.EVENING, _runtime(**overrides))
 
     def test_a_chance_is_a_chance(self):
-        assert self._sentence(40) == "A chance of light rain in a couple hours"
+        assert self._sentence(40) == "A chance of light rain around 21:00"
         assert (self._sentence(40, lang="ja", use_24h=True)
-                == "数時間後に弱い雨になる可能性があります")
+                == "21時頃に弱い雨になる可能性があります")
 
     def test_likely_is_likely(self):
-        assert self._sentence(70) == "Light rain likely starting in a couple hours"
-        assert self._sentence(70, lang="ja", use_24h=True) == "数時間後に弱い雨となる見込みです"
+        assert self._sentence(70) == "Light rain likely starting around 21:00"
+        assert self._sentence(70, lang="ja", use_24h=True) == "21時頃に弱い雨となる見込みです"
 
     def test_eighty_percent_needs_no_hedge(self):
-        assert self._sentence(90) == "Light rain starting in a couple hours"
-        assert self._sentence(90, lang="ja", use_24h=True) == "数時間後に弱い雨になるでしょう"
+        assert self._sentence(90) == "Light rain starting around 21:00"
+        assert self._sentence(90, lang="ja", use_24h=True) == "21時頃に弱い雨になるでしょう"
 
     def test_a_language_without_the_forms_keeps_its_one_hedge(self, monkeypatch):
         # A language whose table has not been given the graded forms
@@ -651,7 +658,7 @@ class TestHedges:
         monkeypatch.setitem(i18n._STRINGS, "sw", bare)
         for prob in (40, 70, 90):
             assert self._sentence(prob, lang="sw", use_24h=True) == \
-                "Mvua nyepesi inatarajiwa kuanza baada ya muda wa saa mbili au tatu"
+                "Mvua nyepesi inatarajiwa kuanza karibu saa tatu usiku"
 
     def test_the_hedge_follows_the_best_hour_of_the_run(self):
         from linecast.weather.narrative import precipitation_sentence
@@ -661,7 +668,7 @@ class TestHedges:
             "precipitation_probability": [0, 0, 0, 35, 60, 85],
         }
         assert precipitation_sentence(hourly, self.EVENING, _runtime()) == \
-            "Light rain starting in a couple hours"
+            "Light rain starting around 21:00"
 
 
 class TestWhichRunLeads:
@@ -684,8 +691,8 @@ class TestWhichRunLeads:
 
     def test_a_chance_waits_when_the_real_weather_comes_later(self):
         codes, probs = self.CHANCE_THEN_STORM
-        assert self._sentence(codes, probs) == "Thunderstorms starting around 17:00"
-        assert self._sentence(codes, probs, lang="ja") == "17時頃に雷雨になるでしょう"
+        assert self._sentence(codes, probs) == "Thunderstorms from 17:00 to 20:00"
+        assert self._sentence(codes, probs, lang="ja") == "17時から20時にかけて雷雨となるでしょう"
 
     def test_a_chance_leads_when_nothing_surer_follows_it(self):
         codes, probs = self.CHANCE_THEN_STORM
@@ -697,7 +704,8 @@ class TestWhichRunLeads:
         # take an umbrella for
         codes = [3, 3, 61, 61, 3, 3, 3, 3, 63, 63, 63, 3]
         probs = [10, 10, 65, 65, 10, 10, 10, 10, 90, 90, 90, 10]
-        assert self._sentence(codes, probs) == "Light rain likely starting in a couple hours"
+        assert self._sentence(codes, probs) == \
+            "Light rain likely starting in a couple hours, ending around 13:00"
 
 
 class TestWhatIsFallingNow:
@@ -728,9 +736,10 @@ class TestWhatIsFallingNow:
 
     def test_the_hours_own_odds_rule_when_nothing_is_falling(self):
         hourly = self._hourly(self.CODES, self.PROBS)
-        assert self._sentence(hourly) == "Light drizzle likely starting soon"
+        assert self._sentence(hourly) == \
+            "Light drizzle likely starting soon, ending around 17:00"
         assert self._sentence(hourly, current={"weather_code": 3}) == \
-            "Light drizzle likely starting soon"
+            "Light drizzle likely starting soon, ending around 17:00"
 
     def test_drizzle_the_hours_have_all_but_given_up_on(self):
         # Cape Town before dawn: five percent, and it is falling
@@ -777,7 +786,7 @@ class TestWhatIsFallingNow:
 
     def test_a_station_that_sees_nothing_falling(self):
         assert self._portland(3) == (
-            "Drizzle starting in about an hour, then rain around 13:00. "
+            "Drizzle starting in about an hour, then rain around 13:00, ending around 15:00. "
             "0.11\u00a0inches of rain in the last 24 hours.")
 
     def test_the_last_day_stays_the_models(self):
@@ -816,25 +825,28 @@ class TestTheClockInTheSentence:
         late = datetime(2026, 7, 15, 21, 0)
         codes = [0] * 17 + [61, 61, 61, 61, 65, 65, 65, 0]
         hourly = self._hourly(codes, late)
-        assert precipitation_sentence(hourly, late, _runtime()) == \
-            "Light rain starting tomorrow afternoon, turning heavy in the evening"
+        assert precipitation_sentence(hourly, late, _runtime()) == (
+            "Light rain starting around 14:00 tomorrow, turning heavy around 18:00, ending around "
+            "21:00")
         # The same rain, harder, is said as such in Japanese; a turn to
         # another kind (drizzle to rain, below) keeps "となり"
         assert precipitation_sentence(hourly, late, _runtime(lang="ja")) == \
-            "明日の午後に弱い雨になり、夕方に強まるでしょう"
+            "明日の14時頃に弱い雨になり、18時頃に強まるでしょう。21時頃にはやむでしょう"
 
     def test_early_tomorrow_morning_is_followed_by_later_in_the_morning(self):
         # Chicago at nine at night: drizzle turning to rain before dawn,
-        # over by mid-morning
+        # over by mid-morning.  English gives the hours, and "tomorrow"
+        # with the first of them; a language that names the parts of the
+        # day says the morning once
         from linecast.weather.narrative import precipitation_sentence
         night = datetime(2026, 7, 15, 21, 0)
         codes = [51, 51, 51, 51, 51, 51, 51, 51, 51, 63, 63, 63, 63, 0, 0]
         hourly = self._hourly(codes, night)
         hourly["precipitation"] = [0.01] * 9 + [0.1, 0.15, 0.15, 0.1, 0, 0]
         assert precipitation_sentence(hourly, night, _runtime()) == \
-            "Light drizzle now, becoming rain early tomorrow morning, ending later in the morning"
+            "Light drizzle now, becoming rain around 06:00 tomorrow, ending around 10:00"
         assert precipitation_sentence(hourly, night, _runtime(lang="ja")) == \
-            "霧雨は明日の早朝に雨に変わり、午前中にやむでしょう"
+            "霧雨は明日の6時頃に雨に変わり、10時頃にやむでしょう"
 
     def test_a_turn_inside_the_morning_is_later_in_the_morning(self):
         # Miami at half past ten at night: drizzle at eight tomorrow,
@@ -845,10 +857,17 @@ class TestTheClockInTheSentence:
         codes = [0] * 10 + [51, 51, 51, 80, 80, 80, 0]
         hourly = self._hourly(codes, night.replace(minute=0))
         hourly["precipitation"] = [0] * 10 + [0.01, 0.01, 0.01, 0.2, 0.25, 0.15, 0]
-        assert precipitation_sentence(hourly, night, _runtime()) == \
-            "Light drizzle starting tomorrow morning, then light showers later in the morning"
+        assert precipitation_sentence(hourly, night, _runtime()) == (
+            "Light drizzle starting around 08:00 tomorrow, then light showers around 11:00, "
+            "ending around 14:00")
         assert precipitation_sentence(hourly, night, _runtime(lang="ja")) == \
-            "明日の朝に霧雨、午前中に弱いにわか雨となるでしょう"
+            "明日の8時頃に霧雨、11時頃に弱いにわか雨となるでしょう。14時頃にはやむでしょう"
+        # A chance is not given to the hour, in English either
+        hourly["precipitation_probability"] = [45 if c else 0 for c in codes]
+        assert precipitation_sentence(hourly, night, _runtime()) == \
+            "A chance of light drizzle tomorrow morning, then light showers later in the morning"
+        assert precipitation_sentence(hourly, night, _runtime(lang="ja")) == \
+            "明日の朝に霧雨、午前中に弱いにわか雨となる可能性があります"
 
     def test_a_turn_inside_the_afternoon_is_later_in_the_afternoon(self):
         # The same again after noon: drizzle at one tomorrow, rain from
@@ -858,10 +877,16 @@ class TestTheClockInTheSentence:
         codes = [0] * 15 + [51, 51, 51, 63, 63, 0]
         hourly = self._hourly(codes, night.replace(minute=0))
         hourly["precipitation"] = [0] * 15 + [0.01, 0.01, 0.01, 0.2, 0.25, 0]
-        assert precipitation_sentence(hourly, night, _runtime()) == \
-            "Light drizzle starting tomorrow afternoon, then rain later in the afternoon"
+        assert precipitation_sentence(hourly, night, _runtime()) == (
+            "Light drizzle starting around 13:00 tomorrow, then rain around 16:00, ending around "
+            "18:00")
         assert precipitation_sentence(hourly, night, _runtime(lang="de")) == \
-            "Morgen Nachmittag leichter Nieselregen, im Laufe des Nachmittags Regen"
+            "Morgen gegen 13 Uhr leichter Nieselregen, gegen 16 Uhr Regen, gegen 18 Uhr abklingend"
+        hourly["precipitation_probability"] = [45 if c else 0 for c in codes]
+        assert precipitation_sentence(hourly, night, _runtime()) == \
+            "A chance of light drizzle tomorrow afternoon, then rain later in the afternoon"
+        assert precipitation_sentence(hourly, night, _runtime(lang="de")) == \
+            "Morgen Nachmittag leichter Nieselregen möglich, im Laufe des Nachmittags Regen"
 
     def test_in_the_small_hours_the_coming_night_is_tonight(self):
         # Reykjavík at two in the morning: drizzle due at one the next
@@ -917,10 +942,9 @@ class TestTheClockInTheSentence:
         assert prose("de") == ("Heute Nacht Frost bis −6\u00a0Grad. "
                                "Dabei wahrscheinlich leichter Schneefall.")
         assert prose("pl") == ("Dziś w nocy temperatura spadnie poniżej zera, do −6\u00a0stopni. "
-                               "Wtedy też prawdopodobnie pojawi się słaby śnieg.")
+                               "Wtedy też prawdopodobnie słaby śnieg.")
         assert prose("ru") == ("Сегодня ночью температура опустится ниже нуля, "
-                               "до −6\u00a0градусов. "
-                               "Небольшой снег, вероятно, начнётся тогда же.")
+                               "до −6\u00a0градусов. Тогда же, вероятно, небольшой снег.")
         assert prose("fr") == "Gelées cette nuit, jusqu'à −6°. Neige légère probable également."
         assert prose("ja") == ("今夜は氷点下まで冷え込み、最低−6度となるでしょう。"
                                "同じ頃弱い雪となる見込みです。")
@@ -982,7 +1006,7 @@ class TestMoreToSay:
         assert snow_total_sentence(hourly, evening, _runtime(metric=True, celsius=True)) == \
             "About 8\u00a0cm of snow by tomorrow morning"
         assert snow_total_sentence(hourly, evening, _runtime(lang="ja", metric=True)) == \
-            "明日の朝には約8cmの積雪となる見込みです"
+            "明日の朝には降雪量が約8cmとなる見込みです"
         hourly["snowfall"] = [0, 0, 0.3, 0.4, 0.3, 0.2, 0.1, 0, 0]
         # "About" and a decimal do not go together
         assert snow_total_sentence(hourly, evening, _runtime(metric=True, celsius=True)) == \
@@ -1577,10 +1601,9 @@ class TestWhatIsSaidAndInWhatOrder:
 
     def test_now_comes_before_later_and_the_past_comes_last(self):
         assert self._prose(self._busy_day()) == (
-            "The wind is making it feel colder. "
-            "Today's high will be about the same as yesterday's. "
-            "Rain starting in a couple hours, with gusts to 30\u00a0mph. "
-            "1.50\u00a0inches of rain in the last 24 hours.")
+            "The wind is making it feel colder. Today's high will be about the same as "
+            "yesterday's. Rain from 15:00 to 18:00, with gusts to 30\u00a0mph. 1.50\u00a0inches "
+            "of rain in the last 24 hours.")
 
     def test_the_comparison_is_what_people_open_the_app_for(self):
         # Five things to say and room for four: "about the same" stays
@@ -1598,11 +1621,9 @@ class TestWhatIsSaidAndInWhatOrder:
 
     def test_a_lot_of_rain_is_said_as_a_fifth_sentence(self):
         assert self._prose(self._crowded_day(1.12)) == (
-            "The wind is making it feel colder. "
-            "Today's high will be about the same as yesterday's. "
-            "Rain starting in a couple hours, with gusts to 30\u00a0mph. "
-            "Fog overnight, clearing tomorrow morning. "
-            "1.12\u00a0inches of rain in the last 24 hours.")
+            "The wind is making it feel colder. Today's high will be about the same as "
+            "yesterday's. Rain from 15:00 to 18:00, with gusts to 30\u00a0mph. Fog overnight, "
+            "clearing tomorrow morning. 1.12\u00a0inches of rain in the last 24 hours.")
 
     def test_a_little_rain_waits_for_room(self):
         prose = self._prose(self._crowded_day(0.3))
@@ -1690,11 +1711,10 @@ class TestWhatIsSaidAndInWhatOrder:
                        "wind_gusts_10m": [10] * 16 + [22, 26, 24, 20] + [10] * 6},
         }
         assert self._prose(data, night) == (
-            "Tomorrow's high will be about the same as today's. "
-            "Drizzle starting in the afternoon, with gusts to 26\u00a0mph.")
+            "Tomorrow's high will be about the same as today's. Drizzle from 14:00 to 18:00, with "
+            "gusts to 26\u00a0mph.")
         assert self._prose(data, night, lang="ja") == (
-            "明日の最高気温は今日と同じくらいでしょう。"
-            "午後に霧雨になるでしょう。風も強まり、最大26mphの突風が吹くでしょう。")
+            "明日の最高気温は今日と同じくらいでしょう。14時から18時にかけて霧雨となるでしょう。風も強まり、最大26mphの突風が吹くでしょう。")
 
 
 class TestTheHighsAhead:
@@ -1778,10 +1798,9 @@ class TestTheHighsAhead:
 
     def test_a_week_that_swings(self):
         assert self._prose(self._swinging_week()) == (
-            "Today's high will be a bit warmer than yesterday's. "
-            "Light drizzle likely early tomorrow morning. "
-            "It will get up to 86° in the afternoon. "
-            "Cooler on Friday, then warmer again on Saturday.")
+            "Today's high will be a bit warmer than yesterday's. Light drizzle likely from 05:00 "
+            "to 08:00 tomorrow. It will get up to 86° in the afternoon. Cooler on Friday, then "
+            "warmer again on Saturday.")
 
     def test_from_two_the_comparison_speaks_for_tomorrow(self):
         afternoon = NOON.replace(hour=15)
@@ -1939,16 +1958,16 @@ class TestAgreementAndTheClock:
                                                              **overrides))
 
     def test_romance_plurals_and_french_elision(self):
-        assert self._later("fr", 81) == "Averses probables vers 16\u00a0h"
+        assert self._later("fr", 81) == "Averses probables de 16\u00a0h à 19\u00a0h"
         assert self._later("fr", 81, 40) == "Risque d'averses vers 16\u00a0h"
         assert self._later("fr", 61, 40) == "Risque de pluie légère vers 16\u00a0h"
-        assert self._later("es", 95) == "Probables tormentas hacia las 16:00"
-        assert self._later("es", 63) == "Probable lluvia hacia las 16:00"
-        assert self._later("pt", 81) == "Deve haver pancadas de chuva por volta das 16h"
-        assert self._later("it", 81) == "Probabili rovesci verso le 16"
+        assert self._later("es", 95) == "Probables tormentas de las 16:00 a las 19:00"
+        assert self._later("es", 63) == "Probable lluvia de las 16:00 a las 19:00"
+        assert self._later("pt", 81) == "Deve haver pancadas de chuva das 16h às 19h"
+        assert self._later("it", 81) == "Probabili rovesci dalle 16 alle 19"
         assert self._later("it", 63, 40) == "Possibile pioggia verso le 16"
-        assert self._later("ro", 81, 90) == "Averse în jurul orei 16:00"
-        assert self._later("ro", 63, 90) == "Ploaie în jurul orei 16:00"
+        assert self._later("ro", 81, 90) == "Averse de la ora 16:00 până la ora 19:00"
+        assert self._later("ro", 63, 90) == "Ploaie de la ora 16:00 până la ora 19:00"
 
     def test_french_takes_the_article_and_canada_elides_too(self):
         from linecast.weather.narrative import precipitation_sentence
@@ -1960,11 +1979,11 @@ class TestAgreementAndTheClock:
         def ending(lang):
             return precipitation_sentence(hourly, NOON, _runtime(lang=lang, metric=True))
 
-        assert ending("fr") == "Les averses cesseront dans quelques heures"
-        assert ending("fr-CA") == "Averses cessant dans quelques heures"
-        assert ending("ro") == "Aversele încetează peste câteva ore"
+        assert ending("fr") == "Les averses cesseront vers 15 h"
+        assert ending("fr-CA") == "Averses cessant vers 15 h"
+        assert ending("ro") == "Aversele încetează în jurul orei 15:00"
         assert self._later("fr-CA", 81, 40) == "Risque d'averses vers 16\u00a0h"
-        assert self._later("fr-CA", 81, 90) == "Averses débutant vers 16\u00a0h"
+        assert self._later("fr-CA", 81, 90) == "Averses de 16\u00a0h à 19\u00a0h"
 
     def test_finnish_and_czech_plural_verbs(self):
         from linecast.weather.narrative import precipitation_sentence
@@ -1973,18 +1992,34 @@ class TestAgreementAndTheClock:
                            for k in range(len(codes))],
                   "weather_code": codes, "precipitation_probability": [90, 90, 90, 0]}
         assert precipitation_sentence(hourly, NOON, _runtime(lang="fi", metric=True)) == \
-            "Sadekuurot loppuvat parin tunnin kuluttua"
+            "Sadekuurot loppuvat noin klo 15"
         assert precipitation_sentence(hourly, NOON, _runtime(lang="cs", metric=True)) == \
-            "Přeháňky skončí za pár hodin"
-        assert self._later("cs", 81) == "Přeháňky pravděpodobně začnou kolem 16:00"
-        assert self._later("cs", 63) == "Déšť pravděpodobně začne kolem 16:00"
-        assert self._later("da", 81) == "Sandsynligvis byger omkring kl.\u00a016"
+            "Přeháňky skončí kolem 15:00"
+        assert self._later("cs", 81) == "Od 16:00 do 19:00 pravděpodobně přeháňky"
+        assert self._later("cs", 63) == "Od 16:00 do 19:00 pravděpodobně déšť"
+        assert self._later("da", 81) == "Sandsynligvis byger fra kl.\u00a016 til 19"
 
-    def test_likely_starts_at_an_hour_and_falls_in_a_part_of_the_day(self):
+    def test_likely_starts_at_an_hour_and_falls_in_a_span_or_a_part_of_the_day(self):
         # Before an hour, "likely" keeps "starting", or the rain would seem
-        # to fall in that hour alone; a part of the day needs no "starting"
-        assert self._later("en", 63) == "Rain likely starting around 16:00"
+        # to fall in that hour alone; a span of hours or a part of the
+        # day needs no "starting"
+        assert self._later("en", 63) == "Rain likely from 16:00 to 19:00"
         from linecast.weather.narrative import precipitation_sentence
+        codes = [0] * 4 + [63] * 22
+        hourly = {"time": [(NOON + timedelta(hours=k)).isoformat(timespec="minutes")
+                           for k in range(len(codes))],
+                  "weather_code": codes,
+                  "precipitation_probability": [70 if c else 0 for c in codes]}
+        assert precipitation_sentence(hourly, NOON, _runtime(use_24h=True)) == \
+            "Rain likely starting around 16:00"
+        morning = NOON.replace(hour=8)
+        codes = [0] * 18 + [63] * 2 + [0]
+        hourly = {"time": [(morning + timedelta(hours=k)).isoformat(timespec="minutes")
+                           for k in range(len(codes))],
+                  "weather_code": codes,
+                  "precipitation_probability": [70 if c else 0 for c in codes]}
+        assert precipitation_sentence(hourly, morning, _runtime(use_24h=True)) == \
+            "Rain likely overnight"
         evening = NOON.replace(hour=20)
         codes = [0] * 20 + [63] * 3 + [0]
         hourly = {"time": [(evening + timedelta(hours=k)).isoformat(timespec="minutes")
@@ -1992,7 +2027,7 @@ class TestAgreementAndTheClock:
                   "weather_code": codes,
                   "precipitation_probability": [70 if c else 0 for c in codes]}
         assert precipitation_sentence(hourly, evening, _runtime(use_24h=True)) == (
-            "Rain likely tomorrow afternoon")
+            "Rain likely from 16:00 to 19:00 tomorrow")
 
     def test_german_rain_that_is_ending_dies_away(self):
         from linecast.weather.narrative import precipitation_sentence
@@ -2006,14 +2041,13 @@ class TestAgreementAndTheClock:
 
         # As the DWD writes it, "abklingend": no verb to agree with
         # Schauer and Gewitter, and no "bis es aufhört"
-        assert ending([80, 80, 80, 0]) == "Leichte Schauer, in ein paar Stunden abklingend"
-        assert ending([95, 95, 95, 0]) == "Gewitter, in ein paar Stunden abklingend"
-        assert ending([63, 63, 63, 0]) == "Regen, in ein paar Stunden abklingend"
+        assert ending([80, 80, 80, 0]) == "Leichte Schauer, gegen 15 Uhr abklingend"
+        assert ending([95, 95, 95, 0]) == "Gewitter, gegen 15 Uhr abklingend"
+        assert ending([63, 63, 63, 0]) == "Regen, gegen 15 Uhr abklingend"
         # Drizzle that turns to showers in the next hour is still the
         # drizzle falling now
         assert ending([51, 80, 80, 0]) == (
-            "Leichter Nieselregen, in etwa einer Stunde leichte Schauer, "
-            "in ein paar Stunden abklingend")
+            "Leichter Nieselregen, in etwa einer Stunde leichte Schauer, gegen 15 Uhr abklingend")
         assert ending([51, 51, 51, 51, 95, 95, 0]) == (
             "Leichter Nieselregen, gegen 16\u00a0Uhr Gewitter, gegen 18\u00a0Uhr abklingend")
         # Rain that only turns heavier is the same rain, harder
@@ -2042,11 +2076,11 @@ class TestAgreementAndTheClock:
 
     def test_only_english_and_greek_take_the_twelve_hour_clock_in_a_sentence(self):
         # A French reader looking at Montréal, where the clock is 12-hour
-        assert self._later("fr", 63, 90, use_24h=False) == "Pluie vers 16\u00a0h"
-        assert self._later("en", 63, 90, use_24h=False) == "Rain starting around 4pm"
+        assert self._later("fr", 63, 90, use_24h=False) == "Pluie de 16\u00a0h à 19\u00a0h"
+        assert self._later("en", 63, 90, use_24h=False) == "Rain from 4pm to 7pm"
         assert self._later("el", 63, 90, use_24h=False) == \
-            "Γύρω στις 4 το απόγευμα θα αρχίσουν βροχές"
-        assert self._later("es", 63, 90, use_24h=False) == "Lluvia hacia las 16:00"
+            "Από τις 4 το απόγευμα έως τις 7 το βράδυ θα σημειωθούν βροχές"
+        assert self._later("es", 63, 90, use_24h=False) == "Lluvia de las 16:00 a las 19:00"
 
 
 class TestTomorrowIsSaidOnce:
@@ -2078,8 +2112,7 @@ class TestTomorrowIsSaidOnce:
                            "weather_code": codes,
                            "precipitation_probability": [90 if c else 0 for c in codes]}}
         assert self._prose(data, night) == (
-            "Tomorrow's high will be a bit cooler than today's. "
-            "Light rain starting in the afternoon.")
+            "Tomorrow's high will be a bit cooler than today's. Light rain from 14:00 to 18:00.")
 
     def test_today_is_never_repeated_so_never_elided(self):
         data = {"daily": dict(DAILY, temperature_2m_max=[70, 75, 67]), "hourly": {}}
@@ -2095,8 +2128,8 @@ class TestTomorrowIsSaidOnce:
                            "weather_code": codes,
                            "precipitation_probability": [70 if c else 0 for c in codes]}}
         assert self._prose(data, late) == (
-            "Thunderstorms likely starting in a couple hours. "
-            "Tomorrow's high will be about the same as today's.")
+            "Thunderstorms likely starting in a couple hours, ending around 04:00. Tomorrow's "
+            "high will be about the same as today's.")
 
 
 class TestFog:
@@ -2123,7 +2156,7 @@ class TestFog:
         assert self._sentence(hourly) == "Fog clearing around 16:00"
         # Freezing fog is fog; the rime it leaves is the icon's business
         hourly = self._hourly(NOON, [48, 48, 48, 3, 3, 3])
-        assert self._sentence(hourly) == "Fog clearing in a couple hours"
+        assert self._sentence(hourly) == "Fog clearing around 15:00"
 
     def test_the_reading_on_the_screen_wins(self):
         # The header says fog and the model's hour says cloud: the
@@ -2315,3 +2348,203 @@ class TestPastPrecipitation:
         assert past_precip_sentence(snowy, NOON, runtime, gauge) == \
             past_precip_sentence(snowy, NOON, runtime) == \
             "3.7 cm of snow in the last 24 hours"
+
+
+class TestRainAndSnowByTheHour:
+    """Rain and snow inside the day ahead: to the hour, with the hour
+    they stop, and the snow's total on the sentence about the snow."""
+
+    EVENING = datetime(2026, 12, 20, 20, 10)
+    AFTERNOON = datetime(2026, 12, 20, 14, 10)
+
+    @staticmethod
+    def _data(now, wet, code=73, prob=70, snow=0.0):
+        """A dull day with `code` falling over each (first hour, hour it
+        stops) in `wet`, counted from the hour of `now`; `snow` is what
+        each snowy hour leaves, in the units of the runtime."""
+        first = now.replace(minute=0) - timedelta(hours=24)
+        n = 24 * 3
+        codes, probs, snowfall = [3] * n, [5] * n, [0.0] * n
+        for start, stop in wet:
+            for k in range(24 + start, 24 + stop):
+                codes[k] = code(k - 24) if callable(code) else code
+                probs[k] = prob
+                if codes[k] == 73:
+                    snowfall[k] = snow
+        hourly = {"time": [(first + timedelta(hours=k)).isoformat(timespec="minutes")
+                           for k in range(n)],
+                  "weather_code": codes, "precipitation_probability": probs,
+                  "snowfall": snowfall, "precipitation": [0.0] * n,
+                  "temperature_2m": [30] * n}
+        return {"hourly": hourly, "daily": {}, "current": {"weather_code": codes[24]}}
+
+    def _prose(self, now, wet, **overrides):
+        runtime = _runtime(**{key: overrides.pop(key) for key in list(overrides)
+                              if key in ("lang", "metric", "celsius", "use_24h")})
+        return narrative_text(self._data(now, wet, **overrides), now, runtime)
+
+    def test_snow_tomorrow_morning_is_one_sentence(self):
+        # "Snow likely tomorrow morning.  About 0.4 inches of snow by
+        # tomorrow morning." said the snow and the morning twice over
+        assert self._prose(self.EVENING, [(11, 14)], snow=0.14, use_24h=False) == \
+            "Snow likely from 7am to 10am tomorrow, less than an inch in all."
+        assert self._prose(self.EVENING, [(11, 14)], snow=0.4, use_24h=False) == \
+            "Snow likely from 7am to 10am tomorrow, about an inch in all."
+        assert self._prose(self.EVENING, [(11, 14)], snow=1.1, prob=90, use_24h=False) == \
+            "Snow from 7am to 10am tomorrow, about 3\u00a0inches in all."
+        assert self._prose(self.EVENING, [(11, 14)], snow=1.2, metric=True) == \
+            "Snow likely from 07:00 to 10:00 tomorrow, about 4\u00a0cm in all."
+
+    def test_a_span_of_hours_in_one_day(self):
+        rain = dict(code=63, use_24h=False)
+        assert self._prose(self.AFTERNOON, [(3, 6)], **rain) == "Rain likely from 5pm to 8pm."
+        # Midnight closes the day it ends, and noon has its name
+        assert self._prose(self.AFTERNOON, [(7, 10)], **rain) == \
+            "Rain likely from 9pm to midnight."
+        assert self._prose(self.AFTERNOON, [(22, 24)], **rain) == \
+            "Rain likely from noon to 2pm tomorrow."
+        # The small hours are the night at hand, and need no day
+        assert self._prose(self.AFTERNOON, [(11, 13)], **rain) == "Rain likely from 1am to 3am."
+        assert self._prose(self.AFTERNOON, [(12, 18)], **rain) == \
+            "Rain likely from 2am to 8am tomorrow."
+
+    def test_a_start_and_an_end_no_span_can_hold(self):
+        rain = dict(code=63, use_24h=False)
+        # Too soon for an hour
+        assert self._prose(self.AFTERNOON, [(1, 4)], **rain) == \
+            "Rain likely starting in about an hour, ending around 6pm."
+        # From one day into the next
+        assert self._prose(self.AFTERNOON, [(5, 17)], **rain) == \
+            "Rain likely starting around 7pm, ending around 7am tomorrow."
+        # Rain that has not stopped by this time tomorrow has no end to give
+        assert self._prose(self.AFTERNOON, [(5, 30)], **rain) == \
+            "Rain likely starting around 7pm."
+
+    def test_a_chance_keeps_to_a_part_of_the_day_and_names_no_end(self):
+        assert self._prose(self.EVENING, [(14, 17)], code=63, prob=45) == \
+            "A chance of rain tomorrow morning."
+
+    def test_more_later_is_to_the_hour(self):
+        assert self._prose(self.EVENING, [(0, 2), (11, 14)], code=63, use_24h=False) == \
+            "Rain ending in a couple hours. More rain around 7am tomorrow."
+
+    def test_snow_falling_now_says_how_much_more(self):
+        assert self._prose(self.EVENING, [(0, 6)], snow=0.5, use_24h=False) == \
+            "Snow ending around 2am after about 3\u00a0inches more."
+        assert self._prose(self.EVENING, [(0, 30)], snow=0.5) == \
+            "Snow continuing through the night, about 12\u00a0inches more by tomorrow evening."
+
+    def test_snow_with_no_end_in_the_day_keeps_its_own_sentence(self):
+        assert self._prose(self.EVENING, [(11, 30)], snow=0.5, use_24h=False) == \
+            ("Snow likely starting around 7am tomorrow. "
+             "About 7\u00a0inches of snow by tomorrow evening.")
+
+    def test_snow_that_turns_to_rain_is_counted_first(self):
+        def code(hour):
+            return 73 if hour < 15 else 63
+        assert self._prose(self.EVENING, [(11, 19)], code=code, snow=0.4, use_24h=False) == \
+            ("Snow likely starting around 7am tomorrow, then rain around 11am, "
+             "ending around 3pm. About 2\u00a0inches of snow first.")
+
+    def test_a_lot_of_snow_leads_whichever_sentence_carries_it(self):
+        trace = []
+        data = self._data(self.EVENING, [(11, 16)], snow=1.0)
+        narrative_text(data, self.EVENING, _runtime(), trace)
+        assert [(c["salience"], c["text"]) for c in trace] == [
+            (5, "Snow likely from 07:00 to noon tomorrow, about 5\u00a0inches in all")]
+
+    def test_other_languages_say_it_in_their_own_way(self):
+        snow = dict(snow=1.2, metric=True)
+        assert self._prose(self.EVENING, [(11, 14)], lang="fr", **snow) == \
+            "Neige probable demain de 7\u00a0h à 10\u00a0h, environ 4\u00a0cm au total."
+        # The word the two hours share is said once
+        assert self._prose(self.EVENING, [(11, 14)], lang="de", **snow) == (
+            "Morgen von 7 bis 10\u00a0Uhr wahrscheinlich Schneefall, insgesamt etwa 4\u00a0cm "
+            "Neuschnee.")
+        assert self._prose(self.EVENING, [(11, 14)], lang="da", **snow) == \
+            "Sandsynligvis sne i morgen fra kl.\u00a07 til 10, i alt omtrent 4\u00a0cm."
+        # A second sentence where a clause would not hold it
+        assert self._prose(self.EVENING, [(11, 14)], lang="ja", **snow) == \
+            "明日の7時から10時にかけて雪となる見込みです。降雪量は約4cmの見込みです。"
+
+    def test_noon_and_midnight_take_the_form_their_place_asks(self):
+        rain = dict(code=63, metric=True)
+        # One bare word where it fits every place
+        assert self._prose(self.AFTERNOON, [(7, 10)], lang="fr", **rain) == \
+            "Pluie probable de 21\u00a0h à minuit."
+        # A case for each end of the span, and a phrase for "around"
+        assert self._prose(self.AFTERNOON, [(7, 10)], lang="is", **rain) == \
+            "Líklega rigning frá kl.\u00a021 til miðnættis."
+        assert self._prose(self.AFTERNOON, [(10, 13)], lang="is", **rain) == \
+            "Líklega rigning frá miðnætti til kl.\u00a03."
+        assert self._prose(self.AFTERNOON, [(22, 40)], lang="is", **rain) == \
+            "Líklega rigning um hádegi á morgun."
+        assert self._prose(self.AFTERNOON, [(22, 40)], lang="es", **rain) == \
+            "Probable lluvia mañana hacia el mediodía."
+        # And the figure where the name cannot go
+        assert self._prose(self.AFTERNOON, [(10, 13)], lang="it", **rain) == \
+            "Probabile pioggia da mezzanotte alle 3."
+
+    def test_a_word_that_belongs_to_the_figure_is_said_with_it(self):
+        rain = dict(code=63, metric=True)
+        # The article is the figure's, one o'clock has its own, and the
+        # names take theirs
+        assert self._prose(self.AFTERNOON, [(11, 13)], lang="it", **rain) == \
+            "Probabile pioggia dall’1 alle 3."
+        assert self._prose(self.AFTERNOON, [(7, 10)], lang="it", **rain) == \
+            "Probabile pioggia dalle 21 a mezzanotte."
+        assert self._prose(self.AFTERNOON, [(7, 10)], lang="he", **rain) == \
+            "צפי לגשם מ־21:00 עד חצות."
+        # Amharic's hours carry their own "from", which the hour a span
+        # ends on goes without
+        assert self._prose(self.AFTERNOON, [(3, 6)], lang="am", **rain) == \
+            "ከቀኑ 11 ሰዓት እስከ ምሽቱ 2 ሰዓት ዝናብ ይጠበቃል።"
+        # Where the day turns at dawn, tomorrow's small hours are the
+        # night that leads into it
+        assert self._prose(self.AFTERNOON, [(12, 18)], lang="sw", **rain) == \
+            "Mvua inatarajiwa usiku wa kuamkia kesho kuanzia saa nane usiku hadi saa mbili asubuhi."
+        # A name the other hour already says is a figure: not "from noon
+        # to 2 at noon"
+        assert self._prose(self.AFTERNOON, [(22, 24)], code=63, lang="el", use_24h=False) == \
+            "Αύριο από τις 12 έως τις 2 το μεσημέρι πιθανότατα θα σημειωθούν βροχές."
+
+    def test_by_then_is_not_the_word_for_then(self):
+        # The snow that is down by a part of the day the sentence before
+        # has just named
+        from linecast.weather import narrative
+
+        def by_then(lang):
+            runtime = _runtime(lang=lang, metric=True)
+            said = narrative._SAID.set(({"this_evening"}, set()))
+            try:
+                when = narrative._period_phrase(self.AFTERNOON.replace(hour=19),
+                                                self.AFTERNOON, runtime, by=True)
+            finally:
+                narrative._SAID.reset(said)
+            return narrative._s("snow_by", runtime, time=when,
+                                amount=narrative._snow_amount(4, runtime))
+
+        assert by_then("en") == "about 4\u00a0cm of snow by then"
+        # "Bis dabei" would be the word for "then"
+        assert by_then("de") == "Bis dahin etwa 4\u00a0cm Neuschnee"
+        # A deadline of its own where the parts of the day decline
+        assert by_then("ru") == "к тому времени выпадет около 4\u00a0см снега"
+        # And the part of the day again where no word fits
+        assert by_then("sv") == "i kväll ligger det cirka 4\u00a0cm snö"
+
+    def test_tomorrow_is_dropped_only_from_an_hour_that_has_gone_by_today(self):
+        from linecast.weather.narrative import _span_phrase, _time_phrase
+        now = self.AFTERNOON
+        noon = (now + timedelta(days=1)).replace(hour=12, minute=0)
+        runtime = _runtime(use_24h=False)
+        # After "Tomorrow's high...", 8pm could still be tonight's
+        late = noon.replace(hour=20)
+        assert _time_phrase(late, now, runtime, after=noon, exact=True) == "around 8pm tomorrow"
+        early = noon.replace(hour=9)
+        assert _time_phrase(early, now, runtime, after=noon, exact=True) == "around 9am"
+        assert _span_phrase(early, noon, now, runtime, after=noon) == "from 9am to noon"
+        assert _span_phrase(late, late.replace(hour=22), now, runtime, after=noon) == \
+            "from 8pm to 10pm tomorrow"
+        # In one sentence the day has just been said
+        assert _time_phrase(late, now, runtime, after=noon, same_sentence=True,
+                            exact=True) == "around 8pm"

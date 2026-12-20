@@ -190,7 +190,18 @@ WEATHER = {
     "in_a_couple_hours": "in ein paar Stunden",
     "around": "gegen {time}",
     "around_noon": "gegen Mittag",
+    # Tomorrow's hours by the clock, and a span of hours in one day,
+    # its "Uhr" said once: "von 7 bis 10 Uhr"
+    "around_tomorrow": "morgen gegen {time}",
+    "span_hours": "von {from} bis {end}",
+    "span_hours_tomorrow": "morgen von {from} bis {end}",
+    "noon": "Mittag",
+    # A span starts at the hour: "von 12 bis 14 Uhr", but "bis Mittag"
+    "noon_from": "12\u00a0Uhr",
+    "midnight": "Mitternacht",
     "same_time": "dabei",
+    # After the word for "by": the snow that is down by then
+    "same_time_by": "dahin",
     "overnight": "in der Nacht",
     "early_tomorrow_morning": "morgen früh",
     "tomorrow_morning": "morgen Vormittag",
@@ -227,7 +238,17 @@ WEATHER = {
     "continuing_night": "Die ganze Nacht {desc}",
     "continuing_night_becoming": "Erst {desc}, {peak_time} dann die restliche Nacht über {peak}",
     "more_later": "{time} erneut {desc}",
-    "snow_total": "Bis {time} etwa {amt} Neuschnee",
+    # The end of rain still to come, said after its start
+    "starting_ending": "{sentence}, {time} abklingend",
+    # The snowfall on the sentence about the snow; the inch keeps its mark
+    "snow_about": "etwa {amt}",
+    "snow_about_inch": "etwa 1″",
+    "snow_under_inch": "weniger als 1″",
+    "snow_by": "Bis {time} {amount} Neuschnee",
+    "snow_first": "Zunächst {amount} Neuschnee",
+    "snow_more_ending": "{sentence}, bis dahin noch {amount} Neuschnee",
+    "snow_more_by": "{sentence}, bis {time} noch {amount} Neuschnee",
+    "snow_in_all": "{sentence}, insgesamt {amount} Neuschnee",
     "fog_ending": "Der Nebel löst sich {time} auf",
     "fog_continuing": "Den ganzen Tag Nebel",
     "fog_continuing_night": "Die ganze Nacht Nebel",

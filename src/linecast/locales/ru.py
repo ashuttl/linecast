@@ -204,12 +204,26 @@ WEATHER = {
     "continuing_becoming": "{desc} {peak_time} сменится {peak_art}, осадки продлятся весь день",
     "starting": "{desc}, вероятно, начнётся {time}",
     "starting_becoming": "{desc}, вероятно, начнётся {time}, а {peak_time} сменится {peak_art}",
+    # Over a span of hours, or in a part of the day, nothing "starts":
+    # "С 17:00 до 20:00, вероятно, дождь", "Ночью, вероятно, снег"
+    "starting_span": "{time}, вероятно, {desc}",
+    "starting_span_becoming": "{time}, вероятно, {desc}, а {peak_time} {peak}",
+    "starting_span_heavier": "{time}, вероятно, {desc}, а {peak_time} усилится",
     "shortly": "в течение часа",
     "in_about_an_hour": "примерно через час",
     "in_a_couple_hours": "через пару часов",
     "around": "около {time}",
     "around_noon": "около полудня",
+    # "Около", "с" and "до" all take the genitive, so one form of noon
+    # and midnight serves every slot: "с полудня до 14:00"
+    "around_tomorrow": "завтра около {time}",
+    "span_hours": "с {start} до {end}",
+    "span_hours_tomorrow": "завтра с {start} до {end}",
+    "noon": "полудня",
+    "midnight": "полуночи",
     "same_time": "тогда же",
+    # The same as a deadline, for the snow that has fallen "by then"
+    "same_time_by": "к тому времени",
     "overnight": "ночью",
     "early_tomorrow_morning": "завтра ранним утром",
     "tomorrow_morning": "завтра утром",
@@ -243,7 +257,19 @@ WEATHER = {
     "continuing_night": "{desc} продлится всю ночь",
     "continuing_night_becoming": "{desc} {peak_time} сменится {peak_art}, осадки продлятся всю ночь",
     "more_later": "{time} снова {desc}",
-    "snow_total": "{time} выпадет около {amt} снега",
+    # The end is of the precipitation, as in "ending_becoming": the
+    # sentence may have turned from one noun to another by then
+    "starting_sure_span": "{time} ожидается {desc}",
+    "starting_ending": "{sentence}, осадки прекратятся {time}",
+    "snow_about": "около {amt}",
+    "snow_about_inch": "около дюйма",
+    "snow_under_inch": "менее дюйма",
+    "snow_by": "{time} выпадет {amount} снега",
+    "snow_first": "сначала выпадет {amount} снега",
+    "snow_more_ending": "{sentence}, выпадет ещё {amount}",
+    "snow_more_by": "{sentence}, {time} выпадет ещё {amount}",
+    # Not "всего", which before a figure reads as "only"
+    "snow_in_all": "{sentence}, в общей сложности {amount}",
     "fog_ending": "Туман рассеется {time}",
     "fog_continuing": "Туман сохранится весь день",
     "fog_continuing_night": "Туман сохранится всю ночь",

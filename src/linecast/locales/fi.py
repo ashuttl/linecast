@@ -191,7 +191,20 @@ WEATHER = {
     "in_a_couple_hours": "parin tunnin kuluttua",
     "around": "noin {time}",
     "around_noon": "puolenpäivän aikaan",
+    # Tomorrow's hours and a span of them, "klo" said once: "klo 15 ja
+    # 18 välillä".  Noon and midnight by their names, as "puolenpäivän
+    # aikaan" has it, and in the genitive "välillä" takes
+    "around_tomorrow": "huomenna noin {time}",
+    "around_noon_tomorrow": "huomenna puolenpäivän aikaan",
+    "around_midnight": "keskiyön aikaan",
+    "span_hours": "{start} ja {to} välillä",
+    "span_hours_tomorrow": "huomenna {start} ja {to} välillä",
+    "noon_from": "puolenpäivän",
+    "noon_to": "puolenpäivän",
+    "midnight_from": "keskiyön",
+    "midnight_to": "keskiyön",
     "same_time": "samaan aikaan",
+    "same_time_by": "siihen mennessä",
     "overnight": "yöllä",
     "early_tomorrow_morning": "huomenna varhain aamulla",
     "tomorrow_morning": "huomenna aamulla",
@@ -228,8 +241,28 @@ WEATHER = {
     "starting_sure_becoming": "{desc} alkaa {time}, {peak_time} {peak_art}",
     "continuing_night": "{desc} jatkuu koko yön",
     "continuing_night_becoming": "{desc}, {peak_time} {peak_art} loppuyön ajan",
+    # Likely over a span of hours, or in a part of the day: nothing
+    # "alkaa" between seven and ten, so the rain is there in the
+    # partitive as a chance of it is, and agrees with nothing
+    "starting_span": "{time} todennäköisesti {desc_art}",
+    "starting_span_becoming": "{time} todennäköisesti {desc_art}, {peak_time} {peak_art}",
+    "starting_span_heavier": "{time} todennäköisesti {desc_art}, {peak_time} sade voimistuu",
+    "starting_sure_span": "{time} {desc_art}",
+    # The end after a start said apart: the weather turns dry, whatever
+    # was falling by then
+    "starting_ending": "{sentence}, ja sää poutaantuu {time}",
     "more_later": "{time} taas {desc_art}",
-    "snow_total": "{time} lunta sataa noin {amt}",
+    # The amount a sentence gives, {amount} below.  "Arviolta", as the
+    # hour beside it has taken "noin"; the inch is the total object of
+    # sataa, "tuuman"
+    "snow_about": "arviolta {amt}",
+    "snow_about_inch": "arviolta tuuman",
+    "snow_under_inch": "alle tuuman",
+    "snow_by": "{time} lunta sataa {amount}",
+    "snow_first": "ensin lunta sataa {amount}",
+    "snow_more_ending": "{sentence}, sitä ennen lunta sataa vielä {amount}",
+    "snow_more_by": "{sentence}, {time} lunta sataa vielä {amount}",
+    "snow_in_all": "{sentence}, yhteensä {amount}",
     # Fog there will be is partitive, "sumua"; the fog that lifts is
     # the subject of hälvenee and nominative.
     "fog_ending": "Sumu hälvenee {time}",

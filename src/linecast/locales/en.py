@@ -383,8 +383,26 @@ WEATHER = {
     "starting_heavier": "{desc} likely starting {time}, turning heavy {peak_time}",
     "starting_chance_heavier": "A chance of {desc} {time}, turning heavy {peak_time}",
     "starting_sure_heavier": "{desc} starting {time}, turning heavy {peak_time}",
+    # Rain still to come that stops inside the day: over a span of
+    # hours with no hedge, "rain from 3pm to 6pm", and the end said
+    # after a start the span could not hold, "starting soon, ending
+    # around 6pm"
+    "starting_sure_span": "{desc} {time}",
+    "starting_ending": "{sentence}, ending {time}",
     "more_later": "More {desc} {time}",
-    "snow_total": "About {amt} of snow by {time}",
+    # A snowfall as a sentence gives it, {amount} below: "about 3
+    # inches", "about 8 cm", and under an inch in words
+    "snow_about": "about {amt}",
+    "snow_about_inch": "about an inch",
+    "snow_under_inch": "less than an inch",
+    "snow_by": "{amount} of snow by {time}",
+    # Before the snow turns to rain, after the sentence that says when
+    "snow_first": "{amount} of snow first",
+    # The total on the sentence about the snow itself: falling now and
+    # stopping, falling now and going on, and still to come
+    "snow_more_ending": "{sentence} after {amount} more",
+    "snow_more_by": "{sentence}, {amount} more by {time}",
+    "snow_in_all": "{sentence}, {amount} in all",
     # Fog: what it does next when it is already out there, and when it
     # closes in and lifts when it is not
     "fog_ending": "Fog clearing {time}",
@@ -398,10 +416,37 @@ WEATHER = {
     "around": "around {time}",
     # Midday by its name, in either clock
     "around_noon": "around noon",
+    # Tomorrow's hours, for rain and snow inside the day ahead, and a
+    # span of hours in one day: "from 3pm to 6pm", "from 7am to noon
+    # tomorrow"
+    "around_tomorrow": "around {time} tomorrow",
+    "span_hours": "from {start} to {end}",
+    "span_hours_tomorrow": "from {start} to {end} tomorrow",
+    # The same from tomorrow's small hours into its morning, for a
+    # language whose day turns at dawn
+    "span_hours_overnight": "from {start} to {end} tomorrow",
+    "noon": "noon",
+    "midnight": "midnight",
+    # Where the name does not fit the words around a figure, a language
+    # says the whole phrase, and gives the name the form each end of a
+    # span takes as "noon_from", "noon_to", "midnight_from" and
+    # "midnight_to".  A span's hours are {start} and {end}; {from} and
+    # {to} are the same without the word the two share, for "von 7 bis
+    # 10 Uhr".
+    # A language whose figures take a word that its names do not, or
+    # one that changes with the figure, says it with the hour, and
+    # leaves it out of the span: Italian "dalle {time}", "alle {time}"
+    # and "{start} {end}"
+    "hour_from": "{time}",
+    "hour_to": "{time}",
+    "around_midnight": "around midnight",
+    "around_noon_tomorrow": "around noon tomorrow",
     # A part of today the sentence before has just named: "Fog
     # tonight.  Light snow likely then."  And the same part named
     # twice in one sentence: "turning heavy later"
     "same_time": "then",
+    # The same after "by": "about 3 inches of snow by then"
+    "same_time_by": "then",
     "same_part_later": "later",
     "overnight": "overnight",
     "early_tomorrow_morning": "early tomorrow morning",

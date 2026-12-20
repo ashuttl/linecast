@@ -184,7 +184,15 @@ WEATHER = {
     "in_a_couple_hours": "post kelkaj horoj",
     "around": "ĉirkaŭ {time}",
     "around_noon": "ĉirkaŭ tagmezo",
+    # Tomorrow's hours, and a span of hours in one day
+    "around_tomorrow": "morgaŭ ĉirkaŭ {time}",
+    "span_hours": "de {start} ĝis {end}",
+    "span_hours_tomorrow": "morgaŭ de {start} ĝis {end}",
+    "noon": "tagmezo",
+    "midnight": "noktomezo",
     "same_time": "samtempe",
+    # After "ĝis", for a deadline the sentence before has named
+    "same_time_by": "tiam",
     "overnight": "dum la nokto",
     "early_tomorrow_morning": "morgaŭ frumatene",
     "tomorrow_morning": "morgaŭ matene",
@@ -218,7 +226,18 @@ WEATHER = {
     "continuing_night": "{desc} daŭros la tutan nokton",
     "continuing_night_becoming": "{desc} {peak_time} transiros en {peak_art} kaj daŭros la tutan nokton",
     "more_later": "{desc} revenos {time}",
-    "snow_total": "Ĝis {time} falos proksimume {amt} da neĝo",
+    # A snowfall as a sentence gives it, {amount} below
+    "snow_about": "proksimume {amt}",
+    "snow_about_inch": "proksimume unu colo",
+    "snow_under_inch": "malpli ol unu colo",
+    "snow_by": "ĝis {time} falos {amount} da neĝo",
+    # Before the snow turns to rain, after the sentence that says when
+    "snow_first": "unue falos {amount} da neĝo",
+    # The total on the sentence about the snow itself.  "Post" would
+    # come twice after "ĉesos post kelkaj horoj"
+    "snow_more_ending": "{sentence}, kaj ĝis tiam falos ankoraŭ {amount}",
+    "snow_more_by": "{sentence}, ankoraŭ {amount} ĝis {time}",
+    "snow_in_all": "{sentence}, entute {amount}",
     "fog_ending": "La nebulo malaperos {time}",
     "fog_continuing": "La nebulo daŭros la tutan tagon",
     "fog_continuing_night": "La nebulo daŭros la tutan nokton",
@@ -275,6 +294,14 @@ WEATHER = {
     "starting_heavier": "{desc} verŝajne komenciĝos {time} kaj {peak_time} plifortiĝos",
     "starting_chance_heavier": "{desc} eble komenciĝos {time} kaj {peak_time} plifortiĝos",
     "starting_sure_heavier": "{desc} komenciĝos {time} kaj {peak_time} plifortiĝos",
+    # Likely over a span of hours, or in a part of the day, nothing
+    # "begins": it occurs.  Sure over a span likewise
+    "starting_span": "{desc} verŝajne okazos {time}",
+    "starting_span_becoming": "{desc} verŝajne okazos {time} kaj {peak_time} transiros en {peak_art}",
+    "starting_span_heavier": "{desc} verŝajne okazos {time} kaj {peak_time} plifortiĝos",
+    "starting_sure_span": "{desc} okazos {time}",
+    # The end after a start a span could not hold
+    "starting_ending": "{sentence}, kaj ĉesos {time}",
 }
 
 

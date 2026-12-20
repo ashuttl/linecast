@@ -188,6 +188,15 @@ WEATHER = {
     "in_about_an_hour": "baada ya muda wa saa moja hivi",
     "in_a_couple_hours": "baada ya muda wa saa mbili au tatu",
     "around": "karibu saa {time}",
+    # Tomorrow's hours and a span of hours, for rain and snow: "kesho
+    # kuanzia saa moja asubuhi hadi saa nne asubuhi".  Noon and
+    # midnight are hours like the rest, "saa sita mchana"
+    "around_tomorrow": "kesho karibu saa {time}",
+    "span_hours": "kuanzia saa {start} hadi saa {end}",
+    "span_hours_tomorrow": "kesho kuanzia saa {start} hadi saa {end}",
+    # From the small hours into the morning: the Swahili day turns at
+    # dawn, so the night is the one that leads into tomorrow
+    "span_hours_overnight": "usiku wa kuamkia kesho kuanzia saa {start} hadi saa {end}",
     "same_time": "wakati huo huo",
     "overnight": "usiku wa manane",
     "early_tomorrow_morning": "kesho asubuhi na mapema",
@@ -228,7 +237,28 @@ WEATHER = {
     "continuing_night_becoming": "{desc} itageuka kuwa {peak} {peak_time} na itaendelea usiku kucha",
     "continuing_night_becoming_ma": "{desc} yatageuka kuwa {peak} {peak_time} na yataendelea usiku kucha",
     "more_later": "{desc} itarudi {time}",
-    "snow_total": "Kufikia {time}, theluji ya takriban {amt} itakuwa imerundikana",
+    # Over a span of hours, or likely in a part of the day, nothing
+    # "starts": "Mvua inatarajiwa kuanzia saa kumi na moja jioni hadi
+    # saa mbili usiku"
+    "starting_span": "{desc} inatarajiwa {time}",
+    "starting_span_ma": "{desc} yanatarajiwa {time}",
+    "starting_span_vi": "{desc} vinatarajiwa {time}",
+    "starting_span_becoming": "{desc} inatarajiwa {time} na kugeuka kuwa {peak} {peak_time}",
+    "starting_span_becoming_ma": "{desc} yanatarajiwa {time} na kugeuka kuwa {peak} {peak_time}",
+    "starting_span_becoming_vi": "{desc} vinatarajiwa {time} na kugeuka kuwa {peak} {peak_time}",
+    "starting_sure_span": "Kutakuwa na {desc} {time}",
+    # The infinitive agrees with any noun the sentence has come to
+    "starting_ending": "{sentence}, kisha kuisha {time}",
+    # "Kufikia wakati huo", for a deadline the sentence before has named
+    "same_time_by": "wakati huo",
+    "snow_about": "takriban {amt}",
+    "snow_about_inch": "takriban 1″",
+    "snow_under_inch": "chini ya 1″",
+    "snow_by": "Kufikia {time}, theluji ya {amount} itakuwa imerundikana",
+    "snow_first": "Kabla ya hapo, theluji ya {amount} itakuwa imerundikana",
+    "snow_more_ending": "{sentence}, kukiwa na ongezeko la {amount}",
+    "snow_more_by": "{sentence}, na kuongezeka kwa {amount} kufikia {time}",
+    "snow_in_all": "{sentence}, jumla ya {amount}",
     # Ukungu is u-class whatever the weather does, so the fog
     # sentences take one form; the _ma variants are the rain's.
     "fog_ending": "Ukungu utatoweka {time}",

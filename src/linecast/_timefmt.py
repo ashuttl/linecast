@@ -48,7 +48,7 @@ _HOUR_24 = {
     "el": "{h}:00",
     "ro": "{h}:00",
     "de": "{h}\u00a0Uhr", "it": "{h}", "da": "kl.\u00a0{h}", "no": "kl.\u00a0{h}",
-    "sv": "kl.\u00a0{h}", "is": "kl.\u00a0{h}", "fi": "klo\u00a0{h}", "id": "pukul\u00a0{h}.00",
+    "sv": "kl.\u00a0{h}", "is": "kl.\u00a0{h}", "fi": "klo\u00a0{h}", "id": "pukul\u00a0{h:02d}.00",
     "ja": "{h}時", "ko": "{h}시", "zh": "{h}时", "zh-Hant": "{h}時", "th": "{h:02d}.00\u00a0น.",
     # French spaces the h, as Météo-France and Environment Canada write
     # it: "18 h".  The spaces are unbreakable, so a paragraph never parts
@@ -87,17 +87,19 @@ _HOUR_24 = {
     "ur": "{h}\u00a0بجے",
     # Filipino on the 24-hour clock, by choice: "bandang 15:00"
     "tl": "{h}:00",
+    # Arabic and Hebrew write the hour as the clock shows it
+    "ar": "{h:02d}:00", "he": "{h:02d}:00",
 }
 
 
-def fmt_hour_phrase(hour, use_24h=False, lang="en"):
+def fmt_hour_phrase(hour, use_24h=False, lang="en", span_end=False):
     """Conversational hour: '3pm' (12h), or the 24-hour form the language
     writes in a sentence: '15:00', '15 Uhr', 'kl. 15', '15時'."""
     hour = hour % 24
     if base_language(lang) == "sw":
         return _swahili_hour(hour)
     if base_language(lang) == "am":
-        return _amharic_hour(hour)
+        return _amharic_hour(hour, span_end)
     if lang == "zh-HK":
         return _hong_kong_hour(hour)
     if use_24h:
@@ -159,17 +161,19 @@ def _urdu_hour(hour):
     return f"{part}\u00a0{hour % 12 or 12}\u00a0بجے"
 
 
-def _amharic_hour(hour):
+def _amharic_hour(hour, span_end=False):
     """The hour as Amharic writes it in running text: Ethiopian time, the
     hours of the day counted from six in the morning and those of the
     night from six in the evening, with the part of the day before it, as
     the Ethiopian press prints it for any place, at home or abroad: "ከቀኑ
     9 ሰዓት" for 15:00, "ከምሽቱ 2 ሰዓት" for 20:00, "ከሌሊቱ 10 ሰዓት" for
-    04:00.  The views' clocks keep the civil hours."""
+    04:00.  The part of the day carries its own "from" (ከ), which the
+    hour a span ends on goes without, after "until": "ከጠዋቱ 1 ሰዓት እስከ
+    ቀኑ 8 ሰዓት".  The views' clocks keep the civil hours."""
     count = (hour - 6) % 12 or 12
-    part = ("ከሌሊቱ" if hour < 6 else "ከጠዋቱ" if hour < 12 else "ከቀኑ" if hour < 18
-            else "ከምሽቱ")
-    return f"{part} {count} ሰዓት"
+    part = ("ሌሊቱ" if hour < 6 else "ጠዋቱ" if hour < 12 else "ቀኑ" if hour < 18
+            else "ምሽቱ")
+    return f"{'' if span_end else 'ከ'}{part} {count} ሰዓት"
 
 
 def _hong_kong_hour(hour):

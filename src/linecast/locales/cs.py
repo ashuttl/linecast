@@ -201,12 +201,27 @@ WEATHER = {
     "continuing_becoming": "{desc} {peak_time} přejde {peak_art} a srážky potrvají celý den",
     "starting": "{desc} pravděpodobně začne {time}",
     "starting_becoming": "{desc} pravděpodobně začne {time} a {peak_time} přejde {peak_art}",
+    # Over a span of hours, or in a part of the day, the noun alone, as
+    # "starting_chance" and "starting_sure" have it: "Od 17:00 do 20:00
+    # pravděpodobně déšť".  "Zesílí" is singular and plural alike
+    "starting_span": "{time} pravděpodobně {desc}",
+    "starting_span_becoming": "{time} pravděpodobně {desc}, {peak_time} pak {peak}",
+    "starting_span_heavier": "{time} pravděpodobně {desc}, {peak_time} zesílí",
     "shortly": "do hodiny",
     "in_about_an_hour": "asi za hodinu",
     "in_a_couple_hours": "za pár hodin",
     "around": "kolem {time}",
     "around_noon": "kolem poledne",
+    # "Kolem", "od" and "do" all take the genitive, so one form of noon
+    # and midnight serves every slot: "od poledne do 14:00"
+    "around_tomorrow": "zítra kolem {time}",
+    "span_hours": "od {start} do {end}",
+    "span_hours_tomorrow": "zítra od {start} do {end}",
+    "noon": "poledne",
+    "midnight": "půlnoci",
     "same_time": "zároveň",
+    # The same as a deadline, for the snow that has fallen "by then"
+    "same_time_by": "do té doby",
     "overnight": "v noci",
     "early_tomorrow_morning": "zítra brzy ráno",
     "tomorrow_morning": "zítra ráno",
@@ -240,7 +255,17 @@ WEATHER = {
     "continuing_night": "{desc} potrvá celou noc",
     "continuing_night_becoming": "{desc} {peak_time} přejde {peak_art} a srážky potrvají celou noc",
     "more_later": "{time} znovu {desc}",
-    "snow_total": "{time} napadne asi {amt} sněhu",
+    # The end is of the precipitation, as in "ending_becoming": the
+    # sentence may have turned from one noun to another by then
+    "starting_ending": "{sentence}, srážky ustanou {time}",
+    "snow_about": "asi {amt}",
+    "snow_about_inch": "asi palec",
+    "snow_under_inch": "méně než palec",
+    "snow_by": "{time} napadne {amount} sněhu",
+    "snow_first": "nejprve napadne {amount} sněhu",
+    "snow_more_ending": "{sentence}, napadne ještě {amount}",
+    "snow_more_by": "{sentence}, {time} napadne ještě {amount}",
+    "snow_in_all": "{sentence}, celkem {amount}",
     "fog_ending": "Mlha se rozplyne {time}",
     "fog_continuing": "Mlha potrvá celý den",
     "fog_continuing_night": "Mlha potrvá celou noc",

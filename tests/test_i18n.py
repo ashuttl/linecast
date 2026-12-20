@@ -428,9 +428,9 @@ class TestSlovakWeather:
             return {"time": [f"2026-08-24T{h:02d}:00" for h in range(12, 18)],
                     "precipitation_probability": [0, 0, 0, 0, 0, 70],
                     "weather_code": [0, 0, 0, 0, 0, code]}
-        assert "Okolo 17:00 pravdepodobne začne dážď" in (
+        assert "Okolo 17:00 sa pravdepodobne začne dážď" in (
             _precipitation_line(hourly(63), now, runtime))
-        assert "Okolo 17:00 pravdepodobne začnú búrky" in (
+        assert "Okolo 17:00 sa pravdepodobne začnú búrky" in (
             _precipitation_line(hourly(95), now, runtime))
 
     def test_days_take_their_preposition_and_case(self):
@@ -714,8 +714,8 @@ class TestLatvianWeather:
         now = datetime(2026, 8, 24, 12, 10)
         assert "Lietus, visticamāk, sāksies ap plkst. 17" in (
             _precipitation_line(self._hourly(63, 70), now, runtime))
-        assert "Lietusgāzes, visticamāk, sāksies ap plkst. 17" in (
-            _precipitation_line(self._hourly(81, 70), now, runtime))
+        assert "Stipras lietusgāzes, visticamāk, sāksies ap plkst. 17" in (
+            _precipitation_line(self._hourly(82, 70), now, runtime))
 
     def test_the_participle_agrees_with_what_falls(self):
         # LVĢMC's iespējams agrees in gender and number: masculine
@@ -727,8 +727,8 @@ class TestLatvianWeather:
             _precipitation_line(self._hourly(95, 40), now, runtime))
         assert "Ap plkst. 17 iespējami sniega graudi" in (
             _precipitation_line(self._hourly(77, 40), now, runtime))
-        assert "Ap plkst. 17 iespējamas lietusgāzes" in (
-            _precipitation_line(self._hourly(81, 40), now, runtime))
+        assert "Ap plkst. 17 iespējamas stipras lietusgāzes" in (
+            _precipitation_line(self._hourly(82, 40), now, runtime))
 
     def test_the_hour_takes_its_abbreviation(self):
         from linecast._timefmt import fmt_hour_phrase
@@ -1499,7 +1499,7 @@ class TestTablesComplete:
                                            "_heavier", "_with", "_noon", "_prose", "_span",
                                            "_span_becoming", "_span_heavier", "_heavier_pl",
                                            "_batchim", "_heavier_batchim", "_cold", "_zt",
-                                           "_same", "_freeze")}
+                                           "_same", "_freeze", "_from", "_to", "_two")}
 
     # Keys a language may leave out, and goes without: Thai has no
     # "at that time" that sits in every slot a part of the day takes
@@ -1512,8 +1512,21 @@ class TestTablesComplete:
     # (כ׳ אלול תשפ״ו), built in moon/i18n.py, so they have no use for the
     # templates.
     _LUNAR_DATE = {"lunar_date", "lunar_date_leap", "lunar_month_start"}
+    # Noon and midnight go by name only where the name fits: as one bare
+    # word, as a phrase of its own ("hacia la medianoche"), or in the form
+    # each end of a span takes ("noon_from", "noon_to"); a language says
+    # the figure wherever it has none of them.  And rain over a span of
+    # hours has a template of its own only where the one for a start reads
+    # wrong before a span.
+    _NOON_AND_MIDNIGHT = {"noon", "midnight", "around_midnight", "around_noon_tomorrow"}
+    # A span from tomorrow's small hours into its morning has a form of
+    # its own only where the day turns at dawn and those hours are still
+    # tonight's.
     OPTIONAL = {("linecast.weather.i18n", "th"): {"same_time"},
-                ("linecast.weather.i18n", "*"): {"same_part_later"},
+                ("linecast.weather.i18n", "*"): {"same_part_later", "starting_sure_span",
+                                                 "same_time_by", "hour_from", "hour_to",
+                                                 "span_hours_overnight"}
+                | _NOON_AND_MIDNIGHT,
                 ("linecast.moon.i18n", "zh"): _LUNAR_DATE,
                 ("linecast.moon.i18n", "zh-Hant"): _LUNAR_DATE,
                 ("linecast.moon.i18n", "vi"): _LUNAR_DATE,
@@ -1692,8 +1705,13 @@ class TestRegionalVariants:
                     # The noun with or without its article is the one slot
                     # to the code, which fills both: "{desc} se terminant"
                     # in Canada, "fin de {desc_def}" in France
+                    # And so are a span's hours with or without the word
+                    # the two share: "上午7時至10時" in Hong Kong
                     def fields(t):
-                        return set(re.findall(r"{\w+}", t.replace("{desc_def}", "{desc}")))
+                        for slot, same in (("desc_def", "desc"), ("from", "start"),
+                                           ("to", "end")):
+                            t = t.replace("{%s}" % slot, "{%s}" % same)
+                        return set(re.findall(r"{\w+}", t))
                     if fields(text) != fields(table[base][key]):
                         wrong.append(f"{module}.{name} {variant}: {key} placeholders differ")
         assert not wrong, "\n".join(wrong)
