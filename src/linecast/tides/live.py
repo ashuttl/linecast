@@ -676,6 +676,7 @@ def main():
             payload = build_payload(
                 station_name, runtime, now_local, preds, hilo_data,
                 station_id=station_id, source=provider.name, tz_name=tz_name,
+                dist_nm=station_meta.get("dist_nm") if station_meta else None,
             )
             print(_json.dumps(payload, ensure_ascii=False))
             return
@@ -686,9 +687,12 @@ def main():
             hilo_data = provider.hilo_range(
                 station_id, today - timedelta(days=1),
                 today + timedelta(days=1), station_tz)
-            line = tides_oneline(station_name, hilo_data or [],
-                                 _station_now(station_meta, hilo_data),
-                                 runtime)
+            line = tides_oneline(
+                station_name, hilo_data or [],
+                _station_now(station_meta, hilo_data),
+                runtime,
+                dist_nm=station_meta.get("dist_nm") if station_meta else None,
+            )
             spin.stop()
             emit(line)
             return
