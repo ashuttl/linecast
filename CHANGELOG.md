@@ -4,6 +4,8 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 
 ## Unreleased
 
+## 2.15.0 — 2026-12-20
+
 - Weather: The forecast in words gives rain and snow in the day ahead to the hour, and says when they stop. A chance of rain is still given by the part of the day.
   - "Rain likely starting in a couple hours." is now "Rain likely from 5pm to 8pm."
   - "Light rain starting tomorrow afternoon." is now "Light rain from 1pm to 7pm tomorrow."
