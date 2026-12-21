@@ -493,6 +493,32 @@ def fetch_flood_stage(station_id: str) -> float | None:
         return None
 
 
+def _water_temperature(data):
+    """What is kept of a water temperature answer: {"c": degrees Celsius
+    or None, "t": NOAA's time for the reading}.  A station without the
+    sensor, or with one that has stopped, answers with an error payload,
+    kept as no reading so the question waits until the file ages out."""
+    rows = data.get("data") if isinstance(data, dict) else None
+    last = rows[-1] if rows else {}
+    try:
+        return {"c": float(last.get("v")), "t": last.get("t", "")}
+    except (TypeError, ValueError):
+        return {"c": None, "t": ""}
+
+
+def fetch_water_temperature(station_id: str) -> float | None:
+    """The water temperature the station's own sensor last read, in
+    degrees Celsius, or None for a station without one.  The sensor
+    reads every six minutes; the reading is kept for fifteen."""
+    url = ("https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
+           f"?date=latest&station={station_id}&product=water_temperature"
+           "&units=metric&time_zone=gmt&format=json")
+    kept = fetch_json_cached(cache_dir() / f"water_temp_{station_id}.json", 900, url,
+                             timeout=10, fallback=None, provider="tides/noaa",
+                             fetch=_ask, transform=_water_temperature)
+    return kept.get("c") if isinstance(kept, dict) else None
+
+
 def is_subordinate_station(station_id: str) -> bool:
     """True when the station list marks this station type "S".
 

@@ -993,3 +993,36 @@ class FloodStageTests(_PrivateCache):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WaterTemperatureTests(_PrivateCache):
+    def test_the_latest_reading_in_celsius(self):
+        answer = {"metadata": {"id": "8418150"},
+                  "data": [{"t": "2026-12-21 15:12", "v": "7.4", "f": "0,0,0"}]}
+        with patch.object(noaa, "_ask", return_value=answer) as ask:
+            self.assertEqual(noaa.fetch_water_temperature("8418150"), 7.4)
+            # and it is kept: the sensor is not asked again within fifteen minutes
+            self.assertEqual(noaa.fetch_water_temperature("8418150"), 7.4)
+        self.assertEqual(ask.call_count, 1)
+        self.assertIn("product=water_temperature", ask.call_args.args[0])
+        self.assertIn("units=metric", ask.call_args.args[0])
+
+    def test_a_station_without_the_sensor_has_none_and_is_not_asked_again(self):
+        answer = {"error": {"message": "No data was found."}}
+        with patch.object(noaa, "_ask", return_value=answer) as ask:
+            self.assertIsNone(noaa.fetch_water_temperature("8417177"))
+            self.assertIsNone(noaa.fetch_water_temperature("8417177"))
+        self.assertEqual(ask.call_count, 1)
+
+    def test_a_reading_that_is_blank_is_none(self):
+        answer = {"data": [{"t": "2026-12-21 15:12", "v": "", "f": "1,0,0"}]}
+        with patch.object(noaa, "_ask", return_value=answer):
+            self.assertIsNone(noaa.fetch_water_temperature("8418150"))
+
+    def test_a_request_that_fails_is_none(self):
+        with patch.object(noaa, "_ask", side_effect=OSError("down")):
+            self.assertIsNone(noaa.fetch_water_temperature("8418150"))
+
+    def test_only_noaa_measures_one(self):
+        from linecast.tides.providers import TideProvider
+        self.assertIsNone(TideProvider().water_temperature("anything"))

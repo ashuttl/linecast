@@ -181,7 +181,9 @@ def _fetch_station(provider, station_id, station_meta, station_tz, live):
     needs today and its neighbours. Only the metadata was a dependency;
     the y-axis range (fixed from historical hilo data), the marine
     conditions, and the predictions themselves are independent, so a
-    cold start costs one round trip. The fetches run on daemon threads,
+    cold start costs one round trip. The water temperature the station
+    measured, where it measures one, rides in the marine data under
+    "water_temperature". The fetches run on daemon threads,
     so Ctrl-C does not wait for one stuck in its timeout.
     """
     from linecast._fanout import Fanout
@@ -205,6 +207,7 @@ def _fetch_station(provider, station_id, station_meta, station_tz, live):
     fanout = Fanout()
     fut_y_range = fanout.submit(provider.y_range, station_id, today, station_tz)
     fut_marine = fanout.submit(fetch_marine_data)
+    fut_water = fanout.submit(provider.water_temperature, station_id)
     fut_preds = fanout.submit(provider.tides_range, station_id,
                               fetch_start, fetch_end, station_tz)
     fut_hilo = fanout.submit(provider.hilo_range, station_id,
@@ -212,6 +215,10 @@ def _fetch_station(provider, station_id, station_meta, station_tz, live):
     tag = _provider_tag(provider)
     y_range = fanout.settle(fut_y_range, "y-range", tag=tag, note="auto-scaled axis")
     marine_data = fanout.settle(fut_marine, "marine", tag=tag, note="no marine line")
+    water = fanout.settle(fut_water, "water temperature", tag=tag,
+                          note="no water temperature")
+    if water is not None:
+        marine_data = {**(marine_data or {}), "water_temperature": water}
     preds = fanout.settle(fut_preds, "predictions", tag=tag, note="no tide data")
     hilo = fanout.settle(fut_hilo, "hi/lo", tag=tag, note="no high/low markers")
     return fetch_start, fetch_end, y_range, marine_data, preds, hilo

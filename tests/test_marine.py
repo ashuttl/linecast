@@ -234,3 +234,45 @@ class FormatHeightTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WaterTemperatureTests(unittest.TestCase):
+    """What the station's own sensor read rides in the marine data and
+    leads the line (issue #169)."""
+
+    def _runtime(self, metric=True, lang="en"):
+        return TidesRuntime(live=False, icons="nerd", lang=lang, metric=metric, oneline=False)
+
+    def test_it_is_read_beside_the_waves(self):
+        data = {"hourly": {"time": ["2026-03-27T12:00"], "wave_height": [1.5]},
+                "water_temperature": 7.4}
+        result = marine.parse_marine_current(data, datetime(2026, 3, 27, 12, 0))
+        self.assertEqual(result["wave_height"], 1.5)
+        self.assertEqual(result["water_temperature"], 7.4)
+
+    def test_it_stands_alone_where_the_model_has_no_waves(self):
+        result = marine.parse_marine_current({"water_temperature": 7.4})
+        self.assertEqual(result["water_temperature"], 7.4)
+        self.assertIsNone(result["wave_height"])
+        self.assertEqual(marine.format_marine_line(result, self._runtime()), "Water 7°C")
+
+    def test_it_leads_the_line(self):
+        info = {"wave_height": 1.5, "wave_period": 8, "wave_direction": 200,
+                "water_temperature": 7.4}
+        self.assertEqual(marine.format_marine_line(info, self._runtime()),
+                         "Water 7°C · Waves 1.5m @ 8s SSW")
+
+    def test_fahrenheit_with_imperial_units(self):
+        line = marine.format_marine_line({"water_temperature": 7.4},
+                                         self._runtime(metric=False))
+        self.assertEqual(line, "Water 45°F")
+
+    def test_the_word_is_the_languages(self):
+        line = marine.format_marine_line({"water_temperature": 7.4},
+                                         self._runtime(lang="fr"))
+        self.assertEqual(line, "Eau 7°C")
+
+    def test_waves_without_it_read_as_before(self):
+        info = {"wave_height": 1.5, "wave_period": 8, "wave_direction": 200}
+        self.assertEqual(marine.format_marine_line(info, self._runtime()),
+                         "Waves 1.5m @ 8s SSW")

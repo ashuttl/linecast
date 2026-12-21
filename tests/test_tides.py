@@ -958,6 +958,38 @@ class CtrlCTests(unittest.TestCase):
         self.assertLess(time.monotonic() - start, 1.5)
 
 
+class TestStationWaterTemperature(unittest.TestCase):
+    """The station's own reading rides in the marine data, with or
+    without the model's waves (issue #169)."""
+
+    def _fetch(self, water):
+        from linecast.tides.providers import TideProvider
+
+        class Gauge(TideProvider):
+            name = "noaa"
+
+            def y_range(self, *args):
+                return None
+
+            def tides_range(self, *args):
+                return []
+
+            def hilo_range(self, *args):
+                return []
+
+            def water_temperature(self, station_id):
+                return water
+
+        # no station metadata, so the marine model is not asked
+        return _tides_stations._fetch_station(Gauge(), "8418150", None, None, live=False)[3]
+
+    def test_a_reading_is_carried(self):
+        self.assertEqual(self._fetch(7.4), {"water_temperature": 7.4})
+
+    def test_no_reading_leaves_the_marine_data_as_it_was(self):
+        self.assertIsNone(self._fetch(None))
+
+
 class TestNoColor(unittest.TestCase):
     """Without color the pills' half blocks would read as stray marks;
     the text stands alone, as weather's place does."""
