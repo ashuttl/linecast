@@ -162,7 +162,7 @@ class TidesApp(LocationMenu, _live.LiveApp):
         if station_id is None:
             return None
         station_meta, station_name, station_tz = _station_details(
-            provider, station_id, station_name)
+            provider, station_id, station_name, lat=place.lat, lng=place.lon)
         fetched = _fetch_station(provider, station_id, station_meta, station_tz, live=True)
         if not fetched[4]:
             return "failed"
@@ -653,7 +653,11 @@ def main():
                             station=station_name))
 
         station_meta, station_name, station_tz = _station_details(
-            provider, station_id, station_name)
+            provider, station_id, station_name,
+            lat=place[0] if place else None,
+            lng=place[1] if place else None,
+        )
+
         now_local = _station_now(station_meta)
         today = now_local.date()
 
