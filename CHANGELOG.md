@@ -4,6 +4,8 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 
 ## Unreleased
 
+- Radar: With the temperature or the wind layer on, the popup under the pointer shows the temperature, the wind, and the gusts together. Before, it showed only the layers that were on. Suggested by [@nkh](https://github.com/nkh) in [#168](https://github.com/ashuttl/linecast/issues/168).
+
 ## 2.15.0 — 2026-12-20
 
 - Weather: The forecast in words gives rain and snow in the day ahead to the hour, and says when they stop. A chance of rain is still given by the part of the day.

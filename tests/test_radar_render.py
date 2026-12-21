@@ -365,3 +365,75 @@ class TestPrintedFrameFetches:
             frames.use(before)
         assert failed
         assert seen == {"warnings": True, "field": True}
+
+
+class TestHoverReadsTheWholeField:
+    """With either condition layer drawn, the field in hand has the
+    temperature, the wind and the gusts, so the chip under the pointer
+    gives them all (issue #168). The header keeps to the layers drawn."""
+
+    def _render(self, monkeypatch, layers):
+        from datetime import datetime, timezone
+        from types import SimpleNamespace
+        from linecast._plaintext import plain_text
+        from linecast._runtime import RuntimeConfig
+        from linecast.radar import frames
+        from linecast.radar import view as radar
+
+        now = datetime(2026, 10, 23, 14, 0, tzinfo=timezone.utc)
+        asked = []
+
+        class Field:
+            def nearest_time_idx(self, when):
+                return 0
+
+            def sample_temp(self, t, lon, lat):
+                return 14.0
+
+            def sample_wind(self, t, lon, lat):
+                return 36.0, 45.0
+
+            def sample_gust(self, t, lon, lat):
+                return 58.0
+
+        def get_field(bbox, block):
+            asked.append(bbox)
+            return Field()
+
+        runtime = RuntimeConfig(live=False, icons='plain', lang='en', oneline=False)
+        before = frames.source()
+        frames.use(SimpleNamespace(attribution='IEM', current_frames=lambda: [
+            SimpleNamespace(time=now, future=False)]))
+        try:
+            monkeypatch.setattr(radar, 'get_terminal_size', lambda: (80, 20))
+            monkeypatch.setattr(radar, '_get_basemap', lambda *a: SimpleNamespace(
+                city_overlays=lambda **kw: {}))
+            monkeypatch.setattr(radar, '_load_frame', lambda *a: ([], 0))
+            monkeypatch.setattr(radar, '_get_field', get_field)
+            monkeypatch.setattr(radar, '_temp_buffer', lambda *a: None)
+            monkeypatch.setattr(radar._warnings, 'covers', lambda *a: False)
+            monkeypatch.setattr(radar, 'compose', lambda *a, **kw: [''] * 18)
+            monkeypatch.setattr(radar, 'has_radar', lambda *a: True)
+            out, _failed = radar.render_radar(
+                43.66, -70.25, "Portland", 6, runtime=runtime, mouse_pos=(40, 10),
+                layers=frozenset(layers))
+        finally:
+            frames.use(before)
+        text = plain_text(out, lines=True)
+        header, _, rest = text.partition("\n")
+        return header, rest, asked
+
+    def test_the_chip_gives_the_wind_with_only_temperature_drawn(self, monkeypatch):
+        header, rest, _asked = self._render(monkeypatch, {"temp"})
+        assert "14°C" in header and "km/h" not in header
+        assert "14°C  ↗ 36km/h  gusts 58km/h" in rest
+
+    def test_the_chip_gives_the_temperature_with_only_wind_drawn(self, monkeypatch):
+        header, rest, _asked = self._render(monkeypatch, {"wind"})
+        assert "36km/h" in header and "°C" not in header
+        assert "14°C  ↗ 36km/h  gusts 58km/h" in rest
+
+    def test_no_layer_asks_for_no_field(self, monkeypatch):
+        _header, rest, asked = self._render(monkeypatch, ())
+        assert asked == []
+        assert "°C" not in rest and "km/h" not in rest

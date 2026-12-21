@@ -69,6 +69,8 @@ _last_field = None  # the condition field last drawn, for a window in motion
 
 LAYER_NAMES = {"temp": "temp", "temperature": "temp", "t": "temp",
                "wind": "wind", "w": "wind"}
+# One field carries every condition, whichever layer asked for it.
+CONDITION_LAYERS = frozenset(LAYER_NAMES.values())
 
 
 def parse_layers(value):
@@ -436,7 +438,8 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
     out = "\n".join([header, *map_lines, foot])
     # a single \x00 overlay channel: the theme picker (modal) wins it while
     # open; otherwise a hover chip names any warning under the cursor and
-    # reads the condition layers there
+    # reads the conditions there: all of them with either layer drawn,
+    # since the field in hand has them
     floating = ""
     if theme_menu is not None:
         names, sel = theme_menu
@@ -445,7 +448,7 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
             rows)
     elif mouse_pos and (warns or field is not None) and pan_offset == (0, 0):
         conditions = None if field is None else (
-            lambda at_lon, at_lat: conditions_at(field, t_idx, layers,
+            lambda at_lon, at_lat: conditions_at(field, t_idx, CONDITION_LAYERS,
                                                  at_lon, at_lat, units))
         floating = _build_hover_chip(
             warns, conditions, mouse_pos, bbox, graph_w, height_cells,
