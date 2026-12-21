@@ -2,6 +2,7 @@
 
 import math
 import re
+from types import SimpleNamespace
 
 from linecast.terminal.color import BG_PRIMARY, bg, lerp
 from linecast.terminal.framebuffer import HALF_BLOCK
@@ -372,7 +373,7 @@ class TestHoverReadsTheWholeField:
     temperature, the wind and the gusts, so the chip under the pointer
     gives them all (issue #168). The header keeps to the layers drawn."""
 
-    def _render(self, monkeypatch, layers):
+    def _render(self, monkeypatch, layers, sea=None, wet=False):
         from datetime import datetime, timezone
         from types import SimpleNamespace
         from linecast._plaintext import plain_text
@@ -407,9 +408,11 @@ class TestHoverReadsTheWholeField:
         try:
             monkeypatch.setattr(radar, 'get_terminal_size', lambda: (80, 20))
             monkeypatch.setattr(radar, '_get_basemap', lambda *a: SimpleNamespace(
-                city_overlays=lambda **kw: {}))
+                city_overlays=lambda **kw: {}, sea=[[wet] * 80 for _ in range(36)]))
             monkeypatch.setattr(radar, '_load_frame', lambda *a: ([], 0))
             monkeypatch.setattr(radar, '_get_field', get_field)
+            monkeypatch.setattr(radar, '_get_sea',
+                                lambda bbox: asked.append("sea") or sea)
             monkeypatch.setattr(radar, '_temp_buffer', lambda *a: None)
             monkeypatch.setattr(radar._warnings, 'covers', lambda *a: False)
             monkeypatch.setattr(radar, 'compose', lambda *a, **kw: [''] * 18)
@@ -437,3 +440,38 @@ class TestHoverReadsTheWholeField:
         _header, rest, asked = self._render(monkeypatch, ())
         assert asked == []
         assert "°C" not in rest and "km/h" not in rest
+
+    def test_over_water_the_chip_gives_the_sea(self, monkeypatch):
+        sea = SimpleNamespace(sample=lambda lon, lat: 9.4)
+        _header, rest, asked = self._render(monkeypatch, {"wind"}, sea=sea, wet=True)
+        assert "14°C  ↗ 36km/h  gusts 58km/h  water 9°C" in rest
+        assert "sea" in asked
+
+    def test_over_land_the_sea_is_not_asked_for(self, monkeypatch):
+        sea = SimpleNamespace(sample=lambda lon, lat: 9.4)
+        _header, rest, asked = self._render(monkeypatch, {"wind"}, sea=sea, wet=False)
+        assert "sea" not in asked
+        assert "water" not in rest
+
+    def test_a_lake_is_not_the_sea(self, monkeypatch):
+        from linecast.radar import view as radar
+        from linecast.radar.basemap import in_lake
+        assert in_lake(-87.0, 43.0) and in_lake(-70.56, 43.85)   # Michigan, Sebago
+        assert not in_lake(-70.0, 43.6) and not in_lake(-70.25, 43.66)
+        monkeypatch.setattr(radar, 'in_lake', lambda lon, lat: True)
+        sea = SimpleNamespace(sample=lambda lon, lat: 9.4)
+        _header, rest, asked = self._render(monkeypatch, {"wind"}, sea=sea, wet=True)
+        assert "sea" not in asked and "water" not in rest
+
+    def test_no_layer_asks_for_no_sea_either(self, monkeypatch):
+        sea = SimpleNamespace(sample=lambda lon, lat: 9.4)
+        _header, rest, asked = self._render(monkeypatch, (), sea=sea, wet=True)
+        assert asked == []
+        assert "water" not in rest
+
+    def test_a_sea_not_yet_in_hand_or_without_a_reading_is_left_out(self, monkeypatch):
+        _header, rest, _asked = self._render(monkeypatch, {"temp"}, sea=None, wet=True)
+        assert "14°C  ↗ 36km/h  gusts 58km/h" in rest and "water" not in rest
+        lake = SimpleNamespace(sample=lambda lon, lat: None)
+        _header, rest, _asked = self._render(monkeypatch, {"temp"}, sea=lake, wet=True)
+        assert "water" not in rest

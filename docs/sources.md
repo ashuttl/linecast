@@ -162,6 +162,7 @@ Fetched:
 - **[Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/)**. NEXRAD's n0q base reflectivity composite, the fallback in the lower 48 states: five minutes a frame for the last three hours, with no forecast. Also the National Weather Service's storm-based warning polygons, drawn on past frames and only over the United States.
 - **[RainViewer](https://www.rainviewer.com/)**. The fallback elsewhere. Its free tier publishes at zoom 7 in its Universal Blue colors, which linecast reads back to dBZ through a copy of RainViewer's published table.
 - **Open-Meteo forecast API.** The temperature and wind layers, on a lattice of sixty points over the view, interpolated between them.
+- **[Open-Meteo marine weather API](https://open-meteo.com/en/docs/marine-weather-api)**. The sea surface temperature under the pointer, from a model, on the same lattice. It is asked for when the pointer is over the sea with the temperature or the wind layer on, and kept for six hours. The model has no lakes, so none is read over one, and a bay narrower than the lattice reads the nearest point of open sea.
 
 Bundled:
 
@@ -170,7 +171,7 @@ Bundled:
 
 The `dusk` palette was measured from LibreWXR's dark-sky tiles, and `marangai` follows MetService New Zealand's radar, matched by eye.
 
-Checked against: RainViewer's published color for 20 dBZ. The tests run on hand-built indexes and synthetic tiles, and no decoded value has been compared with a radar product outside the app.
+Checked against: RainViewer's published color for 20 dBZ. The tests run on hand-built indexes and synthetic tiles, and no decoded value has been compared with a radar product outside the app. The modeled sea surface temperature was compared with the water temperature sensors of 38 NOAA stations on 21 December 2026: the median difference was 0.8°C, 31 were within 2°C, and the model ran 0.8°C warm on average, the sensors being in harbors. Read off the lattice at the default zoom in place of the model's own cell, it moved by a median of 0.4°C, and by as much as 6°C at the edge of the Gulf Stream.
 
 ## Maps
 
