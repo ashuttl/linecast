@@ -14,7 +14,10 @@ from linecast.weather.alert_feeds import _cached_feed
 # 8 MiB fetch_json allows, and the refusal read as a quiet day. The cap
 # stays, since a runaway server is still the thing it is for, but high
 # enough that a stormy day in a polygon-filing country gets through.
-_METEOALARM_FEED_BYTES = 32 * 1024 * 1024
+# The Netherlands' was 39 MB on 2026-12-21, past the 32 MiB this was
+# then: KNMI files a record for every region, hazard and day with no
+# warning in it, and the feed keeps six days of them after they expire.
+_METEOALARM_FEED_BYTES = 64 * 1024 * 1024
 
 
 def fetch(lat, lng, lang="en", address=None, *, slug):

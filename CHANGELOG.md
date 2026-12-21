@@ -5,6 +5,7 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 ## Unreleased
 
 - Radar: With the temperature or the wind layer on, the popup under the pointer shows the temperature, the wind, and the gusts together. Before, it showed only the layers that were on. Suggested by [@nkh](https://github.com/nkh) in [#168](https://github.com/ashuttl/linecast/issues/168).
+- Weather: Alerts are shown in the Netherlands again. The country's MeteoAlarm feed had grown larger than linecast would read, so no alerts appeared there.
 
 ## 2.15.0 — 2026-12-20
 
