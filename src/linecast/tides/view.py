@@ -85,6 +85,18 @@ def _live_window_start(now_local, offset_minutes, hours_shown=LIVE_WINDOW_HOURS,
     past_hours = hours_shown * now_ratio
     return hours_after(now_local, offset_minutes / 60 - past_hours)
 
+def _display_station_name(station_name, station_meta, runtime):
+    if not station_name or not station_meta:
+        return station_name
+    dist_nm = station_meta.get("dist_nm")
+    if dist_nm is None or dist_nm <= 100:
+        return station_name
+    if runtime.metric:
+        dist_str = f"{dist_nm * 1.852:.0f} km"
+    else:
+        dist_str = f"{dist_nm * 1.15078:.0f} mi"
+    return f"{station_name} ({dist_str})"
+
 
 # ---------------------------------------------------------------------------
 # Overlays (hi/lo labels)
@@ -535,9 +547,11 @@ def render(station_id, station_name, station_meta=None, runtime=None,
 
     # Header with pill-styled station name
     lines.append(_render_header_line(
-        cols, station_name, runtime, offset_minutes=offset_minutes,
+        cols, _display_station_name(station_name, station_meta, runtime),
+        runtime, offset_minutes=offset_minutes,
         location_menu=location_menu,
     ))
+
 
     # Day labels on their own row
     lines.append(render_day_label_line(midnight_day_names, graph_w, moon_labels=moon_labels))
