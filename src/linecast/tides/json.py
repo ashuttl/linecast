@@ -18,7 +18,9 @@ SERIES_STEP_MINUTES = 30
 
 
 def build_payload(station_name, runtime, now_local, predictions, hilo,
-                  station_id=None, source=None, tz_name=None, location=None):
+                  station_id=None, source=None, tz_name=None, location=None,
+                  dist_nm=None):
+
     """Build the `tides --json` payload dict from preloaded data.
 
     predictions: [(dt, height_ft)] sorted; hilo: [(dt, height_ft, "H"|"L")].
@@ -69,17 +71,26 @@ def build_payload(station_name, runtime, now_local, predictions, hilo,
     now_height = (round(convert(interp_height(now_local, predictions)), 2)
                   if predictions else None)
 
+        if dist_nm is not None:
+        dist_val = round(dist_nm * 1.852 if runtime.metric else dist_nm * 1.15078, 1)
+    else:
+        dist_val = None
+
     return {
         "schema": SCHEMA_VERSION,
         "location": location or station_name or "",
         "timezone": tz_name or None,
         "fetched_at": iso_minutes(now_local),
         "station": station_name or None,
-        "units": {"height": "m" if runtime.metric else "ft"},
+        "units": {
+            "height": "m" if runtime.metric else "ft",
+            "distance": "km" if runtime.metric else "mi",
+        },
         "events": events,
         "series": series,
         "now_height": now_height,
         # Extras a widget would want: which provider and station served this.
         "station_id": station_id or None,
         "source": source or None,
+        "distance": dist_val,
     }
