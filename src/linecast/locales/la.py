@@ -505,6 +505,7 @@ RADAR = {
     "forecast": "praedictio",
     "echo_pct": "{pct}% echo",
     "cloud_pct": "{pct}% nubes",
+    "water": "aqua",
     "radar_unavailable": "radar deest ({err})",
     # Computed, not observed: the word carries the warning
     "credit_model": "Praecipitatio computata: {source} (radar hic deest)",
@@ -597,6 +598,7 @@ TIDES = {
     "space_to_now": "spatium: redi ad praesens",
     "waves": "Undae",
     "swell": "Fluctus",
+    "water": "Aqua",
     "tide_model": "Exemplar aestuum Open-Meteo",
     "model_point": "Exemplar aestuum",
     "station_id": "Statio {id}",

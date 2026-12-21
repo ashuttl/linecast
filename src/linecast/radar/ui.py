@@ -306,11 +306,9 @@ def _degrees(celsius, runtime):
 
 
 def water_reading(celsius, runtime):
-    """The sea's temperature under its word: "water 9°C".  The word is
-    the maps view's for water under the pointer."""
+    """The sea's temperature under its word: "water 9°C", "水温 9°C"."""
     from linecast._i18n import lang_of
-    from linecast.maps.i18n import ms
-    return f"{ms('hov_water', lang_of(runtime))} {_degrees(celsius, runtime)}"
+    return f"{rs('water', lang_of(runtime))} {_degrees(celsius, runtime)}"
 
 
 def over_water(basemap, mouse_pos, graph_w, height_cells):

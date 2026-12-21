@@ -426,6 +426,7 @@ RADAR = {
     # Czech sets the percent sign off with a space: 40 %.
     "echo_pct": "{pct} % odraz",
     "cloud_pct": "{pct} % oblačnost",
+    "water": "voda",
     "radar_unavailable": "radar není k dispozici ({err})",
     "credit_model": "Model srážek: {source} (zde není radar)",
     "no_frames": "žádné snímky radaru",
@@ -516,6 +517,7 @@ TIDES = {
     "space_to_now": "mezerník pro návrat na současnost",
     "waves": "Vlny",
     "swell": "Mrtvé vlnění",
+    "water": "Voda",
     "tide_model": "Slapový model Open-Meteo",
     "model_point": "Slapový model",
     "station_id": "Stanice {id}",

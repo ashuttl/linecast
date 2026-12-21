@@ -494,6 +494,7 @@ RADAR = {
     "forecast": "previsió",
     "echo_pct": "{pct} % d'eco",
     "cloud_pct": "{pct} % de núvols",
+    "water": "aigua",
     "radar_unavailable": "radar no disponible ({err})",
     "credit_model": "Model de precipitació: {source} (aquí no hi ha radar)",
     "no_frames": "no hi ha imatges de radar",
@@ -582,6 +583,7 @@ TIDES = {
     # Meteocat's onatge, and mar de fons for the swell
     "waves": "Onatge",
     "swell": "Mar de fons",
+    "water": "Aigua",
     "tide_model": "Model de marees d'Open-Meteo",
     "model_point": "Model de marees",
     "station_id": "Estació {id}",

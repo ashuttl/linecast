@@ -469,6 +469,7 @@ RADAR = {
     "forecast": "prognoza",
     "echo_pct": "odjek {pct} %",
     "cloud_pct": "naoblaka {pct} %",
+    "water": "voda",
     "radar_unavailable": "radar nije dostupan ({err})",
     "credit_model": "Model oborine: {source} (ovdje nema radara)",
     "no_frames": "nema radarskih snimki",
@@ -563,6 +564,7 @@ TIDES = {
     "waves": "Valovi",
     # Mrtvo more is the Croatian sailor's word for swell
     "swell": "Mrtvo more",
+    "water": "Voda",
     "tide_model": "Open-Meteo model morskih mijena",
     "model_point": "Model mijena",
     "station_id": "Postaja {id}",

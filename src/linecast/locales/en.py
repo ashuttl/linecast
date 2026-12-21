@@ -557,6 +557,10 @@ RADAR = {
     "forecast": "forecast",
     "echo_pct": "{pct}% echo",
     "cloud_pct": "{pct}% cloud",
+    # The water's temperature in the chip under the pointer, after the
+    # wind and its gusts: "↗ 25km/h  gusts 34km/h  water 9°C". The word
+    # a forecast for swimmers or sailors would put before the figure.
+    "water": "water",
     "radar_unavailable": "radar unavailable ({err})",
     # The footer's credit where LibreWXR fills the map with its
     # precipitation model, having no radar there: {source} is its name,
@@ -670,6 +674,9 @@ TIDES = {
     "space_to_now": "space to return to now",
     "waves": "Waves",
     "swell": "Swell",
+    # The water temperature the station measured, before the waves in
+    # the footer: "Water 7°C · Waves 0.4m @ 3s NNE".
+    "water": "Water",
     "tide_model": "Open-Meteo tide model",
     # Where the station's name goes in the header and the one-line
     # summary, for a point the global tide model serves when no place

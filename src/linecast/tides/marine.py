@@ -172,11 +172,9 @@ def format_marine_line(marine: dict[str, Any] | None, runtime: TidesRuntime,
     # here the station measured.
     water = marine.get("water_temperature")
     if water is not None:
-        from linecast.maps.i18n import ms
-        word = ms("hov_water", lang)
         degrees = (f"{round(water)}°C" if runtime.metric
                    else f"{round(water * 9 / 5 + 32)}°F")
-        parts.append(f"{word[:1].upper()}{word[1:]} {degrees}")
+        parts.append(f"{ts('water', runtime)} {degrees}")
 
     # Wave info
     wh = marine.get("wave_height")

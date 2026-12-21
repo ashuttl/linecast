@@ -202,15 +202,9 @@ def fetch_sea(bbox, timeout=10):
     url = ("https://marine-api.open-meteo.com/v1/marine"
            f"?latitude={lat_q}&longitude={lon_q}"
            "&current=sea_surface_temperature")
-    try:
-        results = fetch_json(url, timeout=timeout)
-    except Exception as exc:
-        stale = read_stale(cpath)  # a day-old sea is still about right
-        log_failure("radar/layers", "sea fetch", exc, url=url,
-                    fallback="stale sea" if stale is not None else "raised")
-        if stale is not None:
-            return SeaField(stale)
-        raise
+    # No stale copy stands in when this fails, as one does for the
+    # field: the copy could be days old, and no reading is better.
+    results = fetch_json(url, timeout=timeout)
     if isinstance(results, dict):
         results = [results]
     payload = {"lats": lats, "lons": lons,

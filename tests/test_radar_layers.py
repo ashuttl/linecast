@@ -289,6 +289,25 @@ class TestSeaField:
         assert len(asked) == 1
         assert again.sample(-70.5, 43.6) == pytest.approx(9.5)
 
+    def test_an_old_copy_does_not_stand_in_when_the_fetch_fails(self, monkeypatch):
+        import os
+        import time
+        from linecast.radar import layers
+        monkeypatch.setattr(layers, "fetch_json", lambda url, timeout=10:
+                            [{"current": {"sea_surface_temperature": 9.5}}] * 60)
+        bbox = (-61.0, 43.0, -59.0, 44.0)
+        layers.fetch_sea(bbox)
+        path = layers._cache_path("sea", layers.field_key(bbox))
+        then = time.time() - 3 * 86400
+        os.utime(path, (then, then))
+
+        def down(url, timeout=10):
+            raise OSError("down")
+
+        monkeypatch.setattr(layers, "fetch_json", down)
+        with pytest.raises(OSError):
+            layers.fetch_sea(bbox)
+
     def test_a_view_across_the_antimeridian_asks_for_longitudes_in_range(
             self, monkeypatch):
         from linecast.radar import layers
