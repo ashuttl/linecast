@@ -3,6 +3,9 @@
 import math
 import sys
 
+import pytest
+
+from linecast._xyz import lonlat_to_world
 from linecast.maps import globe as _globe
 from linecast.maps import places as _places
 from linecast.terminal.scenes import Memo
@@ -222,7 +225,6 @@ def _varied_canvas(size=64):
 def _reference_elevation(lls, canvas):
     """_globe.elevation as it was before the straight-line rewrite."""
     from linecast.maps.elevation import decode_meters
-    from linecast._xyz import lonlat_to_world
     canvas, cw, ch, org_x, org_y, world = canvas
     grid = []
     for ll_row in lls:
@@ -836,3 +838,24 @@ class TestCityPlacementIsUnchanged:
         assert (self._fast(20.0, -30.0, 125.0, 80, 22, "en")
                 == _place_cities_longhand(small["cities"], 20.0, -30.0,
                                           125.0, 80, 22, "en"))
+
+
+class TestTheShippedCanvases:
+    @pytest.mark.parametrize("z", [1, 2])
+    def test_the_open_sea_is_under_water(self, z):
+        # the source's own tiles at these zooms overshoot at the edge of
+        # a continental shelf, and drew an island southeast of Cape Cod
+        # (scripts/build_globe_canvas.py)
+        canvas, cw, ch, org_x, org_y, world = _globe._canvas_read(
+            _globe.data_path(f"globe_canvas_{z}.bin"))
+        assert (cw, ch, org_x, org_y, world) == (256 << z, 256 << z, 0, 0, 256 << z)
+
+        def height(lat, lon):
+            x, y = lonlat_to_world(lon, lat)
+            i = (int(y * world) * cw + int(x * world)) * 4
+            return canvas[i] * 256 + canvas[i + 1] - 32768
+
+        assert max(height(lat / 10, lon / 10) for lat in range(400, 416, 2)
+                   for lon in range(-690, -655, 2)) < 0
+        # and the land is still there
+        assert height(44.0, -72.0) > 200 and height(32.0, 88.0) > 4000
