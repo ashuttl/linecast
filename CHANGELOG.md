@@ -4,6 +4,8 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 
 ## Unreleased
 
+## 2.15.1 — 2026-12-21
+
 - Install: Corrected the address in the README's curl command, which pointed to a GitHub account that does not exist.
 - Radar: With the temperature or the wind layer on, the popup under the pointer shows the temperature, the wind, and the gusts together. Before, it showed only the layers that were on. Suggested by [@nkh](https://github.com/nkh) in [#168](https://github.com/ashuttl/linecast/issues/168).
 - Tides: The footer shows the water temperature measured at the station, at NOAA stations that have a sensor. Suggested by [@nkh](https://github.com/nkh) in [#169](https://github.com/ashuttl/linecast/issues/169).
