@@ -21,6 +21,8 @@ from linecast.weather.view import _build_daily_tooltip, _build_hover_tooltip
 
 _FG = re.compile(r"\x1b\[38;2;(\d+);(\d+);(\d+)m")
 _ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+# A full cell of a bar is a space on the bar's color
+_FILLED = re.compile(r"\x1b\[48;2;(\d+;\d+;\d+)m (?:\x1b\[0m)?")
 FIXTURE = Path(__file__).parent / "fixtures" / "open_meteo_forecast.json"
 
 
@@ -29,11 +31,17 @@ def _runtime(metric=False):
                           use_24h=True)
 
 
+def _as_glyphs(text):
+    """The text with each filled cell of a bar written as a █."""
+    return _FILLED.sub("\x1b[38;2;\\1m█", text)
+
+
 def _plain(text):
-    return _ANSI.sub("", text)
+    return _ANSI.sub("", _as_glyphs(text))
 
 
 def _colors(line):
+    line = _as_glyphs(line)
     return [tuple(int(v) for v in m.groups()) for m in _FG.finditer(line)]
 
 
@@ -146,6 +154,24 @@ def test_gust_strip_keeps_its_scale_over_two_rows():
     top, bottom = _render_gust_rows(_gusts(0, 10, 40, 60, 80), 5, _runtime(), n_rows=2)
     assert _plain(top) == "   ▄█"
     assert _plain(bottom) == " ▂███"
+
+
+def test_full_cells_of_a_bar_are_background():
+    # A █ is only as tall as the font, so stacked rows come apart where
+    # the line spacing is wider; a background fills the whole cell.
+    with patch.object(_color, "_COLOR_MODE", "truecolor"):
+        rows = (_render_gust_rows(_gusts(80, 80), 2, _runtime(), n_rows=2)
+                + _build_precip_blocks([5.0] * 2, [100] * 2, [61] * 2, 2, n_rows=2, full=5.0))
+    assert len(rows) == 4
+    for row in rows:
+        assert "█" not in row and len(_FILLED.findall(row)) == 2
+
+
+def test_full_cells_of_a_bar_stay_glyphs_without_color():
+    with patch.object(_color, "_COLOR_MODE", "none"):
+        [gusts] = _render_gust_rows(_gusts(80, 80), 2, _runtime())
+        [rain] = _build_precip_blocks([5.0] * 2, [100] * 2, [61] * 2, 2, full=5.0)
+    assert gusts == rain == "██"
 
 
 def test_gust_strip_lets_the_time_lines_through_a_calm_hour():

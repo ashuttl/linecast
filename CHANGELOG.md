@@ -7,6 +7,7 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 - All live views: Press `,` for settings: the language, and the units, clock and other settings the view uses. A choice takes effect at once and lasts until you quit; "Save changes" keeps it. The panel shows where each value comes from and the command that sets it.
 - Moon, Sky, Sunshine: Press `l` or click the place name to change location, as in the weather, tides, and radar views. Moon names the place when it is not your own.
 - Moon: Press `c` in the live view to choose a traditional calendar from a list, without restarting.
+- Weather: The wind and rain bars under the hourly chart no longer have gaps between their rows in terminals that space lines more widely than the font.
 - Tides: A station more than 29 miles (46 km) away is shown with its distance, such as "Portland, ME (62 mi)", in the day view and `--oneline`. `--json` gives the distance to any station found for a place, as `station_distance`. By [@lulunac27a](https://github.com/lulunac27a) in [#180](https://github.com/ashuttl/linecast/pull/180).
 
 ## 2.15.1 — 2026-12-21

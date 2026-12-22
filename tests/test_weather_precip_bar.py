@@ -11,6 +11,8 @@ from linecast.weather.style import PRECIP_RAIN_RGB
 
 _FG = re.compile(r"\x1b\[38;2;(\d+);(\d+);(\d+)m")
 _ANSI = re.compile(r"\x1b\[[0-9;]*m")
+# A full cell of a bar is a space on the bar's color
+_FILLED = re.compile(r"\x1b\[48;[0-9;]*m ")
 
 
 def _bar(amounts, probs, n_rows=2, mode="truecolor"):
@@ -24,7 +26,7 @@ def _height(lines, col):
     blocks = "▁▂▃▄▅▆▇█"
     total = 0
     for line in lines:
-        ch = _ANSI.sub("", line)[col]
+        ch = _ANSI.sub("", _FILLED.sub("█", line))[col]
         if ch in blocks:
             total += blocks.index(ch) + 1
     return total

@@ -175,6 +175,20 @@ def _through_line(rgb, indicators, x, through_col=None):
     return _theme.lerp_rgb(rgb, ind, 0.5)
 
 
+def _bar_cell(rgb, eighths):
+    """One cell of a bar, filled from the bottom by 1 to 8 eighths.
+
+    A full cell is a space on the bar's color, not a █.  Where the line
+    spacing is wider than the font, a terminal that takes its blocks from
+    the font leaves a gap above and below each one, and stacked rows come
+    apart; the background fills the cell whatever the spacing.  There is
+    no such way to draw part of a cell, so those stay glyphs, as does
+    everything where there is no color to fill with."""
+    if eighths >= 8 and color_mode() != "none":
+        return f"{bg(*rgb)} {RESET}"
+    return f"{fg(*rgb)}{SPARKLINE[min(8, eighths) - 1]}"
+
+
 def _precip_columns(amounts, probs, weather_codes, graph_w, full):
     """Per-column (height fraction, RGB) for the precipitation bar.
 
@@ -221,9 +235,8 @@ def _build_precip_blocks(amounts, probs, weather_codes, graph_w, n_rows=1, indic
     """Build multi-row block bar graph for precipitation.
 
     Returns a list of rendered line strings (n_rows lines).
-    Bars grow upward from the bottom using partial block characters (▁▂▃▄▅▆▇█),
-    giving 8 levels of vertical resolution per character row.  See
-    _precip_columns for what height and color mean.
+    Bars grow upward from the bottom by eighths of a character row
+    (_bar_cell).  See _precip_columns for what height and color mean.
     indicator_cols: columns of the vertical time lines (a column -> RGB
     map, or a set drawn in the divider color): │ where the cell is empty.
     through_col: the one line, the hover line, that also tints its way
@@ -238,7 +251,6 @@ def _build_precip_blocks(amounts, probs, weather_codes, graph_w, n_rows=1, indic
     for r in range(n_rows):
         line = ""
         row_bottom = (n_rows - 1 - r) * 8  # eighths at bottom of this row
-        row_top = row_bottom + 8             # eighths at top of this row
         for x in range(graph_w):
             frac, rgb = columns[x]
             is_empty = frac <= 0
@@ -251,12 +263,9 @@ def _build_precip_blocks(amounts, probs, weather_codes, graph_w, n_rows=1, indic
                     line += f"{fg(*indicators[x])}\u2502"
                 else:
                     line += " "
-            elif bar_h >= row_top:
-                line += f"{fg(*_through_line(rgb, indicators, x, through_col))}\u2588"
             else:
-                eighths_in_row = bar_h - row_bottom  # 1-7
-                line += (f"{fg(*_through_line(rgb, indicators, x, through_col))}"
-                         f"{SPARKLINE[eighths_in_row - 1]}")
+                line += _bar_cell(_through_line(rgb, indicators, x, through_col),
+                                  bar_h - row_bottom)
         result.append(f"{line}{RESET}")
 
     return result
@@ -331,8 +340,8 @@ def _render_gust_rows(window_gusts, graph_w, runtime, n_rows=1, indicator_cols=N
             if height <= floor:
                 parts.append(f"{fg(*indicators[x])}\u2502" if x in indicators else " ")
                 continue
-            ink = fg(*_through_line(rgb, indicators, x, through_col))
-            parts.append(f"{ink}{SPARKLINE[min(8, height - floor) - 1]}")
+            parts.append(_bar_cell(_through_line(rgb, indicators, x, through_col),
+                                   height - floor))
         result.append(f"{''.join(parts)}{RESET}")
     return result
 
@@ -1327,7 +1336,7 @@ def _render_precip_rows(window_amount, window_precip, window_codes, graph_w, n_p
             continue
         idx = max(0, min(7, int(frac * 7.99)))
         color = _through_line(rgb, indicators, x, through_col)
-        precip_chars.append(f"{fg(*color)}{SPARKLINE[idx]}")
+        precip_chars.append(_bar_cell(color, idx + 1))
     return [f"{''.join(precip_chars)}{RESET}"]
 
 
