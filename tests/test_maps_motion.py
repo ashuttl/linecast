@@ -45,6 +45,24 @@ class TestLongitude:
                 > mm.lon_span(0.0, 2.0, GW, HC))
 
 
+class TestRamped:
+    @pytest.mark.parametrize("duration", [0.3, 0.45, 2.0])
+    def test_it_leaves_and_arrives_at_rest(self, duration):
+        n = 200
+        at = [mm.ramped(duration * k / n, duration, 0.25) for k in range(n + 1)]
+        steps = [b - a for a, b in zip(at, at[1:])]
+        assert at[0] == 0.0 and at[-1] == 1.0
+        assert at[n // 2] == pytest.approx(0.5)
+        assert min(steps) >= 0.0
+        assert steps[0] < max(steps) / 10 and steps[-1] < max(steps) / 10
+        # and no jolt on the way: the speed moves by a little at a time
+        assert max(abs(b - a) for a, b in zip(steps, steps[1:])) < max(steps) / 10
+
+    def test_the_middle_is_one_steady_speed(self):
+        a, b, c = (mm.ramped(t, 2.0, 0.25) for t in (0.5, 0.9, 1.3))
+        assert b - a == pytest.approx(c - b)
+
+
 class TestFlight:
     def test_the_ends_are_exact(self):
         f = mm.Flight(43.68, -70.37, 0.05, 43.66, -70.25, 0.02)

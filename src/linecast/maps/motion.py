@@ -27,11 +27,25 @@ RHO = 1.42          # van Wijk's trade-off between zooming and panning
 SPEED = 3.0         # path units per second
 FLIGHT_MIN = 0.45   # seconds, so a short hop still reads as motion
 FLIGHT_MAX = 2.8    # seconds, so a long one does not outstay itself
+FLIGHT_RAMP = 0.25  # seconds a flight takes to reach its speed, and to lose it
 
 
 def ease_in_out(s):
     """Smoothstep: 0 at 0, 1 at 1, and flat at both ends."""
     return s * s * (3.0 - 2.0 * s)
+
+
+def ramped(t, duration, ramp):
+    """How much of a journey is behind at `t`, 0 to 1, where the speed
+    builds over the first `ramp` seconds, holds, and falls away over
+    the last."""
+    ramp = min(ramp, duration / 2.0)
+    if t > duration / 2.0:
+        return 1.0 - ramped(duration - t, duration, ramp)
+    if t <= 0.0:
+        return 0.0
+    gone = t * t / (2.0 * ramp) if t < ramp else t - ramp / 2.0
+    return gone / (duration - ramp)
 
 
 def lon_span(lat, zoom, gw, hc):
@@ -56,8 +70,9 @@ class Flight:
     at a constant speed.  `w` is the visible height in degrees (the
     zoom), `u` the distance along the ground in the same units.
 
-    The duration is the path's own length at a fixed speed, bounded at
-    both ends: a hop across town still takes long enough to read as
+    It leaves and arrives at rest (`ramped`).  The duration is the
+    path's own length at a fixed speed, and a little for that, bounded
+    at both ends: a hop across town still takes long enough to read as
     motion, and a hop across the planet still ends before the reader
     wonders whether the key worked.
     """
@@ -88,7 +103,8 @@ class Flight:
             self.r0 = r0
             self.k = None
             self.S = (r1 - r0) / rho
-        self.duration = max(FLIGHT_MIN, min(FLIGHT_MAX, self.S / speed))
+        self.duration = max(FLIGHT_MIN, min(FLIGHT_MAX,
+                                            self.S / speed + FLIGHT_RAMP))
 
     def at(self, t):
         """(lat, lon, zoom) `t` seconds in; the end past the duration.
@@ -99,7 +115,7 @@ class Flight:
         """
         if t >= self.duration:
             return self.lat1, self.lon1, self.w1
-        s = max(0.0, t / self.duration) * self.S
+        s = ramped(t, self.duration, FLIGHT_RAMP) * self.S
         rho = RHO
         if self.r0 is None:
             frac = 0.0

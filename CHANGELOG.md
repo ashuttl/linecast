@@ -8,6 +8,8 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 - Moon, Sky, Sunshine: Press `l` or click the place name to change location, as in the weather, tides, and radar views. Moon names the place when it is not your own.
 - Moon: Press `c` in the live view to choose a traditional calendar from a list, without restarting.
 - Maps: The land, the water, the borders and the cities are drawn all the way across the window during a flight or a zoom out, in both views. Before, most of the window was empty until the new view loaded.
+- Maps: After a single zoom step with `+` or `-`, the new view loads sooner.
+- Maps: A flight eases in and out. Before, it started and stopped at full speed.
 - Maps: In terminals with 16 colors, water in the street map no longer spills over the land beside it.
 - Weather: The wind and rain bars under the hourly chart no longer have gaps between their rows in terminals that space lines more widely than the font.
 - Weather: The freezing line and the midnight lines stay in line with the rest of the hourly chart in terminals that draw braille wider than a character cell.

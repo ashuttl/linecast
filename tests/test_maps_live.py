@@ -386,6 +386,45 @@ class TestKeys:
         assert app.on_action('S') and app.sun is True
         assert app.on_action('c') and app.clouds is True
 
+    @pytest.mark.parametrize("apart", [True, False])
+    def test_a_zoom_step_asks_for_the_view_it_is_going_to(self, monkeypatch,
+                                                          apart):
+        asked = []
+        monkeypatch.setattr(_maps_live, "prefetch_view",
+                            lambda *a, **k: asked.append(a[:3]))
+        monkeypatch.setattr(loaders, "builds_off_thread", lambda: apart)
+        app = make(zoom=1.0)
+        app.on_action('-')
+        app.on_action('-')
+        step = _maps_live.ZOOM_STEP
+        assert asked == ([(app.lat, app.lon, pytest.approx(step)),
+                          (app.lat, app.lon, pytest.approx(step * step))]
+                         if apart else [])
+
+    def test_a_zoom_step_during_a_pan_asks_for_where_both_end(self,
+                                                             monkeypatch):
+        asked = []
+        monkeypatch.setattr(_maps_live, "prefetch_view",
+                            lambda *a, **k: asked.append(a[:3]))
+        monkeypatch.setattr(loaders, "builds_off_thread", lambda: True)
+        app = make(zoom=1.0)
+        app.on_action('d')
+        app.on_action('+')
+        app.camera.clock.advance(5)
+        app.camera.view()
+        assert asked == [(app.lat, app.lon, app.zoom)]
+
+    def test_a_zoom_about_the_pointer_or_to_the_planet_does_not(
+            self, monkeypatch):
+        asked = []
+        monkeypatch.setattr(_maps_live, "prefetch_view",
+                            lambda *a, **k: asked.append(a[:3]))
+        monkeypatch.setattr(loaders, "builds_off_thread", lambda: True)
+        app = make(zoom=1.0)
+        app.zoom_to(0.5, at=(10, 5))
+        app.zoom_to(120.0)
+        assert asked == []
+
     def test_an_unknown_key_does_nothing(self):
         assert make().on_action('x') is False
 

@@ -459,6 +459,10 @@ class Camera:
         each restarting from wherever the last one had got to."""
         return self._zoom[1] if self._zoom is not None else self.zoom
 
+    def centre_heading(self):
+        """Where the centre is going, if a key has it on its way."""
+        return self._pan[1] if self._pan is not None else (self.lat, self.lon)
+
     def pan_by(self, dcol, drow):
         """Ease the centre by a number of cells.  Pressed again before
         the last one lands the steps add up, so holding `d` walks east
@@ -682,6 +686,14 @@ class MapApp(LiveApp):
         heading = self.camera.zoom_heading()
         if wide_source(self.camera.lat, heading, gw, hc):
             warm_globe_texture(heading, hc, self.view == "street")
+        elif frac is None and _loaders.builds_off_thread():
+            # A zoom about the centre is a third of a second going
+            # somewhere already known, which is that much of the wait
+            # for it.  Only with the builds on the worker's own
+            # interpreter, or they would take the zoom's own frames.
+            prefetch_view(*self.camera.centre_heading(), heading,
+                          self.view, gw, hc, self.runtime.lang,
+                          marker=self.home, eye=self.camera.eye)
         if self.camera.moving():
             self._ticker.start()
         return True
@@ -796,10 +808,10 @@ class MapApp(LiveApp):
     def _prefetch_if_descending(self):
         """Ask for the destination once the flight is over the top.
 
-        Not at take-off: the loaders are pure Python for seconds at a
-        time, and with the interpreter lock to share they would take
-        the frames' turn through the whole climb — the part of the
-        flight where the picture is at its best.
+        Not at take-off: asked for here it is ready at the landing even
+        with nothing on disk, and where the loaders have to share the
+        frames' interpreter (`maps.worker`) they would take its turn
+        through the whole climb.
         """
         if self._destination is None:
             return
