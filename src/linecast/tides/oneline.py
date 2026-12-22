@@ -4,7 +4,7 @@ from linecast._i18n import fmt_decimal
 from linecast._timefmt import fmt_time_dt
 
 
-def tides_oneline(station_name, hilo_data, now_local, runtime):
+def tides_oneline(station_name, hilo_data, now_local, runtime, dist_nm=None):
     """Return a compact tide summary line.
 
     Example: ``Casco Bay ▲High 2:14p 9.2ft ▼Low 8:47p 1.1ft``
@@ -20,10 +20,16 @@ def tides_oneline(station_name, hilo_data, now_local, runtime):
     TEXT = fg(*text_rgb)
 
     parts = []
-
     if station_name:
         short = station_name.split(",")[0].strip()
+        if dist_nm is not None and dist_nm > 100:
+            if runtime.metric:
+                dist_str = f"{dist_nm * 1.852:.0f} km"
+            else:
+                dist_str = f"{dist_nm * 1.15078:.0f} mi"
+            short = f"{short} ({dist_str})"
         parts.append(f"{TEXT}{short}")
+
 
     if not hilo_data:
         parts.append(f"{TEXT}{ts('no_data', runtime)}")
