@@ -1608,7 +1608,9 @@ class LiveApp:
         worked out again."""
 
     # The shown place's name follows the language, where a geocoder has one
-    _place_names = None   # ((lat, lng), {language: name}) for the place shown
+    # ((lat, lng), (language, name), {language: name}) for the place shown:
+    # the name it came with, and what it is called in each language
+    _place_names = None
 
     def named_place(self):
         """The place shown and its name, as (lat, lng, name), or None for
@@ -1621,15 +1623,19 @@ class LiveApp:
     def _name_place(self, spoken):
         """Name the place in the language now on screen: at once if it has
         been before, and otherwise when the geocoder answers.  *spoken* is
-        the language of the name it has."""
+        the language it was shown in until now.
+
+        The name it came with is the reader's own, or that of the place
+        they picked, and the geocoder can put the same spot in the town
+        next door.  So the geocoder is asked in that name's language
+        first, and unless it gives the same town the name stays."""
         shown = self.named_place()
         if shown is None:
             return
         here, lang = shown[:2], self.runtime.lang
         if self._place_names is None or self._place_names[0] != here:
-            self._place_names = (here, {})
-        names = self._place_names[1]
-        names.setdefault(spoken, shown[2])
+            self._place_names = (here, (spoken, shown[2]), {spoken: shown[2]})
+        _here, (first_lang, first), names = self._place_names
         if lang in names:
             self.rename_place(names[lang])
             return
@@ -1637,12 +1643,22 @@ class LiveApp:
         def ask():
             from linecast._geocode import names_a_town, reverse_geocode
             from linecast._log import log_failure
-            try:
+
+            def town(lang):
                 name, _country, address = reverse_geocode(*here, lang=lang)
+                return name if names_a_town(name, address) else ""
+
+            def alone(name):
+                return name.split(",")[0].strip().casefold()
+            try:
+                known = town(first_lang) if first else ""
+                if first and not known:
+                    return
+                name = town(lang) if alone(known) == alone(first) else first
             except Exception as exc:
                 log_failure("location", "place name", exc, fallback="the name it had")
                 return
-            if not names_a_town(name, address):
+            if not name:
                 return
             names[lang] = name
             now = self.named_place()

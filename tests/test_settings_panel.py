@@ -167,23 +167,60 @@ def test_a_picker_that_was_escaped_chose_nothing():
     assert not _config.SESSION
 
 
-def test_the_place_is_named_in_the_language(monkeypatch):
-    asked = []
+@pytest.fixture
+def geocoder(monkeypatch):
+    """The geocoder's names by language, to be filled in, answering at
+    once; and the languages it was asked in."""
+    towns, asked = {}, []
 
     def geocode(lat, lng, lang=""):
         asked.append(lang)
-        return {"ja": "ウェストブルック"}[lang], "US", {"town": "x"}
+        return towns.get(lang, ""), "US", {"town": "x"}
     monkeypatch.setattr(_geocode, "reverse_geocode", geocode)
-    ran = []
     monkeypatch.setattr("linecast.terminal.live.threading.Thread",
-                        lambda target, daemon: type("T", (), {"start": lambda _s: ran.append(
-                            target())})())
+                        lambda target, daemon: type("T", (), {"start": lambda _s: target()})())
+    return towns, asked
+
+
+def test_the_place_is_named_in_the_language(geocoder):
+    towns, asked = geocoder
+    towns.update(en="Westbrook, Maine", ja="ウェストブルック")
     app = started(sky, runtime())
     choose(app, "language", "ja")
     assert app.place == app.location_label == "ウェストブルック"
     assert app.locations.location_name == "ウェストブルック" and app.locations.lang == "ja"
     choose(app, "language", "en")               # the name it had, without asking
-    assert app.place == "Westbrook" and asked == ["ja"]
+    assert app.place == "Westbrook" and asked == ["en", "ja"]
+
+
+def test_a_place_the_geocoder_puts_in_another_town_keeps_its_name(geocoder):
+    towns, asked = geocoder
+    towns.update(en="Portland, Maine", fr="Portland, Maine", ja="ポートランド")
+    app = started(sky, runtime())
+    for lang in ("fr", "ja", "fr", "en"):
+        choose(app, "language", lang)
+        assert app.place == app.location_label == "Westbrook"
+    assert asked == ["en", "en"]                # once for each new language
+
+
+def test_a_place_is_not_renamed_while_the_geocoder_is_silent(geocoder):
+    towns, _asked = geocoder
+    towns.update(ja="ポートランド")
+    app = started(sky, runtime())
+    choose(app, "language", "ja")
+    assert app.place == "Westbrook"
+    towns.update(en="Westbrook, Maine", fr="Westbrook, Maine", ja="ウェストブルック")
+    choose(app, "language", "fr")
+    choose(app, "language", "ja")               # it answers now
+    assert app.place == "ウェストブルック"
+
+
+def test_a_place_with_no_name_takes_the_geocoders(geocoder):
+    geocoder[0].update(fr="Portland, Maine")
+    app = started(moon, runtime())
+    app.place = ""
+    choose(app, "language", "fr")
+    assert app.place == "Portland, Maine"
 
 
 # ---------------------------------------------------------------------------
