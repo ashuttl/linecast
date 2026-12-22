@@ -11,6 +11,7 @@ without running any of them.
 import ast
 import importlib
 import importlib.util
+import re
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
@@ -74,3 +75,17 @@ def test_sky_catalogue_prefix_uses_word_boundary():
     assert mod.CATALOGUE_PREFIX.match("Wolfram") is None
     assert mod.chart_name("Gliese star", "Sirius", (), False) is None
     assert mod.chart_name("Bellatrix", "Sirius", (), False) == "Bellatrix"
+
+
+def test_every_link_to_the_repository_names_its_account():
+    # The README's curl command once read ashutt1, with a digit, for
+    # ashuttl: an account nobody had, whose script readers would have run.
+    root = SCRIPTS.parent
+    link = re.compile(r"(?:github|githubusercontent)\.com/([^/\s]+)/linecast\b")
+    pages = [*root.glob("*.md"), *root.glob("docs/**/*.md"), root / "get.sh",
+             root / "pyproject.toml"]
+    owners = {(path.name, owner) for path in pages
+              for owner in link.findall(path.read_text(encoding="utf-8"))}
+    assert ("README.md", "ashuttl") in owners
+    wrong = sorted(pair for pair in owners if pair[1] != "ashuttl")
+    assert not wrong, f"links to another account's linecast: {wrong}"

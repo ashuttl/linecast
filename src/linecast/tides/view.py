@@ -383,26 +383,19 @@ def _render_header_line(cols, station_name, runtime, offset_minutes=0, location_
         padding = max(1, cols - pill_w - visible_len(right))
         return f"{pill}{' ' * padding}{right}"
 
-    pill, pill_w = _pill(_pill_label(station_name, location_menu))
-    _pill_width = pill_w
-
-    # Moon phase (right-aligned)
+    # The Moon's phase, in full or by its icon alone.  Scrolled away from
+    # now, the way back takes its place where there is room for it.
     idx, _, moon_icon = moon_phase(datetime.now(timezone.utc), runtime, bg_color=_theme.theme_bg)
-    phase_name = moon_name(idx, runtime)
-    moon_color = fg(*MUTED_RGB)
-    moon_str = f"{moon_color}{moon_icon} {DIM}{phase_name}{RESET}"
-    moon_w = visible_len(moon_icon) + 1 + visible_len(phase_name)
-
-    # "Space to return" hint (right, only when scrolled)
+    icon = f"{fg(*MUTED_RGB)}{moon_icon}"
+    forms = [f"{icon} {DIM}{moon_name(idx, runtime)}{RESET}", f"{icon}{RESET}"]
     if offset_minutes:
-        hint_text = ts("space_to_now", runtime)
-        hint = f"{DIM}{hint_text}{RESET}"
-        right_w = visible_len(hint_text)
-        padding = max(1, cols - pill_w - right_w)
-        return f"{pill}{' ' * padding}{hint}"
-
-    padding = max(1, cols - pill_w - moon_w)
-    return f"{pill}{' ' * padding}{moon_str}"
+        forms.insert(0, f"{DIM}{ts('space_to_now', runtime)}{RESET}")
+    name, right = _fit_title(cols, station_name, location_menu,
+                             [(form, visible_len(form)) for form in forms])
+    pill, pill_w = _pill(name)
+    _pill_width = pill_w
+    padding = max(1, cols - pill_w - visible_len(right))
+    return f"{pill}{' ' * padding}{right}"
 
 
 # ---------------------------------------------------------------------------

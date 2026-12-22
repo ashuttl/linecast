@@ -177,6 +177,22 @@ class HeaderNameTests(unittest.TestCase):
         self.assertIn("Osaka, préfecture d'Osaka, Japon ",
                       self._header("Osaka, préfecture d'Osaka, Japon"))
 
+    def test_the_header_keeps_within_its_columns(self):
+        from linecast.terminal.textwidth import visible_len
+        names = ("PORTLAND, ME", "Busselton Port Geographe, Western Australia")
+        for lang in ("en", "cy", "ru", "ja"):
+            runtime = TidesRuntime(live=True, icons="emoji", lang=lang, oneline=False)
+            for name in names:
+                for cols in (40, 50, 60, 80):
+                    for offset in (0, 60):
+                        with self.subTest(lang=lang, name=name, cols=cols, offset=offset):
+                            line = tides._render_header_line(
+                                cols, name, runtime, offset_minutes=offset,
+                                location_menu=True)
+                            self.assertLessEqual(visible_len(line), cols)
+                            self.assertIn(name[1:4].lower(), line)
+                            self.assertIn("\u25bc", line)
+
 
 class StaticRenderTests(unittest.TestCase):
     """--print output must be plain lines: no \\x00 overlay channel and no
