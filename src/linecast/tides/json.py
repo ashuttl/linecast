@@ -20,13 +20,14 @@ SERIES_STEP_MINUTES = 30
 def build_payload(station_name, runtime, now_local, predictions, hilo,
                   station_id=None, source=None, tz_name=None, location=None,
                   dist_nm=None):
-
     """Build the `tides --json` payload dict from preloaded data.
 
     predictions: [(dt, height_ft)] sorted; hilo: [(dt, height_ft, "H"|"L")].
     Either may be None/empty — the payload degrades to nulls and [].
+    dist_nm: how far the station is from the place, in nautical miles.
     """
     from linecast.tides.chart import as_instant, hours_after, interp_height
+    from linecast.tides.stations import _in_units
 
     predictions = predictions or []
     hilo = hilo or []
@@ -71,11 +72,6 @@ def build_payload(station_name, runtime, now_local, predictions, hilo,
     now_height = (round(convert(interp_height(now_local, predictions)), 2)
                   if predictions else None)
 
-        if dist_nm is not None:
-        dist_val = round(dist_nm * 1.852 if runtime.metric else dist_nm * 1.15078, 1)
-    else:
-        dist_val = None
-
     return {
         "schema": SCHEMA_VERSION,
         "location": location or station_name or "",
@@ -92,5 +88,7 @@ def build_payload(station_name, runtime, now_local, predictions, hilo,
         # Extras a widget would want: which provider and station served this.
         "station_id": station_id or None,
         "source": source or None,
-        "distance": dist_val,
+        # From the place asked about; null for a station asked for by name
+        "station_distance": (None if dist_nm is None
+                             else round(_in_units(dist_nm, runtime.metric), 1)),
     }

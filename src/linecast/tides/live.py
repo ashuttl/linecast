@@ -36,7 +36,7 @@ from linecast.tides.providers import (
 )
 from linecast.tides.stations import (
     _AHEAD_S, _Ahead, _fetch_conditions, _fetch_station, _find_matching_stations,
-    _search_stations, _station_details, _station_for_location, _station_now,
+    _search_stations, _station_details, _station_distance, _station_for_location, _station_now,
 )
 from linecast.tides.view import (
     _live_window_hours, _live_window_start, _render_header_line, pill_width, render,
@@ -167,7 +167,7 @@ class TidesApp(LocationMenu, _live.LiveApp):
         if station_id is None:
             return None
         station_meta, station_name, station_tz = _station_details(
-            provider, station_id, station_name, lat=place.lat, lng=place.lon)
+            provider, station_id, station_name)
         fetched = _fetch_station(provider, station_id, station_meta, station_tz, live=True)
         if not fetched[4]:
             return "failed"
@@ -522,6 +522,7 @@ class TidesApp(LocationMenu, _live.LiveApp):
             provider=self.provider,
             mouse_pos=None if panel else mouse_pos,
             location_menu=True,
+            dist_nm=_station_distance(self.provider, self.station_meta, self.lat, self.lng),
         )
         cols, rows = get_terminal_size()
         floating = self.menu_overlay(cols, rows)
@@ -689,11 +690,10 @@ def main():
                             station=station_name))
 
         station_meta, station_name, station_tz = _station_details(
-            provider, station_id, station_name,
-            lat=place[0] if place else None,
-            lng=place[1] if place else None,
-        )
-
+            provider, station_id, station_name)
+        # a station asked for by name is not far from anywhere
+        lat, lng = place[:2] if place else (None, None)
+        dist_nm = _station_distance(provider, station_meta, lat, lng)
         now_local = _station_now(station_meta)
         today = now_local.date()
 
@@ -712,7 +712,7 @@ def main():
             payload = build_payload(
                 station_name, runtime, now_local, preds, hilo_data,
                 station_id=station_id, source=provider.name, tz_name=tz_name,
-                dist_nm=station_meta.get("dist_nm") if station_meta else None,
+                dist_nm=dist_nm,
             )
             print(_json.dumps(payload, ensure_ascii=False))
             return
@@ -723,12 +723,9 @@ def main():
             hilo_data = provider.hilo_range(
                 station_id, today - timedelta(days=1),
                 today + timedelta(days=1), station_tz)
-            line = tides_oneline(
-                station_name, hilo_data or [],
-                _station_now(station_meta, hilo_data),
-                runtime,
-                dist_nm=station_meta.get("dist_nm") if station_meta else None,
-            )
+            line = tides_oneline(station_name, hilo_data or [],
+                                 _station_now(station_meta, hilo_data),
+                                 runtime, dist_nm=dist_nm)
             spin.stop()
             emit(line)
             return
@@ -776,6 +773,7 @@ def main():
                 y_range=y_range,
                 marine_data=marine_data,
                 provider=provider,
+                dist_nm=dist_nm,
             )
             spin.stop()
             _live.print_frame(out)
@@ -790,6 +788,7 @@ def main():
                 y_range=y_range,
                 marine_data=marine_data,
                 provider=provider,
+                dist_nm=dist_nm,
             )
             spin.stop()
             _live.print_frame(out)

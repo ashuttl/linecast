@@ -4,6 +4,8 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 
 ## Unreleased
 
+- Tides: A station more than 29 miles (46 km) away is shown with its distance, such as "Portland, ME (62 mi)", in the day view and `--oneline`. `--json` gives the distance to any station found for a place, as `station_distance`. By [@lulunac27a](https://github.com/lulunac27a) in [#180](https://github.com/ashuttl/linecast/pull/180).
+
 ## 2.15.1 — 2026-12-21
 
 - Install: Corrected the address in the README's curl command, which pointed to a GitHub account that does not exist.

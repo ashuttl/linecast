@@ -38,7 +38,7 @@ from linecast.tides.marine import parse_marine_current, format_marine_line
 from linecast.tides.i18n import ts
 from linecast._i18n import moon_name
 from linecast.tides.providers import NOAA
-from linecast.tides.stations import _station_now, _station_tzinfo
+from linecast.tides.stations import _far_label, _station_now, _station_tzinfo
 from linecast.tides.chart import (
     build_now_tooltip,
     build_tide_hover_tooltip,
@@ -84,18 +84,6 @@ def _live_window_start(now_local, offset_minutes, hours_shown=LIVE_WINDOW_HOURS,
     """
     past_hours = hours_shown * now_ratio
     return hours_after(now_local, offset_minutes / 60 - past_hours)
-
-def _display_station_name(station_name, station_meta, runtime):
-    if not station_name or not station_meta:
-        return station_name
-    dist_nm = station_meta.get("dist_nm")
-    if dist_nm is None or dist_nm <= 100:
-        return station_name
-    if runtime.metric:
-        dist_str = f"{dist_nm * 1.852:.0f} km"
-    else:
-        dist_str = f"{dist_nm * 1.15078:.0f} mi"
-    return f"{station_name} ({dist_str})"
 
 
 # ---------------------------------------------------------------------------
@@ -347,13 +335,17 @@ def _pill(name):
     return "", 0
 
 
-def _fit_title(cols, station_name, location_menu, titles):
+def _fit_title(cols, station_name, location_menu, titles, far=""):
     """(pill name, title) for a header *cols* wide, where the title has
     the say.  *titles* are its forms, longest first, each (text, the
     cells to keep for it).  The station's name gives way before the
     title does: it drops its state or country, "Portland, ME" to
     "Portland", for the longest title that then fits; under the shortest
-    it is cut short, and then left out."""
+    it is cut short, and then left out.
+
+    *far* is the distance to put after the name.  It outranks the longer
+    titles, which shorten to keep it, and goes when even the shortest
+    leaves no room."""
     whole = _pill_label(station_name)
     if not whole:
         return "", titles[0][0]
@@ -364,10 +356,11 @@ def _fit_title(cols, station_name, location_menu, titles):
     def room(keep):
         return cols - keep - 2 - edges - visible_len(mark)
 
-    for text, keep in titles:
-        for name in names:
-            if visible_len(name) <= room(keep):
-                return name + mark, text
+    for tail in dict.fromkeys((far, "")):
+        for text, keep in titles:
+            for name in names:
+                if visible_len(name + tail) <= room(keep):
+                    return name + tail + mark, text
     text, keep = titles[-1]
     if room(keep) < LEAST_PILL_NAME:
         return "", text
@@ -375,12 +368,13 @@ def _fit_title(cols, station_name, location_menu, titles):
 
 
 def _render_header_line(cols, station_name, runtime, offset_minutes=0, location_menu=False,
-                        right=None):
+                        right=None, far=""):
     """Render the top line with pill-styled station name.
 
     *right* replaces the Moon's phase at the right end: the month and
     year views' titles, already inked.  A list of (title, cells to keep
-    for it) gives a title's forms, longest first; see _fit_title."""
+    for it) gives a title's forms, longest first; see _fit_title.
+    *far* is how far away the station is, for the day view's line."""
     global _pill_width
     if right is not None:
         titles = [(right, visible_len(right))] if isinstance(right, str) else right
@@ -403,7 +397,7 @@ def _render_header_line(cols, station_name, runtime, offset_minutes=0, location_
     if offset_minutes:
         forms.insert(0, f"{DIM}{ts('space_to_now', runtime)}{RESET}")
     name, right = _fit_title(cols, station_name, location_menu,
-                             [(form, visible_len(form)) for form in forms])
+                             [(form, visible_len(form)) for form in forms], far)
     pill, pill_w = _pill(name)
     _pill_width = pill_w
     padding = max(1, cols - pill_w - visible_len(right))
@@ -416,7 +410,7 @@ def _render_header_line(cols, station_name, runtime, offset_minutes=0, location_
 def render(station_id, station_name, station_meta=None, runtime=None,
            fullscreen=False, offset_minutes=0, mouse_pos=None,
            predictions=None, hilo=None, y_range=None, marine_data=None,
-           provider=None, location_menu=False):
+           provider=None, location_menu=False, dist_nm=None):
     """Build the complete multi-line tide display.
 
     With predictions/hilo, renders a sliding window that widens with the
@@ -427,6 +421,7 @@ def render(station_id, station_name, station_meta=None, runtime=None,
     y_range: optional (min_ft, max_ft) to fix the y-axis scale (e.g. from
              30-day hilo data) so the curve doesn't rescale as you scroll.
     marine_data: optional dict from fetch_marine() for wave/swell conditions.
+    dist_nm: how far the station is from the place, shown when it is far.
     """
     if runtime is None:
         runtime = current_runtime(TidesRuntime)
@@ -540,11 +535,9 @@ def render(station_id, station_name, station_meta=None, runtime=None,
 
     # Header with pill-styled station name
     lines.append(_render_header_line(
-        cols, _display_station_name(station_name, station_meta, runtime),
-        runtime, offset_minutes=offset_minutes,
-        location_menu=location_menu,
+        cols, station_name, runtime, offset_minutes=offset_minutes,
+        location_menu=location_menu, far=_far_label(dist_nm, runtime),
     ))
-
 
     # Day labels on their own row
     lines.append(render_day_label_line(midnight_day_names, graph_w, moon_labels=moon_labels))

@@ -108,32 +108,11 @@ def _station_for_location(lat, lng, country_code, label="", model=None):
                 continue
             if station_id is not None:
                 return provider, station_id, plain_text(station_name)
-    
-        return _nearest_any_distance(lat, lng)
     finally:
         model.cancel()
     if unreachable is not None:
         raise unreachable
     return None, None, None
-
-def _nearest_any_distance(lat, lng):
-    """Return (provider, id, name) for the closest station at any distance."""
-    best = (None, None, None)
-    best_dist = float("inf")
-    for provider in PROVIDERS.values():
-        try:
-            candidates = provider.search("", [])
-        except Exception:
-            continue
-        for c in candidates:
-            try:
-                dist = haversine_nm(lat, lng, float(c["lat"]), float(c["lng"]))
-            except (KeyError, TypeError, ValueError):
-                continue
-            if dist < best_dist:
-                best_dist = dist
-                best = (provider, c["id"], plain_text(c.get("name", "")))
-    return best
 
 
 # Open-Meteo's model has the last word on every place, and asking it is
@@ -191,20 +170,41 @@ def _station_details(provider, station_id, station_name):
         meta_state = station_meta.get("state", "")
         if meta_name:
             station_name = f"{meta_name}, {meta_state}" if meta_state else meta_name
-    if (
-        lat is not None
-        and lng is not None
-        and station_meta
-        and "lat" in station_meta
-        and "lng" in station_meta
-    ):
-        try:
-            station_meta["dist_nm"] = haversine_nm(
-                lat, lng, float(station_meta["lat"]), float(station_meta["lng"])
-            )
-        except (TypeError, ValueError):
-            pass
     return station_meta, station_name, _station_tzinfo(station_meta)
+
+
+# A station farther than this is named with its distance: 29 miles, 46 km.
+# Nearer, its tide is much like the place's own, and the figure is clutter.
+_FAR_NM = 25
+
+
+def _station_distance(provider, station_meta, lat, lng):
+    """How far the station is from the place it was found for, in nautical
+    miles, or None: no place was asked about, the station's position is not
+    known, or the source is a model, with no station to be far away."""
+    if provider.stationless or lat is None or lng is None:
+        return None
+    try:
+        return haversine_nm(float(lat), float(lng),
+                            float(station_meta["lat"]), float(station_meta["lng"]))
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def _in_units(dist_nm, metric):
+    """A distance in kilometres or in miles."""
+    return dist_nm * (1.852 if metric else 1.15078)
+
+
+def _far_label(dist_nm, runtime):
+    """" (62 mi)" to follow the name of a station that far off, and
+    nothing after one that is near, or whose distance is not known."""
+    if dist_nm is None or dist_nm <= _FAR_NM:
+        return ""
+    from linecast._i18n import lang_of
+    from linecast.cli_i18n import cs
+    unit = cs("unit_km" if runtime.metric else "unit_mi", lang_of(runtime))
+    return f" ({_in_units(dist_nm, runtime.metric):.0f} {unit})"
 
 
 def _fetch_waves(station_meta):
@@ -432,9 +432,9 @@ def _search_stations(query, metric=False, limit=20, cli_location=None, lang="en"
         dist = ""
         if c["dist_nm"] is not None:
             if metric:
-                dist = f" — {c['dist_nm'] * 1.852:.0f} {cs('unit_km', lang)}"
+                dist = f" — {_in_units(c['dist_nm'], True):.0f} {cs('unit_km', lang)}"
             else:
-                dist = f" — {c['dist_nm'] * 1.15078:.0f} {cs('unit_mi', lang)}"
+                dist = f" — {_in_units(c['dist_nm'], False):.0f} {cs('unit_mi', lang)}"
         say(f"  {left}{dist}{PROVIDERS[c['source']].tag}", lang)
 
     if len(matches) > limit:

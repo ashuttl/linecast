@@ -10,26 +10,22 @@ def tides_oneline(station_name, hilo_data, now_local, runtime, dist_nm=None):
     Example: ``Casco Bay ▲High 2:14p 9.2ft ▼Low 8:47p 1.1ft``
 
     *hilo_data* is a list of ``(datetime, height_ft, type_str)`` tuples where
-    ``type_str`` is ``"H"`` or ``"L"``.
+    ``type_str`` is ``"H"`` or ``"L"``.  *dist_nm* is how far the station
+    is from the place, told after its name when it is far.
     """
     from linecast.terminal.color import fg, RESET
     from linecast.terminal.theme import theme_fg, ensure_contrast, theme_bg
     from linecast.tides.i18n import ts
+    from linecast.tides.stations import _far_label
 
     text_rgb = ensure_contrast(theme_fg, theme_bg, minimum=4.5)
     TEXT = fg(*text_rgb)
 
     parts = []
+
     if station_name:
         short = station_name.split(",")[0].strip()
-        if dist_nm is not None and dist_nm > 100:
-            if runtime.metric:
-                dist_str = f"{dist_nm * 1.852:.0f} km"
-            else:
-                dist_str = f"{dist_nm * 1.15078:.0f} mi"
-            short = f"{short} ({dist_str})"
-        parts.append(f"{TEXT}{short}")
-
+        parts.append(f"{TEXT}{short}{_far_label(dist_nm, runtime)}")
 
     if not hilo_data:
         parts.append(f"{TEXT}{ts('no_data', runtime)}")

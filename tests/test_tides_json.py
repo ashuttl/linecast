@@ -15,6 +15,7 @@ FIXED_NOW = datetime(2026, 8, 14, 12, 0)
 EXPECTED_TOP_KEYS = {
     "schema", "location", "timezone", "fetched_at", "station", "units",
     "events", "series", "now_height", "station_id", "source",
+    "station_distance",
 }
 
 # Semidiurnal-ish synthetic tide: period ~12.4h, range 0..9 ft, high at now-3h.
@@ -74,6 +75,17 @@ def _dt(iso):
     return datetime.fromisoformat(iso)
 
 
+class TestStationDistance:
+    def test_it_is_in_the_units_beside_it(self):
+        miles = _payload(dist_nm=10)
+        assert (miles["station_distance"], miles["units"]["distance"]) == (11.5, "mi")
+        km = _payload(dist_nm=10, runtime=_runtime(metric=True))
+        assert (km["station_distance"], km["units"]["distance"]) == (18.5, "km")
+
+    def test_it_is_null_when_not_known(self):
+        assert _payload()["station_distance"] is None
+
+
 class TestPayloadShape:
     def test_top_level_keys_exact(self):
         assert set(_payload().keys()) == EXPECTED_TOP_KEYS
@@ -94,8 +106,9 @@ class TestPayloadShape:
         assert p["fetched_at"] == "2026-08-14T12:00"
 
     def test_units_feet_default_meters_metric(self):
-        assert _payload()["units"] == {"height": "ft"}
-        assert _payload(runtime=_runtime(metric=True))["units"] == {"height": "m"}
+        assert _payload()["units"] == {"height": "ft", "distance": "mi"}
+        assert _payload(runtime=_runtime(metric=True))["units"] == {
+            "height": "m", "distance": "km"}
 
 
 class TestEvents:
