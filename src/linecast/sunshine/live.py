@@ -6,32 +6,41 @@ the year view takes them without moving, since the mouse hovers it
 instead. v flips between the two, and y still does, since the year
 view is --year's. The two keep their own place, so flipping returns to
 where each was left, and space brings the day back to now. In either
-view, t hides the supporting text but keeps the location and clock.
+view, t hides the supporting text but keeps the location and clock,
+and l or a click on them opens the location menu.
 """
 
 from datetime import timedelta
 
+from linecast.terminal.framebuffer import get_terminal_size
 from linecast.terminal.live import LiveApp, window_title
+from linecast.terminal.textwidth import visible_len
 from linecast.sunshine.solar import day_offset
-from linecast.sunshine.view import render
+from linecast.sunshine.i18n import clock_label
+from linecast.sunshine.view import corner_label, render
+from linecast.weather.location_menu import PlaceMenu
 
 
-class SunshineApp(LiveApp):
+class SunshineApp(PlaceMenu, LiveApp):
     """The live sunshine view: which view is up, and how far the day is
     scrubbed."""
 
     def __init__(self, now_fn, lat, lng, runtime, tz=None, hours_at=None, year=False,
-                 dst=False, location_label="", show_text=True):
+                 dst=False, location_label="", show_text=True, hours_for=None,
+                 place="", country=""):
         self.now_fn = now_fn
         self.lat, self.lng = lat, lng
         self.runtime = runtime
         self.tz = tz              # the place's zone, or None for the machine's
         self.hours_at = hours_at  # callable(moment) -> the traditional hours, or None
+        self.hours_for = hours_for   # callable(lat, lng, tz, country) -> an hours_at
         self.dst = dst
         self.location_label = location_label
         self.year = year          # the year view is up
         self.text = show_text     # the supporting text is showing
         self.minutes = 0          # the day view's scrub
+        self._corner = 0          # the cells the corner's place and clock take
+        self._start_menu(place or location_label, country, align="right")
 
     @property
     def help_view(self):
@@ -41,21 +50,42 @@ class SunshineApp(LiveApp):
     def title(self):
         return window_title('sunshine', self.location_label)
 
+    def _moved(self):
+        self.location_label = self.place
+        self.tz = self.zone
+        if self.hours_for is not None:
+            self.hours_at = self.hours_for(self.lat, self.lng, self.zone, self.country)
+
+    def _on_place(self, col, row):
+        # The place gives way to the clock where the corner is short of
+        # room, and the clock is then the way to the menu.
+        return row == 1 and get_terminal_size()[0] - self._corner <= col
+
     def render(self, mouse_pos=None, **_):
+        self._take_place()
+        cols, rows = get_terminal_size()
+        frame = self._view(None if self.menu_open else mouse_pos, cols)
+        return self._with_menu(frame, cols, rows)
+
+    def _view(self, mouse_pos, cols):
         # The loop's offset_minutes goes unused: the day view keeps its
         # own scrub (step), which the year view leaves where it was.
         fullscreen = self.runtime.live
+        now = self._now()
+        if self.minutes and not self.year:
+            now = now + timedelta(minutes=self.minutes)
+        label = self.location_label
+        if self.locations is not None and label and self.text:
+            label += " \u25bc"
+        self._corner = visible_len(corner_label(label, clock_label(now, self.runtime), cols))
         if self.year:
             from linecast.sunshine.year import render_year
             return render_year(
-                self.lat, self.lng, self.now_fn(), self.runtime, tz=self.tz,
+                self.lat, self.lng, now, self.runtime, tz=self.tz,
                 fullscreen=fullscreen, dst=self.dst,
-                location_label=self.location_label, mouse_pos=mouse_pos,
+                location_label=label, mouse_pos=mouse_pos,
                 show_text=self.text,
             )
-        now = self.now_fn()
-        if self.minutes:
-            now = now + timedelta(minutes=self.minutes)
         doy = now.timetuple().tm_yday
         now_hour = now.hour + now.minute / 60 + now.second / 3600
         return render(
@@ -67,7 +97,7 @@ class SunshineApp(LiveApp):
             offset_minutes=self.minutes,
             runtime=self.runtime,
             tz_offset_h=day_offset(now.date(), now.tzinfo),
-            location_label=self.location_label,
+            location_label=label,
             now=now,
             hours=self.hours_at(now) if self.hours_at else None,
             show_text=self.text,
@@ -80,6 +110,8 @@ class SunshineApp(LiveApp):
         return True
 
     def intercept(self, action):
+        if super().intercept(action):
+            return True
         if action == "fwd":
             return self.step(1)
         if action == "back":
@@ -89,8 +121,9 @@ class SunshineApp(LiveApp):
             return True
         return False
 
-    def on_wheel(self, direction, _col, _row):
-        return self.step(direction)
+    def on_wheel(self, direction, col, row):
+        answer = super().on_wheel(direction, col, row)
+        return self.step(direction) if answer is NotImplemented else answer
 
     def on_action(self, key):
         if key == "t":
@@ -99,4 +132,4 @@ class SunshineApp(LiveApp):
         if key in ("v", "y"):
             self.year = not self.year
             return True
-        return False
+        return super().on_action(key)

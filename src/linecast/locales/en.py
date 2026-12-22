@@ -543,6 +543,7 @@ LOCATIONS = {
     "save": "Save {name} as default",
     "saved": "Saved {name} as the default for all views.",
     "save_failed": "Could not save the default location. Please try again.",
+    "place_failed": "Could not load {name}. Please try again.",
 }
 
 

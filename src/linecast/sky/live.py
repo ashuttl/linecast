@@ -32,6 +32,7 @@ from linecast.sky.view import render
 from linecast.terminal.framebuffer import cell_aspect, get_terminal_size
 from linecast._i18n import lang_of
 from linecast.sky.picker import CulturePicker, picker_overlay
+from linecast.weather.location_menu import PlaceMenu
 from linecast.sky.search import (
     SkySearch, Target, describe_rising, next_rising, search_overlay,
 )
@@ -235,7 +236,7 @@ class Camera:
         return True
 
 
-class SkyApp(LiveApp):
+class SkyApp(PlaceMenu, LiveApp):
     """The live sky view: a camera, a clock that can run, and the keys."""
 
     interval = 60
@@ -245,7 +246,7 @@ class SkyApp(LiveApp):
     help_view = 'sky'
 
     def __init__(self, now_fn, lat, lng, runtime, facing=None, fov=FOV_DEFAULT,
-                 location_label="", aim=None, culture=None):
+                 location_label="", aim=None, culture=None, place="", country=""):
         self.now_fn = now_fn
         self.lat, self.lng = lat, lng
         self.runtime = runtime
@@ -253,7 +254,7 @@ class SkyApp(LiveApp):
         self.culture = culture
         self.search = SkySearch(runtime, culture=culture)
         self.picker = CulturePicker(lang_of(runtime))
-        self._panel_was_open = False
+        self._start_menu(place or location_label, country)
         self.minutes = 0            # the scrub, whole minutes
         self.played = 0.0           # seconds added by play
         self.speed = None           # seconds per second while playing
@@ -273,13 +274,27 @@ class SkyApp(LiveApp):
     def title(self):
         return window_title('sky', self.location_label)
 
+    # -- the location menu (PlaceMenu) ------------------------------------
+    def _moved(self):
+        # The camera stays as it is: the same way up and the same
+        # direction, seen from the new place at the same moment.
+        self.location_label = self.place
+
+    def _on_place(self, col, row):
+        from linecast.sky import view
+        return view.on_place(col, row)
+
+    def help_rows(self):
+        # `/` searches the sky; the menu has its own search, a key further in
+        return super().help_rows()[:1]
+
     # -- time ------------------------------------------------------------
     def moment(self):
         """The shown moment: now, moved by the scrub and the play, counted
         in the minutes that pass and not on the wall clock, which skips or
         repeats an hour on the night the clocks change."""
         from datetime import timedelta, timezone
-        now = self.now_fn()
+        now = self._now()
         moved = timedelta(minutes=self.minutes, seconds=self.played)
         if now.tzinfo is None:
             return now + moved
@@ -336,7 +351,7 @@ class SkyApp(LiveApp):
         rising, and the view turns to the thing."""
         from datetime import timezone
         when, target = self.search.jump
-        now = self.now_fn()
+        now = self._now()
         if now.tzinfo is not None:
             # as instants: two times on one zone's clock subtract by the
             # wall, an hour out across a change of clock
@@ -358,6 +373,7 @@ class SkyApp(LiveApp):
 
     # -- hooks -----------------------------------------------------------
     def render(self, offset_minutes=0, mouse_pos=None, **_):
+        self._take_place()
         view = self.camera.view()._replace(culture=self.culture)
         now = self.moment()
         cols, rows = get_terminal_size()
@@ -365,28 +381,26 @@ class SkyApp(LiveApp):
         self.camera.focal = focal_length(self.camera.graph_w, view.fov)
         self.camera.aspect = cell_aspect() / 2.0
         panel = self.search.open or self.picker.open
+        label = self.location_label
+        if self.locations is not None and label:
+            label += " \u25bc"
         frame = render(now, self.lat, self.lng, self.runtime, view, fullscreen=True,
                        offset_minutes=self.offset_minutes(),
-                       mouse_pos=None if panel else mouse_pos,
-                       location_label=self.location_label, speed=self.speed)
-        if panel:
-            # The panel owns the keys; motion reporting is off while one
-            # is open, since a torn motion sequence reads as ESC.
-            self._panel_was_open = True
-            if self.search.open:
-                floating = search_overlay(self.search, cols, rows, self.runtime)
-            else:
-                floating = picker_overlay(self.picker, cols, rows, self.runtime)
-            return _live.overlay(frame, floating, motion=False)
-        if self._panel_was_open:
-            self._panel_was_open = False
-            return _live.overlay(frame, motion=True)
-        return frame
+                       mouse_pos=None if panel or self.menu_open else mouse_pos,
+                       location_label=label, speed=self.speed)
+        floating = ""
+        if self.search.open:
+            floating = search_overlay(self.search, cols, rows, self.runtime)
+        elif self.picker.open:
+            floating = picker_overlay(self.picker, cols, rows, self.runtime)
+        return self._with_menu(frame, cols, rows, floating, panel)
 
     def text_mode(self):
-        return self.search.open
+        return self.search.open or super().text_mode()
 
     def intercept(self, action):
+        if super().intercept(action):
+            return True
         if self.search.open:
             result = self.search.handle(action)
             if isinstance(result, Target):
@@ -413,7 +427,15 @@ class SkyApp(LiveApp):
             return True
         return False
 
-    def on_wheel(self, direction, _col, _row):
+    def on_click(self, col, row):
+        if self.search.open or self.picker.open:
+            return False
+        return super().on_click(col, row)
+
+    def on_wheel(self, direction, col, row):
+        answer = super().on_wheel(direction, col, row)
+        if answer is not NotImplemented:
+            return answer
         if self.picker.open:
             self.picker.move(-direction)
             self.set_culture(self.picker.value)
@@ -422,6 +444,8 @@ class SkyApp(LiveApp):
         return True
 
     def on_action(self, key):
+        if super().on_action(key):
+            return True
         cam = self.camera
         if key in ("w", "a", "s", "d"):
             horizontal, vertical = {"w": (0, 1), "a": (-1, 0),
@@ -462,7 +486,7 @@ class SkyApp(LiveApp):
         return changed
 
     def on_drag(self, dcol, drow, done):
-        if self.picker.open:
+        if self.picker.open or self.menu_open:
             return False
         if done:
             moved = self.camera.release()
@@ -472,6 +496,7 @@ class SkyApp(LiveApp):
         return self.camera.drag(dcol, drow)
 
     def stop(self):
+        super().stop()
         with self._clock_lock:
             self.speed = None
         self.camera._coast = self.camera._settle = None

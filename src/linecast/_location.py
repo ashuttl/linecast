@@ -383,12 +383,17 @@ def location_tzinfo(lat: float | None, lng: float | None) -> tzinfo | None:
     (offline with a cold cache) or the zone database lacks the name.
     Cached for 30 days per location, and looked up once a run.
     """
-    machine_tz = machine_tzinfo()
     if lat is None or lng is None:
-        return machine_tz
+        return machine_tzinfo()
+    return place_tzinfo(lat, lng) or machine_tzinfo()
 
+
+def place_tzinfo(lat: float, lng: float, again: bool = False) -> tzinfo | None:
+    """location_tzinfo's answer where there is one, else None.  *again*
+    asks anew where the run's one lookup came to nothing: for a place
+    the reader has chosen a second time."""
     cache_file = cache_dir(f"timezone_{location_cache_key(lat, lng)}.json")
-    if cache_file.name not in _zones:
+    if cache_file.name not in _zones or (again and not _zones[cache_file.name]):
         url = (
             "https://api.open-meteo.com/v1/forecast"
             f"?latitude={lat}&longitude={lng}&timezone=auto"
@@ -408,4 +413,4 @@ def location_tzinfo(lat: float | None, lng: float | None) -> tzinfo | None:
             return ZoneInfo(tz_name)
         except Exception as exc:
             log_failure("tz", f"lookup of {tz_name}", exc, fallback="machine timezone")
-    return machine_tz
+    return None

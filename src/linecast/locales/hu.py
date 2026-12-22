@@ -492,6 +492,7 @@ LOCATIONS = {
     "save": "{name} mentése alapértelmezettként",
     "saved": "{name} lett az alapértelmezett hely minden nézetben.",
     "save_failed": "Nem sikerült menteni az alapértelmezett helyet. Próbálja újra.",
+    "place_failed": "Nem sikerült betölteni: {name}. Próbálja újra.",
 }
 
 

@@ -492,6 +492,7 @@ LOCATIONS = {
     "save": "Saglabāt kā noklusējumu: {name}",
     "saved": "Noklusējuma vieta visiem skatiem: {name}.",
     "save_failed": "Neizdevās saglabāt noklusējuma vietu. Lūdzu, mēģiniet vēlreiz.",
+    "place_failed": "Neizdevās ielādēt: {name}. Lūdzu, mēģiniet vēlreiz.",
 }
 
 

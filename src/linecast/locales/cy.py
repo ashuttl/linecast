@@ -456,6 +456,7 @@ LOCATIONS = {
     "save": "Cadw {name} fel y rhagosodiad",
     "saved": "Cadwyd {name} fel y rhagosodiad ar gyfer pob golwg.",
     "save_failed": "Nid oedd modd cadw'r lleoliad rhagosodedig. Rhowch gynnig arall arni.",
+    "place_failed": "Nid oedd modd llwytho {name}. Rhowch gynnig arall arni.",
 }
 
 

@@ -400,6 +400,7 @@ LOCATIONS = {
     "save": "Ustaw {name} jako domyślną",
     "saved": "{name} to domyślna lokalizacja dla wszystkich widoków.",
     "save_failed": "Nie udało się zapisać domyślnej lokalizacji. Spróbuj ponownie.",
+    "place_failed": "Nie udało się wczytać: {name}. Spróbuj ponownie.",
 }
 
 

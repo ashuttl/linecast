@@ -408,6 +408,7 @@ LOCATIONS = {
     "save": "Tallenna {name} oletukseksi",
     "saved": "{name} on tallennettu kaikkien näkymien oletuspaikaksi.",
     "save_failed": "Oletuspaikkaa ei voitu tallentaa. Yritä uudelleen.",
+    "place_failed": "Paikkaa {name} ei voitu ladata. Yritä uudelleen.",
 }
 
 

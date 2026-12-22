@@ -343,6 +343,7 @@ LOCATIONS = {
     "save": "Đặt {name} làm mặc định",
     "saved": "Đã lưu {name} làm địa điểm mặc định cho mọi chế độ xem.",
     "save_failed": "Không thể lưu địa điểm mặc định. Vui lòng thử lại.",
+    "place_failed": "Không thể tải {name}. Vui lòng thử lại.",
 }
 
 

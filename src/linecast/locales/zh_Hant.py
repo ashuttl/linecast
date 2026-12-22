@@ -336,6 +336,7 @@ LOCATIONS = {
     "save": "將{name}設為預設地點",
     "saved": "已將{name}儲存為所有檢視的預設地點。",
     "save_failed": "無法儲存預設地點。請重試。",
+    "place_failed": "無法載入{name}。請重試。",
 }
 
 

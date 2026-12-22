@@ -343,6 +343,7 @@ LOCATIONS = {
     "save": "{name} als standaard opslaan",
     "saved": "{name} is de standaardlocatie voor alle weergaven.",
     "save_failed": "De standaardlocatie kon niet worden opgeslagen. Probeer opnieuw.",
+    "place_failed": "{name} kon niet worden geladen. Probeer opnieuw.",
 }
 
 

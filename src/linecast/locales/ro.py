@@ -362,6 +362,7 @@ LOCATIONS = {
     "save": "Setează {name} ca implicit",
     "saved": "{name} este locul implicit pentru toate vizualizările.",
     "save_failed": "Nu s-a putut salva locul implicit. Încercați din nou.",
+    "place_failed": "Nu s-a putut încărca {name}. Încercați din nou.",
 }
 
 

@@ -342,6 +342,7 @@ LOCATIONS = {
     "save": "Gem {name} som standard",
     "saved": "{name} er gemt som standardsted for alle visninger.",
     "save_failed": "Kunne ikke gemme standardstedet. Prøv igen.",
+    "place_failed": "Kunne ikke indlæse {name}. Prøv igen.",
 }
 
 

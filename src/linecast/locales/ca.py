@@ -478,6 +478,7 @@ LOCATIONS = {
     "save": "Desa {name} com a ubicació per defecte",
     "saved": "{name} és ara la ubicació per defecte de totes les vistes.",
     "save_failed": "No s'ha pogut desar la ubicació per defecte. Torneu-ho a provar.",
+    "place_failed": "No s'ha pogut carregar {name}. Torneu-ho a provar.",
 }
 
 

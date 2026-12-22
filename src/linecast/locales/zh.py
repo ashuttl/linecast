@@ -339,6 +339,7 @@ LOCATIONS = {
     "save": "将{name}设为默认地点",
     "saved": "已将{name}保存为所有视图的默认地点。",
     "save_failed": "无法保存默认地点。请重试。",
+    "place_failed": "无法加载{name}。请重试。",
 }
 
 

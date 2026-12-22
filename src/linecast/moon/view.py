@@ -522,6 +522,7 @@ class _Corners(NamedTuple):
     year_head: list
     year_rows: list
     back: str | None        # the way back to now, while scrubbed
+    place: str = ""         # where the Moon is seen from, when that needs saying
 
     def what(self, short):
         """The phase line and the illumination, and the calendar's
@@ -542,7 +543,8 @@ class _Corners(NamedTuple):
         return block
 
     def day(self, wait):
-        block = _table(self.day_head, _in_order(self.day_rows), wait)
+        head = [[(self.place, PANEL_TEXT_RGB, False)]] if self.place else []
+        block = _table(head + self.day_head, _in_order(self.day_rows), wait)
         if self.back is not None:
             block.append([(self.back, PANEL_MUTED_RGB, False)])
         return block
@@ -571,7 +573,7 @@ class _Corners(NamedTuple):
         ]
 
 
-def _corners(moon, found, ctx, offset_minutes):
+def _corners(moon, found, ctx, offset_minutes, place=""):
     """The panel's _Corners for the Moon's _Facts *moon*, read through
     calendar *found* (moon.readings; None for none) at *ctx*, scrubbed
     *offset_minutes* from now."""
@@ -697,11 +699,32 @@ def _corners(moon, found, ctx, offset_minutes):
                            year_now)],
         year_rows=year_rows,
         back=ts('space_to_now', runtime) if offset_minutes else None,
+        place=place,
     )
 
 
+# The place's name in the last frame, as (row, first column, last), 1-based;
+# None where it was not shown.
+_place_spot = None
+
+
+def _spot_of(text, overlays):
+    """Where *text* was laid in *overlays*, as _place_spot has it, or None."""
+    laid, width = cells(text)
+    for x, row in overlays:
+        if all(overlays.get((x + off, row), ("",))[0] == glyph for off, glyph in laid):
+            return row + 1, x + 1, x + width
+    return None
+
+
+def on_place(col, row):
+    """Whether a click there is on the place's name."""
+    return (_place_spot is not None and row == _place_spot[0]
+            and _place_spot[1] <= col <= _place_spot[2])
+
+
 def render(now_local, lat, lng, runtime, fullscreen=False, offset_minutes=0,
-           calendar_name=None, israel=False, turn=None, show_text=True):
+           calendar_name=None, israel=False, turn=None, show_text=True, place=""):
     """Build the full-screen moon display: disc plus info lines.
 
     One layout at every size: the Moon in the middle of the sky, and the
@@ -711,7 +734,8 @@ def render(now_local, lat, lng, runtime, fullscreen=False, offset_minutes=0,
     the way the user has dragged the disc round, or None. *show_text*
     False leaves the Moon alone in its sky, at its bare size.
     *calendar_name* is the traditional calendar main() resolved, or
-    None for none.
+    None for none. *place* is the name of the place the Moon is seen
+    from, set over the day's corner, or "" to leave it unsaid.
     """
     moon = _moon_facts(now_local, lat, lng, runtime)
     rotation = turn.matrix() if turn is not None else None
@@ -736,11 +760,13 @@ def render(now_local, lat, lng, runtime, fullscreen=False, offset_minutes=0,
     # With the text put away, no corner has anything in it.
     if show_text:
         ctx = context(now_local, lat, lng, runtime, calendar_name, israel)
-        forms = _corners(moon, reading(calendar_name), ctx, offset_minutes).forms()
+        forms = _corners(moon, reading(calendar_name), ctx, offset_minutes, place).forms()
     else:
         forms = [(0.0, lambda: ([], [], [], []))]
     aspect = cell_aspect() / 2.0   # a sub-pixel's height in cell widths
     radius, overlays = _fit_corners(forms, graph_w, graph_h, aspect)
+    global _place_spot
+    _place_spot = _spot_of(place, overlays) if place else None
     cx, cy = graph_w // 2, graph_h   # the middle of the sky, in sub-pixels down
 
     fb = Framebuffer(graph_w, graph_h, bg_color=SKY_RGB)
@@ -815,7 +841,8 @@ def main():
 
     from linecast.moon.live import MoonApp
     app = MoonApp(_now, lat, lng, runtime, calendar_name=cal, israel=israel,
-                  country=country, month=args.month, show_text=not args.no_text)
+                  country=country, month=args.month, show_text=not args.no_text,
+                  place=label, away=bool(args.location))
     if not runtime.live:
         from linecast.terminal.live import print_view
         print_view(app.render)
@@ -828,7 +855,6 @@ def main():
     # has no names in (_geocode.place_label). It is asked off the loop,
     # so opening help never waits on the network; until it answers, the
     # label or the coordinates stand alone.
-    app.place = label
     if not app.place or runtime.lang in GEOCODER_UNTRANSLATED:
         threading.Thread(target=app.name_the_place, daemon=True).start()
     app.run()

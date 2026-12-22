@@ -194,11 +194,12 @@ def _clip(text, width):
 
 def render_calendar(now_local, lat, lng, runtime, month_offset=0,
                     fullscreen=False, mouse_pos=None, calendar_name=None,
-                    israel=False):
+                    israel=False, place=""):
     """Build the calendar view: a month grid of shaded phase discs.
 
     *calendar_name* is the traditional calendar main() resolved, or
-    None for none."""
+    None for none. *place* is the name of the place the Moon is seen
+    from, set at the end of the title row where there is room, or ""."""
     from linecast.moon import disc
     from linecast.moon import palette as moon_palette  # rebuilt on theme reload
     from linecast._runtime import install_banner
@@ -298,7 +299,13 @@ def render_calendar(now_local, lat, lng, runtime, month_offset=0,
     if span:
         tx = _put(overlays, tx, 0, span, T, max_x=graph_w)
     if aside:
-        _put(overlays, tx, 0, aside, D, max_x=graph_w)
+        tx = _put(overlays, tx, 0, aside, D, max_x=graph_w)
+    global _place_spot
+    _place_spot = None
+    px = left + grid_w - 1 - visible_len(place)
+    if place and px >= tx + 2:
+        _put(overlays, px, 0, place, T, max_x=graph_w)
+        _place_spot = (1, px + 1, px + visible_len(place))
 
     # Weekday header, dim, one label over each column of numbers.
     day_names = table_for(DAY_NAMES, lang)
@@ -455,6 +462,16 @@ class _Grid(NamedTuple):
 
 
 _last_grid = None   # the last rendered grid's _Grid, for clicked_day
+
+
+# The place's name in the last frame, as moon.view keeps its own
+_place_spot = None
+
+
+def on_place(col, row):
+    """Whether a click there is on the place's name."""
+    return (_place_spot is not None and row == _place_spot[0]
+            and _place_spot[1] <= col <= _place_spot[2])
 
 
 def clicked_day(col, row):

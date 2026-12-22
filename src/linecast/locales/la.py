@@ -489,6 +489,7 @@ LOCATIONS = {
     "save": "Serva {name} ut locum praefinitum",
     "saved": "{name} nunc locus praefinitus est omnium conspectuum.",
     "save_failed": "Locus praefinitus servari non potuit. Rursus conare, quaeso.",
+    "place_failed": "{name} onerari non potuit. Rursus conare, quaeso.",
 }
 
 

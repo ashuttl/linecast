@@ -482,11 +482,15 @@ def main():
         except Exception:
             hours_country = None
 
-    def _hours(now):
-        if hours_system is None:
-            return None
-        return hours_now(hours_system, now, lat, lng, tz, hours_variant,
-                         country=hours_country)[0]
+    def _hours_for(lat, lng, tz, country):
+        """The hours at a moment, for one place."""
+        def _hours(now):
+            if hours_system is None:
+                return None
+            return hours_now(hours_system, now, lat, lng, tz, hours_variant,
+                             country=country)[0]
+        return _hours
+    _hours = _hours_for(lat, lng, tz, hours_country)
 
     if runtime.json_mode:
         import json
@@ -516,13 +520,14 @@ def main():
     # labeled a place-name override; otherwise the (cached) reverse
     # geocoder names the coordinates, as radar does.
     from linecast._geocode import place_label
-    location_label = (place_label(lat, lng, label, runtime.lang).split(",")[0].strip()
-                      or f"{lat:.2f},{lng:.2f}")
+    place = place_label(lat, lng, label, runtime.lang)
+    location_label = place.split(",")[0].strip() or f"{lat:.2f},{lng:.2f}"
 
     from linecast.sunshine.live import SunshineApp
     app = SunshineApp(_now, lat, lng, runtime, tz=tz, hours_at=_hours,
                       year=getattr(args, "year", False), dst=getattr(args, "dst", False),
-                      location_label=location_label, show_text=not args.no_text)
+                      location_label=location_label, show_text=not args.no_text,
+                      hours_for=_hours_for, place=place, country=country)
     if not runtime.live:
         from linecast.terminal.live import print_view
         print_view(app.render)

@@ -113,9 +113,9 @@ class TestHelp:
     def test_help_follows_the_view(self, app):
         from linecast.terminal.help import entries
         panel = app.help_panel()
-        assert panel.content(100, 30) == entries("sunshine", "en")
+        assert panel.content(100, 30) == app.help_rows() + entries("sunshine", "en")
         app.on_action("v")
-        assert panel.content(100, 30) == entries("sunshine_year", "en")
+        assert panel.content(100, 30) == app.help_rows() + entries("sunshine_year", "en")
 
 
 class TestRun:
@@ -134,9 +134,9 @@ class TestRun:
         assert order == ["calibrate", "loop"]
         assert seen["render"].__self__ is app
         assert seen["mouse"] is True and seen["interval"] == 60
-        # No drag hook, so the loop tracks no press and there are no clicks
-        assert {"intercept", "on_wheel", "on_action"} <= set(seen)
-        assert "on_drag" not in seen and "on_click" not in seen
+        assert {"intercept", "on_wheel", "on_action", "on_click"} <= set(seen)
+        # The loop tells a click by tracking the press, but nothing drags
+        assert seen["on_drag"](5, 0, False) is False
 
 
 @pytest.mark.parametrize("year", [False, True])

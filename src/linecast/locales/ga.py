@@ -475,6 +475,7 @@ LOCATIONS = {
     "save": "Sábháil mar réamhshocrú: {name}",
     "saved": "Sábháladh mar réamhshocrú do gach amharc: {name}.",
     "save_failed": "Níorbh fhéidir an suíomh réamhshocraithe a shábháil. Bain triail eile as.",
+    "place_failed": "Níorbh fhéidir {name} a luchtú. Bain triail eile as.",
 }
 
 

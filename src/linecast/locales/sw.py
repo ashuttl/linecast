@@ -402,6 +402,7 @@ LOCATIONS = {
     "save": "Hifadhi {name} kama chaguomsingi",
     "saved": "{name} imehifadhiwa kama eneo chaguomsingi kwa mionekano yote.",
     "save_failed": "Haikuweza kuhifadhi eneo chaguomsingi. Tafadhali jaribu tena.",
+    "place_failed": "Haikuweza kupakia {name}. Tafadhali jaribu tena.",
 }
 
 

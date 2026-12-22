@@ -480,6 +480,7 @@ LOCATIONS = {
     "save": "Padaryti numatytąja: {name}",
     "saved": "Numatytoji vieta visuose rodiniuose: {name}.",
     "save_failed": "Nepavyko išsaugoti numatytosios vietos. Bandykite dar kartą.",
+    "place_failed": "Nepavyko įkelti: {name}. Bandykite dar kartą.",
 }
 
 

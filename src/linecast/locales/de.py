@@ -346,6 +346,7 @@ LOCATIONS = {
     "save": "{name} als Standard speichern",
     "saved": "{name} ist jetzt der Standardort für alle Ansichten.",
     "save_failed": "Der Standardort konnte nicht gespeichert werden. Bitte erneut versuchen.",
+    "place_failed": "{name} konnte nicht geladen werden. Bitte erneut versuchen.",
 }
 
 

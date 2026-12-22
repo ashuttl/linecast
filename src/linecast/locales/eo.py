@@ -359,6 +359,7 @@ LOCATIONS = {
     "save": "Konservi {name} kiel defaŭlton",
     "saved": "{name} estas la defaŭlta loko por ĉiuj vidoj.",
     "save_failed": "Ne eblis konservi la defaŭltan lokon. Bonvolu reprovi.",
+    "place_failed": "Ne eblis ŝargi: {name}. Bonvolu reprovi.",
 }
 
 

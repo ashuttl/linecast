@@ -746,6 +746,10 @@ def render(now_local, lat, lng, runtime, view, fullscreen=False,
         room = max(0, graph_w - visible_len(help_label) - 2)
         status_labels = _status_line(scene, now_local, runtime, view, room, location_label,
                                      offset_minutes, speed, today, layout=True)
+        global _place_spot
+        shown = bool(location_label and status_labels
+                     and status_labels[0][1].startswith(location_label))
+        _place_spot = (graph_h, visible_len(location_label)) if shown else None
         status_labels.append((graph_w - visible_len(help_label), help_label))
         for x, text in status_labels:
             paint_text(fb, overlays, text, x, graph_h - 1, TEXT_RGB)
@@ -836,6 +840,16 @@ def render(now_local, lat, lng, runtime, view, fullscreen=False,
     if hint:
         lines.append(hint)
     return _live.overlay("\n".join(lines), floating)
+
+
+# The place in the last frame's bottom row, as (row, width), 1-based from
+# the left edge, or None where the row had no room for it.
+_place_spot = None
+
+
+def on_place(col, row):
+    """Whether a click there is on the place's name."""
+    return _place_spot is not None and row == _place_spot[0] and col <= _place_spot[1]
 
 
 def _status_line(scene, now_local, runtime, view, width, location_label,
@@ -1009,7 +1023,7 @@ def main():
     runtime = RuntimeConfig.from_sources(args)
     set_current(runtime)
 
-    lat, lng, _country, label, runtime = place_for(
+    lat, lng, country, label, runtime = place_for(
         args, runtime, zone=True, name=not (runtime.json_mode or runtime.oneline))
 
     tz = location_tzinfo(lat, lng) if location_is_pinned(args.location) else machine_tzinfo()
@@ -1062,7 +1076,9 @@ def main():
         return
 
     from linecast.sky.live import SkyApp, place_name
-    label = place_name(lat, lng, label, lang=runtime.lang)
+    from linecast._geocode import place_label
+    place = place_label(lat, lng, label, runtime.lang)
+    label = place_name(lat, lng, place, lang=runtime.lang)
     if not runtime.live:
         now = _now()
         cols, rows = get_terminal_size()
@@ -1073,7 +1089,7 @@ def main():
             print(rising, file=sys.stderr)
         return
     app = SkyApp(_now, lat, lng, runtime, facing=facing, fov=fov, location_label=label,
-                 aim=aim, culture=culture)
+                 aim=aim, culture=culture, place=place, country=country)
     if rising:
         app.open_search_on(args.at, target)
     app.run()

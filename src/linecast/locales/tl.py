@@ -430,6 +430,7 @@ LOCATIONS = {
     "save": "I-save ang {name} bilang default",
     "saved": "Na-save ang {name} bilang default ng lahat ng view.",
     "save_failed": "Hindi ma-save ang default na lokasyon. Pakisubukang muli.",
+    "place_failed": "Hindi ma-load ang {name}. Pakisubukang muli.",
 }
 
 

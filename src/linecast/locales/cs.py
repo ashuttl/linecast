@@ -411,6 +411,7 @@ LOCATIONS = {
     "save": "Uložit {name} jako výchozí",
     "saved": "{name} je výchozí místo pro všechna zobrazení.",
     "save_failed": "Nepodařilo se uložit výchozí místo. Zkuste to znovu.",
+    "place_failed": "Nepodařilo se načíst: {name}. Zkuste to znovu.",
 }
 
 

@@ -386,6 +386,7 @@ LOCATIONS = {
     "save": "{name} varsayılan olsun",
     "saved": "{name} tüm görünümler için varsayılan konum olarak kaydedildi.",
     "save_failed": "Varsayılan konum kaydedilemedi. Lütfen tekrar deneyin.",
+    "place_failed": "{name} yüklenemedi. Lütfen tekrar deneyin.",
 }
 
 

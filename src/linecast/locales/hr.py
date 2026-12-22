@@ -453,6 +453,7 @@ LOCATIONS = {
     "save": "Postavi kao zadano: {name}",
     "saved": "{name} je sada zadano mjesto za sve prikaze.",
     "save_failed": "Zadano mjesto se nije moglo spremiti. Pokušajte ponovno.",
+    "place_failed": "Učitavanje nije uspjelo: {name}. Pokušajte ponovno.",
 }
 
 

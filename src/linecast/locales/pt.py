@@ -375,6 +375,7 @@ LOCATIONS = {
     "save": "Usar {name} como padrão",
     "saved": "{name} é o local padrão para todas as visualizações.",
     "save_failed": "Não foi possível salvar o local padrão. Tente novamente.",
+    "place_failed": "Não foi possível carregar {name}. Tente novamente.",
 }
 
 

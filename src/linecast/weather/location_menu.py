@@ -1,4 +1,4 @@
-"""The location menu's part in a live view, for weather, tides and radar.
+"""The location menu's part in a live view.
 
 The menu itself, with the recent places and the search, is
 weather/locations.py; this is what a view does with it.  It is kept
@@ -27,7 +27,8 @@ class LocationMenu:
     """The location menu of a live view, mixed in before LiveApp: `l` or
     a click on the place opens it, `/` opens it on the search, and a
     place chosen from it loads in the background while the view keeps
-    painting the place it has.  Weather, tides and radar have it.
+    painting the place it has.  Weather, tides and radar have it, and
+    the views of the sky through PlaceMenu.
 
     The view sets `locations` (a LocationPicker), `_state_lock`,
     `_generation`, `_loading`, `_location_result`, `_location_worker`
@@ -181,3 +182,90 @@ class LocationMenu:
         self.locations.close()
         with self._state_lock:
             self._generation += 1
+
+
+class PlaceMenu(LocationMenu):
+    """The location menu of a view that needs only where a place is and
+    what its clock says: moon, sky and sunshine, which work out the rest.
+
+    The view has `now_fn`, `lat`, `lng` and `runtime`, calls
+    _start_menu() when it is made, and in render() _take_place() first
+    and _with_menu() last.  It reads the time from _now(), and *place*
+    is the shown place's name, "" for one that has none.
+    """
+
+    place = ""
+    country = ""
+    zone = None        # the zone of a place chosen here; None is now_fn's
+    locations = None   # no menu in a frame that is only printed
+    _panel_was_open = False
+
+    def _start_menu(self, place="", country="", align="left"):
+        self.place, self.country = place, country or ""
+        if not self.runtime.live:
+            return
+        from linecast.weather.locations import LocationPicker
+        self._state_lock = threading.RLock()
+        self._generation = 0
+        self._loading = self._location_result = self._location_worker = None
+        self.locations = LocationPicker(self.runtime.lang, align=align)
+        self._update_location_picker()
+
+    @property
+    def menu_open(self):
+        return self.locations is not None and self.locations.active
+
+    def _now(self):
+        now = self.now_fn()
+        return now if self.zone is None else now.astimezone(self.zone)
+
+    def _here(self):
+        return self.lat, self.lng
+
+    def _label(self):
+        return self.place or f"{self.lat:.2f}, {self.lng:.2f}"
+
+    def _load_place(self, place, stale):
+        """The place's time zone, without which its times would be told
+        on another place's clock, and its country."""
+        from linecast._fanout import Fanout
+        from linecast._geocode import reverse_geocode
+        from linecast._location import place_tzinfo
+        fanout = Fanout()
+        zone = fanout.submit(place_tzinfo, place.lat, place.lon, again=True)
+        named = fanout.submit(reverse_geocode, place.lat, place.lon)
+        return dict(
+            zone=fanout.settle(zone, "place time zone", tag="location",
+                               note="keep current location"),
+            country=fanout.settle(named, "place country", ("", "", ""), tag="location",
+                                  note="no country")[1] or "")
+
+    def _place_failed(self, place, result):
+        if isinstance(result, dict) and result["zone"] is not None:
+            return None
+        return ls("place_failed", self.runtime.lang, name=place.name)
+
+    def _commit_place(self, place, result):
+        self.lat, self.lng, self.place = place.lat, place.lon, place.name
+        self.zone, self.country = result["zone"], result["country"]
+        self._moved()
+
+    def _moved(self):
+        """What else the view keeps about the place, worked out again."""
+
+    def _take_place(self):
+        if self.locations is not None:
+            with self._state_lock:
+                self._finish_location()
+
+    def _with_menu(self, frame, cols, rows, panel="", panel_open=False):
+        """*frame* with the menu and its notes over it, and the view's own
+        *panel*.  Motion reporting is off while either is open, since a
+        torn motion sequence reads as ESC."""
+        if self.locations is None:
+            return frame
+        floating = self.menu_overlay(cols, rows) + panel
+        is_open = panel_open or self.menu_open
+        motion = False if is_open else True if self._panel_was_open else None
+        self._panel_was_open = is_open
+        return _live.overlay(frame, floating, motion=motion)

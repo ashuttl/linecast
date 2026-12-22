@@ -481,6 +481,7 @@ LOCATIONS = {
     "save": "Salvesta {name} vaikimisi asukohaks",
     "saved": "{name} on nüüd kõigi vaadete vaikimisi asukoht.",
     "save_failed": "Vaikimisi asukohta ei õnnestunud salvestada. Proovige uuesti.",
+    "place_failed": "Laadimine ebaõnnestus: {name}. Proovige uuesti.",
 }
 
 

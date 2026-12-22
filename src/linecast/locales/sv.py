@@ -343,6 +343,7 @@ LOCATIONS = {
     "save": "Spara {name} som standard",
     "saved": "{name} är sparad som standardplats för alla vyer.",
     "save_failed": "Kunde inte spara standardplatsen. Försök igen.",
+    "place_failed": "Kunde inte läsa in {name}. Försök igen.",
 }
 
 

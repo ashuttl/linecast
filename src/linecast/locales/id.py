@@ -336,6 +336,7 @@ LOCATIONS = {
     "save": "Simpan {name} sebagai bawaan",
     "saved": "{name} disimpan sebagai lokasi bawaan semua tampilan.",
     "save_failed": "Tidak dapat menyimpan lokasi bawaan. Silakan coba lagi.",
+    "place_failed": "Tidak dapat memuat {name}. Silakan coba lagi.",
 }
 
 

@@ -380,6 +380,7 @@ LOCATIONS = {
     "save": "Définir {name} par défaut",
     "saved": "{name} est le lieu par défaut de toutes les vues.",
     "save_failed": "Impossible d'enregistrer le lieu par défaut. Réessayez.",
+    "place_failed": "Impossible de charger {name}. Réessayez.",
 }
 
 

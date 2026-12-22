@@ -363,6 +363,7 @@ LOCATIONS = {
     "save": "Usar {name} por defecto",
     "saved": "{name} es la ubicación predeterminada de todas las vistas.",
     "save_failed": "No se pudo guardar la ubicación predeterminada. Inténtalo de nuevo.",
+    "place_failed": "No se pudo cargar {name}. Inténtalo de nuevo.",
 }
 
 

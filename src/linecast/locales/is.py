@@ -358,6 +358,7 @@ LOCATIONS = {
     "save": "Vista {name} sem sjálfgefinn stað",
     "saved": "{name} er sjálfgefinn staður í öllum sýnum.",
     "save_failed": "Ekki tókst að vista sjálfgefna staðinn. Reyndu aftur.",
+    "place_failed": "Ekki tókst að hlaða: {name}. Reyndu aftur.",
 }
 
 

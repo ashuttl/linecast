@@ -479,6 +479,7 @@ LOCATIONS = {
     "save": "Nastaviť ako predvolené: {name}",
     "saved": "{name} je teraz predvolené miesto pre všetky zobrazenia.",
     "save_failed": "Predvolené miesto sa nepodarilo uložiť. Skúste to znova.",
+    "place_failed": "Nepodarilo sa načítať: {name}. Skúste to znova.",
 }
 
 
