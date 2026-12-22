@@ -56,7 +56,7 @@ uvx linecast weather
 With nothing but curl:
 
 ```sh
-curl -sL https://raw.githubusercontent.com/ashutt1/linecast/main/get.sh | sh
+curl -sL https://raw.githubusercontent.com/ashuttl/linecast/main/get.sh | sh
 ```
 
 `pipx` and `pip` work too, and there are community packages in the [AUR](https://aur.archlinux.org/packages/linecast) and [nixpkgs](https://search.nixos.org/packages?channel=unstable&show=linecast).
