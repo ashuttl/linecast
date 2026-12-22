@@ -55,6 +55,25 @@ def _mode(monkeypatch, mode):
     monkeypatch.setitem(compose_map.__globals__, "color_mode", lambda: mode)
 
 
+class TestUnpaintedGround:
+    @pytest.mark.parametrize("mask, overlays", [
+        (0, {}), (0x01, {}), (0, {(1, 0): ("x", ROAD)})])
+    def test_it_does_not_take_its_neighbours_colour(self, monkeypatch, mask,
+                                                    overlays):
+        # sixteen colours have none to spare for the ground, which is
+        # left as the terminal's own: past a lake that has to be said
+        _mode(monkeypatch, "16")
+        monkeypatch.setitem(compose_map.__globals__, "RESET", "\033[0m")
+        navy = (0, 0, 128)
+        layer = FakeLayer([[0, mask, 0]], [[None, ROAD, None]])
+        line, = compose_map(_fills([(navy, navy), (None, None), (navy, navy)]),
+                            layer, overlays, 3, 1)
+        first, _, rest = line.partition(" ")
+        assert "\033[44m" in first
+        assert rest.startswith("\033[0m")
+        assert "\033[44m" in rest
+
+
 class TestComposeMapPriority:
     def test_priority_order_across_a_row(self):
         # col0: overlay over a braille dot -> the glyph wins;

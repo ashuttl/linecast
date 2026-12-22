@@ -7,6 +7,7 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 - All live views: Press `,` for settings: the language, and the units, clock and other settings the view uses. A choice takes effect at once and lasts until you quit; "Save changes" keeps it. The panel shows where each value comes from and the command that sets it.
 - Moon, Sky, Sunshine: Press `l` or click the place name to change location, as in the weather, tides, and radar views. Moon names the place when it is not your own.
 - Moon: Press `c` in the live view to choose a traditional calendar from a list, without restarting.
+- Maps: In terminals with 16 colors, water in the street map no longer spills over the land beside it.
 - Weather: The wind and rain bars under the hourly chart no longer have gaps between their rows in terminals that space lines more widely than the font.
 - Weather: The freezing line and the midnight lines stay in line with the rest of the hourly chart in terminals that draw braille wider than a character cell.
 - Weather: The forecast in words mentions gales up to a week ahead: "Rain on Thursday and Friday, heaviest on Thursday, with gusts to 54 mph." Before, it mentioned wind only in the next 24 hours.

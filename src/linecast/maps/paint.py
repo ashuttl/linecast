@@ -632,6 +632,7 @@ def compose_map(fills, layer, overlays, graph_w, height_cells,
     glyph_rows = _by_row(hot_glyphs) if hot_glyphs else {}
     lines = []
     cur_fg = cur_bg = None
+    laid = False        # whether a background is still in effect
     for cy in range(height_cells):
         top_row = fills[cy * 2]
         bot_row = fills[cy * 2 + 1]
@@ -670,6 +671,13 @@ def compose_map(fills, layer, overlays, graph_w, height_cells,
                         if c is not None:
                             stroke = c
             painted = ut is not None and ub is not None
+            if painted:
+                laid = not plain
+            elif laid:
+                # the terminal's own background, not the last cell's
+                append(reset)
+                cur_fg = cur_bg = None
+                laid = False
             if ov is None and not mask:
                 if painted and not plain:
                     code = bgs[ut]
@@ -715,6 +723,7 @@ def compose_map(fills, layer, overlays, graph_w, height_cells,
                     append(f"{bold}{ch}{reset}")
                     if forgets:
                         cur_fg = cur_bg = None
+                        laid = False
                 else:
                     append(ch)
                 continue
@@ -728,6 +737,7 @@ def compose_map(fills, layer, overlays, graph_w, height_cells,
                 append(f"{bold}{chr(0x2800 + mask)}{reset}")
                 if forgets:
                     cur_fg = cur_bg = None
+                    laid = False
                 continue
             if dusk_row is not None:
                 stroke = dim_ink(stroke, dusk_row[cx])
@@ -740,6 +750,7 @@ def compose_map(fills, layer, overlays, graph_w, height_cells,
         append(reset)
         if reset:
             cur_fg = cur_bg = None
+            laid = False
         lines.append("".join(parts))
     return lines
 
