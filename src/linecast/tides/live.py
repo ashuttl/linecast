@@ -35,8 +35,8 @@ from linecast.tides.providers import (
     NOAA, PROVIDERS, TIDECHECK, provider_for_id, unnamed_station,
 )
 from linecast.tides.stations import (
-    _AHEAD_S, _Ahead, _fetch_station, _find_matching_stations, _search_stations,
-    _station_details, _station_for_location, _station_now,
+    _AHEAD_S, _Ahead, _fetch_conditions, _fetch_station, _find_matching_stations,
+    _search_stations, _station_details, _station_for_location, _station_now,
 )
 from linecast.tides.view import (
     _live_window_hours, _live_window_start, _render_header_line, pill_width, render,
@@ -65,6 +65,9 @@ class TidesApp(LocationMenu, _live.LiveApp):
     # A month or year that could not be had waits this long before it is
     # asked for again, so a dead network is not asked on every repaint
     LONG_HOLD = 30.0
+    # The footer's conditions are asked for again this often, in seconds:
+    # as long as a water temperature is kept on disk
+    CONDITIONS_EVERY = 900
 
     def __init__(self, provider, station_id, station_name, station_meta,
                  station_tz, runtime, predictions, hilo, fetched_start,
@@ -81,6 +84,8 @@ class TidesApp(LocationMenu, _live.LiveApp):
         self.fetched_end = fetched_end
         self.y_range = y_range
         self.marine_data = marine_data
+        self._conditions_at = _t.time()
+        self._conditions_worker = None
         self._worker = None
         self._retry_at = 0.0   # monotonic; no expansion before this
         # The place the reader asked for, which the station is nearest
@@ -186,6 +191,7 @@ class TidesApp(LocationMenu, _live.LiveApp):
         self.station_tz = result["station_tz"]
         self.country = result["country"]
         self.lat, self.lng, self.place_label = place.lat, place.lon, place.name
+        self._conditions_at = _t.time()
         self._retry_at = 0.0
         if self.view not in self.views:
             self.view = "month"   # the new station's source has no year
@@ -253,6 +259,35 @@ class TidesApp(LocationMenu, _live.LiveApp):
 
         self._worker = threading.Thread(target=worker, daemon=True)
         self._worker.start()
+
+    def refresh_conditions(self):
+        """Ask again for the waves and the water temperature once they
+        are due, off the loop, so a window left open does not go on
+        showing the conditions it opened with.
+
+        The clock on the wall says when, not the monotonic one, which
+        on a Mac stands still while the machine sleeps.
+        """
+        # abs: a clock set back must not put the next one off
+        if (abs(_t.time() - self._conditions_at) < self.CONDITIONS_EVERY
+                or (self._conditions_worker and self._conditions_worker.is_alive())):
+            return
+        self._conditions_at = _t.time()
+        provider, station_id, meta = self.provider, self.station_id, self.station_meta
+
+        def worker():
+            try:
+                fresh = _fetch_conditions(provider, station_id, meta)
+            except Exception as exc:
+                log_failure("tides", "conditions refresh", exc, fallback="no marine line")
+                fresh = None
+            if station_id != self.station_id:
+                return  # the reader has moved to another station
+            self.marine_data = fresh
+            _live.nudge()
+
+        self._conditions_worker = threading.Thread(target=worker, daemon=True)
+        self._conditions_worker.start()
 
     # --- the month and year views -------------------------------------------
     def _today(self):
@@ -472,6 +507,7 @@ class TidesApp(LocationMenu, _live.LiveApp):
             floating = self._long_toast(cols, rows) + self.menu_overlay(cols, rows)
             return _live.overlay(output, floating), {}
         self.expand_for(offset_minutes)
+        self.refresh_conditions()
         output = render(
             self.station_id,
             self.station_name,

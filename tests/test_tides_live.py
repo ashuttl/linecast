@@ -50,6 +50,58 @@ def _app():
     return app, provider
 
 
+class TestConditions:
+    """A window left open asks again for the waves and the water."""
+
+    def _refresh(self, app, at, fetch):
+        with patch.object(_tides_live._t, "time", return_value=at), \
+             patch.object(_tides_live, "_fetch_conditions", fetch), \
+             patch.object(_tides_live._live, "nudge"):
+            app.refresh_conditions()
+            if app._conditions_worker:
+                app._conditions_worker.join(1.0)
+
+    def test_they_are_asked_for_again_once_due(self):
+        app, provider = _app()
+        app._conditions_at = 1000.0
+        asked = []
+
+        def fetch(*args):
+            asked.append(args)
+            return {"water_temperature": 7.0}
+        self._refresh(app, 1000.0 + 899, fetch)
+        assert asked == [] and app.marine_data == {"m": 1}
+        self._refresh(app, 1000.0 + 900, fetch)
+        assert asked == [(provider, "8418150", {"name": "Portland"})]
+        assert app.marine_data == {"water_temperature": 7.0}
+        self._refresh(app, 1000.0 + 960, fetch)
+        assert len(asked) == 1
+
+    def test_a_reading_that_has_gone_leaves_the_footer(self):
+        app, _provider = _app()
+        app._conditions_at = 0.0
+        self._refresh(app, 5000.0, lambda *a: None)
+        assert app.marine_data is None
+
+    def test_an_answer_for_a_station_left_behind_is_dropped(self):
+        app, _provider = _app()
+        app._conditions_at = 0.0
+
+        def fetch(*args):
+            app.station_id = "9999999"
+            return {"water_temperature": 7.0}
+        self._refresh(app, 5000.0, fetch)
+        assert app.marine_data == {"m": 1}
+
+    def test_drawing_the_day_asks(self):
+        app, _provider = _app()
+        with patch.object(app, "refresh_conditions") as refresh, \
+             patch.object(app, "expand_for"), \
+             patch.object(_tides_live, "render", return_value=""):
+            app.render()
+        refresh.assert_called_once_with()
+
+
 class TestExpand:
     def test_wide_window_fetches_through_its_later_edge(self):
         app, provider = _app()
