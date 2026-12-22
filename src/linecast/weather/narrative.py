@@ -48,7 +48,8 @@ The builders are called in this order:
    the form, and the sentence takes the higher salience of the two;
    otherwise the strongest gusts in the 24 hours ride on the freeze's
    sentence, if that is in the same part of the day, or are a candidate
-   of their own (_gusts).
+   of their own (_gusts).  They give way to a stronger gale later the
+   same day, past the 24 hours.
 2. More precipitation within the 24 hours, after a break of three hours
    or more (more_later_sentence).
 3. The snow on the ground when the snow stops (_snow_sentence), unless
@@ -68,8 +69,11 @@ The builders are called in this order:
    is extreme (_feels_ahead).
 10. A turn in the week's highs after tomorrow (_highs_turn).
 11. The next rain in the week, when none falls in the next 24 hours
-    (_next_rain).
-12. What fell in the last day (past_precip_sentence).
+    (_next_rain).  A gale on one of its days rides on it, and the
+    sentence takes the gale's salience.
+12. The next gale in the week, when there is none in the next 24 hours
+    and the rain has not taken it (_gale_ahead).
+13. What fell in the last day (past_precip_sentence).
 
 The paragraph takes at most _MAX_SENTENCES of the candidates, and
 after them what fell in the last day when that was a lot (half an inch
@@ -301,6 +305,15 @@ def narrative_text(data, now, runtime=None, trace=None):
     anchor = precip["run"][0][1] if kind == "starting" else now
     at = hours(anchor) if kind == "starting" else -1.0
     gusts, gale, gust_at, gust_speed = _gusts(hourly, now, runtime, daily=daily)
+    gale_at, gale_speed = _gale_ahead(hourly, now, runtime)
+    if gale_at and gusts:
+        if gale_at.date() == gust_at.date() and _gust_kmh(hourly, gale_at, runtime) \
+                > _gust_kmh(hourly, gust_at, runtime):
+            # The wind is still rising where the 24 hours end: the day's
+            # peak is the one to say
+            gusts, gale = "", False
+        elif gale:
+            gale_at = None
     freeze, freeze_at = _freeze(hourly, current, now, runtime)
     freeze_gusts = None
     snow, heavy, snow_on = _snow_sentence(precip, hourly, now, runtime)
@@ -377,10 +390,19 @@ def narrative_text(data, now, runtime=None, trace=None):
     if turn:
         add(turn_big, hours(turn_at), turn_at, lambda after: turn, leaves=turn_end)
     if not kind:
-        week, week_at = _next_rain(daily, now, runtime, hourly)
-        if week:
+        week, week_at, windy_days = _next_rain(daily, now, runtime, hourly)
+        if (week and gale_at and gale_at.date() in windy_days
+                and _has("with_gusts", runtime)):
+            gale_at = None
+            add(5, hours(week_at), week_at,
+                lambda after: _s("with_gusts", runtime, speed=gale_speed,
+                                 sentence=_next_rain(daily, now, runtime, hourly, after)[0]))
+        elif week:
             add(2, hours(week_at), week_at,
                 lambda after: _next_rain(daily, now, runtime, hourly, after)[0])
+    if gale_at:
+        add(5, hours(gale_at), gale_at,
+            lambda after: _gusts_sentence(gale_at, gale_speed, now, runtime, after))
     # The last day is the station's gauge where it has one, else the
     # model's hours as they came, without the station's weather now
     past, a_lot = _past_precip(data.get("hourly", {}), now, runtime,
@@ -2024,19 +2046,21 @@ def _worth_floor(offset, p, amount):
 
 
 def _next_rain(daily, now, runtime, hourly=None, after=None):
-    """The next-rain sentence and the day it is about: the first day
-    worth a sentence, and the days after it that are too, as one run.
+    """The next-rain sentence, the day it is about, and the days whose
+    gusts can ride on it: the first day worth a sentence, and the days
+    after it that are too, as one run.  A sentence that ends on its
+    thunderstorms takes no gusts, which would read as a second "with".
     "Heavy rain likely on Saturday", "Rain likely on Thursday and
     Friday", "Rain likely from Saturday to Monday, heaviest on
     Saturday"."""
     if not _has("rain_next", runtime):
-        return "", None
+        return "", None, ()
     times = daily.get("time") or []
     sums = daily.get("precipitation_sum") or []
     probs = daily.get("precipitation_probability_max") or []
     codes = daily.get("weather_code") or []
     if not times or not sums:
-        return "", None
+        return "", None, ()
     mm = 1.0 if runtime.metric else 25.4
     by_date = {}
     for k, t in enumerate(times):
@@ -2059,7 +2083,7 @@ def _next_rain(daily, now, runtime, hourly=None, after=None):
                 # A wet tomorrow has no time of day to give it then, so
                 # it goes unsaid.
                 if offset == 1:
-                    return "", None
+                    return "", None, ()
                 noon = datetime.combine(day, now.time().replace(
                     hour=12, minute=0, second=0, microsecond=0))
                 wet = (noon, code if code in _PRECIP_CODES else 63, p)
@@ -2072,7 +2096,7 @@ def _next_rain(daily, now, runtime, hourly=None, after=None):
         elif run:
             break
     if not run:
-        return "", None
+        return "", None, ()
     at = datetime.combine(run[0][0], now.time().replace(hour=12, minute=0, second=0,
                                                          microsecond=0))
     if len(run) == 1:
@@ -2088,8 +2112,11 @@ def _next_rain(daily, now, runtime, hourly=None, after=None):
         desc = _run_desc(code, 1, runtime)
         key = ("rain_next_chance" if best < _PRECIP_CHANCE_BELOW
                else "rain_next_likely" if best < _PRECIP_LIKELY_BELOW else "rain_next")
-        return _ucfirst(_precip_s(key, code, runtime, desc=desc, time=when)), at
-    return _ucfirst(_run_sentence(run, now, runtime)), at
+        return _ucfirst(_precip_s(key, code, runtime, desc=desc, time=when)), at, (run[0][0],)
+    kinds = _run_kinds(run)
+    thunder_apart = 95 in kinds and any(k != 95 for k in kinds)
+    return (_ucfirst(_run_sentence(run, now, runtime)), at,
+            () if thunder_apart else tuple(r[0] for r in run))
 
 
 def _run_kinds(run):
@@ -2540,10 +2567,57 @@ def _gusts(hourly, now, runtime, after=None, daily=None):
         usual = _gusts_usual(daily or {}, dt.date().isoformat(), runtime)
         if usual is not None and kmh - usual < _GUSTS_BEYOND_USUAL_KMH:
             return nothing
-    speed = f"{gusts[i]:.0f}{_prose_sep(runtime)}{_prose_wind_unit(runtime)}"
-    return (_ucfirst(_s("gusts_to", runtime, speed=speed,
-                        time=_period_phrase(dt, now, runtime, after=after))),
+    speed = _gust_speed(gusts[i], runtime)
+    return (_gusts_sentence(dt, speed, now, runtime, after),
             kmh >= _GUSTS_GALE_KMH, dt, speed)
+
+
+def _gust_speed(gust, runtime):
+    """A gust as a sentence writes it: "54 mph"."""
+    return f"{gust:.0f}{_prose_sep(runtime)}{_prose_wind_unit(runtime)}"
+
+
+def _gusts_sentence(dt, speed, now, runtime, after=None):
+    """"Gusts to 45 mph this afternoon", or "on Thursday" past tomorrow,
+    when the part of the day is more than the forecast is sure of."""
+    if dt.date() > (now + timedelta(days=1)).date():
+        when = _on_full_day(dt.date(), runtime)
+    else:
+        when = _period_phrase(dt, now, runtime, after=after)
+    return _ucfirst(_s("gusts_to", runtime, speed=speed, time=when))
+
+
+def _gust_kmh(hourly, at, runtime):
+    """The gusts of the hour `at`, in km/h."""
+    return next(runtime.wind_kmh(hourly["wind_gusts_10m"][i])
+                for i, dt in _hours_ahead(hourly, at, span=0))
+
+
+def _gale_ahead(hourly, now, runtime):
+    """The next gale past the day ahead: the hour of its strongest gust
+    and the speed as written, or (None, "").  A gale over several days
+    running is one gale.  Lesser gusts that far off are not news."""
+    if not _has("gusts_to", runtime) or not _has("on_full_day", runtime):
+        return None, ""
+    gusts = hourly.get("wind_gusts_10m") or []
+    near = {i for i, _ in _hours_ahead(hourly, now)}
+    peaks = {}    # day -> (gust, hour) of its strongest hour, gales only
+    for i, dt in _hours_ahead(hourly, now, span=7 * 24):
+        if i in near or i >= len(gusts) or gusts[i] is None:
+            continue
+        if runtime.wind_kmh(gusts[i]) < _GUSTS_GALE_KMH:
+            continue
+        if dt.date() not in peaks or gusts[i] > peaks[dt.date()][0]:
+            peaks[dt.date()] = (gusts[i], dt)
+    if not peaks:
+        return None, ""
+    day = min(peaks)
+    run = []
+    while day in peaks:
+        run.append(peaks[day])
+        day += timedelta(days=1)
+    gust, at = max(run, key=lambda p: p[0])
+    return at, _gust_speed(gust, runtime)
 
 
 def gusts_sentence(hourly, now, runtime=None, daily=None):

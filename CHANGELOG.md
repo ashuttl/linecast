@@ -9,6 +9,7 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 - Moon: Press `c` in the live view to choose a traditional calendar from a list, without restarting.
 - Weather: The wind and rain bars under the hourly chart no longer have gaps between their rows in terminals that space lines more widely than the font.
 - Weather: The freezing line and the midnight lines stay in line with the rest of the hourly chart in terminals that draw braille wider than a character cell.
+- Weather: The forecast in words mentions gales up to a week ahead: "Rain on Thursday and Friday, heaviest on Thursday, with gusts to 54 mph." Before, it mentioned wind only in the next 24 hours.
 - Tides: A station more than 29 miles (46 km) away is shown with its distance, such as "Portland, ME (62 mi)", in the day view and `--oneline`. `--json` gives the distance to any station found for a place, as `station_distance`. By [@lulunac27a](https://github.com/lulunac27a) in [#180](https://github.com/ashuttl/linecast/pull/180).
 
 ## 2.15.1 — 2026-12-21

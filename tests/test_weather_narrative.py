@@ -2585,3 +2585,68 @@ class TestRainAndSnowByTheHour:
         # In one sentence the day has just been said
         assert _time_phrase(late, now, runtime, after=noon, same_sentence=True,
                             exact=True) == "around 8pm"
+
+
+class TestGalesInTheWeek:
+    """A gale past the next 24 hours, with the week's rain or alone."""
+
+    TUESDAY = datetime(2026, 12, 22, 11, 15)
+
+    def _prose(self, gusts, wet=None, code=63, **overrides):
+        """The paragraph for gusts given as {(days from today, hour): mph},
+        and rain as {days from today: inches}."""
+        midnight = self.TUESDAY.replace(hour=0, minute=0)
+        hours = [midnight + timedelta(hours=k) for k in range(7 * 24)]
+        wet = wet or {}
+        codes = [(code if not isinstance(code, dict) else code[k // 24])
+                 if k // 24 in wet and 8 <= k % 24 < 20 else 0 for k in range(len(hours))]
+        data = {
+            "daily": {"time": [(midnight + timedelta(days=k)).date().isoformat()
+                               for k in range(7)],
+                      "precipitation_sum": [wet.get(k, 0) for k in range(7)],
+                      "precipitation_probability_max": [100 if k in wet else 0
+                                                        for k in range(7)]},
+            "hourly": {"time": [h.isoformat(timespec="minutes") for h in hours],
+                       "weather_code": codes,
+                       "precipitation": [wet[k // 24] / 12 if c else 0
+                                         for k, c in enumerate(codes)],
+                       "precipitation_probability": [100 if c else 0 for c in codes],
+                       "wind_gusts_10m": [gusts.get(divmod(k, 24), 10)
+                                          for k in range(len(hours))]}}
+        return narrative_text(data, self.TUESDAY, _runtime(**overrides))
+
+    def test_a_gale_rides_on_the_rain_of_its_day(self):
+        # Westbrook, Maine, 22 December 2026: 54 mph on Thursday went unsaid
+        gusts = {(2, 8): 38, (2, 14): 54, (3, 1): 53}
+        wet = {2: 1.4, 3: 0.83}
+        assert self._prose(gusts, wet) == (
+            "Rain on Thursday and Friday, heaviest on Thursday, with gusts to 54\u00a0mph.")
+        assert self._prose(gusts, wet, lang="de") == (
+            "Am Donnerstag und Freitag Regen, am stärksten am Donnerstag, "
+            "dazu Böen bis 54\u00a0mph.")
+
+    def test_a_dry_gale_has_a_sentence_of_its_own(self):
+        assert self._prose({(4, 14): 54}) == "Gusts to 54\u00a0mph on Saturday."
+        assert self._prose({(4, 14): 54}, {2: 0.5}) == (
+            "Rain on Thursday. Gusts to 54\u00a0mph on Saturday.")
+
+    def test_a_gale_over_several_days_is_said_once_at_its_strongest(self):
+        assert self._prose({(3, 14): 45, (4, 14): 54, (6, 14): 60}) == (
+            "Gusts to 54\u00a0mph on Saturday.")
+
+    def test_gusts_short_of_a_gale_wait_for_the_day_ahead(self):
+        assert self._prose({(2, 14): 36}) == ""
+
+    def test_a_gale_in_the_day_ahead_speaks_for_the_week(self):
+        assert self._prose({(0, 14): 45, (4, 14): 54}) == (
+            "Gusts to 45\u00a0mph this afternoon.")
+
+    def test_wind_still_rising_past_the_day_ahead_is_said_at_its_peak(self):
+        for early in (30, 40):
+            assert self._prose({(1, 10): early, (1, 15): 54}) == (
+                "Gusts to 54\u00a0mph tomorrow afternoon.")
+
+    def test_gusts_do_not_follow_a_clause_about_thunderstorms(self):
+        assert self._prose({(3, 14): 54}, {2: 0.5, 3: 1.4}, code={2: 63, 3: 95}) == (
+            "Rain on Thursday and Friday, heaviest on Friday with thunderstorms. "
+            "Gusts to 54\u00a0mph on Friday.")
