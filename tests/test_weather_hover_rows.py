@@ -13,10 +13,10 @@ from linecast._runtime import WeatherRuntime
 from linecast.weather.daily import render_daily_mapped
 from linecast.weather.hourly import (
     GUST_CALM_KMH, GUST_FULL_KMH, GUST_INK_KMH, _build_precip_blocks, _indicator_row,
-    _render_cloud_row, _render_gust_rows, render_hourly,
+    _render_braille_rows, _render_cloud_row, _render_gust_rows, _rule_inks, render_hourly,
 )
 from linecast.weather.narrative import _prose
-from linecast.weather.style import CLOUD_RGB, MUTED_RGB, PRECIP_RAIN_RGB, TEXT
+from linecast.weather.style import CLOUD_RGB, DIM_RGB, MUTED_RGB, PRECIP_RAIN_RGB, TEXT
 from linecast.weather.view import _build_daily_tooltip, _build_hover_tooltip
 
 _FG = re.compile(r"\x1b\[38;2;(\d+);(\d+);(\d+)m")
@@ -103,6 +103,28 @@ def test_fixed_time_lines_stop_behind_the_bar():
     left, _, hair, _, right = _colors(lines[0])
     assert left == right == tuple(PRECIP_RAIN_RGB)
     assert hair == (255, 255, 255)
+
+
+def test_no_two_neighbors_on_the_freezing_line_share_a_color():
+    # Cells of one style can be laid out as one run of text, which drifts
+    # off the grid where the font's braille is wider than a cell, and
+    # takes a divider at its end along.
+    row = [("\u2800", 30)] * 8
+    with patch.object(_color, "_COLOR_MODE", "truecolor"), \
+            patch("linecast.weather.hourly.DIM", _color.fg(*DIM_RGB)):
+        [line] = _render_braille_rows([row], [0.0] * 8, {4}, _runtime(), rule=(0, "\u2840", 32))
+    assert _plain(line) == "⡀⡀⡀⡀│⡀⡀⡀"
+    inks = _colors(line)
+    assert inks[4] == tuple(DIM_RGB)
+    assert all(a != b for a, b in zip(inks, inks[1:]))
+    assert all(abs(a - b) <= 1 for ink in inks for a, b in zip(ink, DIM_RGB))
+
+
+def test_the_freezing_line_is_one_color_without_truecolor():
+    for mode in ("256", "16", "none"):
+        with patch.object(_color, "_COLOR_MODE", mode):
+            even, odd = _rule_inks()
+        assert even == odd
 
 
 def test_indicator_row_is_only_the_lines():

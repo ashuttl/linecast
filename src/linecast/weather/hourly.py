@@ -988,6 +988,21 @@ def _freezing_rule(value_range, forecast_range, n_rows, runtime):
     return y // 4, chr(0x2800 + (0x01, 0x02, 0x04, 0x40)[y % 4]), freezing
 
 
+def _rule_inks():
+    """The freezing line's color for even and for odd columns: the
+    divider color, a level lighter and a level darker.
+
+    To the eye they are one color, but no two neighbors share it, nor
+    does a dot share it with a midnight divider.  Some terminals lay out
+    cells of one style as a single run of text, and where the font's
+    braille is wider than a cell the run drifts to the right, taking the
+    divider at its end along.  A change of color starts a new run, back
+    on the grid.  Only truecolor has levels that fine."""
+    if color_mode() != "truecolor":
+        return DIM, DIM
+    return tuple(fg(*(max(0, min(255, c + step)) for c in DIM_RGB)) for step in (1, -1))
+
+
 def _label_freezing_rule(rule, braille_rows, graph_w, overlays, now_col=None):
     """The freezing line's value at its left end, or its right when the
     curve or a label is in the way there.  Adds to `overlays` in place."""
@@ -1024,7 +1039,7 @@ def _render_braille_rows(braille_rows, col_daylight, midnight_cols, runtime,
     now_fg = fg(*CHART_NOW_RGB)
     bg_night = CHART_BG_NIGHT_RGB
     bg_day = CHART_BG_DAY_RGB
-    rule_fg = DIM
+    rule_fgs = _rule_inks()
 
     lines = []
     for row_idx, row in enumerate(braille_rows):
@@ -1073,7 +1088,7 @@ def _render_braille_rows(braille_rows, col_daylight, midnight_cols, runtime,
                 if indicator:
                     line += f"{bg_str}{indicator}\u2502{RESET}"
                 elif ruled:
-                    line += f"{bg_str}{rule_fg}{rule_ch}{RESET}"
+                    line += f"{bg_str}{rule_fgs[ci % 2]}{rule_ch}{RESET}"
                 else:
                     r, g, b = _temp_color(temp, runtime)
                     line += f"{bg_str}{fg(r, g, b)}{ch}{RESET}"
@@ -1081,7 +1096,7 @@ def _render_braille_rows(braille_rows, col_daylight, midnight_cols, runtime,
                 if indicator:
                     line += f"{indicator}\u2502"
                 elif ruled:
-                    line += f"{rule_fg}{rule_ch}"
+                    line += f"{rule_fgs[ci % 2]}{rule_ch}"
                 else:
                     r, g, b = _temp_color(temp, runtime)
                     brightness = night_dim + (1.0 - night_dim) * dl
