@@ -248,3 +248,37 @@ def test_a_zone_that_was_not_found_can_be_asked_again(monkeypatch):
     assert _location.place_tzinfo(-33.87, 151.21) is None
     assert _location.place_tzinfo(-33.87, 151.21) is None and len(answers) == 1
     assert _location.place_tzinfo(-33.87, 151.21, again=True) == ZoneInfo("Australia/Sydney")
+
+
+class TestTheMenuAboveTheStatusLine:
+    """The sky names its place on the last row, and its menu opens upward."""
+
+    def rows_of(self, menu):
+        return [int(n) for n in re.findall(r"\x1b\[(\d+);\d+H", menu)]
+
+    def test_it_ends_just_above_the_place(self):
+        app = sky()
+        go(app)
+        assert "Sydney ▲" in plain(app.render())
+        app.on_action("l")
+        rows = self.rows_of(app.render().partition("\x00")[2])
+        assert rows == list(range(rows[0], 30)) and rows[0] > 15
+
+    def test_a_click_chooses_the_row_it_is_on(self):
+        app = sky()
+        go(app)
+        app.on_action("l")
+        app.render()
+        row = next(n for n, item in app.locations.hits.items() if item == "add")
+        app.on_click(5, row)
+        assert app.locations.search.open
+        menu = app.render().partition("\x00")[2]
+        # the field takes the place's own row, and a click there keeps it
+        assert self.rows_of(menu)[0] == 30 and max(self.rows_of(menu)[1:]) == 29
+        app.on_click(5, 30)
+        assert app.locations.search.open
+
+    def test_the_other_views_menus_still_hang_from_the_top(self):
+        app = moon(away=True)
+        app.on_action("l")
+        assert self.rows_of(app.render().partition("\x00")[2])[0] == 2

@@ -100,9 +100,11 @@ class LocationSearch(SearchState):
 
 
 class LocationPicker:
-    def __init__(self, lang, location_name="", align='right'):
+    def __init__(self, lang, location_name="", align='right', bottom=False):
         self.lang = lang
         self.align = align  # the side of the screen its control is on
+        self.bottom = bottom   # its control is on the last row, not the first
+        self.field_row = 1     # where the search field is, from the last paint
         self.location_name = location_name
         self.is_default = False
         self.recent = RecentLocations()
@@ -163,7 +165,7 @@ class LocationPicker:
         return None
 
     def click(self, col, row):
-        if (self.search.open and row == 1 and self.bounds
+        if (self.search.open and row == self.field_row and self.bounds
                 and self.bounds[0] <= col <= self.bounds[1]):
             return None  # clicking the text field keeps its focus
         if self.bounds and self.bounds[0] <= col <= self.bounds[1]:
@@ -175,7 +177,9 @@ class LocationPicker:
         return None
 
     def overlay(self, cols, rows, current):
-        """A dropdown under its control; the search uses the same field/list shape as maps."""
+        """A menu under its control, or above one on the last row; the
+        search uses the same field/list shape as maps, its field where the
+        control is."""
         self.hits = {}
         self.dividers = set()
         if cols < 1 or rows < 2:
@@ -195,7 +199,7 @@ class LocationPicker:
         ink = _theme.ensure_contrast(_theme.theme_fg, surface, 4.0)
         dim = _theme.ensure_contrast(_theme.surface_bg(0.55), surface, 2.2)
         rule_ink = _theme.ensure_contrast(_theme.surface_bg(0.25), surface, 1.3)
-        out = []
+        drawn = []   # (row counting from the control's, the row's text)
 
         def row(n, text, selected=False, muted=False, color=None):
             body = fit(' ' + text, width)
@@ -203,8 +207,8 @@ class LocationPicker:
             reverse = REVERSE if selected else ''
             normal = REVERSE_OFF if selected else ''
             color = color if color is not None else (dim if muted else ink)
-            out.append(f'{at(n, col)}{bg(*surface)}{fg(*color)}'
-                       f'{reverse}{body}{normal}{RESET}')
+            drawn.append((n, f'{bg(*surface)}{fg(*color)}'
+                             f'{reverse}{body}{normal}{RESET}'))
 
         if searching:
             search = self.search
@@ -258,5 +262,17 @@ class LocationPicker:
                 row(n, ATTRIBUTION, muted=True)
         elif n <= rows:
             row(n, ms('search_hint', self.lang), muted=True)
-        return ''.join(out)
+        # Rows were counted down from the control's. Over a control on the
+        # last row they keep that order and end just above it.
+        last = max((n for n, _text in drawn), default=1)
+
+        def screen(n):
+            if not self.bottom:
+                return n
+            return rows if n == 1 else rows - 1 - last + n
+
+        self.field_row = screen(1)
+        self.hits = {screen(n): item for n, item in self.hits.items()}
+        self.dividers = {screen(n) for n in self.dividers}
+        return ''.join(at(screen(n), col) + text for n, text in drawn)
 

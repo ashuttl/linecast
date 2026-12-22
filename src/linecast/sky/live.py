@@ -254,7 +254,8 @@ class SkyApp(PlaceMenu, LiveApp):
         self.culture = culture
         self.search = SkySearch(runtime, culture=culture)
         self.picker = CulturePicker(lang_of(runtime))
-        self._start_menu(place or location_label, country)
+        # The place is on the last row, so its menu opens upward
+        self._start_menu(place or location_label, country, bottom=True)
         self.minutes = 0            # the scrub, whole minutes
         self.played = 0.0           # seconds added by play
         self.speed = None           # seconds per second while playing
@@ -383,7 +384,7 @@ class SkyApp(PlaceMenu, LiveApp):
         panel = self.search.open or self.picker.open
         label = self.location_label
         if self.locations is not None and label:
-            label += " \u25bc"
+            label += " \u25b2"
         frame = render(now, self.lat, self.lng, self.runtime, view, fullscreen=True,
                        offset_minutes=self.offset_minutes(),
                        mouse_pos=None if panel or self.menu_open else mouse_pos,

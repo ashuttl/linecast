@@ -200,7 +200,7 @@ class PlaceMenu(LocationMenu):
     locations = None   # no menu in a frame that is only printed
     _panel_was_open = False
 
-    def _start_menu(self, place="", country="", align="left"):
+    def _start_menu(self, place="", country="", align="left", bottom=False):
         self.place, self.country = place, country or ""
         if not self.runtime.live:
             return
@@ -208,7 +208,7 @@ class PlaceMenu(LocationMenu):
         self._state_lock = threading.RLock()
         self._generation = 0
         self._loading = self._location_result = self._location_worker = None
-        self.locations = LocationPicker(self.runtime.lang, align=align)
+        self.locations = LocationPicker(self.runtime.lang, align=align, bottom=bottom)
         self._update_location_picker()
 
     @property
