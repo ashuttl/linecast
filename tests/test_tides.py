@@ -177,6 +177,22 @@ class HeaderNameTests(unittest.TestCase):
         self.assertIn("Osaka, préfecture d'Osaka, Japon ",
                       self._header("Osaka, préfecture d'Osaka, Japon"))
 
+    def test_the_header_keeps_within_its_columns(self):
+        from linecast.terminal.textwidth import visible_len
+        names = ("PORTLAND, ME", "Busselton Port Geographe, Western Australia")
+        for lang in ("en", "cy", "ru", "ja"):
+            runtime = TidesRuntime(live=True, icons="emoji", lang=lang, oneline=False)
+            for name in names:
+                for cols in (40, 50, 60, 80):
+                    for offset in (0, 60):
+                        with self.subTest(lang=lang, name=name, cols=cols, offset=offset):
+                            line = tides._render_header_line(
+                                cols, name, runtime, offset_minutes=offset,
+                                location_menu=True)
+                            self.assertLessEqual(visible_len(line), cols)
+                            self.assertIn(name[1:4].lower(), line)
+                            self.assertIn("\u25bc", line)
+
 
 class StaticRenderTests(unittest.TestCase):
     """--print output must be plain lines: no \\x00 overlay channel and no
@@ -956,6 +972,38 @@ class CtrlCTests(unittest.TestCase):
             threading.Timer(0.2, os.kill, (os.getpid(), signal.SIGINT)).start()
             _tides_stations._fetch_station(Stuck(), "8418150", None, None, live=False)
         self.assertLess(time.monotonic() - start, 1.5)
+
+
+class TestStationWaterTemperature(unittest.TestCase):
+    """The station's own reading rides in the marine data, with or
+    without the model's waves (issue #169)."""
+
+    def _fetch(self, water):
+        from linecast.tides.providers import TideProvider
+
+        class Gauge(TideProvider):
+            name = "noaa"
+
+            def y_range(self, *args):
+                return None
+
+            def tides_range(self, *args):
+                return []
+
+            def hilo_range(self, *args):
+                return []
+
+            def water_temperature(self, station_id):
+                return water
+
+        # no station metadata, so the marine model is not asked
+        return _tides_stations._fetch_station(Gauge(), "8418150", None, None, live=False)[3]
+
+    def test_a_reading_is_carried(self):
+        self.assertEqual(self._fetch(7.4), {"water_temperature": 7.4})
+
+    def test_no_reading_leaves_the_marine_data_as_it_was(self):
+        self.assertIsNone(self._fetch(None))
 
 
 class TestNoColor(unittest.TestCase):

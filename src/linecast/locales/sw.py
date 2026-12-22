@@ -416,6 +416,7 @@ RADAR = {
     "forecast": "utabiri",
     "echo_pct": "{pct}% mwangwi",
     "cloud_pct": "{pct}% mawingu",
+    "water": "maji",
     "radar_unavailable": "rada haipatikani ({err})",
     "credit_model": "Modeli ya mvua ya {source} (hakuna rada hapa)",
     "no_frames": "hakuna picha za rada",
@@ -502,6 +503,7 @@ TIDES = {
     "space_to_now": "space kurudi sasa",
     "waves": "Mawimbi",
     "swell": "Mawimbi ya mbali",
+    "water": "Maji",
     "tide_model": "Modeli ya Open-Meteo ya kujaa na kupwa",
     # A point of the model, in the station's slot
     "model_point": "Sehemu ya modeli",

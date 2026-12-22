@@ -348,6 +348,7 @@ RADAR = {
     "forecast": "prakiraan",
     "echo_pct": "{pct}% gema",
     "cloud_pct": "{pct}% awan",
+    "water": "air",
     "radar_unavailable": "radar tidak tersedia ({err})",
     "credit_model": "Model curah hujan dari {source} (tak ada radar di sini)",
     "no_frames": "tidak ada citra radar",
@@ -434,6 +435,7 @@ TIDES = {
     "space_to_now": "spasi untuk kembali ke sekarang",
     "waves": "Gelombang",
     "swell": "Alun",
+    "water": "Air",
     "tide_model": "Model pasang surut Open-Meteo",
     # "Pasut" is the usual short form of pasang surut, as BIG writes it.
     "model_point": "Model pasut",

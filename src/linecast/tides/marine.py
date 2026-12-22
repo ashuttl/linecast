@@ -77,16 +77,30 @@ def parse_marine_current(data: dict[str, Any] | None, target_dt: datetime | None
     or None if data is unavailable.
 
     Keys returned (any may be None if unavailable):
-        wave_height     — combined wave height in meters
-        wave_period     — combined wave period in seconds
-        wave_direction  — combined wave direction in degrees
-        swell_height    — swell wave height in meters
-        swell_period    — swell wave period in seconds
-        swell_direction — swell wave direction in degrees
+        wave_height       — combined wave height in meters
+        wave_period       — combined wave period in seconds
+        wave_direction    — combined wave direction in degrees
+        swell_height      — swell wave height in meters
+        swell_period      — swell wave period in seconds
+        swell_direction   — swell wave direction in degrees
+        water_temperature — what the station's own sensor read, in °C
+                            (see stations._fetch_station), not the model's
     """
     if not data or not isinstance(data, dict):
         return None
+    water = data.get("water_temperature")
+    waves = _waves_at(data, target_dt)
+    if waves is None and water is None:
+        return None
+    return {**(waves or dict.fromkeys(_WAVE_KEYS)), "water_temperature": water}
 
+
+_WAVE_KEYS = ("wave_height", "wave_period", "wave_direction",
+              "swell_height", "swell_period", "swell_direction")
+
+
+def _waves_at(data, target_dt):
+    """The waves and swell of the hour nearest target_dt, or None."""
     hourly = data.get("hourly")
     if not hourly:
         return None
@@ -119,11 +133,7 @@ def parse_marine_current(data: dict[str, Any] | None, target_dt: datetime | None
         return None
 
     wave_height = _val("wave_height")
-    wave_period = _val("wave_period")
-    wave_direction = _val("wave_direction")
     swell_height = _val("swell_wave_height")
-    swell_period = _val("swell_wave_period")
-    swell_direction = _val("swell_wave_direction")
 
     # If all wave fields are None, the location likely has no marine data
     if wave_height is None and swell_height is None:
@@ -131,11 +141,11 @@ def parse_marine_current(data: dict[str, Any] | None, target_dt: datetime | None
 
     return {
         "wave_height": wave_height,
-        "wave_period": wave_period,
-        "wave_direction": wave_direction,
+        "wave_period": _val("wave_period"),
+        "wave_direction": _val("wave_direction"),
         "swell_height": swell_height,
-        "swell_period": swell_period,
-        "swell_direction": swell_direction,
+        "swell_period": _val("swell_wave_period"),
+        "swell_direction": _val("swell_wave_direction"),
     }
 
 
@@ -157,6 +167,14 @@ def format_marine_line(marine: dict[str, Any] | None, runtime: TidesRuntime,
 
     lang = lang_of(runtime)
     parts = []
+
+    # The water temperature first: it is short, and it is the one thing
+    # here the station measured.
+    water = marine.get("water_temperature")
+    if water is not None:
+        degrees = (f"{round(water)}°C" if runtime.metric
+                   else f"{round(water * 9 / 5 + 32)}°F")
+        parts.append(f"{ts('water', runtime)} {degrees}")
 
     # Wave info
     wh = marine.get("wave_height")
@@ -187,8 +205,8 @@ def format_marine_line(marine: dict[str, Any] | None, runtime: TidesRuntime,
     if not parts:
         return ""
 
-    # The swell goes where both will not fit, as Thai's compass words at
-    # sixty columns will not; the waves alone are cut short as a last resort.
+    # Each goes where it fits, as the swell will not beside Thai's compass
+    # words at sixty columns; the first alone is cut short as a last resort.
     line = parts[0]
     for part in parts[1:]:
         if visible_len(f"{line} · {part}") > width:

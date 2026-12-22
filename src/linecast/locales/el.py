@@ -418,6 +418,7 @@ RADAR = {
     "forecast": "πρόγνωση",
     "echo_pct": "ηχώ {pct}%",
     "cloud_pct": "νεφοκάλυψη {pct}%",
+    "water": "νερό",
     "radar_unavailable": "το ραντάρ δεν είναι διαθέσιμο ({err})",
     "credit_model": "Μοντέλο υετού: {source} (εδώ δεν υπάρχει ραντάρ)",
     "no_frames": "δεν υπάρχουν διαθέσιμα καρέ ραντάρ",
@@ -506,6 +507,7 @@ TIDES = {
     "space_to_now": "space για επιστροφή στο τώρα",
     "waves": "Κύματα",
     "swell": "Αποθαλασσία",
+    "water": "Νερό",
     "tide_model": "Μοντέλο παλίρροιας Open-Meteo",
     # A point of the model, in the station's slot
     "model_point": "Σημείο μοντέλου",

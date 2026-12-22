@@ -400,6 +400,7 @@ RADAR = {
     "forecast": "tahmin",
     "echo_pct": "%{pct} yankı",
     "cloud_pct": "%{pct} bulut",
+    "water": "su",
     "radar_unavailable": "radar kullanılamıyor ({err})",
     # The source's name leads, so it takes no suffix
     "credit_model": "{source} yağış modeli (burada radar yok)",
@@ -487,6 +488,7 @@ TIDES = {
     "space_to_now": "şimdiye dönmek için boşluk",
     "waves": "Dalgalar",
     "swell": "Soluğan",
+    "water": "Su",
     "tide_model": "Open-Meteo gelgit modeli",
     "model_point": "Gelgit modeli",
     "station_id": "İstasyon {id}",

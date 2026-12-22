@@ -214,14 +214,12 @@ def test_alerts(failures, country, point, provider):
 @pytest.mark.parametrize("country, slug", sorted(_METEOALARM_SLUGS.items()),
                          ids=sorted(_METEOALARM_SLUGS))
 def test_meteoalarm_feed_is_placed(failures, country, slug):
-    from linecast._http import fetch_json
-    from linecast.weather.alert_feeds.meteoalarm import _METEOALARM_FEED_BYTES, _region_keys
+    from linecast.weather.alert_feeds.meteoalarm import _fetch_feed, _region_keys
     from linecast.weather.alert_feeds.cap import cap_polygons
-    # under the runtime's own cap, so a feed outgrowing it fails here too
-    feed = fetch_json(f"https://feeds.meteoalarm.org/api/v1/warnings/feeds-{slug}",
-                      headers={"Accept": "application/json"}, timeout=15,
-                      limit=_METEOALARM_FEED_BYTES)
-    assert failures() == []
+    # as the runtime reads it: a JSON feed over the cap gives way to the
+    # Atom feed, which says so in the log and is no failure
+    feed = _fetch_feed(slug, 15)
+    assert [f for f in failures() if "exceeds cap" not in f] == []
     unplaced = {}
     for w in feed.get("warnings", []):
         for info in w.get("alert", {}).get("info", []):

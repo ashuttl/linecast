@@ -239,3 +239,82 @@ class TestComposeUnder:
 
         lines = compose(FakeBasemap(), radar, {}, gw, hc)
         assert _ANSI_RE.sub("", lines[0]) == " "
+
+
+class TestSeaField:
+    """The modeled sea surface temperature on the field's lattice, for
+    the chip under the pointer (issue #169)."""
+
+    def _sea(self, temp):
+        from linecast.radar.layers import SeaField
+        return SeaField({"lats": [10.0, 0.0], "lons": [0.0, 10.0], "temp": temp})
+
+    def test_it_reads_between_the_points(self):
+        sea = self._sea([10.0, 20.0, 10.0, 20.0])
+        assert sea.sample(5.0, 5.0) == pytest.approx(15.0)
+        assert sea.sample(0.0, 10.0) == pytest.approx(10.0)
+
+    def test_the_points_with_water_speak_for_the_land(self):
+        # the west side is land: off the east shore the sea is the east's
+        sea = self._sea([None, 12.0, None, 14.0])
+        assert sea.sample(8.0, 5.0) == pytest.approx(13.0)
+
+    def test_a_bay_narrower_than_the_lattice_reads_its_one_corner(self):
+        sea = self._sea([None, None, None, 14.0])
+        assert sea.sample(5.0, 5.0) == pytest.approx(14.0)
+
+    def test_land_has_no_reading(self):
+        # the far side of a cell from its one corner of sea, and no sea at all
+        sea = self._sea([None, None, None, 14.0])
+        assert sea.sample(2.0, 8.0) is None
+        assert self._sea([None] * 4).sample(5.0, 5.0) is None
+
+    def test_one_request_of_the_marine_api_kept_six_hours(self, monkeypatch):
+        from linecast.radar import layers
+        asked = []
+
+        def fetch(url, timeout=10):
+            asked.append(url)
+            return [{"current": {"sea_surface_temperature": 9.5}}] * 59 + [
+                {"current": {"sea_surface_temperature": None}}]
+
+        monkeypatch.setattr(layers, "fetch_json", fetch)
+        sea = layers.fetch_sea((-71.0, 43.0, -69.0, 44.0))
+        assert asked[0].startswith("https://marine-api.open-meteo.com/v1/marine?")
+        assert asked[0].endswith("&current=sea_surface_temperature")
+        assert len(re.search(r"latitude=([^&]*)", asked[0]).group(1).split(",")) == 60
+        assert sea.sample(-70.5, 43.6) == pytest.approx(9.5)
+        assert layers._SEA_TTL == 6 * 3600
+        again = layers.fetch_sea((-71.0, 43.0, -69.0, 44.0))
+        assert len(asked) == 1
+        assert again.sample(-70.5, 43.6) == pytest.approx(9.5)
+
+    def test_an_old_copy_does_not_stand_in_when_the_fetch_fails(self, monkeypatch):
+        import os
+        import time
+        from linecast.radar import layers
+        monkeypatch.setattr(layers, "fetch_json", lambda url, timeout=10:
+                            [{"current": {"sea_surface_temperature": 9.5}}] * 60)
+        bbox = (-61.0, 43.0, -59.0, 44.0)
+        layers.fetch_sea(bbox)
+        path = layers._cache_path("sea", layers.field_key(bbox))
+        then = time.time() - 3 * 86400
+        os.utime(path, (then, then))
+
+        def down(url, timeout=10):
+            raise OSError("down")
+
+        monkeypatch.setattr(layers, "fetch_json", down)
+        with pytest.raises(OSError):
+            layers.fetch_sea(bbox)
+
+    def test_a_view_across_the_antimeridian_asks_for_longitudes_in_range(
+            self, monkeypatch):
+        from linecast.radar import layers
+        asked = []
+        monkeypatch.setattr(layers, "fetch_json", lambda url, timeout=10: asked.append(url)
+                            or [{"current": {"sea_surface_temperature": 27.0}}] * 60)
+        layers.fetch_sea((173.7, -20.5, 185.3, -14.5))
+        lons = [float(x) for x in re.search(
+            r"longitude=([^&]*)", asked[0]).group(1).split(",")]
+        assert all(-180 <= lon <= 180 for lon in lons)

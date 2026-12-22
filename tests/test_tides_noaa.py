@@ -993,3 +993,58 @@ class FloodStageTests(_PrivateCache):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WaterTemperatureTests(_PrivateCache):
+    NOW = datetime(2026, 12, 21, 15, 30, tzinfo=timezone.utc)
+
+    def _answer(self, t="2026-12-21 15:12", v="7.4"):
+        return {"metadata": {"id": "8418150"}, "data": [{"t": t, "v": v, "f": "0,0,0"}]}
+
+    def test_the_latest_reading_in_celsius(self):
+        with patch.object(noaa, "_ask", return_value=self._answer()) as ask:
+            self.assertEqual(noaa.fetch_water_temperature("8418150", self.NOW), 7.4)
+            # and it is kept: the sensor is not asked again within fifteen minutes
+            self.assertEqual(noaa.fetch_water_temperature("8418150", self.NOW), 7.4)
+        self.assertEqual(ask.call_count, 1)
+        self.assertIn("product=water_temperature", ask.call_args.args[0])
+        self.assertIn("units=metric", ask.call_args.args[0])
+        self.assertIn("time_zone=gmt", ask.call_args.args[0])
+
+    def test_a_station_without_the_sensor_has_none_and_is_not_asked_again(self):
+        answer = {"error": {"message": "No data was found."}}
+        with patch.object(noaa, "_ask", return_value=answer) as ask:
+            self.assertIsNone(noaa.fetch_water_temperature("8417177", self.NOW))
+            self.assertIsNone(noaa.fetch_water_temperature("8417177", self.NOW))
+        self.assertEqual(ask.call_count, 1)
+
+    def test_a_reading_that_is_blank_is_none(self):
+        with patch.object(noaa, "_ask", return_value=self._answer(v="")):
+            self.assertIsNone(noaa.fetch_water_temperature("8418150", self.NOW))
+
+    def test_a_request_that_fails_is_none(self):
+        with patch.object(noaa, "_ask", side_effect=OSError("down")):
+            self.assertIsNone(noaa.fetch_water_temperature("8418150", self.NOW))
+
+    def test_an_old_reading_is_not_shown(self):
+        # three hours is the limit: a sensor quiet since the morning has stopped
+        with patch.object(noaa, "_ask", return_value=self._answer(t="2026-12-21 12:31")):
+            self.assertEqual(noaa.fetch_water_temperature("8418150", self.NOW), 7.4)
+        with patch.object(noaa, "_ask", return_value=self._answer(t="2026-12-21 12:29")):
+            self.assertIsNone(noaa.fetch_water_temperature("8418151", self.NOW))
+        with patch.object(noaa, "_ask", return_value=self._answer(t="2026-12-18 15:12")):
+            self.assertIsNone(noaa.fetch_water_temperature("8418152", self.NOW))
+
+    def test_the_copy_on_disk_does_not_stand_in_once_it_is_old(self):
+        # the network down: the stale copy is read, and refused for its age
+        with patch.object(noaa, "_ask", return_value=self._answer()):
+            self.assertEqual(noaa.fetch_water_temperature("8418150", self.NOW), 7.4)
+        with patch.object(noaa, "_ask", side_effect=OSError("down")):
+            self.assertEqual(
+                noaa.fetch_water_temperature("8418150", self.NOW + timedelta(hours=1)), 7.4)
+            self.assertIsNone(
+                noaa.fetch_water_temperature("8418150", self.NOW + timedelta(days=3)))
+
+    def test_only_noaa_measures_one(self):
+        from linecast.tides.providers import TideProvider
+        self.assertIsNone(TideProvider().water_temperature("anything"))

@@ -195,6 +195,12 @@ class TideProvider:
         """Where the water starts to flood, in feet above MLLW, or None."""
         return None
 
+    def water_temperature(self, station_id: str) -> float | None:
+        """The water temperature the station itself last measured, in
+        degrees Celsius, or None.  NOAA's stations with the sensor
+        report one; the rest have none to give."""
+        return None
+
 
 # NOAA's station IDs: seven digits, or three capitals and four digits
 _NOAA_ID = re.compile(r"[0-9]{7}|[A-Z]{3}[0-9]{4}")
@@ -266,6 +272,9 @@ class _NOAA(TideProvider):
 
     def flood_stage(self, station_id):
         return noaa.fetch_flood_stage(station_id)
+
+    def water_temperature(self, station_id):
+        return noaa.fetch_water_temperature(station_id)
 
 
 class _CHS(TideProvider):

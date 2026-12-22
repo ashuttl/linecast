@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>2.49.0.0.528.0.NL.20261221160651.f3963d8d-c0e7-4e02-a8e1-c9e90bd40858_2</identifier>
+  <sender>noreply@knmi.nl</sender>
+  <sent>2026-12-21T16:06:51+00:00</sent>
+  <status>Actual</status>
+  <msgType>Update</msgType>
+  <scope>Public</scope>
+  <code>MCP:v2.0</code>
+  <references>noreply@knmi.nl,2.49.0.0.528.0.NL.20261221104752.f3963d8d-c0e7-4e02-a8e1-c9e90bd40858_1,2026-12-21T10:47:52+00:00</references>
+  <info>
+    <language>en-GB</language>
+    <category>Met</category>
+    <event>Moderate Wind</event>
+    <responseType>Monitor</responseType>
+    <urgency>Expected</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <onset>2026-12-21T10:47:51+00:00</onset>
+    <expires>2035-12-22T16:06:50+00:00</expires>
+    <senderName>KNMI Royal Netherlands Meteorological Institute</senderName>
+    <headline>From Monday 21 December onwards: chance of wind</headline>
+    <description>From Monday 21 December onwards: chance of wind.
+
+S-6
+
+This weather situation is still uncertain. Keep track of our weather forecasts and warnings.</description>
+    <instruction>No instructions available</instruction>
+    <web>https://www.knmi.nl/nederland-nu/weer/waarschuwingen-en-verwachtingen/waarschuwingen-kust-en-noordzee</web>
+    <contact>https://www.knmi.nl/over-het-knmi/contact/contactformulier</contact>
+    <parameter>
+      <valueName>awareness_level</valueName>
+      <value>2; yellow; Moderate</value>
+    </parameter>
+    <parameter>
+      <valueName>awareness_type</valueName>
+      <value>1; Wind</value>
+    </parameter>
+    <parameter>
+      <valueName>use_polygon_over_geocode</valueName>
+      <value>True</value>
+    </parameter>
+    <area>
+      <areaDesc>IJmuiden</areaDesc>
+      <polygon>52.25000,4.43320 52.25000,3.47470 52.76700,3.80980 52.76700,4.64280 52.68650,4.63170 52.51740,4.59310 52.43700,4.55570 52.25000,4.43320</polygon>
+      <geocode>
+        <valueName>EMMA_ID</valueName>
+        <value>NL803</value>
+      </geocode>
+    </area>
+  </info>
+  <info>
+    <language>nl-NL</language>
+    <category>Met</category>
+    <event>Matige Wind</event>
+    <responseType>Monitor</responseType>
+    <urgency>Expected</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <onset>2026-12-21T10:47:51+00:00</onset>
+    <expires>2035-12-22T16:06:50+00:00</expires>
+    <senderName>KNMI Royal Netherlands Meteorological Institute</senderName>
+    <headline>Vanaf Maandag 21 december: kans op wind</headline>
+    <description>Vanaf Maandag 21 december: kans op wind.
+
+Z-6
+
+Deze weersituatie is nog onzeker. Houd onze weerberichten en waarschuwingen in de gaten.</description>
+    <instruction>Geen instructies beschikbaar</instruction>
+    <web>https://www.knmi.nl/nederland-nu/weer/waarschuwingen-en-verwachtingen/waarschuwingen-kust-en-noordzee</web>
+    <contact>https://www.knmi.nl/over-het-knmi/contact/contactformulier</contact>
+    <parameter>
+      <valueName>awareness_level</valueName>
+      <value>2; yellow; Moderate</value>
+    </parameter>
+    <parameter>
+      <valueName>awareness_type</valueName>
+      <value>1; Wind</value>
+    </parameter>
+    <parameter>
+      <valueName>use_polygon_over_geocode</valueName>
+      <value>True</value>
+    </parameter>
+    <area>
+      <areaDesc>IJmuiden</areaDesc>
+      <polygon>52.25000,4.43320 52.25000,3.47470 52.76700,3.80980 52.76700,4.64280 52.68650,4.63170 52.51740,4.59310 52.43700,4.55570 52.25000,4.43320</polygon>
+      <geocode>
+        <valueName>EMMA_ID</valueName>
+        <value>NL803</value>
+      </geocode>
+    </area>
+  </info>
+</alert>

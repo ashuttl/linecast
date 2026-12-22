@@ -493,6 +493,47 @@ def fetch_flood_stage(station_id: str) -> float | None:
         return None
 
 
+def _water_temperature(data):
+    """What is kept of a water temperature answer: {"c": degrees Celsius
+    or None, "t": NOAA's time for the reading}.  A station without the
+    sensor, or with one that has stopped, answers with an error payload,
+    kept as no reading so the question waits until the file ages out."""
+    rows = data.get("data") if isinstance(data, dict) else None
+    last = rows[-1] if rows else {}
+    try:
+        return {"c": float(last.get("v")), "t": last.get("t", "")}
+    except (TypeError, ValueError):
+        return {"c": None, "t": ""}
+
+
+# A reading older than this is not shown: the water has had a tide to
+# change in, and a sensor that has been quiet that long has stopped.
+_WATER_TEMPERATURE_MAX_AGE = timedelta(hours=3)
+
+
+def fetch_water_temperature(station_id: str, now: datetime | None = None) -> float | None:
+    """The water temperature the station's own sensor last read, in
+    degrees Celsius, or None for a station without one.  The sensor
+    reads every six minutes; the reading is kept for fifteen.
+
+    None as well for a reading over three hours old at *now*, whether
+    NOAA gave an old one or the network is down and the copy on disk is
+    all there is: an old temperature shown as the water's is wrong."""
+    url = ("https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
+           f"?date=latest&station={station_id}&product=water_temperature"
+           "&units=metric&time_zone=gmt&format=json")
+    kept = fetch_json_cached(cache_dir() / f"water_temp_{station_id}.json", 900, url,
+                             timeout=10, fallback=None, provider="tides/noaa",
+                             fetch=_ask, transform=_water_temperature)
+    if not isinstance(kept, dict) or kept.get("c") is None:
+        return None
+    read = _row_dt(kept.get("t") or "", timezone.utc)   # asked for in GMT
+    now = now or datetime.now(timezone.utc)
+    if read is None or now - read > _WATER_TEMPERATURE_MAX_AGE:
+        return None
+    return kept["c"]
+
+
 def is_subordinate_station(station_id: str) -> bool:
     """True when the station list marks this station type "S".
 

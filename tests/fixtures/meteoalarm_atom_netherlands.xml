@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
+  <link rel="hub" href="https://pubsubhubbub.appspot.com/"/>
+  <link type="application/atom+xml" rel="self" href="https://feeds.meteoalarm.org/feeds/meteoalarm-legacy-atom-netherlands"/>
+  <link type="text/html" rel="alternate" href="https://meteoalarm.org"/>
+  <rights>Copyright © 2026 MeteoAlarm.Org. Licensed under terms equivalent to CC BY 4.0, with additional requirements for redistributing outlined in our Terms and Conditions.</rights>
+  <generator>MeteoAlarm Producer Server</generator>
+  <logo>https://feeds.meteoalarm.org/images/logo.svg</logo>
+  <author>
+    <name>meteoalarm.org</name>
+    <uri>https://meteoalarm.org</uri>
+    <email>meteoalarm@geosphere.at</email>
+  </author>
+  <id>tag:meteoalarm.org,2021-02-19:NL</id>
+  <title>MeteoAlarm - Alerting Europe for Extreme Weather</title>
+  <updated>2026-12-21T18:32:08.070509Z</updated>
+  <entry>
+    <cap:geocode>
+      <valueName>EMMA_ID</valueName>
+      <value>NL803</value>
+    </cap:geocode>
+    <link title="IJmuiden" href="https://meteoalarm.org?geocode=EMMA_ID:NL803" hreflang="en"/>
+    <cap:areaDesc>IJmuiden</cap:areaDesc>
+    <cap:event>Moderate Wind</cap:event>
+    <cap:sent>2026-12-21T16:06:51+00:00</cap:sent>
+    <cap:expires>2035-12-22T16:06:50+00:00</cap:expires>
+    <cap:onset>2026-12-21T10:47:51+00:00</cap:onset>
+    <cap:certainty>Observed</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Expected</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Update</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.528.0.NL.20261221160651.f3963d8d-c0e7-4e02-a8e1-c9e90bd40858_2</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-netherlands/6941e648-c98e-4f42-b9c7-a186cab492ed"/>
+    <link title="The Netherlands" rel="related" href="https://meteoalarm.org?region=NL" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-21T16:06:51Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-netherlands/6941e648-c98e-4f42-b9c7-a186cab492ed?index_info=0&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Yellow Wind Warning issued for The Netherlands - IJmuiden</title>
+    <updated>2026-12-21T16:06:51Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>EMMA_ID</valueName>
+      <value>NL804</value>
+    </cap:geocode>
+    <link title="Texel" href="https://meteoalarm.org?geocode=EMMA_ID:NL804" hreflang="en"/>
+    <cap:areaDesc>Texel</cap:areaDesc>
+    <cap:event>Moderate Wind</cap:event>
+    <cap:sent>2026-12-21T16:06:51+00:00</cap:sent>
+    <cap:expires>2035-12-22T16:06:50+00:00</cap:expires>
+    <cap:onset>2026-12-21T16:06:50+00:00</cap:onset>
+    <cap:certainty>Observed</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Expected</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Alert</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.528.0.NL.20261221160651.656bb209-7a1d-42a0-9ac2-a0a4387d0a42_1</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-netherlands/a1cf1040-60b8-4114-9971-c042fe0d5604"/>
+    <link title="The Netherlands" rel="related" href="https://meteoalarm.org?region=NL" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-21T16:06:51Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-netherlands/a1cf1040-60b8-4114-9971-c042fe0d5604?index_info=0&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Yellow Wind Warning issued for The Netherlands - Texel</title>
+    <updated>2026-12-21T16:06:51Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>EMMA_ID</valueName>
+      <value>NL801</value>
+    </cap:geocode>
+    <link title="Flushing" href="https://meteoalarm.org?geocode=EMMA_ID:NL801" hreflang="en"/>
+    <cap:areaDesc>Flushing</cap:areaDesc>
+    <cap:event>Moderate Wind</cap:event>
+    <cap:sent>2026-12-21T16:06:51+00:00</cap:sent>
+    <cap:expires>2035-12-22T16:06:50+00:00</cap:expires>
+    <cap:onset>2026-12-21T10:47:51+00:00</cap:onset>
+    <cap:certainty>Observed</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Expected</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Update</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.528.0.NL.20261221160651.eab08b1e-2db9-4ad2-9b8c-d7b61e22737e_2</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-netherlands/e6b4b5f2-4908-43b8-892b-87f200bb6b29"/>
+    <link title="The Netherlands" rel="related" href="https://meteoalarm.org?region=NL" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-21T16:06:51Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-netherlands/e6b4b5f2-4908-43b8-892b-87f200bb6b29?index_info=0&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Yellow Wind Warning issued for The Netherlands - Flushing</title>
+    <updated>2026-12-21T16:06:51Z</updated>
+  </entry>
+  <entry>
+    <cap:geocode>
+      <valueName>EMMA_ID</valueName>
+      <value>NL802</value>
+    </cap:geocode>
+    <link title="Hook of Holland" href="https://meteoalarm.org?geocode=EMMA_ID:NL802" hreflang="en"/>
+    <cap:areaDesc>Hook of Holland</cap:areaDesc>
+    <cap:event>Moderate Wind</cap:event>
+    <cap:sent>2026-12-21T16:06:51+00:00</cap:sent>
+    <cap:expires>2035-12-22T16:06:50+00:00</cap:expires>
+    <cap:onset>2026-12-21T10:47:51+00:00</cap:onset>
+    <cap:certainty>Observed</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Expected</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Update</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.528.0.NL.20261221160651.23256ebb-6b4e-4576-beb7-cc7fb376c092_2</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-netherlands/29e09903-e4c5-4ead-87a6-35acbb560bd7"/>
+    <link title="The Netherlands" rel="related" href="https://meteoalarm.org?region=NL" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-21T16:06:51Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-netherlands/29e09903-e4c5-4ead-87a6-35acbb560bd7?index_info=0&amp;index_area=0&amp;index_geocode=0</id>
+    <title>Yellow Wind Warning issued for The Netherlands - Hook of Holland</title>
+    <updated>2026-12-21T16:06:51Z</updated>
+  </entry>
+  <entry>
+    <cap:polygon>52.25000,4.43320 52.25000,3.47470 52.76700,3.80980 52.76700,4.64280 52.68650,4.63170 52.51740,4.59310 52.43700,4.55570 52.25000,4.43320</cap:polygon>
+    <link title="IJmuiden" href="https://meteoalarm.org?polygon=6941e648-c98e-4f42-b9c7-a186cab492ed,0,0,0" hreflang="en"/>
+    <cap:areaDesc>IJmuiden</cap:areaDesc>
+    <cap:event>Moderate Wind</cap:event>
+    <cap:sent>2026-12-21T16:06:51+00:00</cap:sent>
+    <cap:expires>2035-12-22T16:06:50+00:00</cap:expires>
+    <cap:onset>2026-12-21T10:47:51+00:00</cap:onset>
+    <cap:certainty>Observed</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Expected</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Update</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.528.0.NL.20261221160651.f3963d8d-c0e7-4e02-a8e1-c9e90bd40858_2</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-netherlands/6941e648-c98e-4f42-b9c7-a186cab492ed"/>
+    <link title="The Netherlands" rel="related" href="https://meteoalarm.org?region=NL" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-21T16:06:51Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-netherlands/6941e648-c98e-4f42-b9c7-a186cab492ed?index_info=0&amp;index_area=0&amp;index_polygon=0</id>
+    <title>Yellow Wind Warning issued for The Netherlands - IJmuiden</title>
+    <updated>2026-12-21T16:06:51Z</updated>
+  </entry>
+  <entry>
+    <cap:polygon>53.18820,4.85420 53.18420,4.85780 53.18530,4.85440 53.18480,4.84490 53.18330,4.84090 53.17880,4.83800 53.17180,4.83110 53.16430,4.82060 53.15500,4.81020 53.14090,4.79750 53.12200,4.77570 53.10840,4.76110 53.10590,4.75810 53.09500,4.74750 53.08230,4.73520 53.06760,4.72350 53.05160,4.71610 53.03330,4.71020 53.02240,4.70860 53.01310,4.70980 52.99730,4.71350 52.99130,4.72030 52.98370,4.73050 52.98900,4.73660 52.99080,4.75210 52.99240,4.75680 52.97000,4.75590 52.96800,4.73510 52.96530,4.72380 52.95250,4.71660 52.88040,4.70670 52.81580,4.68160 52.76700,4.64280 52.76700,3.80980 53.27920,3.98250 53.51030,4.15500 53.79500,4.57900 54.04220,5.38080 53.42400,5.38080 53.42310,5.37600 53.42170,5.36400 53.41400,5.31440 53.41130,5.29730 53.40410,5.25120 53.39460,5.20140 53.39250,5.19350 53.38790,5.18550 53.36980,5.16520 53.35820,5.15650 53.35020,5.15150 53.34830,5.15630 53.30760,5.09710 53.30510,5.09670 53.30560,5.09470 53.30770,5.07360 53.30780,5.06400 53.30440,5.04460 53.30200,5.03630 53.28940,5.00110 53.27110,4.96050 53.25550,4.93310 53.22200,4.85360 53.22030,4.85190 53.20810,4.84500 53.20660,4.84800 53.20450,4.86940 53.20570,4.87270 53.18820,4.85420</cap:polygon>
+    <link title="Texel" href="https://meteoalarm.org?polygon=a1cf1040-60b8-4114-9971-c042fe0d5604,0,0,0" hreflang="en"/>
+    <cap:areaDesc>Texel</cap:areaDesc>
+    <cap:event>Moderate Wind</cap:event>
+    <cap:sent>2026-12-21T16:06:51+00:00</cap:sent>
+    <cap:expires>2035-12-22T16:06:50+00:00</cap:expires>
+    <cap:onset>2026-12-21T16:06:50+00:00</cap:onset>
+    <cap:certainty>Observed</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Expected</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Alert</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.528.0.NL.20261221160651.656bb209-7a1d-42a0-9ac2-a0a4387d0a42_1</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-netherlands/a1cf1040-60b8-4114-9971-c042fe0d5604"/>
+    <link title="The Netherlands" rel="related" href="https://meteoalarm.org?region=NL" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-21T16:06:51Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-netherlands/a1cf1040-60b8-4114-9971-c042fe0d5604?index_info=0&amp;index_area=0&amp;index_polygon=0</id>
+    <title>Yellow Wind Warning issued for The Netherlands - Texel</title>
+    <updated>2026-12-21T16:06:51Z</updated>
+  </entry>
+  <entry>
+    <cap:polygon>51.40700,3.50450 51.38350,3.36140 51.38350,2.30180 51.84920,2.95980 51.84920,3.98230 51.82490,3.86800 51.80700,3.85360 51.78510,3.86360 51.76260,3.85130 51.75900,3.82610 51.74230,3.82190 51.74550,3.78020 51.73360,3.69730 51.71900,3.67840 51.69140,3.67560 51.67050,3.70060 51.66500,3.72220 51.65120,3.72080 51.62960,3.68650 51.59900,3.67870 51.58900,3.62900 51.59700,3.57760 51.54200,3.43300 51.52550,3.43560 51.50970,3.46020 51.49370,3.49580 51.45830,3.53380 51.44890,3.55170 51.43900,3.57600 51.40500,3.55000 51.40700,3.50450</cap:polygon>
+    <link title="Flushing" href="https://meteoalarm.org?polygon=e6b4b5f2-4908-43b8-892b-87f200bb6b29,0,0,0" hreflang="en"/>
+    <cap:areaDesc>Flushing</cap:areaDesc>
+    <cap:event>Moderate Wind</cap:event>
+    <cap:sent>2026-12-21T16:06:51+00:00</cap:sent>
+    <cap:expires>2035-12-22T16:06:50+00:00</cap:expires>
+    <cap:onset>2026-12-21T10:47:51+00:00</cap:onset>
+    <cap:certainty>Observed</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Expected</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Update</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.528.0.NL.20261221160651.eab08b1e-2db9-4ad2-9b8c-d7b61e22737e_2</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-netherlands/e6b4b5f2-4908-43b8-892b-87f200bb6b29"/>
+    <link title="The Netherlands" rel="related" href="https://meteoalarm.org?region=NL" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-21T16:06:51Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-netherlands/e6b4b5f2-4908-43b8-892b-87f200bb6b29?index_info=0&amp;index_area=0&amp;index_polygon=0</id>
+    <title>Yellow Wind Warning issued for The Netherlands - Flushing</title>
+    <updated>2026-12-21T16:06:51Z</updated>
+  </entry>
+  <entry>
+    <cap:polygon>51.88500,4.04990 51.88500,4.04990 51.84580,4.06140 51.82980,4.03970 51.84170,4.01370 51.84920,3.98230 51.84920,2.95980 52.25000,3.47470 52.25000,4.43320 52.15520,4.33780 51.98250,4.09910 51.97740,4.07870 51.98680,4.03280 51.99000,3.99000 51.96500,3.95700 51.91600,3.98500 51.92170,4.04180 51.91860,4.05010 51.88500,4.04990</cap:polygon>
+    <link title="Hook of Holland" href="https://meteoalarm.org?polygon=29e09903-e4c5-4ead-87a6-35acbb560bd7,0,0,0" hreflang="en"/>
+    <cap:areaDesc>Hook of Holland</cap:areaDesc>
+    <cap:event>Moderate Wind</cap:event>
+    <cap:sent>2026-12-21T16:06:51+00:00</cap:sent>
+    <cap:expires>2035-12-22T16:06:50+00:00</cap:expires>
+    <cap:onset>2026-12-21T10:47:51+00:00</cap:onset>
+    <cap:certainty>Observed</cap:certainty>
+    <cap:severity>Moderate</cap:severity>
+    <cap:urgency>Expected</cap:urgency>
+    <cap:scope>Public</cap:scope>
+    <cap:message_type>Update</cap:message_type>
+    <cap:status>Actual</cap:status>
+    <cap:identifier>2.49.0.0.528.0.NL.20261221160651.23256ebb-6b4e-4576-beb7-cc7fb376c092_2</cap:identifier>
+    <link type="application/cap+xml" href="https://feeds.meteoalarm.org/api/v1/warnings/feeds-netherlands/29e09903-e4c5-4ead-87a6-35acbb560bd7"/>
+    <link title="The Netherlands" rel="related" href="https://meteoalarm.org?region=NL" hreflang="en"/>
+    <author>
+      <name>meteoalarm.org</name>
+      <uri>https://meteoalarm.org</uri>
+    </author>
+    <published>2026-12-21T16:06:51Z</published>
+    <id>https://feeds.meteoalarm.org/api/v1/warnings/feeds-netherlands/29e09903-e4c5-4ead-87a6-35acbb560bd7?index_info=0&amp;index_area=0&amp;index_polygon=0</id>
+    <title>Yellow Wind Warning issued for The Netherlands - Hook of Holland</title>
+    <updated>2026-12-21T16:06:51Z</updated>
+  </entry>
+</feed>

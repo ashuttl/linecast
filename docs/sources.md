@@ -47,7 +47,7 @@ Computed from:
 
 ## Alerts
 
-The country of the place shown decides the feed. Eleven countries have a feed of their own and thirty-five read MeteoAlarm; each has one feed, with no second behind it. A country with no feed shows no alerts. Iran is one, since its meteorological organization (IRIMO) publishes no warning feed that linecast has found. When a feed cannot be reached, the last copy fetched stands in with a line saying when it is from, and with no copy the view says the alerts could not be checked; `--json` reports this as `alerts_status`. linecast does not translate the text of an alert.
+The country of the place shown decides the feed. Eleven countries have a feed of their own and thirty-five read MeteoAlarm; each has one feed, with no second behind it, save that MeteoAlarm publishes each country's in two forms. A country with no feed shows no alerts. Iran is one, since its meteorological organization (IRIMO) publishes no warning feed that linecast has found. When a feed cannot be reached, the last copy fetched stands in with a line saying when it is from, and with no copy the view says the alerts could not be checked; `--json` reports this as `alerts_status`. linecast does not translate the text of an alert.
 
 Fetched:
 
@@ -62,7 +62,7 @@ Fetched:
 - **India**. [SACHET](https://sachet.ndma.gov.in/), the national aggregator. An alert is kept when the point is within its area plus 25 km, and is shown in the display language where the issuer wrote one, else in English.
 - **New Zealand**. [MetService's](https://alerts.metservice.com/) CAP feed (CC BY 4.0), placed by each alert's polygon.
 - **Australia**. The [Bureau of Meteorology's](https://www.bom.gov.au/) warnings, as CAP files from its [anonymous FTP](https://reg.bom.gov.au/catalogue/anon-ftp.shtml), the channel it offers for machine access. A warning names the forecast, fire weather, or metropolitan districts it covers, and is shown when one of them is the point's. The point's districts are those of the nearest of the Bureau's forecast locations (IDM00013), and of any other no more than 15 km farther. The Bureau's terms allow a copy of its products for personal use but not supplying one to anyone else, so the table is fetched on the device and kept for a month, and nothing of the Bureau's is bundled. Flood warnings, filed by river catchment, and marine and tsunami warnings, filed by coastal zone, are not shown.
-- **MeteoAlarm**, the [country's feed](https://feeds.meteoalarm.org/), for Austria, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Greece, Hungary, Iceland, Israel, Italy, Latvia, Lithuania, Luxembourg, Malta, Moldova, Montenegro, the Netherlands, North Macedonia, Poland, Portugal, Romania, Serbia, Slovakia, Slovenia, Spain, Sweden, Switzerland, Ukraine, and the United Kingdom. Minor warnings are dropped. A warning is placed by its polygon, else by the region codes it carries, else by reading its area's description against the address; an Extreme warning is shown regardless. Switzerland, Estonia, the United Kingdom, Israel, Luxembourg, Sweden, and Ukraine have no bundled regions and rely on the polygons and the text. Germany, Norway, and Ireland are on MeteoAlarm too, but their own feeds say more.
+- **MeteoAlarm**, the [country's feed](https://feeds.meteoalarm.org/), for Austria, Belgium, Bosnia and Herzegovina, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Greece, Hungary, Iceland, Israel, Italy, Latvia, Lithuania, Luxembourg, Malta, Moldova, Montenegro, the Netherlands, North Macedonia, Poland, Portugal, Romania, Serbia, Slovakia, Slovenia, Spain, Sweden, Switzerland, Ukraine, and the United Kingdom. Minor warnings are dropped. A warning is placed by its polygon, else by the region codes it carries, else by reading its area's description against the address; an Extreme warning is shown regardless. Switzerland, Estonia, the United Kingdom, Israel, Luxembourg, Sweden, and Ukraine have no bundled regions and rely on the polygons and the text. Germany, Norway, and Ireland are on MeteoAlarm too, but their own feeds say more. A country's JSON feed is read first. One larger than 32 MiB is not downloaded, and the country's Atom feed is read in its place, with the CAP file of each warning that reaches the place. The Atom feed lists today's and tomorrow's warnings only, so a warning for the day after tomorrow appears a day later than it would. The Netherlands' JSON feed was 40 MB on 21 December 2026, so its warnings come this way.
 
 Bundled, for placing MeteoAlarm's warnings:
 
@@ -127,7 +127,7 @@ The station is chosen by the country of the place shown: the country's own servi
 
 Fetched:
 
-- **[NOAA CO-OPS](https://tidesandcurrents.noaa.gov/)**. Six-minute predictions above MLLW, with NOAA's own highs and lows. Subordinate stations publish highs and lows alone; they are reached by name, with a curve drawn between the extremes. The year view's measured water is the gauge's verified highs and lows, and its preliminary six-minute levels for the weeks since. The flood line is the National Weather Service's minor flood level for the station, or NOS's where the Weather Service has set none.
+- **[NOAA CO-OPS](https://tidesandcurrents.noaa.gov/)**. Six-minute predictions above MLLW, with NOAA's own highs and lows. Subordinate stations publish highs and lows alone; they are reached by name, with a curve drawn between the extremes. The year view's measured water is the gauge's verified highs and lows, and its preliminary six-minute levels for the weeks since. The flood line is the National Weather Service's minor flood level for the station, or NOS's where the Weather Service has set none. The water temperature beside the chart is the latest reading of the station's own sensor, at the stations that have one, and is left out when that reading is more than three hours old.
 - **[Canadian Hydrographic Service](https://www.tides.gc.ca/)**, the IWLS API. Five-minute predictions and the turning points, on chart datum. The year view's measured water is the gauge's official water level, at fifteen-minute intervals. CHS publishes no flood stage, so a Canadian station's year has no flood line.
 - **[Queensland open data](https://www.data.qld.gov.au/)**. Ten-minute heights above LAT. The datasets carry no coordinates, so linecast bundles 69 gauges' positions; ten beacon and reef gauges have none and are reached by name.
 - **[Hong Kong Observatory](https://www.hko.gov.hk/en/tide/)**. Thirteen stations: hourly heights above chart datum and the day's highs and lows.
@@ -162,6 +162,7 @@ Fetched:
 - **[Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu/)**. NEXRAD's n0q base reflectivity composite, the fallback in the lower 48 states: five minutes a frame for the last three hours, with no forecast. Also the National Weather Service's storm-based warning polygons, drawn on past frames and only over the United States.
 - **[RainViewer](https://www.rainviewer.com/)**. The fallback elsewhere. Its free tier publishes at zoom 7 in its Universal Blue colors, which linecast reads back to dBZ through a copy of RainViewer's published table.
 - **Open-Meteo forecast API.** The temperature and wind layers, on a lattice of sixty points over the view, interpolated between them.
+- **[Open-Meteo marine weather API](https://open-meteo.com/en/docs/marine-weather-api)**. The sea surface temperature under the pointer, from a model, on the same lattice. It is asked for when the pointer is over the sea with the temperature or the wind layer on, and kept for six hours. The model has no lakes, so none is read over one, and a bay narrower than the lattice reads the nearest point of open sea.
 
 Bundled:
 
@@ -170,7 +171,7 @@ Bundled:
 
 The `dusk` palette was measured from LibreWXR's dark-sky tiles, and `marangai` follows MetService New Zealand's radar, matched by eye.
 
-Checked against: RainViewer's published color for 20 dBZ. The tests run on hand-built indexes and synthetic tiles, and no decoded value has been compared with a radar product outside the app.
+Checked against: RainViewer's published color for 20 dBZ. The tests run on hand-built indexes and synthetic tiles, and no decoded value has been compared with a radar product outside the app. The modeled sea surface temperature was compared with the water temperature sensors of 38 NOAA stations on 21 December 2026: the median difference was 0.8°C, 31 were within 2°C, and the model ran 0.8°C warm on average, the sensors being in harbors. Read off the lattice at the default zoom in place of the model's own cell, it moved by a median of 0.4°C, and by as much as 6°C at the edge of the Gulf Stream.
 
 ## Maps
 

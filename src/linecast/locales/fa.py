@@ -425,6 +425,7 @@ RADAR = {
     "forecast": "پیش\u200cبینی",
     "echo_pct": "بازتاب {pct}٪",
     "cloud_pct": "ابر {pct}٪",
+    "water": "آب",
     "radar_unavailable": "رادار در دسترس نیست ({err})",
     "no_frames": "هیچ فریم راداری در دسترس نیست",
     # The rain on the map is computed, not observed
@@ -519,6 +520,7 @@ TIDES = {
     "space_to_now": "فاصله برای بازگشت به اکنون",
     "waves": "امواج",
     "swell": "خیزاب",
+    "water": "آب",
     "tide_model": "مدل جزر و مد Open-Meteo",
     "model_point": "مدل جزر و مد",
     "station_id": "ایستگاه {id}",

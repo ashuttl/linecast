@@ -222,6 +222,15 @@ def marine_region(lat, lon, lang="en"):
     return None
 
 
+def in_lake(lon, lat):
+    """Whether the point is on one of the basemap's lakes, which its
+    sea fill paints as it does the sea."""
+    return any(lo_lon <= lon <= hi_lon and lo_lat <= lat <= hi_lat
+               and _point_in_rings(lon, lat, lake.rings)
+               for lake in _geometry().lakes
+               for lo_lon, lo_lat, hi_lon, hi_lat in (lake.box,))
+
+
 def _point_in_rings(lon, lat, rings):
     """Even-odd ray cast across all of a feature's rings (exteriors and
     holes alike). True if the point falls inside."""

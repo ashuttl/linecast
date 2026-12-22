@@ -300,6 +300,30 @@ def _fmt_expire(iso, use_24h):
     return _fmt_local(exp, use_24h)
 
 
+def _degrees(celsius, runtime):
+    return (f"{round(celsius)}°C" if runtime.metric
+            else f"{round(celsius * 9 / 5 + 32)}°F")
+
+
+def water_reading(celsius, runtime):
+    """The sea's temperature under its word: "water 9°C", "水温 9°C"."""
+    from linecast._i18n import lang_of
+    return f"{rs('water', lang_of(runtime))} {_degrees(celsius, runtime)}"
+
+
+def over_water(basemap, mouse_pos, graph_w, height_cells):
+    """Whether the cell under the pointer has water in it, as the
+    basemap fills it: either of its two sub-pixels."""
+    sea = getattr(basemap, "sea", None)
+    if not sea or not mouse_pos:
+        return False
+    cx, cy = mouse_pos[0] - 1, mouse_pos[1] - 2  # as _build_hover_chip
+    if not (0 <= cx < graph_w and 0 <= cy < height_cells):
+        return False
+    return any(row < len(sea) and cx < len(sea[row]) and sea[row][cx]
+               for row in (cy * 2, cy * 2 + 1))
+
+
 def conditions_at(field, t_idx, layers, lon, lat, runtime):
     """The condition layers' reading at a place: ["14°C", "↗ 12km/h",
     "gusts 31km/h"].  The arrow points where the wind blows, as the
@@ -307,9 +331,7 @@ def conditions_at(field, t_idx, layers, lon, lat, runtime):
     come with the wind layer, where they blow harder than the wind."""
     parts = []
     if "temp" in layers:
-        tc = field.sample_temp(t_idx, lon, lat)
-        parts.append(f"{round(tc)}°C" if runtime.metric
-                     else f"{round(tc * 9 / 5 + 32)}°F")
+        parts.append(_degrees(field.sample_temp(t_idx, lon, lat), runtime))
     if "wind" in layers:
         speed, bearing = field.sample_wind(t_idx, lon, lat)
         shown = fmt_wind(runtime.wind_from_kmh(speed), runtime)

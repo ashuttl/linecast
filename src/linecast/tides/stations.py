@@ -173,6 +173,33 @@ def _station_details(provider, station_id, station_name):
     return station_meta, station_name, _station_tzinfo(station_meta)
 
 
+def _fetch_waves(station_meta):
+    """The marine model's answer for the station's place, or None: the
+    waves are optional, and never take the tides view down with them."""
+    try:
+        lat = station_meta.get("lat") if station_meta else None
+        lng = station_meta.get("lng") if station_meta else None
+        if lat is not None and lng is not None:
+            return fetch_marine(float(lat), float(lng))
+    except Exception as exc:
+        log_failure("marine/open-meteo", "marine fetch", exc,
+                    fallback="no marine line")
+    return None
+
+
+def _with_water(marine_data, water):
+    """The marine data, carrying the station's water temperature if it
+    measured one."""
+    if water is None:
+        return marine_data
+    return {**(marine_data or {}), "water_temperature": water}
+
+
+def _fetch_conditions(provider, station_id, station_meta):
+    """The footer's conditions afresh, as _fetch_station's marine_data."""
+    return _with_water(_fetch_waves(station_meta), provider.water_temperature(station_id))
+
+
 def _fetch_station(provider, station_id, station_meta, station_tz, live):
     """Everything the view draws for a station, fetched side by side:
     (fetch_start, fetch_end, y_range, marine_data, predictions, hilo).
@@ -181,22 +208,12 @@ def _fetch_station(provider, station_id, station_meta, station_tz, live):
     needs today and its neighbours. Only the metadata was a dependency;
     the y-axis range (fixed from historical hilo data), the marine
     conditions, and the predictions themselves are independent, so a
-    cold start costs one round trip. The fetches run on daemon threads,
+    cold start costs one round trip. The water temperature the station
+    measured, where it measures one, rides in the marine data under
+    "water_temperature". The fetches run on daemon threads,
     so Ctrl-C does not wait for one stuck in its timeout.
     """
     from linecast._fanout import Fanout
-
-    def fetch_marine_data():
-        # Marine/wave conditions are optional; never crash the tides view
-        try:
-            lat = station_meta.get("lat") if station_meta else None
-            lng = station_meta.get("lng") if station_meta else None
-            if lat is not None and lng is not None:
-                return fetch_marine(float(lat), float(lng))
-        except Exception as exc:
-            log_failure("marine/open-meteo", "marine fetch", exc,
-                        fallback="no marine line")
-        return None
 
     today = _station_now(station_meta).date()
     days = 7 if live else 1
@@ -204,7 +221,8 @@ def _fetch_station(provider, station_id, station_meta, station_tz, live):
     fetch_end = today + timedelta(days=days)
     fanout = Fanout()
     fut_y_range = fanout.submit(provider.y_range, station_id, today, station_tz)
-    fut_marine = fanout.submit(fetch_marine_data)
+    fut_marine = fanout.submit(_fetch_waves, station_meta)
+    fut_water = fanout.submit(provider.water_temperature, station_id)
     fut_preds = fanout.submit(provider.tides_range, station_id,
                               fetch_start, fetch_end, station_tz)
     fut_hilo = fanout.submit(provider.hilo_range, station_id,
@@ -212,6 +230,9 @@ def _fetch_station(provider, station_id, station_meta, station_tz, live):
     tag = _provider_tag(provider)
     y_range = fanout.settle(fut_y_range, "y-range", tag=tag, note="auto-scaled axis")
     marine_data = fanout.settle(fut_marine, "marine", tag=tag, note="no marine line")
+    water = fanout.settle(fut_water, "water temperature", tag=tag,
+                          note="no water temperature")
+    marine_data = _with_water(marine_data, water)
     preds = fanout.settle(fut_preds, "predictions", tag=tag, note="no tide data")
     hilo = fanout.settle(fut_hilo, "hi/lo", tag=tag, note="no high/low markers")
     return fetch_start, fetch_end, y_range, marine_data, preds, hilo

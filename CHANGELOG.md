@@ -4,6 +4,15 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 
 ## Unreleased
 
+- Radar: With the temperature or the wind layer on, the popup under the pointer shows the temperature, the wind, and the gusts together. Before, it showed only the layers that were on. Suggested by [@nkh](https://github.com/nkh) in [#168](https://github.com/ashuttl/linecast/issues/168).
+- Tides: The footer shows the water temperature measured at the station, at NOAA stations that have a sensor. Suggested by [@nkh](https://github.com/nkh) in [#169](https://github.com/ashuttl/linecast/issues/169).
+- Radar: With the temperature or the wind layer on, the popup under the pointer shows the sea surface temperature over the sea, from Open-Meteo's marine model. ([#169](https://github.com/ashuttl/linecast/issues/169))
+- Weather: Alerts are shown in the Netherlands again. The country's MeteoAlarm feed had grown larger than linecast would read, so no alerts appeared there. ([#179](https://github.com/ashuttl/linecast/issues/179))
+- Weather: Fixed a bug where a MeteoAlarm warning that had expired could hide one still in force with the same text.
+- Tides: The waves and swell in the footer stay current in a window left open. Before, they were read once, when it opened.
+- Tides: In a narrow window, the station's name and the Moon's phase shorten to fit the top line. Before, the end of the line was cut off.
+- Install: Corrected the address in the README's curl command, which pointed to a GitHub account that does not exist.
+
 ## 2.15.0 — 2026-12-20
 
 - Weather: The forecast in words gives rain and snow in the day ahead to the hour, and says when they stop. A chance of rain is still given by the part of the day.

@@ -508,6 +508,7 @@ RADAR = {
     "forecast": "prognoze",
     "echo_pct": "{pct} % atstarojuma",
     "cloud_pct": "{pct} % mākoņu",
+    "water": "ūdens",
     "radar_unavailable": "radars nav pieejams ({err})",
     "credit_model": "{source} nokrišņu modelis (šeit nav radara)",
     "no_frames": "nav pieejamu radara kadru",
@@ -596,6 +597,7 @@ TIDES = {
     "waves": "Viļņi",
     # The State Language Centre's term for swell
     "swell": "Viļņošanās",
+    "water": "Ūdens",
     "tide_model": "Open-Meteo plūdmaiņu modelis",
     "model_point": "Modeļa punkts",
     "station_id": "Stacija {id}",

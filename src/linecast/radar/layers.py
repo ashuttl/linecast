@@ -33,6 +33,9 @@ from linecast.terminal.glyphs import arrow_toward
 _NX, _NY = 10, 6
 _FIELD_TTL = 1800  # seconds before a cached field is refetched
 _QUANT = 0.25      # bbox snap so small pans reuse the cached lattice
+# The sea warms and cools over days, and the model behind it is run
+# once a day, so its lattice is kept far longer than the air's.
+_SEA_TTL = 6 * 3600
 
 # temperature ramp (°C), tinted toward the terminal background at render time
 TEMP_STOPS = [
@@ -136,23 +139,90 @@ class Field:
         return self._bilinear(self.gust, t, lon, lat)
 
 
-def fetch_field(bbox, timeout=10):
-    """Fetch (or load from cache) the Field for the lattice covering `bbox`."""
-    key = field_key(bbox)
-    minlon, minlat, maxlon, maxlat = key
-    cdir = cache_dir("radar")
-    cpath = cdir / ("field_%s_%s_%s_%s.json" % tuple(
-        str(round(v, 2)).replace("-", "m").replace(".", "p") for v in key))
-    cached = read_cache(cpath, _FIELD_TTL)
-    if cached is not None:
-        return Field(cached)
+class SeaField:
+    """The sea surface temperature now on the lattice over one bbox, as
+    Open-Meteo's marine model has it: None on land, and on the lakes and
+    rivers the model does not cover."""
 
+    def __init__(self, payload):
+        self.lats = payload["lats"]    # descending (north edge first)
+        self.lons = payload["lons"]
+        self.temp = payload["temp"]    # [point] °C or None, point = j*NX + i
+
+    def sample(self, lon, lat):
+        """The water temperature in °C at a point, or None where the
+        lattice around it is land.  The corners with water speak for
+        the ones without, so a reading holds up to the shore and into
+        a bay narrower than the lattice."""
+        nx, ny = len(self.lons), len(self.lats)
+        fx = (lon - self.lons[0]) / (self.lons[-1] - self.lons[0]) * (nx - 1)
+        fy = (self.lats[0] - lat) / (self.lats[0] - self.lats[-1]) * (ny - 1)
+        fx = max(0.0, min(nx - 1.001, fx))
+        fy = max(0.0, min(ny - 1.001, fy))
+        i, j = int(fx), int(fy)
+        tx, ty = fx - i, fy - j
+        total = weight = 0.0
+        for di, dj, w in ((0, 0, (1 - tx) * (1 - ty)), (1, 0, tx * (1 - ty)),
+                          (0, 1, (1 - tx) * ty), (1, 1, tx * ty)):
+            value = self.temp[(j + dj) * nx + i + di]
+            if value is not None:
+                total += value * w
+                weight += w
+        # a tenth of the weight is a corner at the far side of the cell
+        return total / weight if weight >= 0.1 else None
+
+
+def _lattice(key):
+    """(lats, lons, latitude=, longitude=) of the lattice over `key`."""
+    minlon, minlat, maxlon, maxlat = key
     lats = [maxlat - j * (maxlat - minlat) / (_NY - 1) for j in range(_NY)]
     lons = [minlon + i * (maxlon - minlon) / (_NX - 1) for i in range(_NX)]
     lat_q = ",".join(f"{lat:.3f}" for lat in lats for _ in lons)
     # A view across the antimeridian runs past ±180, which Open-Meteo
     # refuses; the lattice keeps the view's own longitudes.
     lon_q = ",".join(f"{wrap_lon(lon):.3f}" for _ in lats for lon in lons)
+    return lats, lons, lat_q, lon_q
+
+
+def _cache_path(name, key):
+    return cache_dir("radar") / ("%s_%s_%s_%s_%s.json" % (name, *(
+        str(round(v, 2)).replace("-", "m").replace(".", "p") for v in key)))
+
+
+def fetch_sea(bbox, timeout=10):
+    """Fetch (or load from cache) the SeaField for the lattice covering
+    `bbox`: one request of the marine API, a point a call as Open-Meteo
+    counts them, so it is made only when a reading is wanted."""
+    key = field_key(bbox)
+    cpath = _cache_path("sea", key)
+    cached = read_cache(cpath, _SEA_TTL)
+    if cached is not None:
+        return SeaField(cached)
+    lats, lons, lat_q, lon_q = _lattice(key)
+    url = ("https://marine-api.open-meteo.com/v1/marine"
+           f"?latitude={lat_q}&longitude={lon_q}"
+           "&current=sea_surface_temperature")
+    # No stale copy stands in when this fails, as one does for the
+    # field: the copy could be days old, and no reading is better.
+    results = fetch_json(url, timeout=timeout)
+    if isinstance(results, dict):
+        results = [results]
+    payload = {"lats": lats, "lons": lons,
+               "temp": [(point.get("current") or {}).get("sea_surface_temperature")
+                        for point in results]}
+    write_cache(cpath, payload)
+    return SeaField(payload)
+
+
+def fetch_field(bbox, timeout=10):
+    """Fetch (or load from cache) the Field for the lattice covering `bbox`."""
+    key = field_key(bbox)
+    cpath = _cache_path("field", key)
+    cached = read_cache(cpath, _FIELD_TTL)
+    if cached is not None:
+        return Field(cached)
+
+    lats, lons, lat_q, lon_q = _lattice(key)
     url = ("https://api.open-meteo.com/v1/forecast"
            f"?latitude={lat_q}&longitude={lon_q}"
            "&hourly=temperature_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m"

@@ -38,7 +38,7 @@ from linecast.radar import layers as _layers
 from linecast.radar import warnings as _warnings
 from linecast.radar import window as _window
 from linecast.terminal.live import overlay
-from linecast.radar.basemap import DotLayer
+from linecast.radar.basemap import DotLayer, in_lake
 from linecast.radar.i18n import rs
 from linecast._xyz import bbox_for
 from linecast.radar.render import _bbox_key, compose
@@ -49,8 +49,8 @@ from linecast.radar.sources import has_radar
 from linecast.terminal.scenes import Memo, SceneCache
 from linecast.radar.ui import (
     CROSSHAIR, DIM, MARKER, MUTED, _ShiftedBasemap, _build_hover_chip, _fmt_local,
-    _get_basemap, conditions_at, hold, live_basemap, standin, panned_place, shift_grid,
-    _theme_menu_overlay, _timeline_bar,
+    _get_basemap, conditions_at, hold, live_basemap, over_water, standin, panned_place,
+    shift_grid, water_reading, _theme_menu_overlay, _timeline_bar,
 )
 from linecast._runtime import current_runtime
 from linecast._log import exits_on_user_error, log_failure
@@ -64,11 +64,15 @@ LAYERS = ("radar", "sat")
 # condition-layer state: fetched fields and rendered temp tints, both small
 _field_cache = SceneCache(keep=5, max_age=1800, name="condition field")  # field_key -> Field
 _temp_cache = Memo(keep=7)  # (bbox, w, h, field id, hour) -> sub-pixel tint buffer
+# field_key -> SeaField, for the chip under the pointer (see _reading)
+_sea_cache = SceneCache(keep=5, max_age=_layers._SEA_TTL, name="sea temperature")
 
 _last_field = None  # the condition field last drawn, for a window in motion
 
 LAYER_NAMES = {"temp": "temp", "temperature": "temp", "t": "temp",
                "wind": "wind", "w": "wind"}
+# One field carries every condition, whichever layer asked for it.
+CONDITION_LAYERS = frozenset(LAYER_NAMES.values())
 
 
 def parse_layers(value):
@@ -98,6 +102,31 @@ def _get_field(bbox, block):
                                 lambda: _layers.fetch_field(bbox))
     except Exception as exc:
         log_failure("radar/layers", "condition field", exc, fallback="temp/wind layers off")
+        return None
+
+
+def _reading(field, t_idx, lon, lat, units, ground, wet):
+    """What the chip under the pointer reads of the conditions: the
+    whole field, and over water the sea's temperature when it is in
+    hand.  The sea is asked for only here, with a pointer on water and
+    a condition layer on: it is a second request the size of the field's."""
+    parts = conditions_at(field, t_idx, CONDITION_LAYERS, lon, lat, units)
+    # the model has no lakes, and the sea beside one is not its reading
+    sea = _get_sea(ground) if wet and not in_lake(lon, lat) else None
+    water = None if sea is None else sea.sample(lon, lat)
+    if water is not None:
+        parts.append(water_reading(water, units))
+    return parts
+
+
+def _get_sea(bbox):
+    """The SeaField covering `bbox`, or None until its fetch lands: the
+    chip under the pointer is redrawn when it does.  Never waited for."""
+    key = _layers.field_key(bbox)
+    try:
+        return _sea_cache.get(key, False, lambda: _layers.fetch_sea(bbox))
+    except Exception as exc:
+        log_failure("radar/layers", "sea temperature", exc, fallback="no water reading")
         return None
 
 
@@ -436,7 +465,8 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
     out = "\n".join([header, *map_lines, foot])
     # a single \x00 overlay channel: the theme picker (modal) wins it while
     # open; otherwise a hover chip names any warning under the cursor and
-    # reads the condition layers there
+    # reads the conditions there: all of them with either layer drawn,
+    # since the field in hand has them
     floating = ""
     if theme_menu is not None:
         names, sel = theme_menu
@@ -444,9 +474,10 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
             names, sel, getattr(source, "theme", None), lang, cols,
             rows)
     elif mouse_pos and (warns or field is not None) and pan_offset == (0, 0):
+        wet = over_water(basemap, mouse_pos, graph_w, height_cells)
         conditions = None if field is None else (
-            lambda at_lon, at_lat: conditions_at(field, t_idx, layers,
-                                                 at_lon, at_lat, units))
+            lambda at_lon, at_lat: _reading(field, t_idx, at_lon, at_lat, units,
+                                            ground, wet))
         floating = _build_hover_chip(
             warns, conditions, mouse_pos, bbox, graph_w, height_cells,
             cols, rows, use_24h, camera=cam)

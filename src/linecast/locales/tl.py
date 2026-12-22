@@ -447,6 +447,7 @@ RADAR = {
     "forecast": "taya",
     "echo_pct": "{pct}% echo",
     "cloud_pct": "{pct}% ulap",
+    "water": "tubig",
     "radar_unavailable": "hindi available ang radar ({err})",
     "credit_model": "Modelo ng ulan: {source} (walang radar dito)",
     "no_frames": "walang available na frame ng radar",
@@ -537,6 +538,7 @@ TIDES = {
     "space_to_now": "space para bumalik sa ngayon",
     "waves": "Alon",
     "swell": "Swell",
+    "water": "Tubig",
     "tide_model": "Modelo ng taog at kati ng Open-Meteo",
     # Taog alone is the high water, as "high" below says it
     "model_point": "Modelo ng taog at kati",

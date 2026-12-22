@@ -2256,3 +2256,169 @@ class TestBomAlerts:
         alerts = fetch_alerts(-37.81, 144.96, country_code="AU")
         assert alerts == []
         assert alerts.status == ALERTS_UNAVAILABLE
+
+
+def _lasting(info, expires):
+    return {**info, "expires": expires}
+
+
+class TestMeteoAlarmLapsedWarnings:
+    """A feed keeps warnings after they lapse; they are passed over."""
+
+    def test_a_lapsed_copy_does_not_stand_in_for_the_one_in_force(self):
+        lat, lng, address = EDINBURGH
+        wind = _warning("Yellow wind warning", "Moderate", "Alba / Scotland",
+                        description="Gales on the coast.")
+        data = _feed(_lasting(wind, "2020-01-01T00:00:00+00:00"),
+                     _lasting(wind, "2999-01-01T00:00:00+00:00"))
+        got = _alerts(data, lat, lng, address)
+        assert [a["expires"] for a in got] == ["2999-01-01T00:00:00+00:00"]
+
+    def test_a_lapsed_local_alert_does_not_keep_a_national_one_off(self):
+        lat, lng, address = EDINBURGH
+        data = _feed(
+            _lasting(_warning("Yellow wind warning", "Moderate",
+                              "Alba / Scotland"), "2020-01-01T00:00:00+00:00"),
+            _warning("Flood Warning", "Severe", "Perry Brook"))
+        assert [a["event"] for a in _alerts(data, lat, lng, address)] == [
+            "Flood Warning"]
+
+    def test_a_warning_with_no_expiry_is_kept(self):
+        lat, lng, address = EDINBURGH
+        data = _feed(_warning("Yellow wind warning", "Moderate",
+                              "Alba / Scotland"))
+        assert len(_alerts(data, lat, lng, address)) == 1
+
+
+_IJMUIDEN_CAP = "6941e648-c98e-4f42-b9c7-a186cab492ed"
+OFF_IJMUIDEN = (52.5, 4.2)
+
+
+class TestMeteoAlarmAtomFeed:
+    """A JSON feed over the cap gives way to the country's Atom feed,
+    and a warning that reaches the place is read from its CAP file."""
+
+    def _fetch(self, lat, lng, lang="en", cap=True, json_error=None, atom=None):
+        from linecast import _http
+        from linecast.weather.alert_feeds import meteoalarm
+        if json_error is None:
+            json_error = ValueError("response of 40390828 bytes exceeds cap of 33554432")
+        if atom is None:
+            atom = (FIXTURES / "meteoalarm_atom_netherlands.xml").read_bytes()
+
+        def cap_file(cache_file, max_age, url, **kwargs):
+            if cap and url.endswith(_IJMUIDEN_CAP):
+                return (FIXTURES / "meteoalarm_cap_netherlands.xml").read_bytes()
+            return None
+
+        with patch.object(_http, "fetch_json", side_effect=json_error), \
+             patch.object(_http, "fetch_bytes", return_value=atom) as self.atom, \
+             patch.object(_http, "fetch_bytes_cached", side_effect=cap_file) as self.caps, \
+             patch.object(_http, "read_cache", return_value=None), \
+             patch.object(_http, "read_stale", return_value=None), \
+             patch.object(_http, "write_cache"), \
+             patch.object(meteoalarm, "sweep_cap_files") as self.sweep:
+            return meteoalarm.fetch(lat, lng, lang, address=None, slug="netherlands")
+
+    def test_the_warning_is_read_in_the_users_language(self):
+        got = self._fetch(*OFF_IJMUIDEN, lang="nl")
+        assert [a["event"] for a in got] == ["Matige Wind"]
+        assert got[0]["description"].startswith("Vanaf Maandag 21 december")
+        assert got[0]["severity"] == "Moderate"
+        assert got[0]["expires"] == "2035-12-22T16:06:50+00:00"
+        assert got[0]["url"].startswith("https://www.knmi.nl/")
+        assert self.atom.call_args.args[0].endswith("/meteoalarm-legacy-atom-netherlands")
+
+    def test_english_is_read_for_a_language_the_file_lacks(self):
+        got = self._fetch(*OFF_IJMUIDEN, lang="fr")
+        assert [a["event"] for a in got] == ["Moderate Wind"]
+        assert got[0]["description"].startswith("From Monday 21 December")
+
+    def test_a_cap_file_out_of_reach_leaves_the_feeds_own_words(self):
+        got = self._fetch(*OFF_IJMUIDEN, lang="nl", cap=False)
+        assert [(a["event"], a["headline"], a["description"]) for a in got] == [(
+            "Moderate Wind",
+            "Yellow Wind Warning issued for The Netherlands - IJmuiden", "")]
+
+    def test_only_the_warning_that_reaches_the_place_is_read(self):
+        self._fetch(*OFF_IJMUIDEN)
+        assert [call.args[2].rsplit("/", 1)[-1]
+                for call in self.caps.call_args_list] == [_IJMUIDEN_CAP]
+
+    def test_a_place_outside_every_warning_reads_no_cap_file(self):
+        assert self._fetch(52.37, 4.90) == []
+        assert not self.caps.called
+
+    def test_cap_files_of_warnings_gone_from_the_feed_are_swept(self):
+        self._fetch(52.37, 4.90)
+        prefix, kept, _service = self.sweep.call_args.args
+        assert prefix == "alerts_eu_netherlands_cap_"
+        assert len(kept) == 4 and _IJMUIDEN_CAP in kept
+
+    def test_a_host_that_does_not_answer_is_not_asked_twice(self):
+        assert self._fetch(*OFF_IJMUIDEN, json_error=TimeoutError("timed out")) == []
+        assert not self.atom.called
+
+    def test_a_feed_that_answers_with_an_error_gives_way_too(self):
+        from linecast._http import HTTPError
+        gone = HTTPError("https://feeds.meteoalarm.org/", 500, "Server Error", {}, b"")
+        assert len(self._fetch(*OFF_IJMUIDEN, json_error=gone)) == 1
+
+    def test_an_answer_that_is_no_atom_feed_is_no_alerts(self):
+        assert self._fetch(*OFF_IJMUIDEN, atom=b"<html><body>Not found</body></html>") == []
+
+    def test_an_entry_for_each_area_is_one_warning(self):
+        from linecast.weather.alert_feeds import meteoalarm
+        data = meteoalarm._warnings_from_atom(
+            (FIXTURES / "meteoalarm_atom_netherlands.xml").read_bytes())
+        areas = [w["alert"]["info"][0]["area"] for w in data["warnings"]]
+        assert [len(a) for a in areas] == [2, 2, 2, 2]
+        assert areas[0][0]["geocode"] == [{"valueName": "EMMA_ID", "value": "NL803"}]
+        assert areas[0][1]["polygon"][0].startswith("52.25000,4.43320 ")
+        assert all(w["cap"].startswith("https://feeds.meteoalarm.org/api/v1/warnings/")
+                   for w in data["warnings"])
+
+    def test_a_cap_link_to_another_host_is_not_followed(self):
+        from linecast.weather.alert_feeds import meteoalarm
+        atom = (FIXTURES / "meteoalarm_atom_netherlands.xml").read_bytes().replace(
+            b"https://feeds.meteoalarm.org/api/v1/warnings/", b"https://example.org/")
+        assert all("cap" not in w
+                   for w in meteoalarm._warnings_from_atom(atom)["warnings"])
+
+
+class TestMeteoAlarmUnreadWarnings:
+    """Past the count read in full, a warning is one to a name."""
+
+    def test_the_unread_do_not_repeat_a_warning_on_the_board(self):
+        from linecast.weather.alert_feeds import meteoalarm
+        warnings = []
+        for n in range(meteoalarm._CAP_FILES + 5):
+            info = _warning("Yellow fog warning", "Moderate", f"County {n}")
+            warnings.append({
+                "alert": {"info": [info]},
+                "cap": "https://feeds.meteoalarm.org/api/v1/warnings/feeds-poland/"
+                       f"{n:08d}-0000-0000-0000-000000000000"})
+        full = dict(_warning("Yellow fog warning", "Moderate", ""),
+                    description="Dense fog, visibility under 200 m.")
+        with patch.object(meteoalarm, "_in_full", return_value=full) as read, \
+             patch.object(meteoalarm, "sweep_cap_files"):
+            got = meteoalarm._parse_meteoalarm(
+                {"warnings": warnings}, 52.23, 21.01, "en", None, slug="poland")
+        assert read.call_count == meteoalarm._CAP_FILES
+        assert [a["event"] for a in got] == ["fog warning"]
+
+
+class TestMeteoAlarmSameTextTwice:
+    """Of two warnings that read the same, the one that starts first."""
+
+    def test_todays_is_kept_whichever_comes_first(self):
+        lat, lng, address = EDINBURGH
+        wind = _warning("Yellow wind warning", "Moderate", "Alba / Scotland",
+                        description="Gales on the coast.")
+        today = dict(wind, onset="2998-12-31T00:00:00+00:00",
+                     expires="2999-01-01T00:00:00+01:00")
+        tomorrow = dict(wind, onset="2999-01-01T00:00:00+00:00",
+                        expires="2999-01-02T00:00:00+01:00")
+        for data in (_feed(today, tomorrow), _feed(tomorrow, today)):
+            got = _alerts(data, lat, lng, address)
+            assert [a["effective"] for a in got] == ["2998-12-31T00:00:00+00:00"]
