@@ -74,7 +74,9 @@ MOON_PHASES = ["نیا چاند", "بڑھتا ہلال", "پہلی چوتھائ�
 # software writes an action (تلاش کریں، بند کریں).
 HELP = {
     "settings": "ترتیبات",
-    "save_settings": "طے شدہ کے طور پر محفوظ کریں",
+    "save_settings": "تبدیلیاں محفوظ کریں",
+    "unsaved": "غیر محفوظ",
+    "saved": "محفوظ",
     "settings_saved": "طے شدہ کے طور پر محفوظ ہو گیا۔",
     "hint_colors": "رنگ",
     "hint_mode": "انداز",

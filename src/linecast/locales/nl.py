@@ -49,7 +49,9 @@ MOON_PHASES = ["Nieuwe maan", "Wassende sikkel", "Eerste kwartier", "Wassende ma
 
 HELP = {
     "settings": "instellingen",
-    "save_settings": "Opslaan als standaard",
+    "save_settings": "Wijzigingen opslaan",
+    "unsaved": "niet opgeslagen",
+    "saved": "opgeslagen",
     "settings_saved": "Opgeslagen als standaard.",
     "hint_colors": "kleuren",
     "hint_mode": "modus",

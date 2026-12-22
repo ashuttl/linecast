@@ -87,7 +87,9 @@ MOON_PHASES = ["አዲስ ጨረቃ", "እያደገች ቀጭን ጨረቃ", "�
 
 HELP = {
     "settings": "ቅንብሮች",
-    "save_settings": "እንደ ነባሪ አስቀምጥ",
+    "save_settings": "ለውጦችን አስቀምጥ",
+    "unsaved": "አልተቀመጠም",
+    "saved": "ተቀምጧል",
     "settings_saved": "እንደ ነባሪ ተቀምጧል።",
     "hint_colors": "ቀለሞች",
     "hint_mode": "ሁነታ",

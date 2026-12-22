@@ -54,7 +54,9 @@ MOON_PHASES = ["Uusikuu", "Kasvava sirppi", "Ensimmäinen neljännes", "Kasvava 
 
 HELP = {
     "settings": "asetukset",
-    "save_settings": "Tallenna oletukseksi",
+    "save_settings": "Tallenna muutokset",
+    "unsaved": "ei tallennettu",
+    "saved": "tallennettu",
     "settings_saved": "Tallennettu oletukseksi.",
     "hint_colors": "värit",
     "hint_mode": "tila",

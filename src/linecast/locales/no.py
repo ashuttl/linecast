@@ -49,7 +49,9 @@ MOON_PHASES = ["Nymåne", "Voksende månesigd", "Første kvarter", "Voksende må
 
 HELP = {
     "settings": "innstillinger",
-    "save_settings": "Lagre som standard",
+    "save_settings": "Lagre endringer",
+    "unsaved": "ikke lagret",
+    "saved": "lagret",
     "settings_saved": "Lagret som standard.",
     "hint_colors": "farger",
     "hint_mode": "modus",

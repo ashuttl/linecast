@@ -80,7 +80,9 @@ MOON_PHASES = ["Luna nova", "Luna crescens corniculata", "Luna crescens dimidiat
 # interface uses the infinitive instead ("Quaerere")
 HELP = {
     "settings": "optiones",
-    "save_settings": "Serva ut praefinitum",
+    "save_settings": "Mutationes serva",
+    "unsaved": "non servatum",
+    "saved": "servatum",
     "settings_saved": "Servatum ut praefinitum.",
     "hint_colors": "colores",
     "hint_mode": "modus",

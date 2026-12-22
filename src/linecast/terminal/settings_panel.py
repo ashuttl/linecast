@@ -25,6 +25,7 @@ from linecast.terminal.textwidth import fit, pad, visible_len
 from linecast.terminal.theme import surface_bg
 
 AUTO = None     # the choice that follows the country, the language or the terminal
+BOLD, BOLD_OFF = "\x1b[1m", "\x1b[22m"
 _SAVE = "save"  # the row that saves, beside the settings' names
 _LONG = 12      # a longer list is narrowed by typing
 
@@ -106,19 +107,18 @@ def _override(app, name):
 
 
 def source(app, name):
-    """Where the value came from, in a word: `auto`, the flag, the
-    variable, the command's word for a saved one, or "" for a choice
-    that has not been saved."""
+    """Where the value came from, in a word or two: `auto`, the flag, the
+    variable, "saved", or "not saved" for a choice only this run has."""
     lang = app.runtime.lang
     if name in _config.SESSION:
         if unsaved(name):
-            return "*"
-        return "auto" if _config.SESSION[name] is None else cs("setting_fixed", lang)
+            return hs("unsaved", lang)
+        return "auto" if _config.SESSION[name] is None else hs("saved", lang)
     if _flag(name):
         return _flag(name)
     if _override(app, name):
         return _override(app, name)
-    return cs("setting_fixed", lang) if _config.saved(name) is not None else "auto"
+    return hs("saved", lang) if _config.saved(name) is not None else "auto"
 
 
 def unsaved(name):
@@ -349,7 +349,7 @@ class SettingsPanel:
         lines = [f" {pad(a, widths[0])}  {pad(fit(b, room), min(room, widths[1]))}  {c}"
                  for a, b, c in cells]
         if len(listed) < len(self.rows()):
-            lines.append(f" ★ {hs('save_settings', lang)}")
+            lines.append(f" {BOLD}{hs('save_settings', lang)}{BOLD_OFF}")
         return lines, hs("settings", lang), [self.note] if self.note else []
 
     def _choices(self, cols):
@@ -393,18 +393,24 @@ class SettingsPanel:
         # What the list leaves of the screen; the foot goes first
         if rows - 4 - (height + 1 if height else 0) < 3:
             below, height = [], 0
-        window = max(1, rows - 3 - (height + 1 if height else 0))
+        # A rule sets the command to save apart from the settings
+        saving = self.name is None and self.rows()[-1] == _SAVE
+        window = max(1, rows - 3 - (height + 1 if height else 0) - saving)
         start = min(max(0, self.sel - window // 2), max(0, len(lines) - window))
         shown = lines[start:start + window]
         box = list(shown)
+        ruled = len(shown) - 1 if saving and 1 < len(shown) == len(lines) - start else None
+        if ruled is not None:
+            box.insert(ruled, None)
         if height:
             # filled out, so that a short list keeps the width of a long one
             box += [None, *(below + [""] * (height - len(below)))[:height]]
         box = [line if line is None else pad(line, width) for line in box]
         top, left, inner = _live.menu_place(box, cols, rows)
-        self.hits = {top + 1 + i: start + i for i in range(len(shown))}
+        at = [i + (i == ruled) for i in range(len(shown))]   # each row's place in the box
+        self.hits = {top + 1 + place: start + i for i, place in enumerate(at)}
         self.bounds = (left, left + inner + 1)
         return _live.menu_box(
-            box, cols, rows, title=heading, sel=self.sel - start,
+            box, cols, rows, title=heading, sel=at[self.sel - start],
             border=fg(*_live.MUTED), fill=bg(*surface_bg(0.10)),
             more=(start > 0, start + window < len(lines)))

@@ -283,7 +283,7 @@ class TestPanel:
     def test_the_words_are_in_every_language(self):
         table = LocaleTable("HELP")
         for lang in LANGUAGE_CODES:
-            for key in ("settings", "save_settings", "settings_saved"):
+            for key in ("settings", "save_settings", "unsaved", "saved", "settings_saved"):
                 assert table[lang].get(key), (lang, key)
 
     def test_dates_and_digits_are_asked_where_they_are_a_question(self):
@@ -296,13 +296,13 @@ class TestSource:
         app = started(moon, runtime())
         assert sp.source(app, "clock") == "auto"
         _config.write_config({"clock": "24"})
-        assert sp.source(app, "clock") == "fixed"
+        assert sp.source(app, "clock") == "saved"
         monkeypatch.setenv("LINECAST_CLOCK", "12")
         assert sp.source(app, "clock") == "LINECAST_CLOCK"
         monkeypatch.setattr(_runtime, "ARGS", moon_parser().parse_args(["--24h"]))
         assert sp.source(app, "clock") == "--24h"
         choose(app, "clock", "12")
-        assert sp.source(app, "clock") == "*"
+        assert sp.source(app, "clock") == "not saved"
 
     def test_the_flags_are_named_as_typed(self, monkeypatch):
         monkeypatch.setattr(_runtime, "ARGS", weather_parser().parse_args(
@@ -334,6 +334,23 @@ class TestSaving:
         assert config() == {"clock": "24"} and "save" not in panel.rows()
         assert "Saved as default." in plain(panel.render(100, 30))
         assert RuntimeConfig.defaults().use_24h
+
+    @pytest.mark.parametrize("rows", [30, 10, 8])
+    def test_the_command_to_save_is_set_apart_and_can_be_clicked(self, rows):
+        app = started(moon, runtime())
+        panel = app.settings_panel()
+        pick(panel, "clock", "24")
+        while panel.rows()[panel.sel] != "save":
+            press(panel, "back")
+        out = panel.render(100, rows)
+        drawn = [plain(line) for line in re.split(r"(?=\x1b\[\d+;\d+H)", out)]
+        at = next(i for i, line in enumerate(drawn) if "Save changes" in line)
+        assert "├" in drawn[at - 1] and "★" not in out and "*" not in plain(out)
+        assert "\x1b[7m" in re.split(r"(?=\x1b\[\d+;\d+H)", out)[at]
+        row = next(r for r, i in panel.hits.items() if panel.rows()[i] == "save")
+        assert re.search(rf"\x1b\[{row};\d+H[^\n]*?Save changes", out)
+        press(panel, ("mouse", 0, 50, row, False))
+        assert config() == {"clock": "24"}
 
     def test_auto_clears_a_saved_one_and_leaves_the_rest(self):
         _config.write_config({"language": "fr", "tidecheck_key": "k", "units": "metric"})

@@ -80,7 +80,9 @@ MOON_PHASES = ["Mlađak", "Rastući srp", "Prva četvrt", "Rastući Mjesec",
 # software labels its buttons
 HELP = {
     "settings": "postavke",
-    "save_settings": "Spremi kao zadano",
+    "save_settings": "Spremi promjene",
+    "unsaved": "nije spremljeno",
+    "saved": "spremljeno",
     "settings_saved": "Spremljeno kao zadano.",
     "hint_colors": "boje",
     "hint_mode": "način",

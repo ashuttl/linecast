@@ -66,7 +66,9 @@ MOON_PHASES = ["ماه نو", "هلال افزاینده", "تربیع اول", 
 # (جستجو، خروج), not by an imperative.
 HELP = {
     "settings": "تنظیمات",
-    "save_settings": "ذخیره به‌عنوان پیش‌فرض",
+    "save_settings": "ذخیرهٔ تغییرات",
+    "unsaved": "ذخیره نشده",
+    "saved": "ذخیره شده",
     "settings_saved": "به‌عنوان پیش‌فرض ذخیره شد.",
     "hint_colors": "رنگ‌ها",
     "hint_mode": "حالت",

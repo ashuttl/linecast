@@ -50,7 +50,9 @@ MOON_PHASES = ["Nouvelle lune", "Premier croissant", "Premier quartier", "Gibbeu
 
 HELP = {
     "settings": "réglages",
-    "save_settings": "Définir par défaut",
+    "save_settings": "Enregistrer les modifications",
+    "unsaved": "non enregistré",
+    "saved": "enregistré",
     "settings_saved": "Enregistré par défaut.",
     "hint_colors": "couleurs",
     "hint_mode": "mode",

@@ -50,7 +50,9 @@ MOON_PHASES = ["Mwezi mpya", "Hilali inayoongezeka", "Robo ya kwanza", "Mwezi un
 
 HELP = {
     "settings": "mipangilio",
-    "save_settings": "Hifadhi kama chaguomsingi",
+    "save_settings": "Hifadhi mabadiliko",
+    "unsaved": "haijahifadhiwa",
+    "saved": "imehifadhiwa",
     "settings_saved": "Imehifadhiwa kama chaguomsingi.",
     "hint_colors": "rangi",
     "hint_mode": "hali",

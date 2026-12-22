@@ -82,7 +82,9 @@ MOON_PHASES = ["Nuaré", "Corrán ag fás", "Béal ceathrún", "Scothlán ag fá
 # commands (Cuardaigh, Scoir, Taispeáin)
 HELP = {
     "settings": "socruithe",
-    "save_settings": "Sábháil mar réamhshocrú",
+    "save_settings": "Sábháil na hathruithe",
+    "unsaved": "gan sábháil",
+    "saved": "sábháilte",
     "settings_saved": "Sábháilte mar réamhshocrú.",
     "hint_colors": "dathanna",
     "hint_mode": "mód",

@@ -71,7 +71,9 @@ MOON_PHASES = ["Újhold", "Növő sarló", "Első negyed", "Növő hold",
 # software labels its commands
 HELP = {
     "settings": "beállítások",
-    "save_settings": "Mentés alapértelmezettként",
+    "save_settings": "Változtatások mentése",
+    "unsaved": "nincs mentve",
+    "saved": "mentve",
     "settings_saved": "Mentve alapértelmezettként.",
     "hint_colors": "színek",
     "hint_mode": "mód",

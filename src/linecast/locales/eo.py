@@ -48,7 +48,9 @@ MOON_PHASES = ["Novluno", "Kreskanta lunarko", "Unua kvarono", "Kreskanta ĝiba 
 
 HELP = {
     "settings": "agordoj",
-    "save_settings": "Konservi kiel defaŭlton",
+    "save_settings": "Konservi ŝanĝojn",
+    "unsaved": "ne konservita",
+    "saved": "konservita",
     "settings_saved": "Konservita kiel defaŭlto.",
     "hint_colors": "koloroj",
     "hint_mode": "reĝimo",

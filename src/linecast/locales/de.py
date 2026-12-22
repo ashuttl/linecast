@@ -52,7 +52,9 @@ MOON_PHASES = ["Neumond", "Zunehmende Sichel", "Erstes Viertel", "Zunehmender Mo
 
 HELP = {
     "settings": "Einstellungen",
-    "save_settings": "Als Standard speichern",
+    "save_settings": "Änderungen speichern",
+    "unsaved": "nicht gespeichert",
+    "saved": "gespeichert",
     "settings_saved": "Als Standard gespeichert.",
     "hint_colors": "Farben",
     "hint_mode": "Modus",

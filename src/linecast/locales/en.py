@@ -153,7 +153,9 @@ MOON_PHASES = ["New Moon", "Waxing Crescent", "First Quarter", "Waxing Gibbous",
 HELP = {
     # The settings panel: its name, its last row, and what saving says.
     "settings": "settings",
-    "save_settings": "Save as default",
+    "save_settings": "Save changes",
+    "unsaved": "not saved",
+    "saved": "saved",
     "settings_saved": "Saved as default.",
     "hint_colors": "colors",
     # The weather month view's footer hint for m, which switches the chart

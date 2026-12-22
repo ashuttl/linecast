@@ -52,7 +52,9 @@ MOON_PHASES = ["新月", "三日月", "上弦", "十三夜",
 
 HELP = {
     "settings": "設定",
-    "save_settings": "既定として保存",
+    "save_settings": "変更を保存",
+    "unsaved": "未保存",
+    "saved": "保存済み",
     "settings_saved": "既定として保存しました。",
     "hint_colors": "配色",
     "hint_mode": "モード",

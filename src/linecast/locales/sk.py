@@ -80,7 +80,9 @@ MOON_PHASES = ["Nov", "Dorastajúci kosák", "Prvá štvrť", "Dorastajúci Mesi
 # Commands in the infinitive, as Slovak software labels them
 HELP = {
     "settings": "nastavenia",
-    "save_settings": "Uložiť ako predvolené",
+    "save_settings": "Uložiť zmeny",
+    "unsaved": "neuložené",
+    "saved": "uložené",
     "settings_saved": "Uložené ako predvolené.",
     "hint_colors": "farby",
     "hint_mode": "režim",

@@ -52,7 +52,9 @@ MOON_PHASES = ["Nýtt tungl", "Vaxandi hálfmáni", "Fyrsti fjórðungur", "Vaxa
 
 HELP = {
     "settings": "stillingar",
-    "save_settings": "Vista sem sjálfgefið",
+    "save_settings": "Vista breytingar",
+    "unsaved": "óvistað",
+    "saved": "vistað",
     "settings_saved": "Vistað sem sjálfgefið.",
     "hint_colors": "litir",
     "hint_mode": "hamur",

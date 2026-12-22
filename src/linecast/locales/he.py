@@ -91,7 +91,9 @@ CHART_MONTHS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
 
 HELP = {
     "settings": "הגדרות",
-    "save_settings": "שמירה כברירת מחדל",
+    "save_settings": "שמירת השינויים",
+    "unsaved": "לא נשמר",
+    "saved": "נשמר",
     "settings_saved": "נשמר כברירת מחדל.",
     "hint_colors": "צבעים",
     "hint_mode": "מצב",

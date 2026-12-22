@@ -69,7 +69,9 @@ MOON_PHASES = ["Nov", "Dorůstající srpek", "První čtvrť", "Dorůstající 
 
 HELP = {
     "settings": "nastavení",
-    "save_settings": "Uložit jako výchozí",
+    "save_settings": "Uložit změny",
+    "unsaved": "neuloženo",
+    "saved": "uloženo",
     "settings_saved": "Uloženo jako výchozí.",
     "hint_colors": "barvy",
     "hint_mode": "režim",

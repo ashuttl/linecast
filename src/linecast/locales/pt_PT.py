@@ -9,7 +9,9 @@ LANGUAGE_NAME = "Português europeu"
 
 HELP = {
     "settings": "definições",
-    "save_settings": "Guardar como predefinição",
+    "save_settings": "Guardar alterações",
+    "unsaved": "não guardado",
+    "saved": "guardado",
     "settings_saved": "Guardado como predefinição.",
             "turn_moon": "rodar a Lua",
             "look": "olhar em redor",

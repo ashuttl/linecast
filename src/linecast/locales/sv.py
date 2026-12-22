@@ -50,7 +50,9 @@ MOON_PHASES = ["Nymåne", "Tilltagande skära", "Första kvarteret", "Tilltagand
 
 HELP = {
     "settings": "inställningar",
-    "save_settings": "Spara som standard",
+    "save_settings": "Spara ändringar",
+    "unsaved": "inte sparat",
+    "saved": "sparat",
     "settings_saved": "Sparat som standard.",
     "hint_colors": "färger",
     "hint_mode": "läge",

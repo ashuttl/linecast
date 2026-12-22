@@ -50,7 +50,9 @@ MOON_PHASES = ["Lună nouă", "Semilună crescătoare", "Primul pătrar", "Lună
 
 HELP = {
     "settings": "setări",
-    "save_settings": "Salvează ca implicit",
+    "save_settings": "Salvează modificările",
+    "unsaved": "nesalvat",
+    "saved": "salvat",
     "settings_saved": "Salvat ca implicit.",
     "hint_colors": "culori",
     "hint_mode": "mod",
