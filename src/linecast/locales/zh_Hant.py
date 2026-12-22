@@ -88,6 +88,7 @@ HELP = {
     "target": "前往天體；再按前往升起時刻",
     "figures": "星座連線 / 名稱",
     "cultures": "星空文化",
+    "calendars": "傳統曆法",
     "play_time": "播放時間：每秒一小時 / 一天 / 一週",
     "compass": "朝向北、東北、東、東南、南、西南、西、西北",
     "zenith": "看向天頂",
@@ -599,6 +600,24 @@ MOON = {
     # The month's 朔, as 正月朔 is written: "尼散月朔" holds 月朔, the
     # new-moon feast of the Chinese Bible, without "尼散月月朔"'s second 月
     "rosh_chodesh": "{month}朔",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "中國",
+    "japanese": "日本",
+    "korean": "韓國",
+    "vietnamese": "越南",
+    "thai": "泰國",
+    "hawaiian": "夏威夷",
+    "samoan": "薩摩亞",
+    "chamorro": "查莫羅",
+    "refaluwasch": "加羅林",
+    "islamic": "伊斯蘭",
+    "hebrew": "希伯來",
+    "icelandic": "冰島",
+    "almanac": "Old Farmer's Almanac",
+    "none": "無",
 }
 
 

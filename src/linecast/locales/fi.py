@@ -91,6 +91,7 @@ HELP = {
     "target": "kohteeseen; uudelleen nousuaikaan",
     "figures": "tähdistökuviot / nimet",
     "cultures": "taivasperinteet",
+    "calendars": "perinteiset kalenterit",
     "play_time": "aika: tunti / päivä / viikko sekunnissa",
     "compass": "suunta N, NE, E, SE, S, SW, W, NW",
     "zenith": "katso suoraan ylös",
@@ -655,6 +656,24 @@ MOON = {
     "year_turn": "Nawroz {year}",
     "hebrew_date": "{day}. {month} {year}",
     "rosh_chodesh": "Roš hodeš {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "Kiinalainen",
+    "japanese": "Japanilainen",
+    "korean": "Korealainen",
+    "vietnamese": "Vietnamilainen",
+    "thai": "Thaimaalainen",
+    "hawaiian": "Havaijilainen",
+    "samoan": "Samoalainen",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "Islamilainen",
+    "hebrew": "Juutalainen",
+    "icelandic": "Islantilainen",
+    "almanac": "Old Farmer's Almanac",
+    "none": "ei mitään",
 }
 
 

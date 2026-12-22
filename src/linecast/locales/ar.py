@@ -124,6 +124,7 @@ HELP = {
     "target": "الانتقال إلى الهدف؛ مرة أخرى إلى وقت الشروق",
     "figures": "أشكال / أسماء الكوكبات",
     "cultures": "تقاليد السماء",
+    "calendars": "التقاويم التقليدية",
     "play_time": "تسريع الوقت: ساعة / يوم / أسبوع كل ثانية",
     "compass": "الاتجاه شمالا، شمال شرق، شرقا، جنوب شرق، جنوبا، جنوب غرب، غربا، شمال غرب",
     "zenith": "النظر إلى سمت الرأس",
@@ -624,6 +625,24 @@ MOON = {
     "year_turn": "نوروز {year}",
     "hebrew_date": "{day} {month} {year}",
     "rosh_chodesh": "رأس شهر {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "صيني",
+    "japanese": "ياباني",
+    "korean": "كوري",
+    "vietnamese": "فيتنامي",
+    "thai": "تايلندي",
+    "hawaiian": "هاواي",
+    "samoan": "ساموي",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "هجري",
+    "hebrew": "عبري",
+    "icelandic": "آيسلندي",
+    "almanac": "Old Farmer's Almanac",
+    "none": "بلا تقويم",
 }
 
 # The one complete Arabic list, which People's Daily Arabic (2015) and

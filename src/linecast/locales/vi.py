@@ -100,6 +100,7 @@ HELP = {
     "target": "đến mục tiêu; lần nữa đến lúc nó mọc",
     "figures": "hình vẽ / tên chòm sao",
     "cultures": "truyền thống bầu trời",
+    "calendars": "lịch truyền thống",
     "play_time": "chạy thời gian: giờ / ngày / tuần mỗi giây",
     "compass": "nhìn về B, ĐB, Đ, ĐN, N, TN, T, TB",
     "zenith": "nhìn thẳng lên",
@@ -586,6 +587,24 @@ MOON = {
     "year_turn": "Nowruz {year}",
     "hebrew_date": "{day} {month} {year}",
     "rosh_chodesh": "Rosh Chodesh {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "Trung Hoa",
+    "japanese": "Nhật Bản",
+    "korean": "Hàn Quốc",
+    "vietnamese": "Việt Nam",
+    "thai": "Thái Lan",
+    "hawaiian": "Hawaii",
+    "samoan": "Samoa",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "Hồi giáo",
+    "hebrew": "Do Thái",
+    "icelandic": "Iceland",
+    "almanac": "Old Farmer's Almanac",
+    "none": "không có",
 }
 
 

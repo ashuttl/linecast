@@ -117,6 +117,7 @@ HELP = {
     "target": "idi na cilj; ponovno za vrijeme izlaska",
     "figures": "likovi / nazivi zviježđa",
     "cultures": "nebeske tradicije",
+    "calendars": "tradicionalni kalendari",
     "play_time": "tijek vremena: sat / dan / tjedan u sekundi",
     "compass": "pogled prema S, SI, I, JI, J, JZ, Z, SZ",
     "zenith": "pogled ravno gore",
@@ -710,6 +711,24 @@ MOON = {
     "hebrew_title": "{month} {year}.",
     "hebrew_title_span": "{first} – {last} {year}.",
     "rosh_chodesh": "Roš hodeš {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "kineski",
+    "japanese": "japanski",
+    "korean": "korejski",
+    "vietnamese": "vijetnamski",
+    "thai": "tajlandski",
+    "hawaiian": "havajski",
+    "samoan": "samoanski",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "islamski",
+    "hebrew": "židovski",
+    "icelandic": "islandski",
+    "almanac": "Old Farmer's Almanac",
+    "none": "nijedan",
 }
 
 

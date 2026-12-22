@@ -7,17 +7,21 @@ own place, so flipping between them with v returns to where each was
 left. On the disc view t puts the text away, leaving the Moon alone in
 its sky, and brings it back, and a drag turns the Moon, which settles
 back when let go. A click on a calendar day opens the disc view on that
-day, at this hour.
+day, at this hour. On either view c lists the traditional calendars
+(picker), and the view reads the Moon by the one highlighted.
 """
 
+import threading
 from datetime import timedelta, timezone
 
 from linecast._i18n import lang_of
 from linecast.astro.calendars.civil import SOLAR_HIJRI, civil_calendar
 from linecast.moon.disc import Turn
-from linecast.moon.view import next_year_turn, place_credit, render
+from linecast.moon.picker import CalendarPicker, picker_overlay
+from linecast.moon.view import keeps_israel_days, next_year_turn, place_credit, render
 from linecast.terminal import bidi as _bidi
-from linecast.terminal.live import LiveApp, window_title
+from linecast.terminal.framebuffer import get_terminal_size
+from linecast.terminal.live import LiveApp, nudge, overlay, window_title
 
 
 class MoonApp(LiveApp):
@@ -26,12 +30,16 @@ class MoonApp(LiveApp):
     been turned."""
 
     def __init__(self, now_fn, lat, lng, runtime, calendar_name=None, israel=False,
-                 month=False, place="", show_text=True):
+                 country="", month=False, place="", show_text=True):
         self.now_fn = now_fn
         self.lat, self.lng = lat, lng
         self.runtime = runtime
         self.calendar_name = calendar_name   # the traditional calendar, or None
         self.israel = israel                 # the place keeps Israel's holidays
+        self.country = country               # the place's, or blank if unknown
+        self._israel_asked = calendar_name == "hebrew"   # israel is the answer
+        self.picker = CalendarPicker(lang_of(runtime))
+        self._panel_was_open = False
         self.month = month                   # the calendar view is up
         self.minutes = 0                     # the disc view's scrub
         self.months = 0                      # the calendar's
@@ -70,7 +78,38 @@ class MoonApp(LiveApp):
         # weather's names its sources.
         return (place_credit(self.lat, self.lng, self.place, self.runtime),)
 
+    def set_calendar(self, name):
+        """Read the Moon by calendar *name*, or None for none."""
+        self.calendar_name = name
+        if name == "hebrew" and not self._israel_asked:
+            # Which holidays the place keeps is its country's to say, and
+            # a place given by --location has none until the reverse
+            # geocoder names it, which may go to the network.
+            self._israel_asked = True
+            if self.country:
+                self._ask_israel()
+            else:
+                threading.Thread(target=self._ask_israel, daemon=True).start()
+
+    def _ask_israel(self):
+        self.israel = keeps_israel_days(self.country, self.lat, self.lng)
+        nudge()
+
     def render(self, mouse_pos=None, **_):
+        if self.picker.open:
+            # The panel owns the keys; motion reporting is off while it is
+            # open, since a torn motion sequence reads as ESC.
+            self._panel_was_open = True
+            return overlay(self._view(None),
+                           picker_overlay(self.picker, *get_terminal_size(),
+                                          lang_of(self.runtime)), motion=False)
+        frame = self._view(mouse_pos)
+        if self._panel_was_open:
+            self._panel_was_open = False
+            return overlay(frame, motion=True)
+        return frame
+
+    def _view(self, mouse_pos):
         # The loop's offset_minutes goes unused: each view keeps its own
         # scrub (step).
         if self.month:
@@ -85,7 +124,9 @@ class MoonApp(LiveApp):
         return render(moment, self.lat, self.lng, self.runtime,
                       fullscreen=self.runtime.live, offset_minutes=self.minutes,
                       calendar_name=self.calendar_name, israel=self.israel,
-                      turn=self.turn, show_text=self.text)
+                      turn=self.turn,
+                      # a calendar being chosen is in the text
+                      show_text=self.text or self.picker.open)
 
     def step(self, n):
         """n months of the calendar, or n quarter hours of the disc."""
@@ -96,6 +137,9 @@ class MoonApp(LiveApp):
         return True
 
     def intercept(self, action):
+        if self.picker.handle(action, self.calendar_name):
+            self.set_calendar(self.picker.value)
+            return True
         if action == "fwd":
             return self.step(1)
         if action == "back":
@@ -109,6 +153,10 @@ class MoonApp(LiveApp):
         return False
 
     def on_wheel(self, direction, _col, _row):
+        if self.picker.open:
+            self.picker.move(-direction)
+            self.set_calendar(self.picker.value)
+            return True
         return self.step(direction)
 
     def on_action(self, key):
@@ -125,7 +173,7 @@ class MoonApp(LiveApp):
         # Drag the disc to turn the Moon; let go and it settles back.
         # The calendar has nothing to drag, but the loop only tracks
         # clicks while a drag callback is set, so it answers here too.
-        if self.month:
+        if self.picker.open or self.month:
             return False
         # The disc is never mirrored, so a drag turns it the way the
         # hand moved even when the view reads from the right
@@ -136,7 +184,7 @@ class MoonApp(LiveApp):
     def on_click(self, col, row):
         # A calendar day is a doorway: click it and the disc view opens
         # on that day, at this hour, with space the way back to now.
-        if not self.month:
+        if self.picker.open or not self.month:
             return False
         from linecast.moon.calendar import clicked_day
         target = clicked_day(col, row)

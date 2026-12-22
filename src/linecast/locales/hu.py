@@ -108,6 +108,7 @@ HELP = {
     "target": "ugrás a célra; újra: a kelés idejére",
     "figures": "csillagképek alakjai / nevei",
     "cultures": "égbolt-hagyományok",
+    "calendars": "hagyományos naptárak",
     "play_time": "idő lejátszása: óra / nap / hét másodpercenként",
     "compass": "É, ÉK, K, DK, D, DNy, Ny, ÉNy felé nézés",
     "zenith": "nézés egyenesen felfelé",
@@ -754,6 +755,24 @@ MOON = {
     "hebrew_title": "{year}. {month}",
     "hebrew_title_span": "{year}. {first} – {last}",
     "rosh_chodesh": "Ros hódes {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "kínai",
+    "japanese": "japán",
+    "korean": "koreai",
+    "vietnamese": "vietnámi",
+    "thai": "thai",
+    "hawaiian": "hawaii",
+    "samoan": "szamoai",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "iszlám",
+    "hebrew": "zsidó",
+    "icelandic": "izlandi",
+    "almanac": "Old Farmer's Almanac",
+    "none": "nincs",
 }
 
 

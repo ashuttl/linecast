@@ -89,6 +89,7 @@ HELP = {
     "target": "天体へ移動・再度押すと出の時刻へ",
     "figures": "星座の線 / 名前",
     "cultures": "星空の文化",
+    "calendars": "伝統的な暦",
     "play_time": "時間再生：毎秒1時間 / 1日 / 1週",
     "compass": "北・北東・東・南東・南・南西・西・北西",
     "zenith": "真上を見る",
@@ -604,6 +605,24 @@ MOON = {
     "hebrew_title": "{year}年{month}月",
     "hebrew_title_span": "{year}年{first}月 – {last}月",
     "rosh_chodesh": "{month}月のローシュ・ホデシュ",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "中国",
+    "japanese": "日本",
+    "korean": "韓国",
+    "vietnamese": "ベトナム",
+    "thai": "タイ",
+    "hawaiian": "ハワイ",
+    "samoan": "サモア",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "イスラム",
+    "hebrew": "ユダヤ",
+    "icelandic": "アイスランド",
+    "almanac": "Old Farmer's Almanac",
+    "none": "なし",
 }
 
 

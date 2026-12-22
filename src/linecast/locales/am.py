@@ -124,6 +124,7 @@ HELP = {
     "target": "ወደ ዒላማው ሂድ፤ ዳግመኛ፣ ወደሚወጣበት ሰዓት",
     "figures": "የህብረ ከዋክብት ቅርጾች / ስሞች",
     "cultures": "የሰማይ ባህሎች",
+    "calendars": "ባህላዊ የቀን መቁጠሪያዎች",
     "play_time": "ጊዜውን አጫውት: በሰከንድ አንድ ሰዓት / ቀን / ሳምንት",
     "compass": "ወደ ሰሜን፣ ምሥራቅ፣ ደቡብ፣ ምዕራብ እና መካከላቸው ዙር",
     "zenith": "ቀጥታ ወደ ላይ ተመልከት",
@@ -727,6 +728,24 @@ MOON = {
     "year_turn": "Nowruz {year}",
     "hebrew_date": "{day} {month} {year}",
     "rosh_chodesh": "Rosh Chodesh {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "የቻይና",
+    "japanese": "የጃፓን",
+    "korean": "የኮሪያ",
+    "vietnamese": "የቬትናም",
+    "thai": "የታይላንድ",
+    "hawaiian": "የሃዋይ",
+    "samoan": "የሳሞአ",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "የሂጅራ",
+    "hebrew": "የዕብራይስጥ",
+    "icelandic": "የአይስላንድ",
+    "almanac": "Old Farmer's Almanac",
+    "none": "ምንም",
 }
 
 

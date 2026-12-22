@@ -103,6 +103,7 @@ HELP = {
     "target": "до об’єкта; ще раз — до його сходу",
     "figures": "фігури / назви сузір’їв",
     "cultures": "традиції неба",
+    "calendars": "традиційні календарі",
     "play_time": "хід часу: година / день / тиждень за секунду",
     "compass": "дивитися на Пн, ПнС, С, ПдС, Пд, ПдЗ, З, ПнЗ",
     "zenith": "дивитися в зеніт",
@@ -667,6 +668,24 @@ MOON = {
     "hebrew_date": "{day} {month} {year}",
     # In apposition, the month stays in the nominative: Рош Ходеш елул
     "rosh_chodesh": "Рош Ходеш {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "китайський",
+    "japanese": "японський",
+    "korean": "корейський",
+    "vietnamese": "в’єтнамський",
+    "thai": "тайський",
+    "hawaiian": "гавайський",
+    "samoan": "самоанський",
+    "chamorro": "чаморро",
+    "refaluwasch": "каролінський",
+    "islamic": "ісламський",
+    "hebrew": "єврейський",
+    "icelandic": "ісландський",
+    "almanac": "Old Farmer's Almanac",
+    "none": "немає",
 }
 
 

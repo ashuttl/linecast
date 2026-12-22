@@ -89,6 +89,7 @@ HELP = {
     "target": "fara að fyrirbæri; aftur að risi",
     "figures": "stjörnumerki / nöfn",
     "cultures": "hefðir himinsins",
+    "calendars": "hefðbundin tímatöl",
     "play_time": "tími: klukkustund / dagur / vika á sekúndu",
     "compass": "horfa N, NA, A, SA, S, SV, V, NV",
     "zenith": "horfa beint upp",
@@ -602,6 +603,24 @@ MOON = {
     "year_turn": "Nowruz {year}",
     "hebrew_date": "{day}. {month} {year}",
     "rosh_chodesh": "Rosh Chodesh {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "Kínverskt",
+    "japanese": "Japanskt",
+    "korean": "Kóreskt",
+    "vietnamese": "Víetnamskt",
+    "thai": "Taílenskt",
+    "hawaiian": "Havaískt",
+    "samoan": "Samóskt",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "Íslamskt",
+    "hebrew": "Hebreskt",
+    "icelandic": "Íslenskt",
+    "almanac": "Old Farmer's Almanac",
+    "none": "ekkert",
 }
 
 

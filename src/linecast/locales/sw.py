@@ -87,6 +87,7 @@ HELP = {
     "target": "nenda kwenye lengo; tena kuchomoza",
     "figures": "maumbo / majina ya makundinyota",
     "cultures": "tamaduni za anga",
+    "calendars": "kalenda za jadi",
     "play_time": "pitisha muda: saa / siku / wiki kwa sekunde",
     "compass": "elekea Kas, Kas-Mas, Mas, Kus-Mas, Kus, Kus-Magh, Magh, Kas-Magh",
     "zenith": "angalia juu kabisa",
@@ -680,6 +681,24 @@ MOON = {
     # Mwandamo wa mwezi is the new-moon day of the Swahili Bible
     # (Wakolosai 2:16), as Rosh Chodesh is
     "rosh_chodesh": "Mwandamo wa {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "Kichina",
+    "japanese": "Kijapani",
+    "korean": "Kikorea",
+    "vietnamese": "Kivietinamu",
+    "thai": "Kithai",
+    "hawaiian": "Kihawaii",
+    "samoan": "Kisamoa",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "Kiislamu",
+    "hebrew": "Kiebrania",
+    "icelandic": "Kiaisilandi",
+    "almanac": "Old Farmer's Almanac",
+    "none": "hakuna",
 }
 
 

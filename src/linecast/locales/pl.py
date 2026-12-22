@@ -89,6 +89,7 @@ HELP = {
     "target": "do obiektu; ponownie do wschodu",
     "figures": "figury / nazwy gwiazdozbiorów",
     "cultures": "tradycje nieba",
+    "calendars": "tradycyjne kalendarze",
     "play_time": "czas: godzina / dzień / tydzień na sekundę",
     "compass": "kierunek N, NE, E, SE, S, SW, W, NW",
     "zenith": "spójrz w zenit",
@@ -644,6 +645,24 @@ MOON = {
     "year_turn": "Nouruz {year}",
     "hebrew_date": "{day} {month} {year}",
     "rosh_chodesh": "Rosz chodesz {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "chiński",
+    "japanese": "japoński",
+    "korean": "koreański",
+    "vietnamese": "wietnamski",
+    "thai": "tajski",
+    "hawaiian": "hawajski",
+    "samoan": "samoański",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "muzułmański",
+    "hebrew": "żydowski",
+    "icelandic": "islandzki",
+    "almanac": "Old Farmer's Almanac",
+    "none": "brak",
 }
 
 

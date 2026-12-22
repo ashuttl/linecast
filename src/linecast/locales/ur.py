@@ -111,6 +111,7 @@ HELP = {
     "target": "ہدف پر جائیں؛ دوبارہ دبانے پر اس کے طلوع کا وقت",
     "figures": "مجمع النجوم کی شکلیں / نام",
     "cultures": "آسمان کی روایات",
+    "calendars": "روایتی کیلنڈر",
     "play_time": "وقت چلائیں: فی سیکنڈ ایک گھنٹہ / دن / ہفتہ",
     "compass": "آٹھ سمتوں کی طرف رخ، شمال سے شمال مغرب تک",
     "zenith": "سیدھا اوپر سمت الراس کی طرف دیکھیں",
@@ -720,6 +721,24 @@ MOON = {
     "year_turn": "نوروز {year}",
     "hebrew_date": "{day} {month} {year}",
     "rosh_chodesh": "{month} کا آغاز",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "چینی",
+    "japanese": "جاپانی",
+    "korean": "کوریائی",
+    "vietnamese": "ویتنامی",
+    "thai": "تھائی",
+    "hawaiian": "ہوائی",
+    "samoan": "ساموائی",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "ہجری",
+    "hebrew": "عبرانی",
+    "icelandic": "آئس لینڈی",
+    "almanac": "Old Farmer's Almanac",
+    "none": "کوئی نہیں",
 }
 
 

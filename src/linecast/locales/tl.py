@@ -116,6 +116,7 @@ HELP = {
     "target": "pumunta sa bagay; ulitin para sa pagsikat",
     "figures": "hugis / pangalan ng konstelasyon",
     "cultures": "tradisyon ng langit",
+    "calendars": "mga tradisyonal na kalendaryo",
     "play_time": "patakbuhin ang oras: oras / araw / linggo bawat segundo",
     "compass": "humarap sa N, NE, E, SE, S, SW, W, NW",
     "zenith": "tumingin nang diretso sa itaas",
@@ -688,6 +689,24 @@ MOON = {
     "hebrew_date": "{month} {day}, {year}",
     # tl.wikipedia's "Rosh Ḥodesh"
     "rosh_chodesh": "Rosh Ḥodesh {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "Tsino",
+    "japanese": "Hapones",
+    "korean": "Koreano",
+    "vietnamese": "Vietnamese",
+    "thai": "Thai",
+    "hawaiian": "Hawayano",
+    "samoan": "Samoano",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "Islamiko",
+    "hebrew": "Ebreo",
+    "icelandic": "Icelandic",
+    "almanac": "Old Farmer's Almanac",
+    "none": "wala",
 }
 
 

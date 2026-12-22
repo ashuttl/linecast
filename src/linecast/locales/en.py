@@ -195,6 +195,7 @@ HELP = {
     "target": "go to target; again to rising time",
     "figures": "constellation figures / names",
     "cultures": "sky cultures",
+    "calendars": "traditional calendars",
     "play_time": "play time: hour / day / week per second",
     "compass": "face N, NE, E, SE, S, SW, W, NW",
     "zenith": "look straight up",
@@ -952,6 +953,27 @@ MOON = {
     # The first day of a Hebrew month, before the date in the grid's
     # hover chip; {month} is one of HEBREW_MONTHS: "Rosh Chodesh Elul"
     "rosh_chodesh": "Rosh Chodesh {month}",
+}
+
+
+# The traditional calendars' names, for the list that c opens in the
+# moon view, keyed by the choices --calendar takes. Each stands alone and
+# agrees with the language's word for a calendar. "none" turns them off.
+MOON_CALENDARS = {
+    "chinese": "Chinese",
+    "japanese": "Japanese",
+    "korean": "Korean",
+    "vietnamese": "Vietnamese",
+    "thai": "Thai",
+    "hawaiian": "Hawaiian",
+    "samoan": "Samoan",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "Islamic",
+    "hebrew": "Hebrew",
+    "icelandic": "Icelandic",
+    "almanac": "Old Farmer's Almanac",
+    "none": "none",
 }
 
 

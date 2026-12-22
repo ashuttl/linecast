@@ -86,6 +86,7 @@ HELP = {
     "target": "ke objek; sekali lagi ke waktu terbit",
     "figures": "pola / nama rasi bintang",
     "cultures": "tradisi langit",
+    "calendars": "kalender tradisional",
     "play_time": "waktu: jam / hari / minggu per detik",
     "compass": "arah U, TL, T, TG, S, BD, B, BL",
     "zenith": "lihat lurus ke atas",
@@ -589,6 +590,24 @@ MOON = {
     "year_turn": "Nowruz {year}",
     "hebrew_date": "{day} {month} {year}",
     "rosh_chodesh": "Rosh Chodesh {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "Tiongkok",
+    "japanese": "Jepang",
+    "korean": "Korea",
+    "vietnamese": "Vietnam",
+    "thai": "Thailand",
+    "hawaiian": "Hawaii",
+    "samoan": "Samoa",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "Hijriah",
+    "hebrew": "Ibrani",
+    "icelandic": "Islandia",
+    "almanac": "Old Farmer's Almanac",
+    "none": "tidak ada",
 }
 
 

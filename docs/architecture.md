@@ -89,6 +89,7 @@ The loop paces itself to the terminal. Each frame goes out with a cursor positio
 - `terminal/theme.py` — asks the terminal for its colors and builds every palette from them, and builds them again when the theme changes under a live view.
 - `terminal/textwidth.py` — how many cells a string takes.
 - `terminal/box.py` — where a floating panel goes.
+- `terminal/picker.py` — a list to choose from, with the view following the highlight: the sky's traditions, the moon's calendars.
 - `terminal/composition.py` — a hover chip's drop shadow, blended with the finished frame under it.
 - `terminal/chart.py`, `terminal/heading.py`, `terminal/month_layout.py` — what weather's and tides' charts share.
 - `terminal/glyphs.py` — the sun and moon glyphs of each icon set.
@@ -202,7 +203,7 @@ Weather's data is the forecast as Open-Meteo sends it, a dict with its `current`
 
 ### Moon
 
-- `view.py` — the phase panel. `calendar.py` is the month grid.
+- `view.py` — the phase panel. `calendar.py` is the month grid. `picker.py` is the list of traditional calendars.
 - `phase.py` — the Moon's facts: the phase and its name, how much is lit, the next rise and set, the next new and full moon. Other commands take them from here.
 - `disc.py` — the Moon's disc, and the drag that turns it. `stars.py` is the stars about it.
 - `readings/` — what the command says of a traditional calendar. `Reading` in the `__init__` is the questions every part of the command asks a calendar, and a module each answers them for one.

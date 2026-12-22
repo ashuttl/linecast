@@ -119,6 +119,7 @@ HELP = {
     "target": "téigh chuig an sprioc; arís chuig an am éirí",
     "figures": "fíoracha / ainmneacha na réaltbhuíonta",
     "cultures": "cultúir spéire",
+    "calendars": "féilirí traidisiúnta",
     "play_time": "seinn an t-am: uair / lá / seachtain sa soicind",
     "compass": "féach T, OT, O, OD, D, ID, I, IT",
     "zenith": "féach díreach suas",
@@ -735,6 +736,24 @@ MOON = {
     "year_turn": "Nowruz {year}",
     "hebrew_date": "{day} {month} {year}",
     "rosh_chodesh": "Rosh Chodesh {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "Síneach",
+    "japanese": "Seapánach",
+    "korean": "Cóiréach",
+    "vietnamese": "Vítneamach",
+    "thai": "Téalannach",
+    "hawaiian": "Haváíoch",
+    "samoan": "Samóch",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "Ioslamach",
+    "hebrew": "Eabhrach",
+    "icelandic": "Íoslannach",
+    "almanac": "Old Farmer's Almanac",
+    "none": "gan féilire",
 }
 
 

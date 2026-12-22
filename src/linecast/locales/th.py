@@ -89,6 +89,7 @@ HELP = {
     "target": "ไปยังวัตถุ; กดอีกครั้งไปยังเวลาขึ้น",
     "figures": "เส้น / ชื่อกลุ่มดาว",
     "cultures": "วัฒนธรรมท้องฟ้า",
+    "calendars": "ปฏิทินดั้งเดิม",
     "play_time": "เวลา: ชั่วโมง / วัน / สัปดาห์ต่อวินาที",
     "compass": "เหนือ อีสาน ตะวันออก อาคเนย์ ใต้ หรดี ตะวันตก พายัพ",
     "zenith": "มองตรงขึ้นไป",
@@ -600,6 +601,24 @@ MOON = {
     "year_turn": "โนว์รูซ {year}",
     "hebrew_date": "{day} {month} {year}",
     "rosh_chodesh": "โรชโฮเดช {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "จีน",
+    "japanese": "ญี่ปุ่น",
+    "korean": "เกาหลี",
+    "vietnamese": "เวียดนาม",
+    "thai": "ไทย",
+    "hawaiian": "ฮาวาย",
+    "samoan": "ซามัว",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "ฮิจเราะห์",
+    "hebrew": "ฮีบรู",
+    "icelandic": "ไอซ์แลนด์",
+    "almanac": "Old Farmer's Almanac",
+    "none": "ไม่มี",
 }
 
 

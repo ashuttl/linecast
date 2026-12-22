@@ -106,6 +106,7 @@ HELP = {
     "target": "k cíli; podruhé k času východu",
     "figures": "obrazce / názvy souhvězdí",
     "cultures": "nebeské tradice",
+    "calendars": "tradiční kalendáře",
     "play_time": "běh času: hodina / den / týden za sekundu",
     "compass": "pohled na S, SV, V, JV, J, JZ, Z, SZ",
     "zenith": "pohled přímo vzhůru",
@@ -661,6 +662,24 @@ MOON = {
     "year_turn": "Nourúz {year}",
     "hebrew_date": "{day}. {month} {year}",
     "rosh_chodesh": "Roš chodeš {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "čínský",
+    "japanese": "japonský",
+    "korean": "korejský",
+    "vietnamese": "vietnamský",
+    "thai": "thajský",
+    "hawaiian": "havajský",
+    "samoan": "samojský",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "islámský",
+    "hebrew": "židovský",
+    "icelandic": "islandský",
+    "almanac": "Old Farmer's Almanac",
+    "none": "žádný",
 }
 
 

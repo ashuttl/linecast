@@ -9,6 +9,9 @@ from linecast._i18n import DAY_NAMES, MONTHS, LocaleTable, base_language, has_te
 
 _MOON_STRINGS = LocaleTable("MOON")
 
+# The traditional calendars' names, keyed by what --calendar takes
+_CALENDARS = LocaleTable("MOON_CALENDARS")
+
 # Date order/format per language: {month} = abbreviated name from
 # MONTHS, {mnum} = month number, {day} = day of month.
 _DATE_MD = LocaleTable("MONTH_DAY")
@@ -27,6 +30,12 @@ def _ms(key, runtime, **kwargs):
         if has_text(_MOON_STRINGS, variant, lang):
             key = variant
     return lookup(_MOON_STRINGS, key, lang, **kwargs)
+
+
+def calendar_title(name, lang):
+    """A traditional calendar's name in *lang*, by the name --calendar
+    takes; "none" has one too."""
+    return lookup(_CALENDARS, name, lang)
 
 
 # Season names for the four events (March equinox, June solstice,

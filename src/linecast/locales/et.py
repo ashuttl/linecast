@@ -127,6 +127,7 @@ HELP = {
     "target": "mine objekti juurde; uuesti tõusuajale",
     "figures": "tähtkujude kujutised / nimed",
     "cultures": "taevakultuurid",
+    "calendars": "traditsioonilised kalendrid",
     "play_time": "kiirenda aega: tund / päev / nädal sekundis",
     "compass": "vaata suunda N, NE, E, SE, S, SW, W, NW",
     "zenith": "vaata otse üles",
@@ -737,6 +738,24 @@ MOON = {
     "year_turn": "Nowruz {year}",
     "hebrew_date": "{day}. {month} {year}",
     "rosh_chodesh": "Roš hodeš {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "Hiina",
+    "japanese": "Jaapani",
+    "korean": "Korea",
+    "vietnamese": "Vietnami",
+    "thai": "Tai",
+    "hawaiian": "Havai",
+    "samoan": "Samoa",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwaschi",
+    "islamic": "Islami",
+    "hebrew": "Juudi",
+    "icelandic": "Islandi",
+    "almanac": "Old Farmer's Almanac",
+    "none": "puudub",
 }
 
 

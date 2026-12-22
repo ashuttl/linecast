@@ -85,6 +85,7 @@ HELP = {
     "target": "al la celo; denove al ĝia leviĝo",
     "figures": "figuroj / nomoj de la konstelacioj",
     "cultures": "ĉielaj tradicioj",
+    "calendars": "tradiciaj kalendaroj",
     "play_time": "kuri la tempon: horo / tago / semajno en sekundo",
     "compass": "rigardi al N, NO, O, SO, S, SU, U, NU",
     "zenith": "rigardi rekte supren",
@@ -590,6 +591,24 @@ MOON = {
     "year_turn": "Noruzo {year}",
     "hebrew_date": "{day} {month} {year}",
     "rosh_chodesh": "Roŝ Ĥodeŝ {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "ĉina",
+    "japanese": "japana",
+    "korean": "korea",
+    "vietnamese": "vjetnama",
+    "thai": "taja",
+    "hawaiian": "havaja",
+    "samoan": "samoa",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "islama",
+    "hebrew": "hebrea",
+    "icelandic": "islanda",
+    "almanac": "Old Farmer's Almanac",
+    "none": "neniu",
 }
 
 

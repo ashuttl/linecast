@@ -395,7 +395,7 @@ class SkyApp(LiveApp):
                 return self.jump()
             return True
         if self.picker.handle(action, self.culture):
-            self.set_culture(self.picker.culture)
+            self.set_culture(self.picker.value)
             return True
         if action == "key:/":
             self.search.start()
@@ -416,7 +416,7 @@ class SkyApp(LiveApp):
     def on_wheel(self, direction, _col, _row):
         if self.picker.open:
             self.picker.move(-direction)
-            self.set_culture(self.picker.culture)
+            self.set_culture(self.picker.value)
             return True
         self.minutes += self.scroll_step * direction
         return True

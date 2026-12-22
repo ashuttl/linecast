@@ -410,8 +410,8 @@ MUTED = (150, 155, 170)   # the frame and text of a menu box
 def menu_box(lines, cols, rows, title="", sel=None, border="", fill="",
              more=(False, False)):
     """A centred box of rows for overlay()'s floating channel: the radar's
-    theme picker and the sky's tradition picker are drawn with it, so the
-    two read as one thing.
+    theme picker and the lists of terminal.picker are drawn with it, so
+    they read as one thing.
 
     `lines` are plain-text rows, or None for a rule across the box; each
     is padded to the widest and cut to the screen. `sel` is the index of

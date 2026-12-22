@@ -87,6 +87,7 @@ HELP = {
     "target": "la țintă; din nou, la ora răsăritului",
     "figures": "figurile / numele constelațiilor",
     "cultures": "tradiții ale cerului",
+    "calendars": "calendare tradiționale",
     "play_time": "derulează timpul: oră / zi / săptămână pe secundă",
     "compass": "privește spre N, NE, E, SE, S, SV, V, NV",
     "zenith": "privește drept în sus",
@@ -603,6 +604,24 @@ MOON = {
     "year_turn": "Nowruz {year}",
     "hebrew_date": "{day} {month} {year}",
     "rosh_chodesh": "Roș Hodeș {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "chinezesc",
+    "japanese": "japonez",
+    "korean": "coreean",
+    "vietnamese": "vietnamez",
+    "thai": "thailandez",
+    "hawaiian": "hawaiian",
+    "samoan": "samoan",
+    "chamorro": "CHamoru",
+    "refaluwasch": "refaluwasch",
+    "islamic": "islamic",
+    "hebrew": "ebraic",
+    "icelandic": "islandez",
+    "almanac": "Old Farmer's Almanac",
+    "none": "niciunul",
 }
 
 

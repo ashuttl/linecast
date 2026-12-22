@@ -110,6 +110,7 @@ HELP = {
     "target": "mynd at y targed; eto i'r amser codi",
     "figures": "ffigurau / enwau'r cytserau",
     "cultures": "diwylliannau'r awyr",
+    "calendars": "calendrau traddodiadol",
     "play_time": "chwarae amser: awr / diwrnod / wythnos yr eiliad",
     "compass": "wynebu G, GDdw, Dw, DDdw, D, DOr, Gor, GOr",
     "zenith": "edrych yn syth i fyny",
@@ -713,6 +714,24 @@ MOON = {
     "year_turn": "Nowruz {year}",
     "hebrew_date": "{day} {month} {year}",
     "rosh_chodesh": "Rosh Chodesh {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "Tsieineaidd",
+    "japanese": "Japaneaidd",
+    "korean": "Coreaidd",
+    "vietnamese": "Fietnamaidd",
+    "thai": "Thai",
+    "hawaiian": "Hawaiaidd",
+    "samoan": "Samoaidd",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "Islamaidd",
+    "hebrew": "Hebreaidd",
+    "icelandic": "Islandaidd",
+    "almanac": "Old Farmer's Almanac",
+    "none": "dim",
 }
 
 

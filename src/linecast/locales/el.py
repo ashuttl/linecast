@@ -88,6 +88,7 @@ HELP = {
     "target": "μετάβαση στο αντικείμενο· ξανά για την ανατολή του",
     "figures": "σχήματα / ονόματα αστερισμών",
     "cultures": "ουράνιες παραδόσεις",
+    "calendars": "παραδοσιακά ημερολόγια",
     "play_time": "ροή χρόνου: ώρα / ημέρα / εβδομάδα ανά δευτερόλεπτο",
     "compass": "στροφή προς Β, ΒΑ, Α, ΝΑ, Ν, ΝΔ, Δ, ΒΔ",
     "zenith": "θέαση προς το ζενίθ",
@@ -676,6 +677,24 @@ MOON = {
     # Νεομηνία is the Greek of the Septuagint and the New Testament for
     # the first day of the month (Col. 2:16)
     "rosh_chodesh": "Νεομηνία {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "Κινεζικό",
+    "japanese": "Ιαπωνικό",
+    "korean": "Κορεατικό",
+    "vietnamese": "Βιετναμικό",
+    "thai": "Ταϊλανδικό",
+    "hawaiian": "Χαβανέζικο",
+    "samoan": "Σαμοανό",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "Ισλαμικό",
+    "hebrew": "Εβραϊκό",
+    "icelandic": "Ισλανδικό",
+    "almanac": "Old Farmer's Almanac",
+    "none": "κανένα",
 }
 
 

@@ -105,6 +105,7 @@ HELP = {
     "target": "ves a l'objecte; de nou, a la seva sortida",
     "figures": "figures / noms de les constel·lacions",
     "cultures": "tradicions del cel",
+    "calendars": "calendaris tradicionals",
     "play_time": "fes córrer el temps: hora / dia / setmana per segon",
     "compass": "mira cap a N, NE, E, SE, S, SO, O, NO",
     "zenith": "mira al zenit",
@@ -733,6 +734,24 @@ MOON = {
     "hebrew_date": "{day} {month} de {year}",
     # ca.wikipedia's "Roix Hodeix"
     "rosh_chodesh": "Roix Hodeix {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "xinès",
+    "japanese": "japonès",
+    "korean": "coreà",
+    "vietnamese": "vietnamita",
+    "thai": "tailandès",
+    "hawaiian": "hawaià",
+    "samoan": "samoà",
+    "chamorro": "chamorro",
+    "refaluwasch": "refaluwasch",
+    "islamic": "islàmic",
+    "hebrew": "hebreu",
+    "icelandic": "islandès",
+    "almanac": "Old Farmer's Almanac",
+    "none": "cap",
 }
 
 

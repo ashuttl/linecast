@@ -103,6 +103,7 @@ HELP = {
     "target": "رفتن به جرم؛ بار دوم، به زمان طلوع آن",
     "figures": "شکل / نام صورت\u200cهای فلکی",
     "cultures": "آسمان در فرهنگ\u200cها",
+    "calendars": "تقویم‌های سنتی",
     "play_time": "گذر زمان: ساعت / روز / هفته در هر ثانیه",
     "compass": "رو به هشت جهت، از شمال تا شمال\u200cغرب",
     "zenith": "نگاه به سمت\u200cالرأس",
@@ -677,6 +678,24 @@ MOON = {
     "year_turn": "تحویل سال {year}",
     "hebrew_date": "{day} {month} {year}",
     "rosh_chodesh": "آغاز ماه {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "چینی",
+    "japanese": "ژاپنی",
+    "korean": "کره‌ای",
+    "vietnamese": "ویتنامی",
+    "thai": "تایلندی",
+    "hawaiian": "هاوایی",
+    "samoan": "ساموآیی",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "هجری قمری",
+    "hebrew": "عبری",
+    "icelandic": "ایسلندی",
+    "almanac": "Old Farmer's Almanac",
+    "none": "هیچ‌کدام",
 }
 
 

@@ -134,6 +134,7 @@ HELP = {
     "target": "eiti prie objekto; dar kartą – prie jo tekėjimo",
     "figures": "žvaigždynų figūros / pavadinimai",
     "cultures": "dangaus tradicijos",
+    "calendars": "tradiciniai kalendoriai",
     "play_time": "laiko eiga: valanda / diena / savaitė per sekundę",
     "compass": "žiūrėti į Š, ŠR, R, PR, P, PV, V, ŠV",
     "zenith": "žiūrėti tiesiai aukštyn",
@@ -752,6 +753,24 @@ MOON = {
     "hebrew_title_span": "{year} m. {first} – {last}",
     # The month in the nominative after the colon
     "rosh_chodesh": "Roš Chodeš: {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "kinų",
+    "japanese": "japonų",
+    "korean": "korėjiečių",
+    "vietnamese": "vietnamiečių",
+    "thai": "tajų",
+    "hawaiian": "havajiečių",
+    "samoan": "samojiečių",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "islamo",
+    "hebrew": "hebrajų",
+    "icelandic": "islandų",
+    "almanac": "Old Farmer's Almanac",
+    "none": "nėra",
 }
 
 

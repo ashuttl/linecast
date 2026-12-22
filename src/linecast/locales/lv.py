@@ -115,6 +115,7 @@ HELP = {
     "target": "uz mērķi; vēlreiz – uz lēkta laiku",
     "figures": "zvaigznāju figūras / nosaukumi",
     "cultures": "zvaigžņu kultūras",
+    "calendars": "tradicionālie kalendāri",
     "play_time": "laika gaita: stunda / diena / nedēļa sekundē",
     "compass": "skats uz Z, ZA, A, DA, D, DR, R, ZR",
     "zenith": "skats tieši augšup",
@@ -744,6 +745,24 @@ MOON = {
     # As lv.wikipedia's "Hanuka" dates "25. kisļevs", after the year
     "hebrew_date": "{year}. gada {day}. {month}",
     "rosh_chodesh": "Roš Hodeš: {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "Ķīniešu",
+    "japanese": "Japāņu",
+    "korean": "Korejiešu",
+    "vietnamese": "Vjetnamiešu",
+    "thai": "Taizemiešu",
+    "hawaiian": "Havajiešu",
+    "samoan": "Samoāņu",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "Islāma",
+    "hebrew": "Ebreju",
+    "icelandic": "Islandiešu",
+    "almanac": "Old Farmer's Almanac",
+    "none": "nav",
 }
 
 

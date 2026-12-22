@@ -87,6 +87,7 @@ HELP = {
     "target": "천체로 이동; 다시 누르면 뜨는 시각으로",
     "figures": "별자리 선 / 이름",
     "cultures": "별자리 문화",
+    "calendars": "전통 달력",
     "play_time": "시간 재생: 초당 한 시간 / 하루 / 한 주",
     "compass": "북, 북동, 동, 남동, 남, 남서, 서, 북서",
     "zenith": "천정 보기",
@@ -632,6 +633,24 @@ MOON = {
     "hebrew_title_span": "{year}년 {first} – {last}",
     # ko.wikipedia「신월제」(Rosh Chodesh)
     "rosh_chodesh": "{month} 신월제",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "중국",
+    "japanese": "일본",
+    "korean": "한국",
+    "vietnamese": "베트남",
+    "thai": "태국",
+    "hawaiian": "하와이",
+    "samoan": "사모아",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "이슬람",
+    "hebrew": "히브리",
+    "icelandic": "아이슬란드",
+    "almanac": "Old Farmer's Almanac",
+    "none": "없음",
 }
 
 

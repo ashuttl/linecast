@@ -87,6 +87,7 @@ HELP = {
     "target": "hedefe git; tekrar basınca doğuş saatine",
     "figures": "takımyıldız şekilleri / adları",
     "cultures": "gök kültürleri",
+    "calendars": "geleneksel takvimler",
     "play_time": "zamanı oynat: saniyede saat / gün / hafta",
     "compass": "K, KD, D, GD, G, GB, B, KB yönüne bak",
     "zenith": "tam yukarıya bak",
@@ -653,6 +654,24 @@ MOON = {
     "year_turn": "Nevruz {year}",
     "hebrew_date": "{day} {month} {year}",
     "rosh_chodesh": "Roş Hodeş {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "Çin",
+    "japanese": "Japon",
+    "korean": "Kore",
+    "vietnamese": "Vietnam",
+    "thai": "Tayland",
+    "hawaiian": "Hawaii",
+    "samoan": "Samoa",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "Hicri",
+    "hebrew": "İbrani",
+    "icelandic": "İzlanda",
+    "almanac": "Old Farmer's Almanac",
+    "none": "yok",
 }
 
 

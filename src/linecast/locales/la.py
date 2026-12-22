@@ -118,6 +118,7 @@ HELP = {
     "target": "ad scopum vade; iterum, ad ortum",
     "figures": "figurae / nomina constellationum",
     "cultures": "traditiones caeli",
+    "calendars": "calendaria tradita",
     "play_time": "tempus currit: hora / dies / hebdomas per secundum",
     "compass": "specta N, NE, E, SE, S, SW, W, NW",
     "zenith": "suspice",
@@ -746,6 +747,24 @@ MOON = {
     # genitive would: "19 Casleu 5787"
     "hebrew_date": "{day} {month} {year}",
     "rosh_chodesh": "Rosh Chodesh {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "Sinicum",
+    "japanese": "Iaponicum",
+    "korean": "Coreanum",
+    "vietnamese": "Vietnamense",
+    "thai": "Thailandicum",
+    "hawaiian": "Havaianum",
+    "samoan": "Samoanum",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "Islamicum",
+    "hebrew": "Hebraicum",
+    "icelandic": "Islandicum",
+    "almanac": "Old Farmer's Almanac",
+    "none": "nullum",
 }
 
 

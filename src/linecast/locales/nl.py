@@ -86,6 +86,7 @@ HELP = {
     "target": "naar object; nogmaals naar opkomst",
     "figures": "sterrenbeeldfiguren / namen",
     "cultures": "hemeltradities",
+    "calendars": "traditionele kalenders",
     "play_time": "tijd: uur / dag / week per seconde",
     "compass": "kijk N, NO, O, ZO, Z, ZW, W, NW",
     "zenith": "recht omhoog kijken",
@@ -582,6 +583,24 @@ MOON = {
     "year_turn": "Noroez {year}",
     "hebrew_date": "{day} {month} {year}",
     "rosh_chodesh": "Rosj chodesj {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "Chinees",
+    "japanese": "Japans",
+    "korean": "Koreaans",
+    "vietnamese": "Vietnamees",
+    "thai": "Thais",
+    "hawaiian": "Hawaïaans",
+    "samoan": "Samoaans",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "Islamitisch",
+    "hebrew": "Joods",
+    "icelandic": "IJslands",
+    "almanac": "Old Farmer's Almanac",
+    "none": "geen",
 }
 
 

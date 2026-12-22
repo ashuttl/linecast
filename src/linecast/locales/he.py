@@ -128,6 +128,7 @@ HELP = {
     "target": "מעבר ליעד; שוב לזמן הזריחה",
     "figures": "צורות / שמות קבוצות הכוכבים",
     "cultures": "מסורות השמיים",
+    "calendars": "לוחות שנה מסורתיים",
     "play_time": "הרצת הזמן: שעה / יום / שבוע בשנייה",
     "compass": "פנייה לצפון, צפון־מזרח, מזרח, דרום־מזרח, דרום, דרום־מערב, מערב, צפון־מערב",
     "zenith": "מבט ישר למעלה",
@@ -621,6 +622,24 @@ MOON = {
     "hijri_era": "להג׳רה",
     "year_turn": "נורוז {year}",
     "rosh_chodesh": "ראש חודש {month}",
+}
+
+
+MOON_CALENDARS = {
+    "chinese": "סיני",
+    "japanese": "יפני",
+    "korean": "קוריאני",
+    "vietnamese": "וייטנאמי",
+    "thai": "תאילנדי",
+    "hawaiian": "הוואי",
+    "samoan": "סמואי",
+    "chamorro": "CHamoru",
+    "refaluwasch": "Refaluwasch",
+    "islamic": "מוסלמי",
+    "hebrew": "עברי",
+    "icelandic": "איסלנדי",
+    "almanac": "Old Farmer's Almanac",
+    "none": "ללא",
 }
 
 # The glosses of CRI Hebrew's "לוח השנה הסיני: 24 המפרקים" (2010), as

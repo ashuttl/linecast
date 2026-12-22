@@ -5,9 +5,12 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
+from linecast._config import SETTING
+from linecast._i18n import LANGUAGE_CODES
 from linecast._runtime import RuntimeConfig
 from linecast.moon import live as _moon_live
 from linecast.moon.live import MoonApp
+from linecast.moon.picker import choices
 from linecast.terminal import live as _live
 from linecast.terminal import textwidth
 
@@ -203,3 +206,94 @@ class TestRun:
         assert seen["render"].__self__ is app
         assert seen["interval"]() == 60 and seen["mouse"] is True
         assert {"intercept", "on_wheel", "on_action", "on_drag", "on_click"} <= set(seen)
+
+
+class TestCalendarPicker:
+    def test_c_opens_the_calendars_on_the_current_one(self):
+        app = MoonApp(lambda: NOW, 43.7, -70.3, _runtime(), calendar_name="thai")
+        assert app.intercept("key:c") is True
+        rows = app.picker.rows
+        assert rows[app.picker.sel] == ("thai", "Thai")
+        assert rows[0] == (None, "none")
+        titles = [title for _name, title in rows[1:]]
+        assert titles == sorted(titles, key=str.casefold)
+        assert {name for name, _title in rows[1:]} == \
+            set(SETTING["calendar"].choices) - {"none"}
+
+    @pytest.mark.parametrize("month", [False, True])
+    def test_the_view_follows_the_highlight_and_enter_keeps_it(self, app, monkeypatch, month):
+        monkeypatch.setattr("linecast.moon.view.get_terminal_size", lambda: (120, 36))
+        monkeypatch.setattr("linecast.moon.calendar.get_terminal_size", lambda: (120, 36))
+        monkeypatch.setattr(_moon_live, "get_terminal_size", lambda: (120, 36))
+        app.month = month
+        before = app.render()
+        app.intercept("key:c")
+        body, _, panel = app.render().partition("\x00")
+        assert body == before and " calendar " in panel
+        while app.calendar_name != "chinese":
+            assert app.intercept("back") is True
+        assert app.render().partition("\x00")[0] != before
+        assert app.minutes == app.months == 0      # the arrows are the panel's
+        app.intercept("key:enter")
+        assert not app.picker.open and app.calendar_name == "chinese"
+        assert app.render() == _live.overlay(app._view(None), motion=True)
+        assert "\x00" not in app.render()
+
+    def test_escape_puts_the_calendar_back(self):
+        app = MoonApp(lambda: NOW, 43.7, -70.3, _runtime(), calendar_name="thai")
+        app.intercept("key:c")
+        app.on_wheel(-1, 0, 0)                     # wheel down moves down
+        assert app.calendar_name != "thai" and app.minutes == 0
+        assert app.intercept("escape") is True
+        assert not app.picker.open and app.calendar_name == "thai"
+
+    def test_the_open_panel_takes_every_key_the_drag_and_the_click(self, app, monkeypatch):
+        app.month = True
+        grid = _grid(app, monkeypatch)
+        app.intercept("key:c")
+        assert app.intercept("key:v") is True and app.month
+        assert app.on_drag(5, 0, False) is False
+        assert app.on_click(grid.left + 1 + 3 * grid.cell_w, grid.row0 + 2) is False
+        assert app.month and app.picker.open
+
+    def test_hidden_text_shows_while_a_calendar_is_chosen(self, app, discs):
+        app.on_action("t")
+        app.intercept("key:c")
+        app.render()
+        assert discs[-1][1]["show_text"] is True
+        app.intercept("key:enter")
+        app.render()
+        assert discs[-1][1]["show_text"] is False
+
+    def test_the_hebrew_calendar_asks_once_which_holidays_the_place_keeps(self, monkeypatch):
+        asked = []
+        monkeypatch.setattr(_moon_live, "keeps_israel_days",
+                            lambda *place: asked.append(place) or True)
+        app = MoonApp(lambda: NOW, 31.8, 35.2, _runtime(), country="IL")
+        app.set_calendar("islamic")
+        assert not asked and app.israel is False
+        app.set_calendar("hebrew")
+        app.set_calendar(None)
+        app.set_calendar("hebrew")
+        assert asked == [("IL", 31.8, 35.2)] and app.israel is True
+
+    def test_an_unnamed_place_is_asked_off_the_loop(self, monkeypatch):
+        import threading
+        threads, done = [], threading.Event()
+
+        def ask(*_place):
+            threads.append(threading.current_thread())
+            return True
+        monkeypatch.setattr(_moon_live, "keeps_israel_days", ask)
+        monkeypatch.setattr(_moon_live, "nudge", done.set)
+        app = MoonApp(lambda: NOW, 31.8, 35.2, _runtime())
+        app.set_calendar("hebrew")
+        assert done.wait(5) and app.israel is True
+        assert threads[0] is not threading.current_thread()
+
+    def test_every_language_names_every_calendar(self):
+        from linecast.moon.i18n import _CALENDARS
+        for lang in LANGUAGE_CODES:
+            assert set(_CALENDARS[lang]) == set(SETTING["calendar"].choices), lang
+            titles = [title for _name, title in choices(lang)]
+            assert len(set(titles)) == len(titles), lang
