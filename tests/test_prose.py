@@ -50,7 +50,7 @@ class TestTrace:
             "Today's high will be about the same as yesterday's",
         ]
         for entry in trace:
-            assert set(entry) == {"salience", "at", "text", "chosen"}
+            assert set(entry) == {"salience", "at", "text", "chosen", "place"}
             assert (entry["text"] in said) == entry["chosen"]
 
     def test_the_trace_is_optional(self):
@@ -60,8 +60,8 @@ class TestTrace:
 
     def test_trace_lines_mark_the_chosen(self):
         lines = prose.trace_lines([
-            {"salience": 3, "at": 0.0, "text": "Now", "chosen": True},
-            {"salience": 2, "at": float("inf"), "text": "Then", "chosen": False},
+            {"salience": 3, "at": 0.0, "text": "Now", "chosen": True, "place": 0},
+            {"salience": 2, "at": float("inf"), "text": "Then", "chosen": False, "place": None},
         ])
         assert lines[0].startswith("* 3")
         assert lines[1].startswith("  2")
@@ -111,6 +111,15 @@ class TestShow:
         prose.show([_record()], ["en"], 200, data=True, out=out)
         assert " yest " in out.getvalue()
         assert "today " in out.getvalue()
+
+    def test_trace_lines_read_as_the_paragraph_then_the_rest(self):
+        def entry(text, place):
+            return {"salience": 3, "at": 0.0, "text": text, "chosen": place is not None,
+                    "place": place}
+        lines = prose.trace_lines([entry("Left out", None), entry("Second", 1),
+                                   entry("First", 0), entry("Left out too", None)])
+        assert [line.split("h  ", 1)[1] for line in lines] == [
+            "First", "Second", "Left out", "Left out too"]
 
     def test_trace_adds_the_candidates(self):
         out = StringIO()

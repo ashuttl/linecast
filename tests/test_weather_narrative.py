@@ -916,6 +916,11 @@ class TestTheClockInTheSentence:
         prose = " ".join(re.sub(r"\x1b\[[0-9;]*m", "", row)
                          for row in narrative_lines(data, dawn, 200, _runtime()))
         assert prose == "Temperatures below freezing tonight. Light snow starting then."
+        # and the trace has the words the paragraph has
+        trace = []
+        narrative_text(data, dawn, _runtime(), trace)
+        assert [c["text"] for c in sorted(trace, key=lambda c: c["place"])] == [
+            "Temperatures below freezing tonight", "Light snow starting then"]
 
     def test_the_second_sentence_about_the_night_says_so_in_its_own_words(self):
         # The same night again, in languages that put the time in
@@ -2113,6 +2118,38 @@ class TestTomorrowIsSaidOnce:
                            "precipitation_probability": [90 if c else 0 for c in codes]}}
         assert self._prose(data, night) == (
             "Tomorrow's high will be a bit cooler than today's. Light rain from 14:00 to 18:00.")
+
+    def _traced(self, data, now, **overrides):
+        """The paragraph, and the trace's chosen sentences in its order."""
+        trace = []
+        text = narrative_text(data, now, _runtime(**overrides), trace)
+        chosen = sorted((c for c in trace if c["chosen"]), key=lambda c: c["place"])
+        assert [c["place"] for c in chosen] == list(range(len(chosen)))
+        return text, [c["text"] for c in chosen]
+
+    def test_the_trace_has_the_words_that_inherit_tomorrow(self):
+        night = datetime(2026, 7, 15, 21, 0)
+        hours = [night + timedelta(hours=k) for k in range(26)]
+        codes = [0] * 17 + [61] * 4 + [0] * 5
+        data = {"daily": dict(DAILY, temperature_2m_max=[70, 72, 67]),
+                "hourly": {"time": [h.isoformat(timespec="minutes") for h in hours],
+                           "weather_code": codes,
+                           "precipitation_probability": [90 if c else 0 for c in codes]}}
+        text, chosen = self._traced(data, night)
+        assert chosen == ["Tomorrow's high will be a bit cooler than today's",
+                          "Light rain from 14:00 to 18:00"]
+        assert text == ". ".join(chosen) + "."
+
+    def test_the_trace_has_the_comparison_that_inherits_tomorrow(self):
+        night = datetime(2026, 7, 15, 21, 0)
+        hours = [night + timedelta(hours=k) for k in range(26)]
+        data = {"daily": dict(DAILY, temperature_2m_max=[70, 72, 67]),
+                "hourly": {"time": [h.isoformat(timespec="minutes") for h in hours],
+                           "wind_gusts_10m": [10] * 11 + [40, 42, 38] + [10] * 12}}
+        text, chosen = self._traced(data, night)
+        assert chosen == ["Gusts to 42\u00a0mph tomorrow morning",
+                          "The high will be a bit cooler than today's"]
+        assert text == ". ".join(chosen) + "."
 
     def test_today_is_never_repeated_so_never_elided(self):
         data = {"daily": dict(DAILY, temperature_2m_max=[70, 75, 67]), "hourly": {}}

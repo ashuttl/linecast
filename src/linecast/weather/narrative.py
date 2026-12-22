@@ -33,11 +33,12 @@ calls a builder once up front, to learn whether it has anything to say
 and which hour it is about; add() calls the candidate's function with
 after=None, keeps it only if it says something, and records that text
 for the trace; and the chosen ones are called again as the paragraph is
-written.  So a builder that takes `after` can run three times for one
-paragraph, and must have no effect beyond what it returns.  A sentence
-whose words never depend on the one before it (the feeling now, today's
-comparison, the snow, the week's turn) is built once, and its function
-only hands it back.
+written, and the trace is given the words they come to there.  So a
+builder that takes `after` can run three times for one paragraph, and
+must have no effect beyond what it returns.  A sentence whose words
+never depend on the one before it (the feeling now, today's comparison,
+the snow, the week's turn) is built once, and its function only hands
+it back.
 
 The builders are called in this order:
 
@@ -265,8 +266,11 @@ def narrative_text(data, now, runtime=None, trace=None):
     when there is nothing to say.
 
     `trace`, a list, collects every candidate sentence as a dict of its
-    salience, hours from now, text, and whether it was chosen: how
-    `linecast prose` shows why a paragraph says what it says."""
+    salience, hours from now, text, whether it was chosen, and its place
+    in the paragraph, from 0, or None: how `linecast prose` shows why a
+    paragraph says what it says.  The text of a chosen one is the
+    sentence as the paragraph has it; the others are as they would read
+    with nothing before them."""
     if runtime is None:
         runtime = current_runtime(WeatherRuntime)
     daily = data.get("daily", {})
@@ -290,7 +294,7 @@ def narrative_text(data, now, runtime=None, trace=None):
                                leaves or anchor))
             if trace is not None:
                 trace.append({"salience": salience, "at": at, "text": _ucfirst(text),
-                              "chosen": False})
+                              "chosen": False, "place": None})
 
     precip = _precip_parts(hourly, now, runtime, daily, current=current)
     kind = precip["kind"]
@@ -393,22 +397,20 @@ def narrative_text(data, now, runtime=None, trace=None):
     if footnote is not None and footnote not in chosen:
         chosen.append(footnote)
     chosen.sort(key=lambda c: (c[1], c[4]))
-    if trace is not None:
-        for _, _, _, _, rank, _ in chosen:
-            trace[rank]["chosen"] = True
-
     # A sentence about the same later day as the one before it inherits
     # that day: "Gusts to 40 km/h tomorrow morning.  It will be 3° cooler
     # than today."  Today needs no such care; its phrases do not name it.
     sentences = []
     previous = None
     said = set()
-    for _, _, anchor, build, _, leaves in chosen:
+    for place, (_, _, anchor, build, rank, leaves) in enumerate(chosen):
         after = None
         if (previous is not None and anchor is not None
                 and anchor.date() == previous.date() and _names_the_day(previous, now)):
             after = previous
         said = _said_in(functools.partial(build, after), said, sentences)
+        if trace is not None:
+            trace[rank].update(chosen=True, place=place, text=sentences[-1])
         previous = leaves if leaves is not None else previous
 
     # Read as prose, so the sentences are punctuated as prose: a full stop

@@ -335,9 +335,11 @@ def days_table(record):
 
 
 def trace_lines(trace):
-    """Each candidate sentence, marked if it made the paragraph."""
+    """Each candidate sentence: the ones that made the paragraph, marked,
+    in the order it has them, then the rest in the order they were thought
+    of, which is the order that breaks a tie."""
     lines = []
-    for entry in trace:
+    for entry in sorted(trace, key=lambda e: (not e["chosen"], e["place"] or 0)):
         at = entry["at"]
         when = "  week" if at == float("inf") else f"{at:+5.1f}h"
         mark = "*" if entry["chosen"] else " "
@@ -431,7 +433,8 @@ def prose_parser():
                    help="only places whose name contains NAME; repeatable")
     s.add_argument("--data", action="store_true", help="the hours and days under each place")
     s.add_argument("--trace", action="store_true",
-                   help="every candidate sentence with its salience, * if it was chosen")
+                   help="every candidate sentence with its salience, "
+                        "the chosen ones first, marked *")
     s.add_argument("--width", type=int, default=None, help="wrap width (default: the terminal's)")
     s.add_argument("--save", metavar="FILE", default=None, help="write the paragraphs as JSON")
     s.add_argument("--diff", metavar="FILE", default=None,
