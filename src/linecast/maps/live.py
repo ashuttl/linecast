@@ -836,11 +836,20 @@ class MapApp(LiveApp):
                       self.runtime.lang, marker=self.home,
                       eye=self.camera.eye)
 
+    settings = ("language", "units", "digits")
+
+    def named_place(self):
+        return (*self.home, self.location_name)
+
+    def rename_place(self, name):
+        self.location_name = name
+
     def help_panel(self):
         from linecast.terminal.help import HelpPanel
         self._help = HelpPanel(
-            'maps', self.runtime.lang, content=lambda cols, rows:
-            ui.help_rows(rows, self.runtime.lang, self.routes.route is not None))
+            'maps', lambda: self.runtime.lang, content=lambda cols, rows:
+            ui.help_rows(rows, self.runtime.lang, self.routes.route is not None,
+                         before=self.settings_rows()))
         return self._help
 
     def intercept(self, action):

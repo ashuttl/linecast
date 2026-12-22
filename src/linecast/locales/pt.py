@@ -48,6 +48,9 @@ MOON_PHASES = ["Lua nova", "Crescente côncava", "Quarto crescente", "Crescente 
 
 
 HELP = {
+    "settings": "configurações",
+    "save_settings": "Salvar como padrão",
+    "settings_saved": "Salvo como padrão.",
     "hint_colors": "cores",
     "hint_mode": "modo",
     "hint_view": "mudar visualização",

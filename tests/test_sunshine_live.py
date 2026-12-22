@@ -113,9 +113,11 @@ class TestHelp:
     def test_help_follows_the_view(self, app):
         from linecast.terminal.help import entries
         panel = app.help_panel()
-        assert panel.content(100, 30) == app.help_rows() + entries("sunshine", "en")
+        assert panel.content(100, 30) == (
+            app.settings_rows() + app.help_rows() + entries("sunshine", "en"))
         app.on_action("v")
-        assert panel.content(100, 30) == app.help_rows() + entries("sunshine_year", "en")
+        assert panel.content(100, 30) == (
+            app.settings_rows() + app.help_rows() + entries("sunshine_year", "en"))
 
 
 class TestRun:

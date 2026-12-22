@@ -407,6 +407,17 @@ def chip_at(lines, row, col, cols, pad_bg="", *, rows=None, shadow=True,
 MUTED = (150, 155, 170)   # the frame and text of a menu box
 
 
+def menu_place(lines, cols, rows):
+    """Where menu_box puts a box of these rows: the top row, never the
+    screen's first, the left column, and the cells between the borders."""
+    from linecast.terminal.box import centre
+    from linecast.terminal.textwidth import visible_len
+    widths = [visible_len(line) for line in lines if line is not None]
+    inner = max(0, min(cols - 4, (max(widths) if widths else 0) + 1))
+    top, left = centre(cols, rows, inner + 2, len(lines) + 2)
+    return max(2, top), left, inner
+
+
 def menu_box(lines, cols, rows, title="", sel=None, border="", fill="",
              more=(False, False)):
     """A centred box of rows for overlay()'s floating channel: the radar's
@@ -421,12 +432,10 @@ def menu_box(lines, cols, rows, title="", sel=None, border="", fill="",
     `more` says whether there is more above and below the rows shown,
     marked ▲ and ▼ in the borders.
     """
-    from linecast.terminal.box import REVERSE, REVERSE_OFF, centre, place
+    from linecast.terminal.box import REVERSE, REVERSE_OFF, place
     from linecast.terminal.color import RESET
     from linecast.terminal.textwidth import fit, pad, visible_len
-    widths = [visible_len(line) for line in lines if line is not None]
-    inner = max(0, min(cols - 4, (max(widths) if widths else 0) + 1))
-    top, left = centre(cols, rows, inner + 2, len(lines) + 2)
+    top, left, inner = menu_place(lines, cols, rows)
     # The title is centred by cells, and the marks put in the last cell
     # but one counting from the right: a wide glyph in the title is two
     # cells but one character.
@@ -449,9 +458,7 @@ def menu_box(lines, cols, rows, title="", sel=None, border="", fill="",
             body = f"{REVERSE}{body}{REVERSE_OFF}"
         out.append(f"│{body}│")
     out.append(f"└{foot}┘")
-    # never on the top row
-    return place([f"{border}{fill}{line}{RESET}" for line in out],
-                 max(2, top), left)
+    return place([f"{border}{fill}{line}{RESET}" for line in out], top, left)
 
 
 def toast_box(text, cols, rows, icon=""):
@@ -793,7 +800,8 @@ def _screen_escapes(mouse, title=False):
 def live_loop(render_fn, interval=60, mouse=False, on_open=None, scroll_step=15,
               auto_play=False, play_interval=0.6, on_action=None, on_drag=None,
               intercept=None, play_gate=None, on_wheel=None, text_mode=None,
-              on_click=None, help_panel=None, clamp_offset=None, title=None):
+              on_click=None, help_panel=None, settings_panel=None, clamp_offset=None,
+              title=None):
     """Run render_fn() in a loop on the alternate screen buffer.
 
     render_fn: callable(offset_minutes=0) returning display_string, or
@@ -858,6 +866,7 @@ def live_loop(render_fn, interval=60, mouse=False, on_open=None, scroll_step=15,
               truthy to re-render. Requires mouse and on_drag (the
               press is only tracked while a drag callback is set).
     help_panel: optional terminal.help.HelpPanel for the view's controls.
+    settings_panel: optional terminal.settings_panel.SettingsPanel, on the same terms.
                 It owns `?` and input while open, without changing the
                 view's state. Text fields still receive a literal
                 question mark.
@@ -874,7 +883,8 @@ def live_loop(render_fn, interval=60, mouse=False, on_open=None, scroll_step=15,
     _LiveLoop(render_fn, interval=interval, mouse=mouse, scroll_step=scroll_step,
               clamp_offset=clamp_offset, auto_play=auto_play,
               play_interval=play_interval, play_gate=play_gate,
-              help_panel=help_panel, on_open=on_open, on_action=on_action,
+              help_panel=help_panel, settings_panel=settings_panel,
+              on_open=on_open, on_action=on_action,
               on_drag=on_drag, on_click=on_click, on_wheel=on_wheel,
               intercept=intercept, text_mode=text_mode, title=title).run()
 
@@ -896,7 +906,7 @@ class _LiveLoop:
     def __init__(self, render_fn, *, interval, mouse, scroll_step, clamp_offset,
                  auto_play, play_interval, play_gate, help_panel, on_open,
                  on_action, on_drag, on_click, on_wheel, intercept, text_mode,
-                 title=None):
+                 title=None, settings_panel=None):
         self.render_fn = render_fn
         self.interval = interval
         self.mouse = mouse
@@ -905,7 +915,9 @@ class _LiveLoop:
         self.auto_play = auto_play
         self.play_interval = play_interval
         self.play_gate = play_gate
-        self.help_panel = help_panel
+        # The panels that take the input while open; one is, at most
+        self.settings_panel = settings_panel
+        self.panels = [p for p in (help_panel, settings_panel) if p is not None]
         self.on_open = on_open
         self.on_action = on_action
         self.on_drag = on_drag
@@ -1057,11 +1069,11 @@ class _LiveLoop:
         # Separate the cursor-positioned overlay from the body (the
         # \x00 delimiter overlay() writes)
         body, _, floating = output.partition('\x00')
-        help_panel = self.help_panel
-        if help_panel is not None and help_panel.open:
+        panel = next((p for p in self.panels if p.open), None)
+        if panel is not None:
             from linecast.terminal.framebuffer import get_terminal_size
-            floating = "\033[?1003l" + help_panel.render(*get_terminal_size())
-        elif help_panel is not None and self.mouse:
+            floating = "\033[?1003l" + panel.render(*get_terminal_size())
+        elif self.panels and self.mouse:
             # A search field may intentionally disable motion; only
             # restore it when the caller's overlay has not done so.
             if "\033[?1003l" not in floating:
@@ -1181,14 +1193,17 @@ class _LiveLoop:
         'coalesce' whatever the later input says: the bytes waiting may
         be the terminal's reply to the last frame, which changes nothing.
 
-        The terminal's replies are taken first, then the help panel has
-        the input while it is open; the rest goes to _on_key or, for the
+        The terminal's replies are taken first, then the help or the
+        settings panel has the input while it is open; the rest goes to _on_key or, for the
         mouse, _on_mouse.
         """
         from linecast.terminal.keys import read_key
-        help_panel = self.help_panel
-        action = read_key(self.term.fd,
-                          text=bool(self.text_mode is not None and self.text_mode()))
+        settings = self.settings_panel
+        if any(panel.open for panel in self.panels):
+            text = settings is not None and settings.typing()
+        else:
+            text = bool(self.text_mode is not None and self.text_mode())
+        action = read_key(self.term.fd, text=text)
         if isinstance(action, tuple) and action[0] == 'mouse' and _bidi.mirrored():
             # The view laid this frame out from the left and the pass
             # drew it from the right: the pointer goes back the same way
@@ -1202,21 +1217,22 @@ class _LiveLoop:
             return None
         if action == 'theme':
             return 'repaint'  # the terminal's colours changed
-        help_closed = False
-        if help_panel is not None:
-            was_helping = help_panel.open
-            if help_panel.handle(action):
-                if not was_helping and help_panel.open and self.drag_start is not None:
+        panel_closed = False
+        # The open one first: it may hand on the key that opens the other
+        for panel in sorted(self.panels, key=lambda p: not p.open):
+            was_open = panel.open
+            if panel.handle(action):
+                if not was_open and panel.open and self.drag_start is not None:
                     self.on_drag(*self.drag_delta, True)
                 self.drag_start = None
                 return 'repaint'
-            # A key the panel does not take closes it and goes on
-            help_closed = was_helping and not help_panel.open
+            # A key the help panel does not take closes it and goes on
+            panel_closed = panel_closed or (was_open and not panel.open)
         if isinstance(action, tuple):
             verdict = self._on_mouse(*action[1:]) if self.mouse else None
         else:
             verdict = self._on_key(action)
-        if verdict is None and help_closed:
+        if verdict is None and panel_closed:
             return 'repaint'  # even an unbound key must erase the panel
         return verdict
 
@@ -1536,10 +1552,105 @@ class LiveApp:
         from linecast.terminal.help import HelpPanel, entries
         if not self.help_view:
             return None
+        return HelpPanel(
+            self.help_view, lambda: self.runtime.lang, content=lambda cols, rows:
+            self.settings_rows() + self.help_rows()
+            + entries(self.help_view, self.runtime.lang, credits=self.help_credits()))
+
+    # The settings panel (terminal.settings_panel): the settings this view reads,
+    # by the names their commands have, in the order the panel lists them.
+    settings = ()
+
+    def settings_rows(self):
+        """The help panel's first row: the settings' key, and the language,
+        named in itself, which a reader may have come to change."""
+        if not self.settings:
+            return []
+        from linecast._i18n import own_name
+        from linecast.terminal.help_i18n import hs
         lang = self.runtime.lang
-        return HelpPanel(self.help_view, lang, content=lambda cols, rows:
-                         self.help_rows() + entries(self.help_view, lang,
-                                                    credits=self.help_credits()))
+        words = dict.fromkeys((hs("settings", lang), hs("settings", "en"),
+                               own_name(lang) or lang))
+        return [(",", " · ".join(words))]
+
+    def settings_panel(self):
+        if not self.settings:
+            return None
+        from linecast.terminal.settings_panel import SettingsPanel
+        return SettingsPanel(self)
+
+    def setting_title(self, name, choice):
+        """What the panel calls a choice: the command's own word for it,
+        or the view's title where it has one."""
+        return choice
+
+    def wanted_runtime(self):
+        """The runtime a further change starts from."""
+        return self.runtime
+
+    def setting_changed(self, name, runtime, before):
+        """The reader has chosen the setting *name* in the panel, and
+        *runtime* has it.  *before* is what the panel's choices were, for a
+        view that finds it cannot follow."""
+        self.take_runtime(runtime, name)
+
+    def take_runtime(self, runtime, name):
+        from linecast._runtime import set_current
+        spoken = self.runtime.lang
+        self.runtime = runtime
+        set_current(runtime)
+        self.setting_taken(name)
+        if runtime.lang != spoken:
+            self._name_place(spoken)
+
+    def setting_taken(self, name):
+        """What else the view keeps that the setting *name* decides,
+        worked out again."""
+
+    # The shown place's name follows the language, where a geocoder has one
+    _place_names = None   # ((lat, lng), {language: name}) for the place shown
+
+    def named_place(self):
+        """The place shown and its name, as (lat, lng, name), or None for
+        a view with nothing to rename."""
+        return None
+
+    def rename_place(self, name):
+        """Show *name* for the place, which has not changed."""
+
+    def _name_place(self, spoken):
+        """Name the place in the language now on screen: at once if it has
+        been before, and otherwise when the geocoder answers.  *spoken* is
+        the language of the name it has."""
+        shown = self.named_place()
+        if shown is None:
+            return
+        here, lang = shown[:2], self.runtime.lang
+        if self._place_names is None or self._place_names[0] != here:
+            self._place_names = (here, {})
+        names = self._place_names[1]
+        names.setdefault(spoken, shown[2])
+        if lang in names:
+            self.rename_place(names[lang])
+            return
+
+        def ask():
+            from linecast._geocode import names_a_town, reverse_geocode
+            from linecast._log import log_failure
+            try:
+                name, _country, address = reverse_geocode(*here, lang=lang)
+            except Exception as exc:
+                log_failure("location", "place name", exc, fallback="the name it had")
+                return
+            if not names_a_town(name, address):
+                return
+            names[lang] = name
+            now = self.named_place()
+            if now is not None and now[:2] == here and self.runtime.lang == lang:
+                self.rename_place(name)
+                nudge()
+
+        threading.Thread(target=ask, daemon=True).start()
 
     def run(self):
         """Run the app on the alternate screen until it quits."""
@@ -1549,6 +1660,7 @@ class LiveApp:
             live_loop(self.render, interval=self.interval, mouse=self.mouse,
                       scroll_step=self.scroll_step, auto_play=self.auto_play,
                       play_interval=self.play_interval, help_panel=self.help_panel(),
+                      settings_panel=self.settings_panel(),
                       title=self._title_hook(), **self.hooks())
         finally:
             self.clear_flash()

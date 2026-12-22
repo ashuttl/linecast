@@ -58,10 +58,10 @@ def resolve_calendar(flag, lang):
     `linecast calendar` setting > the calendar native to the UI
     language > none. 'none' anywhere in that chain stops it.
     """
-    from linecast._config import saved
-    choice, source = flag, "flag"
+    from linecast._config import chosen, flag_for
+    choice, source = flag_for("calendar", flag), "flag"
     if not choice:
-        choice, source = saved("calendar"), "config"
+        choice, source = chosen("calendar")
     if not choice:
         choice, source = setting(lang, "calendar"), "auto"
     return (None if choice in (None, "none") else choice), source

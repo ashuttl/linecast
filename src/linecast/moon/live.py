@@ -18,10 +18,14 @@ from datetime import timedelta, timezone
 
 from linecast._i18n import lang_of
 from linecast._location import same_place
+from linecast._runtime import run_flag
 from linecast.astro.calendars.civil import SOLAR_HIJRI, civil_calendar
+from linecast.astro.calendars.lunisolar import resolve_calendar
 from linecast.moon.disc import Turn
+from linecast.moon.i18n import calendar_title
 from linecast.moon.picker import CalendarPicker, picker_overlay
 from linecast.moon.view import keeps_israel_days, next_year_turn, place_credit, render
+from linecast.terminal.settings_panel import keep
 from linecast.terminal import bidi as _bidi
 from linecast.terminal.framebuffer import get_terminal_size
 from linecast.terminal.textwidth import fit
@@ -84,6 +88,23 @@ class MoonApp(PlaceMenu, LiveApp):
     def _moved(self):
         self.israel = self._israel_asked = False
         self.set_calendar(self.calendar_name)
+
+    # -- the settings panel (LiveApp) --------------------------------------
+    settings = ("language", "clock", "week", "calendar", "dates", "digits")
+
+    def setting_title(self, name, choice):
+        if name == "calendar":
+            return calendar_title(choice, lang_of(self.runtime))
+        return choice
+
+    def setting_taken(self, name):
+        super().setting_taken(name)
+        lang = lang_of(self.runtime)
+        if name == "language":
+            self.picker = CalendarPicker(lang)
+        if name in ("language", "calendar"):
+            self.set_calendar(resolve_calendar(run_flag("calendar"), lang)[0])
+        self.solar_hijri = civil_calendar(lang) == SOLAR_HIJRI
 
     def _save_default_location(self):
         super()._save_default_location()
@@ -177,6 +198,8 @@ class MoonApp(PlaceMenu, LiveApp):
             return True
         if self.picker.handle(action, self.calendar_name):
             self.set_calendar(self.picker.value)
+            if not self.picker.open and action != "escape" and action != "quit":
+                keep("calendar", self.calendar_name)
             return True
         if action == "fwd":
             return self.step(1)

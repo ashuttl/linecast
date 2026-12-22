@@ -10,10 +10,15 @@ view, t hides the supporting text but keeps the location and clock,
 and l or a click on them opens the location menu.
 """
 
+import threading
 from datetime import timedelta
 
+from linecast._location import same_place
+from linecast._log import log_failure
+from linecast._runtime import run_flag
+from linecast.astro.hours import resolve_hours, system_of
 from linecast.terminal.framebuffer import get_terminal_size
-from linecast.terminal.live import LiveApp, window_title
+from linecast.terminal.live import LiveApp, nudge, window_title
 from linecast.terminal.textwidth import visible_len
 from linecast.sunshine.solar import day_offset
 from linecast.sunshine.i18n import clock_label
@@ -53,8 +58,47 @@ class SunshineApp(PlaceMenu, LiveApp):
     def _moved(self):
         self.location_label = self.place
         self.tz = self.zone
+        self._read_hours()
+
+    def _read_hours(self):
+        """The traditional hours, for the place and the system in force."""
         if self.hours_for is not None:
-            self.hours_at = self.hours_for(self.lat, self.lng, self.zone, self.country)
+            self.hours_at = self.hours_for(self.lat, self.lng, self.tz, self.country)
+
+    # -- the settings panel (LiveApp) --------------------------------------
+    settings = ("language", "clock", "hours", "dates", "digits", "icons")
+
+    @property
+    def hours_name(self):
+        return resolve_hours(run_flag("hours"), self.runtime.lang)[0]
+
+    def setting_taken(self, name):
+        super().setting_taken(name)
+        if name not in ("language", "hours"):
+            return
+        self._read_hours()
+        if system_of(self.hours_name)[0] == "islamic" and not self.country:
+            # Whose convention the prayer times follow is the country's to
+            # say, and a place given by --location has none yet
+            threading.Thread(target=self._ask_country, daemon=True).start()
+
+    def _ask_country(self):
+        from linecast._geocode import reverse_geocode
+        here = self._here()
+        try:
+            country = reverse_geocode(*here)[1]
+        except Exception as exc:
+            log_failure("sunshine", "place country", exc,
+                        fallback="the Muslim World League's angles")
+            return
+        if country and same_place(here, self._here()):
+            self.country = country
+            self._read_hours()
+            nudge()
+
+    def rename_place(self, name):
+        super().rename_place(name)
+        self.location_label = name.split(",")[0].strip()
 
     def _on_place(self, col, row):
         # The place gives way to the clock where the corner is short of

@@ -97,7 +97,7 @@ KEYS = {
     b'm': 'key:m', b'M': 'key:m',
     b'y': 'key:y', b'Y': 'key:y',
     b'r': 'key:r', b'R': 'key:r',
-    b'/': 'key:/', b'?': 'key:?',
+    b'/': 'key:/', b'?': 'key:?', b',': 'key:,',
     b'\r': 'key:enter', b'\n': 'key:enter',
     **{digit.encode(): 'key:' + digit for digit in '0123456789'},
 }

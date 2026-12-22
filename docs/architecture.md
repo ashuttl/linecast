@@ -80,6 +80,7 @@ The loop paces itself to the terminal. Each frame goes out with a cursor positio
 - `terminal/keylayouts.py` — keys typed under a non-Latin layout, read as the Latin keys they sit on.
 - `terminal/term.py` — raw input, the wakeup and the resize notice, for POSIX and Windows.
 - `terminal/help.py` — the shared `?` panel.
+- `terminal/settings_panel.py` — the shared `,` panel.
 
 ### Drawing
 
@@ -123,6 +124,8 @@ Logic stays in Python: the plural rules, French elision, the precipitation nouns
 ### Settings
 
 Each saved setting is declared once, as a record in `_config.SETTINGS`: its name, which is both its command and its key in `config.json`, its choices, the environment variable that overrides it, and its line on the help page. The help page, the dispatch, the completions, the flags, the resolvers and doctor all read it from there. A new setting is one more record and its module in `settings/`.
+
+The settings panel lists the names in a view's `settings`. A choice made there goes into `_config.SESSION`, which the resolvers read ahead of the flags, and `LiveApp.setting_changed` hands the view a runtime that has it. A view that keeps something else a setting decides works it out again in `setting_taken`. Weather waits: its forecast is fetched in its units, so the new units arrive with a new forecast.
 
 Every resolver takes the same order: the flag, the variable, the saved setting, the default.
 

@@ -469,7 +469,7 @@ def main():
     # scrubbing pays for it once a day.
     from linecast.astro.hours import hours_now, resolve_hours, system_of
     hours_name, _source = resolve_hours(args.hours, runtime.lang)
-    hours_system, hours_variant = system_of(hours_name)
+    hours_system, _variant = system_of(hours_name)
     # The prayer-time method follows the country of the place shown.
     # resolve_location leaves the country blank for an override, so
     # it is reverse geocoded then (cached), as the moon does for the
@@ -483,12 +483,14 @@ def main():
             hours_country = None
 
     def _hours_for(lat, lng, tz, country):
-        """The hours at a moment, for one place."""
+        """The hours at a moment, for one place, in the system in force
+        now: the live view's language or its hours may have changed."""
+        system, variant = system_of(resolve_hours(args.hours, current_runtime().lang)[0])
+
         def _hours(now):
-            if hours_system is None:
+            if system is None:
                 return None
-            return hours_now(hours_system, now, lat, lng, tz, hours_variant,
-                             country=country)[0]
+            return hours_now(system, now, lat, lng, tz, variant, country=country)[0]
         return _hours
     _hours = _hours_for(lat, lng, tz, hours_country)
 
@@ -527,7 +529,7 @@ def main():
     app = SunshineApp(_now, lat, lng, runtime, tz=tz, hours_at=_hours,
                       year=getattr(args, "year", False), dst=getattr(args, "dst", False),
                       location_label=location_label, show_text=not args.no_text,
-                      hours_for=_hours_for, place=place, country=country)
+                      hours_for=_hours_for, place=place, country=hours_country)
     if not runtime.live:
         from linecast.terminal.live import print_view
         print_view(app.render)

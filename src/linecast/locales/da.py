@@ -48,6 +48,9 @@ MOON_PHASES = ["Nymåne", "Tiltagende månesigd", "Første kvarter", "Tiltagende
 
 
 HELP = {
+    "settings": "indstillinger",
+    "save_settings": "Gem som standard",
+    "settings_saved": "Gemt som standard.",
     "hint_colors": "farver",
     "hint_mode": "tilstand",
     "hint_view": "skift visning",

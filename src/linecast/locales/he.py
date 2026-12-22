@@ -90,6 +90,9 @@ MONTH_DAY = "{day} ב{month}"
 CHART_MONTHS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
 
 HELP = {
+    "settings": "הגדרות",
+    "save_settings": "שמירה כברירת מחדל",
+    "settings_saved": "נשמר כברירת מחדל.",
     "hint_colors": "צבעים",
     "hint_mode": "מצב",
     "hint_view": "החלפת תצוגה",

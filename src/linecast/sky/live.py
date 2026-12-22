@@ -20,6 +20,7 @@ import threading
 import time
 
 from linecast._geo import angle_delta
+from linecast._runtime import run_flag
 from linecast.maps.motion import ease_in_out
 from linecast.moon.disc import ease_out_back
 from linecast.terminal import live as _live
@@ -31,6 +32,8 @@ from linecast.sky.scene import (
 from linecast.sky.view import render
 from linecast.terminal.framebuffer import cell_aspect, get_terminal_size
 from linecast._i18n import lang_of
+from linecast.terminal.settings_panel import keep
+from linecast.sky.catalogue import culture_title, resolve_culture
 from linecast.sky.picker import CulturePicker, picker_overlay
 from linecast.weather.location_menu import PlaceMenu
 from linecast.sky.search import (
@@ -275,6 +278,31 @@ class SkyApp(PlaceMenu, LiveApp):
     def title(self):
         return window_title('sky', self.location_label)
 
+    # -- the settings panel (LiveApp) --------------------------------------
+    settings = ("language", "clock", "culture", "digits")
+
+    @property
+    def culture_name(self):
+        return self.culture
+
+    def setting_title(self, name, choice):
+        if name == "culture" and choice != "none":
+            return culture_title(choice, lang_of(self.runtime))
+        return choice
+
+    def setting_taken(self, name):
+        super().setting_taken(name)
+        lang = lang_of(self.runtime)
+        if name in ("language", "culture"):
+            self.set_culture(resolve_culture(run_flag("culture"), lang)[0])
+        if name == "language":
+            self.picker = CulturePicker(lang)
+            self.search = SkySearch(self.runtime, culture=self.culture)
+
+    def rename_place(self, name):
+        super().rename_place(name)
+        self.location_label = name.split(",")[0].strip()
+
     # -- the location menu (PlaceMenu) ------------------------------------
     def _moved(self):
         # The camera stays as it is: the same way up and the same
@@ -411,6 +439,8 @@ class SkyApp(PlaceMenu, LiveApp):
             return True
         if self.picker.handle(action, self.culture):
             self.set_culture(self.picker.value)
+            if not self.picker.open and action != "escape" and action != "quit":
+                keep("culture", self.culture)
             return True
         if action == "key:/":
             self.search.start()

@@ -177,10 +177,12 @@ class TestHelp:
         from linecast.terminal.help import entries
         panel = app.help_panel()
         credit = place_credit(43.7, -70.3, "Westbrook", app.runtime)
-        assert panel.content(100, 30) == app.help_rows() + entries("moon", "en", credits=(credit,))
+        assert panel.content(100, 30) == (
+            app.settings_rows() + app.help_rows() + entries("moon", "en", credits=(credit,)))
         app.on_action("v")
         assert panel.content(100, 30) == (
-            app.help_rows() + entries("moon_calendar", "en", credits=(credit,)))
+            app.settings_rows() + app.help_rows()
+            + entries("moon_calendar", "en", credits=(credit,)))
 
     def test_the_place_named_later_is_credited(self, app, monkeypatch):
         monkeypatch.setattr("linecast._geocode.place_label",

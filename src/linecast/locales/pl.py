@@ -51,6 +51,9 @@ MOON_PHASES = ["Nów", "Sierp rosnący", "Pierwsza kwadra", "Garb rosnący",
 
 
 HELP = {
+    "settings": "ustawienia",
+    "save_settings": "Zapisz jako domyślne",
+    "settings_saved": "Zapisano jako domyślne.",
     "hint_colors": "kolory",
     "hint_mode": "tryb",
     "hint_view": "zmień widok",

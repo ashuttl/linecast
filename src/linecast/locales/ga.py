@@ -81,6 +81,9 @@ MOON_PHASES = ["Nuaré", "Corrán ag fás", "Béal ceathrún", "Scothlán ag fá
 # The key hints in the imperative, as the Irish GNOME catalogues label
 # commands (Cuardaigh, Scoir, Taispeáin)
 HELP = {
+    "settings": "socruithe",
+    "save_settings": "Sábháil mar réamhshocrú",
+    "settings_saved": "Sábháilte mar réamhshocrú.",
     "hint_colors": "dathanna",
     "hint_mode": "mód",
     "hint_view": "athraigh amharc",

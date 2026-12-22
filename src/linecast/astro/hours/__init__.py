@@ -95,10 +95,10 @@ def resolve_hours(flag, lang=None):
     hours follow it only where the language tells the time in them,
     as Swahili does, and the traditions of observance stay a choice.
     """
-    name, source = flag, "flag"
+    from linecast._config import chosen, flag_for
+    name, source = flag_for("hours", flag), "flag"
     if name is None:
-        from linecast._config import saved
-        name, source = saved("hours"), "config"
+        name, source = chosen("hours")
     if name is None:
         from linecast._i18n import setting
         # The system the language tells the time in: Swahili says the

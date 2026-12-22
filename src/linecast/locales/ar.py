@@ -86,6 +86,9 @@ MONTH_DAY = "{day} {month}"
 CHART_MONTHS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
 
 HELP = {
+    "settings": "الإعدادات",
+    "save_settings": "حفظ كإعداد افتراضي",
+    "settings_saved": "تم الحفظ كإعداد افتراضي.",
     "hint_colors": "الألوان",
     "hint_mode": "الوضع",
     "hint_view": "تبديل العرض",

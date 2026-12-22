@@ -72,6 +72,9 @@ MOON_PHASES = ["Lleuad newydd", "Lleuad gilgant gynyddol", "Chwarter cyntaf",
 
 # Commands as verbnouns, as Welsh software labels them
 HELP = {
+    "settings": "gosodiadau",
+    "save_settings": "Cadw fel rhagosodiad",
+    "settings_saved": "Wedi’i gadw fel rhagosodiad.",
     "hint_colors": "lliwiau",
     "hint_mode": "modd",
     "hint_view": "newid golwg",

@@ -51,6 +51,9 @@ MOON_PHASES = ["จันทร์ดับ", "จันทร์เสี้ย
 
 
 HELP = {
+    "settings": "การตั้งค่า",
+    "save_settings": "บันทึกเป็นค่าเริ่มต้น",
+    "settings_saved": "บันทึกเป็นค่าเริ่มต้นแล้ว",
     "hint_colors": "สี",
     "hint_mode": "โหมด",
     "hint_view": "สลับมุมมอง",

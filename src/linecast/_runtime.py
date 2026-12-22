@@ -12,7 +12,7 @@ import re
 import sys
 
 from linecast import _config
-from linecast._config import SETTING, chosen, saved
+from linecast._config import SESSION, SETTING, chosen, saved
 from linecast._i18n import LOCALE_CODES
 from linecast._log import UserError, debug_enabled, debug_log, set_debug
 from linecast._parsers import base_parser, tides_parser, weather_parser
@@ -76,6 +76,9 @@ INVOKED_AS = None
 # parser has none (a settings command, doctor, link, completion), or
 # that came before the command's name: the run's flag all the same.
 LANG_FLAG = None
+# The running view's parsed command line, for the settings panel to tell
+# a flag from a saved setting.
+ARGS = None
 
 
 def default_units(country):
@@ -254,7 +257,11 @@ def resolve_lang(namespace=None, environ=None):
     """
     env = _environ(environ)
     var = SETTING["language"].env
-    candidates = (
+    if SESSION.get("language"):
+        return SESSION["language"], "session"
+    # `auto` from the settings panel goes straight to the locale
+    auto = "language" in SESSION
+    candidates = () if auto else (
         (getattr(namespace, "lang", None) if namespace is not None else LANG_FLAG, "flag"),
         (env.get(var, ""), var),
     )
@@ -264,7 +271,7 @@ def resolve_lang(namespace=None, environ=None):
         code = language_of(value)
         if code is not None:
             return code, source
-    code = saved("language")
+    code = None if auto else saved("language")
     if code is not None:
         return code, "config"
     # The first of LC_ALL, LC_MESSAGES, and LANG that is set is the
@@ -463,6 +470,8 @@ class RuntimeConfig:
         *country* feeds the units default; mains that have resolved the
         user's location call again with it (see resolve_units).
         """
+        global ARGS
+        ARGS = namespace
         env = _environ(environ)
         if namespace.debug and not debug_enabled():
             set_debug(True)
@@ -490,7 +499,12 @@ class RuntimeConfig:
     @classmethod
     def defaults(cls, environ=None):
         """The runtime with no flags given."""
-        return cls.from_sources(cls._parser().parse_args([]), environ)
+        global ARGS
+        args = ARGS
+        try:
+            return cls.from_sources(cls._parser().parse_args([]), environ)
+        finally:
+            ARGS = args   # not the running command's line
 
     @property
     def wind_unit(self):
@@ -661,6 +675,34 @@ def place_for(args, runtime, unknown=None, zone=False, name=False):
         runtime = type(runtime).from_sources(args, country=own)
         set_current(runtime)
     return lat, lng, country, label, runtime
+
+
+def run_flag(name):
+    """What the running view's command line gave for the flag *name*, or
+    None."""
+    return getattr(ARGS, name, None)
+
+
+def with_setting(runtime, name):
+    """*runtime* with the setting *name* as the settings panel has it now
+    (_config.SESSION).  A setting no runtime holds -- the calendar, the
+    digits -- leaves it as it is; the readers of those ask for them."""
+    from dataclasses import replace
+    if name == "language":
+        return replace(runtime, lang=resolve_lang()[0])
+    if name == "units":
+        metric = resolve_units()[0] == "metric"
+        celsius = {"celsius": metric} if hasattr(runtime, "celsius") else {}
+        return replace(runtime, metric=metric, **celsius)
+    if name == "wind":
+        return replace(runtime, wind_choice=chosen("wind")[0])
+    if name == "clock":
+        return replace(runtime, use_24h=resolve_clock()[0] == "24")
+    if name == "week":
+        return replace(runtime, week_start=resolve_week_start()[0])
+    if name == "icons":
+        return replace(runtime, icons=resolve_icons()[0])
+    return runtime
 
 
 def current_runtime(cls=RuntimeConfig):

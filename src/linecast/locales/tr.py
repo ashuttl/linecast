@@ -49,6 +49,9 @@ MOON_PHASES = ["Yeni Ay", "Büyüyen hilal", "İlk dördün", "Büyüyen şişki
 
 
 HELP = {
+    "settings": "ayarlar",
+    "save_settings": "Varsayılan olarak kaydet",
+    "settings_saved": "Varsayılan olarak kaydedildi.",
     "hint_colors": "renkler",
     "hint_mode": "mod",
     "hint_view": "görünüm değiştir",

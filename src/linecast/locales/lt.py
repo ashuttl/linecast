@@ -96,6 +96,9 @@ MOON_PHASES = ["Jaunatis", "Augantis pjautuvas", "Priešpilnis", "Augantis Mėnu
 
 
 HELP = {
+    "settings": "nustatymai",
+    "save_settings": "Išsaugoti kaip numatytuosius",
+    "settings_saved": "Išsaugota kaip numatytieji.",
     "hint_colors": "spalvos",
     "hint_mode": "režimas",
     "hint_view": "keisti rodinį",

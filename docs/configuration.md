@@ -1,6 +1,6 @@
 # Configuration
 
-Settings are saved in `~/.config/linecast/config.json` by the settings commands (`linecast location`, `linecast units`, and the rest; `linecast --help` lists them). A flag on the command line beats an environment variable, which beats a saved setting.
+Settings are saved in `~/.config/linecast/config.json` by the settings commands (`linecast location`, `linecast units`, and the rest; `linecast --help` lists them), or from the `,` panel in a live view. A flag on the command line beats an environment variable, which beats a saved setting. A choice in the panel beats them all until you quit.
 
 Not every environment variable has a saved setting. The ones that do say what they override in the tables below; the rest are read from the environment alone. The [TideCheck key](#the-tidecheck-key) is the one setting written into `config.json` by hand.
 

@@ -62,6 +62,9 @@ MOON_PHASES = ["Trăng non", "Trăng lưỡi liềm đầu tháng", "Trăng thư
 
 
 HELP = {
+    "settings": "cài đặt",
+    "save_settings": "Lưu làm mặc định",
+    "settings_saved": "Đã lưu làm mặc định.",
     "hint_colors": "màu",
     "hint_mode": "chế độ",
     "hint_view": "đổi chế độ xem",

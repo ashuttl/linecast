@@ -106,6 +106,15 @@ class RadarApp(LocationMenu, LiveApp):
         lat, lon = self.home
         return self.location_name or f"{lat:.2f}, {lon:.2f}"
 
+    settings = ("language", "units", "clock", "digits")
+
+    def named_place(self):
+        return (*self.home, self.location_name)
+
+    def rename_place(self, name):
+        self.location_name = name
+        self.locations.location_name = self._label()
+
     def _load_place(self, place, stale):
         """The place's time zone, which the frames' times are told in,
         and its country, kept for saving it as the default.  The map

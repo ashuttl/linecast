@@ -248,14 +248,29 @@ def saved(name):
     return SETTING[name].read(read_config().get(name))
 
 
+# What the reader has chosen in the settings panel of a live view, by
+# setting: a value, or None for `auto`.  It stands above the flags, the
+# environment and config.json until the run ends (terminal.settings_panel).
+SESSION: dict[str, Any] = {}
+
+
+def flag_for(name, value):
+    """The flag's *value* for the setting *name*, or None once the
+    settings panel has been given another."""
+    return None if name in SESSION else value
+
+
 def chosen(name, environ=None, before=None):
     """The setting *name* as the user chose it, short of a flag.
 
-    Returns (value, source): from the variable *before*, a command's own
-    (WEATHER_UNITS), then the setting's own variable, then config.json,
-    with the variable's name or "config" for the source; (None, None)
-    when none of them names a choice, and the default decides.
+    Returns (value, source): from the settings panel ("session"), then
+    the variable *before*, a command's own (WEATHER_UNITS), then the
+    setting's own variable, then config.json, with the variable's name or
+    "config" for the source; (None, None) when none of them names a choice, and the default decides.
     """
+    if name in SESSION:
+        value = SESSION[name]
+        return (value, "session") if value is not None else (None, None)
     setting = SETTING[name]
     env = os.environ if environ is None else environ
     for var in (before, setting.env):

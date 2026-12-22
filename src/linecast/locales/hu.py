@@ -70,6 +70,9 @@ MOON_PHASES = ["Újhold", "Növő sarló", "Első negyed", "Növő hold",
 # The keys and what they do, as noun phrases, the way Hungarian
 # software labels its commands
 HELP = {
+    "settings": "beállítások",
+    "save_settings": "Mentés alapértelmezettként",
+    "settings_saved": "Mentve alapértelmezettként.",
     "hint_colors": "színek",
     "hint_mode": "mód",
     "hint_view": "nézetváltás",

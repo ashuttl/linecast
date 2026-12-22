@@ -49,6 +49,9 @@ MOON_PHASES = ["삭", "초승달", "상현달", "차오르는 달",
 
 
 HELP = {
+    "settings": "설정",
+    "save_settings": "기본값으로 저장",
+    "settings_saved": "기본값으로 저장했습니다.",
     "hint_colors": "색상",
     "hint_mode": "모드",
     "hint_view": "보기 전환",

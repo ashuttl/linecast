@@ -78,6 +78,9 @@ MOON_PHASES = ["Bagong buwan", "Lumalaking gasuklay", "Unang kapat", "Lumalaking
 
 
 HELP = {
+    "settings": "mga setting",
+    "save_settings": "I-save bilang default",
+    "settings_saved": "Na-save bilang default.",
     "hint_colors": "kulay",
     "hint_mode": "mode",
     "hint_view": "palitan ang view",

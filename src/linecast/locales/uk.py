@@ -65,6 +65,9 @@ MOON_PHASES = ["Новий Місяць", "Зростаючий серп", "Пе
 
 
 HELP = {
+    "settings": "налаштування",
+    "save_settings": "Зберегти як типове",
+    "settings_saved": "Збережено як типове.",
     "hint_colors": "кольори",
     "hint_mode": "режим",
     "hint_view": "змінити вигляд",

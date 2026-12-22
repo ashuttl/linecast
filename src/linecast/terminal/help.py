@@ -249,11 +249,15 @@ class HelpPanel:
 
     def __init__(self, view, lang='en', content=None):
         self.view = view
-        self.lang = lang
+        self._lang = lang     # a language, or a callable that says which
         self.content = content
         self.open = False
         self.page = 0
         self.pages = 1
+
+    @property
+    def lang(self):
+        return self._lang() if callable(self._lang) else self._lang
 
     def handle(self, action):
         if action == 'key:?':

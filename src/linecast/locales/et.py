@@ -89,6 +89,9 @@ MOON_PHASES = ["Noorkuu", "Kasvav sirp", "Esimene veerand", "Kasvav kuu",
 
 # The keys' hints, in the singular imperative of the GNU tools' Estonian
 HELP = {
+    "settings": "seaded",
+    "save_settings": "Salvesta vaikeväärtuseks",
+    "settings_saved": "Salvestatud vaikeväärtuseks.",
     "hint_colors": "värvid",
     "hint_mode": "režiim",
     "hint_view": "vaheta vaadet",

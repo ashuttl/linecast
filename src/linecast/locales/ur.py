@@ -73,6 +73,9 @@ MOON_PHASES = ["نیا چاند", "بڑھتا ہلال", "پہلی چوتھائ�
 # Key legends and help lines in the polite imperative, as Urdu
 # software writes an action (تلاش کریں، بند کریں).
 HELP = {
+    "settings": "ترتیبات",
+    "save_settings": "طے شدہ کے طور پر محفوظ کریں",
+    "settings_saved": "طے شدہ کے طور پر محفوظ ہو گیا۔",
     "hint_colors": "رنگ",
     "hint_mode": "انداز",
     "hint_view": "منظر بدلیں",

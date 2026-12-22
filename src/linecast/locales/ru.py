@@ -65,6 +65,9 @@ MOON_PHASES = ["Новолуние", "Растущий серп", "Первая 
 
 
 HELP = {
+    "settings": "настройки",
+    "save_settings": "Сохранить по умолчанию",
+    "settings_saved": "Сохранено по умолчанию.",
     "hint_colors": "цвета",
     "hint_mode": "режим",
     "hint_view": "сменить вид",

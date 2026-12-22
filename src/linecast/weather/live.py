@@ -14,6 +14,7 @@ import sys
 import threading
 import time as _t
 
+from linecast import _config
 from linecast.terminal import live as _live
 from linecast.terminal.textwidth import visible_len
 from linecast.terminal.framebuffer import get_terminal_size
@@ -30,6 +31,7 @@ from linecast.weather.credits import (
 )
 from linecast.weather.forecast import local_now, fetch_forecast, forecast_is_todays
 from linecast.weather.air import apply_national_index, fetch_canada_aqhi, fetch_aqi
+from linecast.maps.search import Result
 from linecast.weather.location_menu import LocationMenu
 from linecast.weather.humidex import apply_canadian_indices
 from linecast.weather.i18n import _s
@@ -58,6 +60,8 @@ _CLIMATE_RETRY_DELAY = 20
 # revised as the reanalysis catches up, and a fetch from the cache
 # costs nothing.
 _YEAR_REFRESH = 3 * 3600
+# The kind of a place that is the one on screen, loaded again.
+_HERE = "here"
 
 
 class WeatherApp(LocationMenu, _live.LiveApp):
@@ -359,6 +363,75 @@ class WeatherApp(LocationMenu, _live.LiveApp):
                 args=(self._generation, self.lat, self.lng, self.country), daemon=True)
             self._worker.start()
 
+    # --- the settings panel (LiveApp) -------------------------------------
+    settings = ("language", "units", "wind", "clock", "week", "dates", "digits", "icons")
+
+    # A forecast is fetched in its units, so other units are another
+    # forecast: the runtime that waits for it, and the panel's choices to
+    # go back to if it does not come.
+    _wanted = None
+    _wanted_from = None
+
+    def wanted_runtime(self):
+        return self._wanted or self.runtime
+
+    def setting_changed(self, name, runtime, before):
+        def fetched_in(r):
+            return r.metric, r.celsius, r.wind_unit
+        with self._state_lock:
+            loading = self._loading
+            if (self._wanted is None and fetched_in(runtime) == fetched_in(self.runtime)
+                    and (loading is None or name != "language")):
+                self.take_runtime(runtime, name)
+                if name == "language":
+                    # The alerts, in the language, where they come in it.
+                    # A refresh still out was asked in the last one.
+                    self._generation += 1
+                    self._worker = None
+                    self._start_refresh()
+                return
+            if self._wanted is None:
+                self._wanted_from = before
+            self._wanted = runtime
+            self._choose_location(loading or Result(self._label(), "", *self._here(), _HERE))
+
+    def _finish_location(self):
+        if self._location_result is None:
+            return
+        place, result = self._location_result
+        if place.kind != _HERE:
+            super()._finish_location()
+            if self._wanted is not None and self._loading is None:
+                # That place did not load; the units are still owed here
+                self._choose_location(Result(self._label(), "", *self._here(), _HERE))
+            return
+        self._location_result = self._loading = None
+        self.clear_flash()
+        note = self._place_failed(place, result)
+        if note:
+            _config.SESSION.clear()
+            _config.SESSION.update(self._wanted_from or {})
+            self._wanted = self._wanted_from = None
+            self.flash([note], seconds=5)
+            return
+        self._commit_place(place, result)
+        self._update_location_picker()
+
+    def _take_wanted(self):
+        """The runtime that was waiting for its forecast, which is here."""
+        if self._wanted is None:
+            return
+        wanted, self._wanted, self._wanted_from = self._wanted, None, None
+        self._year = None
+        self.take_runtime(wanted, "units")
+
+    def named_place(self):
+        return self.lat, self.lng, self.location_name
+
+    def rename_place(self, name):
+        self.location_name = name
+        self.locations.location_name = self._label()
+
     # --- the location menu (LocationMenu) ---------------------------------
     def _here(self):
         return self.lat, self.lng
@@ -367,7 +440,7 @@ class WeatherApp(LocationMenu, _live.LiveApp):
         return self.location_name or f"{self.lat:.2f}, {self.lng:.2f}"
 
     def _load_place(self, place, stale):
-        return gather(place.lat, place.lon, "", self.runtime, geo_label=place.name,
+        return gather(place.lat, place.lon, "", self.wanted_runtime(), geo_label=place.name,
                       stale=stale)
 
     def _place_failed(self, place, result):
@@ -378,12 +451,14 @@ class WeatherApp(LocationMenu, _live.LiveApp):
 
     def _commit_place(self, place, result):
         self.lat, self.lng = place.lat, place.lon
+        if getattr(place, 'kind', '') != _HERE:   # else it keeps the name it has
+            self.location_name = result.get('name') or place.name
+        self._take_wanted()
         self.data = result['data']
         self.alerts = result.get('alerts', [])
         self.aqi = result.get('aqi')
         self.historical = result.get('historical')
         self.country = result.get('country_code', '')
-        self.location_name = result.get('name') or place.name
         self.aqi = apply_national_index(self.aqi, self.country, self.lat, self.lng,
                                         canada=result.get('aqhi'))
         self.fetched, self.attempted = _t.monotonic(), None

@@ -79,6 +79,9 @@ MOON_PHASES = ["Mlađak", "Rastući srp", "Prva četvrt", "Rastući Mjesec",
 # What a key does, in the imperative where it acts, as Croatian
 # software labels its buttons
 HELP = {
+    "settings": "postavke",
+    "save_settings": "Spremi kao zadano",
+    "settings_saved": "Spremljeno kao zadano.",
     "hint_colors": "boje",
     "hint_mode": "način",
     "hint_view": "promijeni prikaz",

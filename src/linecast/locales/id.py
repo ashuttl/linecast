@@ -48,6 +48,9 @@ MOON_PHASES = ["Bulan baru", "Sabit awal", "Kuarter pertama", "Cembung awal",
 
 
 HELP = {
+    "settings": "pengaturan",
+    "save_settings": "Simpan sebagai bawaan",
+    "settings_saved": "Disimpan sebagai bawaan.",
     "hint_colors": "warna",
     "hint_mode": "mode",
     "hint_view": "ganti tampilan",

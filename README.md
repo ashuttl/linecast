@@ -83,7 +83,7 @@ To save a location for every view, see [Settings](#settings).
 
 ## Using it
 
-Every command opens live. Press `?` for the keys, or add `--print` for one static frame. Weather, sunshine, moon, sky, and tides also offer `--json` for raw data and `--oneline` for a status bar. `linecast weather --prose` prints the forecast paragraph; add `--oneline` to include the current conditions above it.
+Every command opens live. Press `?` for the keys and `,` for the language, the units, and other settings, or add `--print` for one static frame. Weather, sunshine, moon, sky, and tides also offer `--json` for raw data and `--oneline` for a status bar. `linecast weather --prose` prints the forecast paragraph; add `--oneline` to include the current conditions above it.
 
 For a shell startup greeting, try `linecast moon --width 80 --height 20` or `linecast weather --width 100% --height 50%`. Sizes are in columns and rows, or percentages of the terminal, and imply `--print`. See [print sizing](docs/configuration.md#print-sizing) for details.
 
@@ -243,7 +243,9 @@ The globe in daylight, and with the hour's clouds:
 
 ## Settings
 
-Run a setting alone to see it, with a value to save it, or with `auto` to reset it.
+Press `,` in any live view to change the settings it uses. A choice lasts until you quit unless you save it as the default.
+
+From the shell, run a setting alone to see it, with a value to save it, or with `auto` to reset it.
 
 | Setting | Values | For one run |
 | --- | --- | --- |

@@ -50,6 +50,9 @@ MOON_PHASES = ["Luna nuova", "Falce crescente", "Primo quarto", "Gibbosa crescen
 
 
 HELP = {
+    "settings": "impostazioni",
+    "save_settings": "Salva come predefinito",
+    "settings_saved": "Salvato come predefinito.",
     "hint_colors": "colori",
     "hint_mode": "modalità",
     "hint_view": "cambia vista",

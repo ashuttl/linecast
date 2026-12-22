@@ -67,6 +67,9 @@ MOON_PHASES = ["Lluna nova", "Lluna creixent", "Quart creixent", "Lluna creixent
 
 
 HELP = {
+    "settings": "configuració",
+    "save_settings": "Desa com a predeterminat",
+    "settings_saved": "S’ha desat com a predeterminat.",
     "hint_colors": "colors",
     "hint_mode": "mode",
     "hint_view": "canvia la vista",

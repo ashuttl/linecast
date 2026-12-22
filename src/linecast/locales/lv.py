@@ -77,6 +77,9 @@ MOON_PHASES = ["Jaunmēness", "Augošs Mēness sirpis", "Pirmais ceturksnis",
 
 
 HELP = {
+    "settings": "iestatījumi",
+    "save_settings": "Saglabāt kā noklusējumu",
+    "settings_saved": "Saglabāts kā noklusējums.",
     "hint_colors": "krāsas",
     "hint_mode": "režīms",
     "hint_view": "mainīt skatu",

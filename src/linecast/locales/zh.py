@@ -50,6 +50,9 @@ MOON_PHASES = ["新月", "蛾眉月", "上弦月", "盈凸月",
 
 
 HELP = {
+    "settings": "设置",
+    "save_settings": "设为默认",
+    "settings_saved": "已设为默认。",
     "hint_colors": "配色",
     "hint_mode": "模式",
     "hint_view": "切换视图",

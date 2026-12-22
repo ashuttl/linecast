@@ -145,6 +145,16 @@ class TidesApp(LocationMenu, _live.LiveApp):
         lat, lng = self._here()
         return self.place_label or self.station_name or f"{lat:.2f}, {lng:.2f}"
 
+    settings = ("language", "units", "clock", "digits")
+
+    def named_place(self):
+        # A station opened by name stands for itself
+        return (*self._here(), self.place_label) if self.place_label else None
+
+    def rename_place(self, name):
+        self.place_label = name
+        self.locations.location_name = self._label()
+
     def _load_place(self, place, stale):
         """The nearest station to *place* and its data, as main() finds
         them: None when nothing covers it, "failed" when it would not load,

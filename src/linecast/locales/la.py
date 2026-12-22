@@ -79,6 +79,9 @@ MOON_PHASES = ["Luna nova", "Luna crescens corniculata", "Luna crescens dimidiat
 # Commands in the imperative ("quaere", "muta"); MediaWiki's Latin
 # interface uses the infinitive instead ("Quaerere")
 HELP = {
+    "settings": "optiones",
+    "save_settings": "Serva ut praefinitum",
+    "settings_saved": "Servatum ut praefinitum.",
     "hint_colors": "colores",
     "hint_mode": "modus",
     "hint_view": "muta conspectum",

@@ -65,6 +65,9 @@ MOON_PHASES = ["ماه نو", "هلال افزاینده", "تربیع اول", 
 # Persian interfaces name an action by its noun or infinitive
 # (جستجو، خروج), not by an imperative.
 HELP = {
+    "settings": "تنظیمات",
+    "save_settings": "ذخیره به‌عنوان پیش‌فرض",
+    "settings_saved": "به‌عنوان پیش‌فرض ذخیره شد.",
     "hint_colors": "رنگ‌ها",
     "hint_mode": "حالت",
     "hint_view": "تغییر نما",

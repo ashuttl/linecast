@@ -136,6 +136,11 @@ class LocationMenu:
         return [('l', _help_case(ls('locations', lang), lang)),
                 ('/', _help_case(ls('add', lang), lang))]
 
+    def setting_taken(self, name):
+        super().setting_taken(name)
+        if self.locations is not None:
+            self.locations.lang = self.runtime.lang
+
     def menu_overlay(self, cols, rows):
         """The note, and the menu while it is open, for the floating channel."""
         floating = self.flash_overlay(cols, rows)
@@ -252,6 +257,14 @@ class PlaceMenu(LocationMenu):
 
     def _moved(self):
         """What else the view keeps about the place, worked out again."""
+
+    def named_place(self):
+        return self.lat, self.lng, self.place
+
+    def rename_place(self, name):
+        self.place = name
+        if self.locations is not None:
+            self.locations.location_name = self._label()
 
     def _take_place(self):
         if self.locations is not None:

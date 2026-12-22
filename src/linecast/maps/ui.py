@@ -615,12 +615,13 @@ def _help_rows(lang, route, glyphs):
     return rows
 
 
-def help_rows(rows, lang="en", route=False):
-    """Keep the map legend when it fits; short windows retain the controls."""
-    full = _help_rows(lang, route, glyphs=True)
+def help_rows(rows, lang="en", route=False, before=()):
+    """Keep the map legend when it fits; short windows retain the controls.
+    *before* are rows that go ahead of the map's own."""
+    full = [*before, *_help_rows(lang, route, glyphs=True)]
     if len(full) + 4 <= rows:
         return full
-    return _help_rows(lang, route, glyphs=False)
+    return [*before, *_help_rows(lang, route, glyphs=False)]
 
 
 def help_overlay(cols, rows, lang="en", route=False):
