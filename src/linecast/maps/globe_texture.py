@@ -30,9 +30,15 @@ per (centre latitude, zoom, grid) and the frame rolls the planes
 sideways instead — one C-speed slice per row against fifty thousand
 additions.
 
-Baking is a second or two of pure Python, so it never happens on the
-way to a live frame: the first globe frame without a texture starts
-one thread for that key and draws through the old path meanwhile.
+Baking is several seconds of pure Python at the finest level, so it
+never happens on the way to a live frame: the first globe frame without
+a texture has it baked in a child interpreter (`maps.worker`) and draws
+from another level meanwhile, or through the old path when there is
+none in hand.
+
+The flat views draw from it as well, wherever a moving one has outrun
+the ground it was built for (`maps.underlay`, `finest`).  They ask for
+no more than the middle level, which costs a second or so, once.
 """
 
 import math
@@ -53,6 +59,7 @@ from linecast.maps import globe as _globe
 from linecast.maps import lake_depth as _lake_depth
 from linecast.maps import paint
 from linecast.maps import style
+from linecast.maps import worker as _worker
 from linecast.terminal.color import BG_PRIMARY, color_mode
 from linecast.terminal.live import nudge as _nudge_repaint
 from linecast._paths import cache_dir, data_path
@@ -760,14 +767,20 @@ def _store(z, register, tex):
     try:
         path = _path(z, register)
         path.parent.mkdir(parents=True, exist_ok=True)
-        for old in path.parent.glob(f"globe_texture_v*_{z}_{register}_*.bin"):
-            if old != path:
-                old.unlink(missing_ok=True)
         _cache.write_bytes_atomic(path, _dump(tex))
+        # a terminal that goes light by day and dark by night bakes
+        # twice and not twice a day
+        held = sorted(path.parent.glob(
+            f"globe_texture_v*_{z}_{register}_*.bin"),
+            key=lambda p: _stat_key(p)[1], reverse=True)
+        for old in held[_FILES_KEEP:]:
+            old.unlink(missing_ok=True)
     except Exception as exc:
         log_failure("cache", f"write of globe texture z{z}", exc,
                     fallback="not cached")
 
+
+_FILES_KEEP = 2        # textures on disk for one zoom and register
 
 _TEXTURE_KEEP = 6      # three source zooms, two registers
 _texture_cache = Memo(keep=_TEXTURE_KEEP)
@@ -790,10 +803,21 @@ def _key(z, register):
     return (z, register, _theme.generation, color_mode())
 
 
+def _bake_apart(z, register):
+    """`bake`, in an interpreter of its own when the live map has one to
+    spare: here it would take the frames' turn for as long as it ran."""
+    if _worker.alive():
+        try:
+            return _worker.run_alone("texture", z, register)
+        except _worker.Unavailable:
+            pass
+    return bake(z, register)
+
+
 def _build(z, register, key):
     tex = _load(z, register)
     if tex is None:
-        tex, holes = bake(z, register)
+        tex, holes = _bake_apart(z, register)
         if _key(z, register) != key:
             # the theme changed under the bake: the bands shaded before
             # it carry the old inks, so the result belongs to no key
@@ -835,17 +859,87 @@ def ready(zoom, h, register):
         return _key(_globe._source_zoom(zoom, h), register) in _texture_cache
 
 
+# The level baked for a moving flat view to be drawn over (`finest`).  A
+# long flight spends its time high up, where nothing finer would show,
+# and the ends of a short one go by in tenths of a second.  The next
+# level is four times the arithmetic and the bytes, and has tiles to
+# fetch where this one's canvas ships with the program.
+_FLIGHT = 2
+
+
+def _registers(register):
+    """Whose textures will do: the street register reads only where the
+    water is, and the terrain one's say that too."""
+    return ("street", "terrain") if register == "street" else (register,)
+
+
+def in_hand(register, levels=(3, 2, 1)):
+    """The first of `levels` whose texture is in memory, or None."""
+    with _texture_lock:
+        for z in levels:
+            for reg in _registers(register):
+                hit = _texture_cache.get(_key(z, reg))
+                if hit is not None:
+                    return hit
+    return None
+
+
+def finest(register):
+    """The finest texture in memory, or None; never waits.
+
+    Where there is none as fine as a flight wants, a live view has a
+    thread fetch one, from disk or by a bake, and repaints when it
+    lands.
+    """
+    tex = in_hand(register)
+    if (tex is None or tex.z < _FLIGHT) and _live.running():
+        _fetch_for_flight(register)
+    return tex
+
+
+def _fetch_for_flight(register):
+    key = _key(_FLIGHT, register)
+    with _texture_lock:
+        if key in _pending or _holding(key):
+            return
+        _pending.add(key)
+
+    def worker():
+        found, tex = key, None
+        try:
+            # the finer one first, which a visit to the globe leaves
+            for z, reg in ((z, reg) for z in (3, _FLIGHT)
+                           for reg in _registers(register)):
+                found, tex = _key(z, reg), _load(z, reg)
+                if tex is not None:
+                    break
+            else:
+                found, tex = key, _build(_FLIGHT, register, key)
+        except Exception as exc:
+            log_failure("worker", "globe texture bake", exc,
+                        fallback="a coarser texture, or none")
+        with _texture_lock:
+            _pending.discard(key)
+        if _finish(found if tex is not None else key, tex) is not None:
+            _nudge_repaint()
+
+    threading.Thread(target=worker, daemon=True, name="globe texture").start()
+
+
 def for_view(zoom, h, register, block):
     """The texture a globe view at this zoom samples, or None.
 
-    None means "draw the planet the old way this once": a bake is a
-    second or two of arithmetic and a live frame may never wait on it,
-    so a miss starts one thread for that key and nudges a repaint when
-    it lands.  Off the live loop there is no later repaint to nudge —
-    `--print` has one frame and then exits, taking the bake with it —
-    so a blocking caller there builds the texture on the spot, which
-    is the bargain `block` strikes everywhere else a view is loaded,
-    and leaves it on disk for every run after.
+    None means "draw the planet the old way this once": a bake is
+    seconds of arithmetic and a live frame may never wait on it, so a
+    miss starts one thread for that key and nudges a repaint when it
+    lands.  Until it does the view is drawn from another level, if one
+    is in memory: softer or sharper than it should be, and there.
+
+    Off the live loop there is no later repaint to nudge — `--print`
+    has one frame and then exits, taking the bake with it — so a
+    blocking caller there builds the texture on the spot, which is the
+    bargain `block` strikes everywhere else a view is loaded, and
+    leaves it on disk for every run after.
 
     A texture already on disk is read on the calling thread, which is
     a view's own worker: a few tens of milliseconds, against the two
@@ -863,9 +957,11 @@ def for_view(zoom, h, register, block):
         hit = _texture_cache.get(key)
         if hit is not None:
             return hit
-        if key in _pending or _holding(key):
-            return None
-        _pending.add(key)
+        waiting = key in _pending or _holding(key)
+        if not waiting:
+            _pending.add(key)
+    if waiting:
+        return in_hand(register)
 
     if block and not _live.running():
         try:
@@ -890,7 +986,7 @@ def for_view(zoom, h, register, block):
             _nudge_repaint()
 
     threading.Thread(target=worker, daemon=True).start()
-    return None
+    return in_hand(register)
 
 
 def clear():

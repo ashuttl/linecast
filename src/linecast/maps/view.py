@@ -45,19 +45,23 @@ from linecast.maps import climate as _climate
 from linecast.maps import night_lights as _night_lights
 from linecast.maps import globe as _globe
 from linecast.maps import globe_now
+from linecast.maps import globe_texture
 from linecast.maps import hover as _hover
 from linecast.maps import lake_depth as _lake_depth
 from linecast.maps import overscan as _overscan
 from linecast.maps import places as _places
 from linecast.maps import style
 from linecast.maps import ui
+from linecast.maps import underlay as _underlay
 from linecast.terminal.color import fg, RESET, color_mode, BG_PRIMARY
 from linecast.maps import elevation as _elevation
 from linecast.terminal.framebuffer import cell_aspect, get_terminal_size
 from linecast.terminal.textwidth import fit, pad, visible_len
 from linecast.terminal.live import overlay
 from linecast.maps.i18n import ms
-from linecast.maps.paint import MARKER, compact_frame, compose_map, compose_terrain
+from linecast.maps.paint import (
+    BORDER_STROKE, MARKER, compact_frame, compose_map, compose_terrain,
+)
 from linecast.maps.loaders import (
     SHORE_LAND, SHORE_WATER, TerrainView, _EMPTY_TERRAIN, _get_clouds, _get_elevation,
     _get_globe, _get_street_tiles, _sphere, _terrain_buffer, _terrain_cache, _view_key,
@@ -340,7 +344,57 @@ def _translation(prev, bbox, graph_w, height_cells):
     return at
 
 
-def _reproject_street(prev, bbox, graph_w, height_cells, ground):
+def _placed(prev, bbox, graph_w, height_cells, eye=None):
+    """`bbox` as `prev` should read it, so that `prev` lands where the
+    window's camera puts it.
+
+    The axis maps are linear in longitude and latitude, and the camera
+    is so only near its centre: at the top of a flight a view carried
+    by them alone would sit several dots off the ground drawn round it
+    (`_planet_under`).  So `prev`'s centre goes to the cell the camera
+    gives it, and its columns to the width they have at its latitude.
+    A window about the same centre needs neither.
+    """
+    pbbox, pgw, phc = prev[:3]
+    lat, lon = (pbbox[1] + pbbox[3]) / 2.0, (pbbox[0] + pbbox[2]) / 2.0
+    if (abs(lat - (bbox[1] + bbox[3]) / 2.0) < 1e-9
+            and abs(wrap_lon(lon - (bbox[0] + bbox[2]) / 2.0)) < 1e-9):
+        return bbox
+    cam = _globe.Camera.for_bbox(bbox, graph_w, height_cells, eye)
+    if _globe.forward(lat, lon, cam.lat0, cam.lon0)[2] <= 0.0:
+        return bbox
+    col, row = cam.cell(lon, lat)
+    cell_h = (bbox[3] - bbox[1]) / height_cells
+    cell_w = ((pbbox[2] - pbbox[0]) / pgw
+              * cell_h / ((pbbox[3] - pbbox[1]) / phc))
+    west, north = lon - col * cell_w, lat + row * cell_h
+    return (west, north - height_cells * cell_h, west + graph_w * cell_w, north)
+
+
+def _cells_of(prev, bbox, graph_w, height_cells, eye=None):
+    """(left, right, top, bottom): the window's cells that `prev`, carried
+    into it, fills to their edges."""
+    at = _translation(prev, bbox, graph_w, height_cells)
+    if at is not None:
+        left, top = -at[0], -at[1]
+        right, bottom = left + prev[1], top + prev[2]
+    else:
+        pbbox = prev[0]
+        minlon, minlat, maxlon, maxlat = _overscan.unwrap(
+            _placed(prev, bbox, graph_w, height_cells, eye), pbbox)
+        kx = graph_w / (maxlon - minlon)
+        ky = height_cells / (maxlat - minlat)
+        # a hair in from the edge, so a view that ends on a cell's
+        # boundary by its bbox does so by this arithmetic too
+        left = math.ceil((pbbox[0] - minlon) * kx - 1e-6)
+        right = math.floor((pbbox[2] - minlon) * kx + 1e-6)
+        top = math.ceil((maxlat - pbbox[3]) * ky - 1e-6)
+        bottom = math.floor((maxlat - pbbox[1]) * ky + 1e-6)
+    return (min(graph_w, max(0, left)), max(0, min(graph_w, right)),
+            min(height_cells, max(0, top)), max(0, min(height_cells, bottom)))
+
+
+def _reproject_street(prev, bbox, graph_w, height_cells, ground, eye=None):
     """(fills, layer) of `prev` redrawn into `bbox`, or None.
 
     Labels and hover stay behind — they belong to the old view, and a
@@ -355,7 +409,8 @@ def _reproject_street(prev, bbox, graph_w, height_cells, ground):
                 _ShiftedLayer(
                     cut(player.dots, dx, dy, graph_w, height_cells, 0),
                     cut(player.color, dx, dy, graph_w, height_cells, None)))
-    m = _reprojection(prev, bbox, graph_w, height_cells)
+    m = _reprojection(prev, _placed(prev, bbox, graph_w, height_cells, eye),
+                      graph_w, height_cells)
     if m is None:
         return None
     player = prev[4]
@@ -373,7 +428,7 @@ def _shift_cut(layer, dx, dy, graph_w, height_cells):
         cut(layer.color, dx, dy, graph_w, height_cells, None))
 
 
-def _reproject_terrain(prev, bbox, graph_w, height_cells):
+def _reproject_terrain(prev, bbox, graph_w, height_cells, eye=None):
     """(fill, coast, rivers, borders) of `prev` in `bbox`, or None.
 
     Terrain's stand-in is the street one's twin: the shaded ground
@@ -387,9 +442,10 @@ def _reproject_terrain(prev, bbox, graph_w, height_cells):
     Twin in its arithmetic and not in its claim.  The street register
     is drawn on a box that is linear in longitude and latitude, where
     a pan really is a translation; terrain is drawn by the camera,
-    where it is one only near the centre.  So this picture is out of
-    register by `_globe.crop_dots` and is only ever the one on screen
-    while the view it stands in for is being fetched.
+    where it is one only near the centre.  So this picture is put where
+    the camera has its own centre (`_placed`), is out of register away
+    from there by `_globe.crop_dots`, and is only ever the one on
+    screen while the view it stands in for is being fetched.
     """
     pfill, pcoast, privers = prev[3], prev[4], prev[5]
     pborders = prev[7]
@@ -402,7 +458,8 @@ def _reproject_terrain(prev, bbox, graph_w, height_cells):
                 cut(pcoast, dx, dy, graph_w, height_cells, 0),
                 _shift_cut(privers, dx, dy, graph_w, height_cells),
                 _shift_cut(pborders, dx, dy, graph_w, height_cells))
-    m = _reprojection(prev, bbox, graph_w, height_cells)
+    m = _reprojection(prev, _placed(prev, bbox, graph_w, height_cells, eye),
+                      graph_w, height_cells)
     if m is None:
         return None
     coast = m.dots(pcoast)[0] if pcoast is not None else None
@@ -876,7 +933,7 @@ def _ground_inks(labels):
     return out
 
 
-def _stand_in_layer(prev, layer, bbox, graph_w, height_cells):
+def _stand_in_layer(prev, layer, bbox, graph_w, height_cells, eye=None):
     """A braille layer of the last view carried into this window the
     way its ground is (`_reproject_terrain`), or None."""
     if layer is None:
@@ -884,7 +941,8 @@ def _stand_in_layer(prev, layer, bbox, graph_w, height_cells):
     at = _translation(prev, bbox, graph_w, height_cells)
     if at is not None:
         return _shift_cut(layer, at[0], at[1], graph_w, height_cells)
-    m = _reprojection(prev, bbox, graph_w, height_cells)
+    m = _reprojection(prev, _placed(prev, bbox, graph_w, height_cells, eye),
+                      graph_w, height_cells)
     if m is None:
         return None
     return _ShiftedLayer(*m.dots(layer.dots, layer.color))
@@ -1005,17 +1063,19 @@ def _render_terrain(win, block, pan_offset, mouse_pos, marks, lang,
                 hover=(_overscan.CroppedHover(hover, dx0, dy0, graph_w,
                                               height_cells, slabels)
                        if hover is not None else None))
-    if terrain is None and loading and _last_terrain[0] is not None:
+    if terrain is None and loading:
         prev = _last_terrain[0]
         stand_in = _terrain_stand_in(prev, bbox, graph_w, height_cells,
-                                     win.wide)
+                                     win.wide, win.eye)
         if stand_in is not None:
             terrain, coast, rivers, borders = stand_in
-            if roads and streets is None:
+            if roads and streets is None and prev is not None:
                 # the lines go with the ground they were drawn on; the
                 # names stay behind, as the street register's do
-                streets = _stand_in_layer(prev, prev[9] if len(prev) > 9 else None,
-                                          bbox, graph_w, height_cells)
+                reach = _reach(prev, bbox, graph_w, height_cells, win.eye)
+                streets = (_trim(_stand_in_layer(
+                    prev, prev[9] if len(prev) > 9 else None, bbox, graph_w,
+                    height_cells, win.eye), reach) if reach else None)
                 slabels = None
     # One list, one placement, at every zoom: the vendored gazetteer
     # through the window's own camera (`maps.places`).  It used to be
@@ -1097,7 +1157,98 @@ def _render_terrain(win, block, pan_offset, mouse_pos, marks, lang,
     return lines, readout, hover, loading, err
 
 
-def _terrain_stand_in(prev, bbox, graph_w, height_cells, wide):
+# The least of a window's width the last view is worth drawing in, over
+# the planet: scaled down past this it is noise, and hides good ground.
+_LEAST_REACH = 1 / 8
+# Texels of the planet a window has to be tall before it opens on them.
+_PLANET_TEXELS = 2
+
+
+def _reach(prev, bbox, graph_w, height_cells, eye=None):
+    """The cells the last view is worth drawing in over the planet
+    (`_cells_of`), or None.
+
+    It is worth it only while it knows more.  One that was itself drawn
+    from the texture, on a flight's way down off the planet, does not;
+    nor does one shrunk to a patch on the way up.
+    """
+    if prev is None:
+        return None
+    if (tuple(prev[1:3]) == (graph_w, height_cells)
+            and not _globe.local_tiles((prev[0][1] + prev[0][3]) / 2.0,
+                                       prev[0][3] - prev[0][1],
+                                       graph_w, height_cells)):
+        return None
+    pbbox = prev[0]
+    if pbbox[2] - pbbox[0] < _LEAST_REACH * (bbox[2] - bbox[0]):
+        return None
+    cells = _cells_of(prev, bbox, graph_w, height_cells, eye)
+    if cells[0] >= cells[1] or cells[2] >= cells[3]:
+        return None
+    return cells
+
+
+def _planet_under(prev, register, bbox, graph_w, height_cells, eye):
+    """(the planet's texture, the window's camera, the cells the last
+    view fills over it) where that view leaves some of the window bare,
+    or None where it does not or no texture is baked yet."""
+    cells = _reach(prev, bbox, graph_w, height_cells, eye)
+    if cells == (0, graph_w, 0, height_cells):
+        return None
+    tex = globe_texture.finest(register)
+    if tex is None:
+        return None
+    # a map opening closer in than this has nothing to see but which
+    # side of a shore one texel is on, and that may well be wrong
+    if prev is None and bbox[3] - bbox[1] < _PLANET_TEXELS * 180.0 / tex.mask_h:
+        return None
+    return (tex, _globe.Camera.for_bbox(bbox, graph_w, height_cells, eye),
+            cells)
+
+
+def _trim(layer, cells):
+    """`layer` with nothing outside `cells`: a line is carried by the
+    dot and the ground by the cell, so it can run a cell past it."""
+    if layer is None:
+        return None
+    dots = [[0] * len(row) for row in layer.dots]
+    _lay_over(dots, layer.dots, cells)
+    return _ShiftedLayer(dots, layer.color, layer.ribbon)
+
+
+def _lay_over(under, over, cells, deep=1):
+    """`over`'s rows written into `under`'s inside `cells`, in place.
+    `deep` is how many rows of the grid a cell has."""
+    left, right, top, bottom = cells
+    for y in range(top * deep, bottom * deep):
+        under[y][left:right] = over[y][left:right]
+
+
+def _terrain_stand_in(prev, bbox, graph_w, height_cells, wide, eye=None):
+    """(fill, coast, rivers, borders) to draw while a view is on its way,
+    or None: the last view carried into the window (`_carry_terrain`),
+    and the planet drawn under it wherever it does not reach."""
+    planet = (None if wide else
+              _planet_under(prev, "terrain", bbox, graph_w, height_cells, eye))
+    carried = (_carry_terrain(prev, bbox, graph_w, height_cells, wide, eye)
+               if prev is not None and (planet is None or planet[2]) else None)
+    if planet is None:
+        return carried
+    tex, cam, cells = planet
+    fill, coast = _underlay.draw(tex, cam)
+    rivers = None
+    if carried is not None:
+        _lay_over(fill, carried[0], cells, 2)
+        if carried[1] is not None:
+            _lay_over(coast, carried[1], cells)
+        rivers = _trim(carried[2], cells)
+    # the borders are the camera's own all the way across: the last
+    # view's were stroked for its own zoom, and scaled they would be
+    # thicker inside it than out
+    return fill, coast, rivers, cam.border_layer(BORDER_STROKE)
+
+
+def _carry_terrain(prev, bbox, graph_w, height_cells, wide, eye=None):
     """The last terrain view carried into this window, or None.
 
     Which carriage the footprint decides.  A window the size of a
@@ -1111,7 +1262,7 @@ def _terrain_stand_in(prev, bbox, graph_w, height_cells, wide):
     zoom, so the two paths agree about the one motion they share.
     """
     if not wide:
-        return _reproject_terrain(prev, bbox, graph_w, height_cells)
+        return _reproject_terrain(prev, bbox, graph_w, height_cells, eye)
     # A resized terminal gets no stand-in: the disk's radius is set by
     # the window's own cells, so rescaling one grid into another of a
     # different shape would not be the planet it was.  An overscan is
@@ -1287,8 +1438,8 @@ def _render_street(win, block, pan_offset, mouse_pos, marks, lang,
                                         height_cells * 2)
     if fills is None:
         stand_in = (_street_stand_in(_last_street[0], bbox, graph_w,
-                                     height_cells, win.wide, ground)
-                    if loading and _last_street[0] is not None else None)
+                                     height_cells, win.wide, ground, win.eye)
+                    if loading else None)
         if stand_in is not None:
             fills, layer = stand_in
         else:
@@ -1296,7 +1447,11 @@ def _render_street(win, block, pan_offset, mouse_pos, marks, lang,
             layer = _ShiftedLayer(
                 [[0] * graph_w for _ in range(height_cells)],
                 [[None] * graph_w for _ in range(height_cells)])
-        labels = {}
+        # The view's own names stay behind with it, but the gazetteer's
+        # can be placed for any window, as terrain's are.
+        labels = (_places.street_overlays(
+            win.camera(), style.band_for(style.z_eff(bbox, height_cells)),
+            palette, lang) if stand_in is not None and show_labels else {})
     dusk = None
     sky = style.sky_weight(win.zoom) if (sun or clouds) else 0.0
     if sky > 0.0:
@@ -1351,10 +1506,34 @@ def _render_street(win, block, pan_offset, mouse_pos, marks, lang,
     return lines, "", hover, loading, err
 
 
-def _street_stand_in(prev, bbox, graph_w, height_cells, wide, ground):
+def _street_stand_in(prev, bbox, graph_w, height_cells, wide, ground,
+                     eye=None):
+    """(fills, layer) to draw while a street view is on its way, or None:
+    `_terrain_stand_in`'s twin, over the planet in the street map's own
+    water, ground and coast ink."""
+    planet = (None if wide else
+              _planet_under(prev, "street", bbox, graph_w, height_cells, eye))
+    carried = (_carry_street(prev, bbox, graph_w, height_cells, wide, ground,
+                             eye)
+               if prev is not None and (planet is None or planet[2]) else None)
+    if planet is None:
+        return carried
+    tex, cam, cells = planet
+    palette = style.palette()
+    fills, dots = _underlay.draw(tex, cam, (palette.get("water"), ground))
+    ink = palette.get("coast", style._PALETTE_16_DEFAULT)
+    color = [[ink] * graph_w for _ in range(height_cells)]
+    if carried is not None:
+        _lay_over(fills, carried[0], cells, 2)
+        _lay_over(dots, carried[1].dots, cells)
+        _lay_over(color, carried[1].color, cells)
+    return fills, _ShiftedLayer(dots, color)
+
+
+def _carry_street(prev, bbox, graph_w, height_cells, wide, ground, eye=None):
     """The last street view carried into this window, or None.
 
-    `_terrain_stand_in`'s twin, and the same rule decides which
+    `_carry_terrain`'s twin, and the same rule decides which
     carriage.  A window the size of a town is the one before it
     translated and scaled to well under a dot, so a pan or a zoom
     borrows the picture whole through the axis maps the flat views have
@@ -1368,7 +1547,8 @@ def _street_stand_in(prev, bbox, graph_w, height_cells, wide, ground):
     view, and a name under the wrong street is worse than no name.
     """
     if not wide:
-        return _reproject_street(prev, bbox, graph_w, height_cells, ground)
+        return _reproject_street(prev, bbox, graph_w, height_cells, ground,
+                                 eye)
     # A resized terminal gets no stand-in: the disk's radius is set by
     # the window's own cells, so rescaling one grid into another of a
     # different shape would not be the planet it was.

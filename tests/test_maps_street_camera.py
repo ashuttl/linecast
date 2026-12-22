@@ -452,6 +452,9 @@ class TestTheTransitionIsInked:
         monkeypatch.setattr(maps, "_get_street_tiles",
                             lambda *a, **k: (None, None, None))
         monkeypatch.setattr(maps, "_get_globe", lambda *a, **k: None)
+        # with no planet baked to draw underneath, which here is inland
+        # and has no ink to show
+        monkeypatch.setattr(maps.globe_texture, "finest", lambda _r: None)
         for zoom in ladder[-2::-1]:
             frame = maps.render_map(LAT, LON, "Alps", zoom, block=False,
                                     view="street")

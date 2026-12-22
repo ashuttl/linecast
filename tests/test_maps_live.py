@@ -82,6 +82,7 @@ def _quiet(monkeypatch):
     monkeypatch.setattr(maps, "get_terminal_size", lambda: (COLS, ROWS))
     monkeypatch.setattr(_globe, "warm", lambda zoom, h: False)
     monkeypatch.setattr(globe_texture, "ready", lambda *a, **k: False)
+    monkeypatch.setattr(globe_texture, "in_hand", lambda *a, **k: None)
     monkeypatch.setattr(_maps_live, "_zoom_hold",
                         types.SimpleNamespace(hold=lambda: None))
     monkeypatch.setattr(_maps_live, "prefetch_view", lambda *a, **k: None)

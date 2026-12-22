@@ -39,7 +39,10 @@ _LEN = struct.Struct(">I")
 # how many builds the child runs at once: a destination and a view the
 # camera is passing over, the two the parent's gating lets through
 _CHILD_THREADS = 2
-_BOOT = ("import sys; sys.path[:0] = {paths!r}; "
+# how far a child that is in no hurry stands back (Builder's `idle`)
+_NICE = 10
+_BOOT = ("import os, sys; sys.path[:0] = {paths!r}; "
+         "{idle} and hasattr(os, 'nice') and os.nice({idle}); "
          "from linecast.maps.worker import serve; serve()")
 
 
@@ -116,9 +119,11 @@ def child_env():
 
 
 class Builder:
-    """One child interpreter and the requests out to it."""
+    """One child interpreter and the requests out to it.  An `idle` one
+    gives way to whatever else the machine is doing."""
 
-    def __init__(self):
+    def __init__(self, idle=False):
+        self._idle = _NICE if idle else 0
         self._proc = None
         self._dead = False
         self._lock = threading.Lock()        # the pending table
@@ -134,7 +139,8 @@ class Builder:
             paths = [p for p in sys.path if isinstance(p, str)]
             try:
                 self._proc = subprocess.Popen(
-                    [sys.executable, "-c", _BOOT.format(paths=paths)],
+                    [sys.executable, "-c", _BOOT.format(
+                        paths=paths, idle=self._idle)],
                     stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                     stderr=None if debug_enabled() else subprocess.DEVNULL,
                     close_fds=True, env=child_env())
@@ -249,6 +255,21 @@ def run(kind, *args):
     return _builder.run(kind, *args)
 
 
+def run_alone(kind, *args):
+    """`run` in a child of its own, which goes when the build is done.
+
+    For the one build that is seconds long and wanted in nobody's way:
+    in the usual child it would share a lock with the views the reader
+    is waiting for, and leave a few hundred megabytes behind it.
+    """
+    builder = Builder(idle=True)
+    builder.start()
+    try:
+        return builder.run(kind, *args)
+    finally:
+        builder.stop()
+
+
 def stop():
     _builder.stop()
 
@@ -275,7 +296,9 @@ def _adopt(state, last):
 
 def _builds():
     from linecast.maps import loaders
+    from linecast.maps import globe_texture
     kinds = dict(loaders._BUILDS)
+    kinds["texture"] = globe_texture.bake
     kinds["echo"] = lambda *args: args
     kinds["echo_env"] = _echo_env
     return kinds

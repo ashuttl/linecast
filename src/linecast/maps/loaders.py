@@ -856,12 +856,13 @@ def globe_warm(zoom, hc, street=False):
 
     A warm globe is what makes live rotation possible, and there are
     two ways to be warm now: the world canvas this zoom samples is
-    stitched, or its texture is baked — in which case the canvas is
-    never read at all.
+    stitched, or a texture is baked, in which case the canvas is never
+    read at all.  Any level of texture will do: the globe is drawn from
+    the one in hand until its own arrives (`globe_texture.for_view`).
     """
     return (_globe.warm(zoom, hc * 4)
-            or globe_texture.ready(zoom, hc * 4,
-                                    "street" if street else "terrain"))
+            or globe_texture.in_hand("street" if street else "terrain")
+            is not None)
 
 
 def _sphere(zoom, gw, hc, lat0, lon0):

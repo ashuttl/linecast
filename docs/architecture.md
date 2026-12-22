@@ -261,9 +261,10 @@ The map has two registers, street and terrain, and one geometry: `globe.py` inve
 A globe frame is cheap, and every one is drawn for real. A flat view takes a second or more to build, and the frame loop does not wait for it.
 
 - A flat view is built an eighth of the window wider on each side, and a frame is a crop of it (`overscan.py`). A pan inside the margin costs nothing.
-- Past the margin, the frames until the new view lands are the last view moved and scaled (`reproject.py`). Labels and hover wait for the real thing.
+- Past the margin, the frames until the new view lands are the last view moved and scaled (`reproject.py`), over the planet wherever that view does not reach. City names are placed for each frame; the other labels and hover wait for the real thing.
+- That planet is the globe's texture seen through the window's own camera (`underlay.py`), smoothed where a texel is larger than a dot. A flight asks for the middle of the texture's three levels, baked once per theme from a canvas that ships with linecast. It uses the finest where a visit to the globe has left one.
 - Where the camera will stop is built as soon as it is known: a coast's destination at the release, a flight's from the descent.
-- Builds run in a second interpreter (`worker.py`), so they do not take the lock the frame loop needs. `LINECAST_MAPS_WORKER=0` keeps them in-process, and the test suite sets it.
+- Builds run in a second interpreter (`worker.py`), so they do not take the lock the frame loop needs. A texture is baked in a third, at low priority, which exits when it is done. `LINECAST_MAPS_WORKER=0` keeps them in-process, and the test suite sets it.
 
 `places.py` names the cities in both registers from the Natural Earth gazetteer. `labels.py` places the street register's other labels and carries them from one build to the next, so a pan moves no name.
 
