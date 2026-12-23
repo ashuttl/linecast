@@ -114,6 +114,7 @@ HELP = {
     "help_search": "leita",
     "help_keys": "þessi listi",
     "help_quit": "hætta",
+    "help_dew": "toggle dew point",
 }
 
 

@@ -125,6 +125,7 @@ HELP = {
     "help_search": "tìm kiếm",
     "help_keys": "danh sách này",
     "help_quit": "thoát",
+    "help_dew": "toggle dew point",
 }
 
 

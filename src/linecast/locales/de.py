@@ -114,6 +114,7 @@ HELP = {
     "help_search": "suchen",
     "help_keys": "diese Liste",
     "help_quit": "beenden",
+    "help_dew": "toggle dew point",
 }
 
 

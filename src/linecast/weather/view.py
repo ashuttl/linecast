@@ -35,17 +35,35 @@ from linecast.weather.i18n import fmt_gusts, fmt_wind, felt_index, wmo_label, _s
 from linecast._i18n import FULL_DAY_NAMES
 from linecast.weather.alerts import alerts_notice, build_alert_modal, render_alerts_mapped
 from linecast.weather.daily import (
-    fmt_precip_amount, fmt_snow_amount, mostly_snow, render_daily_mapped,
+    fmt_precip_amount,
+    fmt_snow_amount,
+    mostly_snow,
+    render_daily_mapped,
 )
 from linecast.weather.day_chart import temperature_chip
 from linecast.weather.hourly import (
-    _prepare_hourly_window, _present, label_rows, render_hourly, time_scale,
+    _prepare_hourly_window,
+    _present,
+    label_rows,
+    render_hourly,
+    time_scale,
 )
 from linecast.weather.header import render_header
 from linecast.weather.narrative import narrative_lines
 from linecast.weather.style import (
-    ALERT_AMBER, CLOUD_RGB, DIM, MUTED, TEXT, TOOLTIP_BG_RGB, TOOLTIP_DIM_RGB, TOOLTIP_TEXT_RGB,
-    _colored_temp, _precip_rgb, _precip_type, notable_moisture, notable_wind,
+    ALERT_AMBER,
+    CLOUD_RGB,
+    DIM,
+    MUTED,
+    TEXT,
+    TOOLTIP_BG_RGB,
+    TOOLTIP_DIM_RGB,
+    TOOLTIP_TEXT_RGB,
+    _colored_temp,
+    _precip_rgb,
+    _precip_type,
+    notable_moisture,
+    notable_wind,
 )
 from linecast.weather.alert_feeds import alert_source
 from linecast.weather.credits import observed_credit
@@ -62,9 +80,9 @@ from linecast._log import exits_on_user_error
 MIN_HOURLY_ROWS = 4
 MIN_DAILY_ROWS = 3
 MIN_CURVE_ROWS_WITH_CLOUD = 4  # the rows under the curve take from it only above this
-CURVE_ROWS_COMFORTABLE = 5     # the spacing rows stay while the curve keeps this many
-CURVE_ROWS_ROOMY = 12          # the gust strip's second row comes only above this
-MAX_PRECIP_ROWS = 3            # the precipitation bar at its tallest
+CURVE_ROWS_COMFORTABLE = 5  # the spacing rows stay while the curve keeps this many
+CURVE_ROWS_ROOMY = 12  # the gust strip's second row comes only above this
+MAX_PRECIP_ROWS = 3  # the precipitation bar at its tallest
 
 
 def data_credits(country_code="", lang="en", observed=None, runtime=None, tz_name=""):
@@ -76,10 +94,11 @@ def data_credits(country_code="", lang="en", observed=None, runtime=None, tz_nam
     stands alone. The help panel carries each in full."""
     metric = bool(getattr(runtime, "metric", False))
     use_24h = sentence_24h(runtime) if runtime else not setting(lang, "sentence_12h")
-    names = " & ".join(part for part in (FORECAST_SOURCE, alert_source(country_code, lang))
-                       if part)
-    seen = [observed_credit(observed, lang, metric, use_24h, tz_name, named=named)
-            for named in (True, False)]
+    names = " & ".join(part for part in (FORECAST_SOURCE, alert_source(country_code, lang)) if part)
+    seen = [
+        observed_credit(observed, lang, metric, use_24h, tz_name, named=named)
+        for named in (True, False)
+    ]
     rungs = [[seen[0], names], [seen[1], names], [names], [FORECAST_SOURCE]]
     credits = []
     for rung in rungs:
@@ -89,14 +108,14 @@ def data_credits(country_code="", lang="en", observed=None, runtime=None, tz_nam
     return tuple(credits)
 
 
-def credit_row(cols, lang, country_code="", observed=None, runtime=None, tz_name="",
-               controls=()):
+def credit_row(cols, lang, country_code="", observed=None, runtime=None, tz_name="", controls=()):
     """The live view's last row: the data credit at the left, in ink
     fainter than the prose above it, and the help hint at the right.
     Prefer room for the primary control and help alongside a credit;
     otherwise retain the credit/help fallback."""
     from linecast.terminal import help as _help
     from linecast.terminal.textwidth import visible_len
+
     credits = data_credits(country_code, lang, observed, runtime, tz_name)
     for hint in (_help.hint(lang, cols, controls=controls[:1]), _help.hint(lang, cols)):
         for credit in credits:
@@ -104,8 +123,20 @@ def credit_row(cols, lang, country_code="", observed=None, runtime=None, tz_name
                 return _help.footer(f"{DIM}{credit}{RESET}", cols, lang, controls=controls)
     return _help.footer("", cols, lang, controls=controls)
 
-def _build_hover_tooltip(data, mouse_col, mouse_row, hourly_start, hourly_end, cols, rows,
-                         runtime, offset_minutes=0, now=None, strips=None):
+
+def _build_hover_tooltip(
+    data,
+    mouse_col,
+    mouse_row,
+    hourly_start,
+    hourly_end,
+    cols,
+    rows,
+    runtime,
+    offset_minutes=0,
+    now=None,
+    strips=None,
+):
     """Build a tooltip overlay for mouse hover on the hourly chart.
 
     The chip speaks for the row under the pointer, as a daily row's
@@ -137,8 +168,9 @@ def _build_hover_tooltip(data, mouse_col, mouse_row, hourly_start, hourly_end, c
     hourly = data.get("hourly", {})
     if now is None:
         now = local_now(data)
-    window = _prepare_hourly_window(hourly, now, graph_w, offset_minutes=offset_minutes,
-                                    cols_per_hour=time_scale(data, runtime))
+    window = _prepare_hourly_window(
+        hourly, now, graph_w, offset_minutes=offset_minutes, cols_per_hour=time_scale(data, runtime)
+    )
     if window is None:
         return ""
 
@@ -168,7 +200,7 @@ def _build_hover_tooltip(data, mouse_col, mouse_row, hourly_start, hourly_end, c
     strips = strips or {}
     over = next((kind for kind, held in strips.items() if line_idx - hourly_start in held), None)
     if over == "wind":
-        over = "gusts"   # the wind labels' row answers as the strip under it does
+        over = "gusts"  # the wind labels' row answers as the strip under it does
     on_curve = over is None
 
     lines = []
@@ -210,9 +242,11 @@ def _build_hover_tooltip(data, mouse_col, mouse_row, hourly_start, hourly_end, c
     if show_precip and amount and amount > 0:
         # A snowy hour's amount is its snow, as the daily rows give a
         # snowy day's: "0.8″" of snow, not the 0.12″ of water it melts to
-        shown = (fmt_snow_amount(snow, runtime)
-                 if _precip_type(code) == "Snow" and mostly_snow(snow, amount, runtime)
-                 else fmt_precip_amount(amount, runtime))
+        shown = (
+            fmt_snow_amount(snow, runtime)
+            if _precip_type(code) == "Snow" and mostly_snow(snow, amount, runtime)
+            else fmt_precip_amount(amount, runtime)
+        )
         precip_parts.append(f"{fg(*_precip_rgb(code))}{shown}{TFG}")
     # Under 20% the shaded figure is hard to read and says nothing worth
     # reading; the bar below is a ghost of one anyway.
@@ -283,8 +317,9 @@ def _precip_kind_lower(code, runtime):
     return _s({"Snow": "snow", "Rain": "rain", "Mix": "mixed_precip"}[kind], runtime)
 
 
-def _build_daily_tooltip(data, mouse_col, mouse_row, daily_start, daily_spans, cols, rows,
-                         runtime, now=None):
+def _build_daily_tooltip(
+    data, mouse_col, mouse_row, daily_start, daily_spans, cols, rows, runtime, now=None
+):
     """A chip for the part of a daily row under the pointer.
 
     Each part of the row answers for itself: the day's name and icon give
@@ -370,13 +405,19 @@ def _build_daily_tooltip(data, mouse_col, mouse_row, daily_start, daily_spans, c
         # Full color here, unlike the hourly chip: the fade explains the
         # bar it sits under, and the daily rows have no such bar.  A snowy
         # day's amount is its snow, as the row gives it.
-        shown = (fmt_snow_amount(snow, runtime)
-                 if _precip_type(code) == "Snow" and mostly_snow(snow, total, runtime)
-                 else fmt_precip_amount(total, runtime))
+        shown = (
+            fmt_snow_amount(snow, runtime)
+            if _precip_type(code) == "Snow" and mostly_snow(snow, total, runtime)
+            else fmt_precip_amount(total, runtime)
+        )
         amount = f"{ink}{shown}{TFG}" if total > 0 else ""
         if prob > 0:
-            odds = _s("chance_of", runtime, p=f"{ink}{fmt_percent(prob, runtime)}{TFG}",
-                      what=_precip_kind_lower(code, runtime))
+            odds = _s(
+                "chance_of",
+                runtime,
+                p=f"{ink}{fmt_percent(prob, runtime)}{TFG}",
+                what=_precip_kind_lower(code, runtime),
+            )
             lines.append(f"{TBG}{TFG} {odds} ")
         elif amount:
             lines.append(f"{TBG}{ink} {_s(_precip_type(code), runtime)} {amount} ")
@@ -388,8 +429,12 @@ def _build_daily_tooltip(data, mouse_col, mouse_row, daily_start, daily_spans, c
         # Through the day from one end to the other, with no more than an
         # hour's lull, as the forecast in words has it: showers in the
         # small hours and again at night are not a day of rain.
-        all_day = (wet and wet[0][0] <= hours[0] + 1 and wet[-1][0] >= hours[-1] - 1
-                   and all(b - a <= 2 for (a, _), (b, _) in zip(wet, wet[1:])))
+        all_day = (
+            wet
+            and wet[0][0] <= hours[0] + 1
+            and wet[-1][0] >= hours[-1] - 1
+            and all(b - a <= 2 for (a, _), (b, _) in zip(wet, wet[1:]))
+        )
         if amount and all_day:
             lines.append(f"{TBG}{TFG} {_s('amount_all_day', runtime, amount=amount)} ")
         elif amount and first and last and first != last:
@@ -449,8 +494,12 @@ def forecast_notice(data, runtime, live=False, fetching=False, failed_at=None):
     else:
         day = made.isoformat()
     if failed_at is not None:
-        text = _s("forecast_stale_at", runtime, day=day,
-                  time=fmt_time_dt(failed_at, sentence_24h(runtime)))
+        text = _s(
+            "forecast_stale_at",
+            runtime,
+            day=day,
+            time=fmt_time_dt(failed_at, sentence_24h(runtime)),
+        )
     else:
         text = _s("forecast_stale", runtime, day=day)
     hint = _s("retry_key" if live else "retry_run", runtime)
@@ -459,18 +508,19 @@ def forecast_notice(data, runtime, live=False, fetching=False, failed_at=None):
 
 class _Layout(NamedTuple):
     """How the dashboard shares out the window's rows (_budget)."""
-    narrative: int              # the prose lines kept
-    daily: int                  # the daily rows kept
-    blank_after_header: bool    # the spacing rows kept
+
+    narrative: int  # the prose lines kept
+    daily: int  # the daily rows kept
+    blank_after_header: bool  # the spacing rows kept
     blank_before_daily: bool
     blank_before_credit: bool
-    hourly: int                 # the hourly section's rows in all
-    braille: int                # the temperature curve's rows
-    precip: int                 # the precipitation bar's rows
-    cloud: bool                 # the rows under the curve that keep their row
+    hourly: int  # the hourly section's rows in all
+    braille: int  # the temperature curve's rows
+    precip: int  # the precipitation bar's rows
+    cloud: bool  # the rows under the curve that keep their row
     wind: bool
     uv: bool
-    gusts: int                  # the gust strip's rows
+    gusts: int  # the gust strip's rows
 
 
 def _budget(data, runtime, rows, fixed, narrative, daily, chart_labels):
@@ -489,7 +539,7 @@ def _budget(data, runtime, rows, fixed, narrative, daily, chart_labels):
     has_precip_graph = precip_peak > 0
     has_cloud_data = bool(_present(hourly.get("cloud_cover")))
     has_gust_data = bool(_present(hourly.get("wind_gusts_10m")))
-    live = getattr(runtime, 'live', False)
+    live = getattr(runtime, "live", False)
     non_hourly = fixed + narrative + daily
 
     # The shortest the hourly section will render: the day line, the ticks,
@@ -570,9 +620,20 @@ def _budget(data, runtime, rows, fixed, narrative, daily, chart_labels):
         remaining_for_temp -= 1
         gust_rows = 2
 
-    return _Layout(narrative, daily, spacing >= 2, spacing >= 1, blank_before_credit,
-                   hourly_budget, max(2, remaining_for_temp), n_precip_braille,
-                   has_cloud_row, has_wind_row, show_uv, gust_rows)
+    return _Layout(
+        narrative,
+        daily,
+        spacing >= 2,
+        spacing >= 1,
+        blank_before_credit,
+        hourly_budget,
+        max(2, remaining_for_temp),
+        n_precip_braille,
+        has_cloud_row,
+        has_wind_row,
+        show_uv,
+        gust_rows,
+    )
 
 
 def _hover_column(mouse_pos, hourly_start, hourly_end, graph_w, window):
@@ -580,7 +641,7 @@ def _hover_column(mouse_pos, hourly_start, hourly_end, graph_w, window):
     line is drawn, or None when the pointer is not over the chart."""
     if not mouse_pos or not window:
         return None
-    if not hourly_start <= mouse_pos[1] - 1 < hourly_end:   # 1-based → 0-based
+    if not hourly_start <= mouse_pos[1] - 1 < hourly_end:  # 1-based → 0-based
         return None
     col = mouse_pos[0] - 1  # 1-based terminal col → 0-based graph col
     if not 0 <= col < graph_w:
@@ -592,9 +653,23 @@ def _hover_column(mouse_pos, hourly_start, hourly_end, graph_w, window):
     return int(idx / max(1, total_hours) * (graph_w - 1))
 
 
-def render_from_data(data, alerts, runtime, location_name="", offset_minutes=0, mouse_pos=None,
-                     active_alert=None, modal_scroll=0, aqi_data=None, historical=None,
-                     notice=None, country_code="", location_menu=False, now=None):
+def render_from_data(
+    data,
+    alerts,
+    runtime,
+    location_name="",
+    offset_minutes=0,
+    mouse_pos=None,
+    active_alert=None,
+    modal_scroll=0,
+    aqi_data=None,
+    historical=None,
+    notice=None,
+    country_code="",
+    location_menu=False,
+    now=None,
+    show_dewpoint=False,
+):
     """Build the complete weather dashboard from preloaded data.
 
     `notice` is a line for under the header -- forecast_notice's, when
@@ -612,7 +687,9 @@ def render_from_data(data, alerts, runtime, location_name="", offset_minutes=0, 
     # Pre-render fixed-height sections to budget graph rows accurately
     alert_lines, alert_spans = (
         render_alerts_mapped(alerts, width=cols, runtime=runtime, tz_name=tz_name)
-        if alerts else ([], []))
+        if alerts
+        else ([], [])
+    )
     # Under the badges, or alone where they would be: a word when the
     # alert service could not be asked. Never a click target.
     alert_note = alerts_notice(alerts, cols, runtime=runtime, tz_name=tz_name)
@@ -622,14 +699,18 @@ def render_from_data(data, alerts, runtime, location_name="", offset_minutes=0, 
     daily_lines_rendered, daily_spans = render_daily_mapped(data, cols, runtime, now=now_local)
 
     hint = install_banner()
-    live = getattr(runtime, 'live', False)
+    live = getattr(runtime, "live", False)
 
     # The wind and UV rows are what the chart will draw for this width:
     # UV adds no row when its labels can share the wind's.
     graph_w = max(10, cols)
-    window = _prepare_hourly_window(data.get("hourly", {}), now_local, graph_w,
-                                    offset_minutes=offset_minutes,
-                                    cols_per_hour=time_scale(data, runtime))
+    window = _prepare_hourly_window(
+        data.get("hourly", {}),
+        now_local,
+        graph_w,
+        offset_minutes=offset_minutes,
+        cols_per_hour=time_scale(data, runtime),
+    )
     fixed = 1  # header
     if notice:
         fixed += 1
@@ -639,17 +720,34 @@ def render_from_data(data, alerts, runtime, location_name="", offset_minutes=0, 
         fixed += 1
     if live:
         fixed += 1  # the credit and help row
-    layout = _budget(data, runtime, rows, fixed, len(narrative), len(daily_lines_rendered),
-                     label_rows(window, graph_w, runtime) if window else (0, 0))
-    narrative = narrative[:layout.narrative]
-    daily_lines_rendered = daily_lines_rendered[:layout.daily]
-    daily_spans = daily_spans[:layout.daily]
+    layout = _budget(
+        data,
+        runtime,
+        rows,
+        fixed,
+        len(narrative),
+        len(daily_lines_rendered),
+        label_rows(window, graph_w, runtime, show_dewpoint=show_dewpoint) if window else (0, 0),
+    )
+    narrative = narrative[: layout.narrative]
+    daily_lines_rendered = daily_lines_rendered[: layout.daily]
+    daily_spans = daily_spans[: layout.daily]
 
     lines = []
 
     # Header
-    lines.append(render_header(data, cols, location_name, runtime=runtime, aqi_data=aqi_data,
-                               historical=historical, location_menu=location_menu, now=now_local))
+    lines.append(
+        render_header(
+            data,
+            cols,
+            location_name,
+            runtime=runtime,
+            aqi_data=aqi_data,
+            historical=historical,
+            location_menu=location_menu,
+            now=now_local,
+        )
+    )
     if notice:
         lines.append(notice)
     if layout.blank_after_header:
@@ -658,13 +756,22 @@ def render_from_data(data, alerts, runtime, location_name="", offset_minutes=0, 
     # Hourly — first pass without hover to establish line boundaries
     hourly_start = len(lines)
     chart = functools.partial(
-        render_hourly, data, cols, n_precip_rows=layout.precip, now=now_local,
-        runtime=runtime, offset_minutes=offset_minutes, show_cloud=layout.cloud,
-        show_wind=layout.wind, show_uv=layout.uv, n_gust_rows=layout.gusts,
+        render_hourly,
+        data,
+        cols,
+        n_precip_rows=layout.precip,
+        now=now_local,
+        runtime=runtime,
+        offset_minutes=offset_minutes,
+        show_cloud=layout.cloud,
+        show_wind=layout.wind,
+        show_uv=layout.uv,
+        n_gust_rows=layout.gusts,
         historical=historical,
+        show_dewpoint=show_dewpoint,
     )
     n_braille = layout.braille
-    strips = {}   # the rows each strip under the curve holds, for the hover chip
+    strips = {}  # the rows each strip under the curve holds, for the hover chip
     chart = functools.partial(chart, strips=strips)
     hourly_lines = chart(n_braille_rows=n_braille)
 
@@ -710,33 +817,59 @@ def render_from_data(data, alerts, runtime, location_name="", offset_minutes=0, 
         if layout.blank_before_credit:
             lines.append("")
         observed = (data.get("current") or {}).get("observed")
-        lines.append(credit_row(cols, runtime.lang, country_code, observed, runtime,
-                                    data.get("timezone", ""),
-                                    controls=(("v", "hint_view"),)))
+        lines.append(
+            credit_row(
+                cols,
+                runtime.lang,
+                country_code,
+                observed,
+                runtime,
+                data.get("timezone", ""),
+                controls=(("v", "hint_view"),),
+            )
+        )
 
     # Shorter still than the trimming above could reach: cut the bottom
     # rather than let the terminal scroll the header away.
     if len(lines) > rows:
         lines = lines[:rows]
-        alert_row_map = {row: spans for row, spans in alert_row_map.items()
-                         if row < rows}
+        alert_row_map = {row: spans for row, spans in alert_row_map.items() if row < rows}
 
     output = "\n".join(lines)
 
     overlay = ""
     if active_alert is not None and 0 <= active_alert < len(alerts):
         overlay, _max_scroll = build_alert_modal(
-            alerts[active_alert], cols, rows, runtime=runtime, scroll=modal_scroll, tz_name=tz_name,
+            alerts[active_alert],
+            cols,
+            rows,
+            runtime=runtime,
+            scroll=modal_scroll,
+            tz_name=tz_name,
         )
     elif mouse_pos:
         mouse_col, mouse_row = mouse_pos
         overlay = _build_hover_tooltip(
-            data, mouse_col, mouse_row,
-            hourly_start, hourly_end,
-            cols, rows, runtime,
-            offset_minutes=offset_minutes, now=now_local, strips=strips,
+            data,
+            mouse_col,
+            mouse_row,
+            hourly_start,
+            hourly_end,
+            cols,
+            rows,
+            runtime,
+            offset_minutes=offset_minutes,
+            now=now_local,
+            strips=strips,
         ) or _build_daily_tooltip(
-            data, mouse_col, mouse_row, daily_start, daily_spans, cols, rows, runtime,
+            data,
+            mouse_col,
+            mouse_row,
+            daily_start,
+            daily_spans,
+            cols,
+            rows,
+            runtime,
             now=now_local,
         )
     output = _live.overlay(output, overlay)
@@ -750,6 +883,7 @@ def main():
     # imports this module; importing it here, at the call, keeps that
     # one-way at load
     from linecast.weather.live import main as live_main
+
     live_main()
 
 

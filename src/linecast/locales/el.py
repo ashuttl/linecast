@@ -113,6 +113,7 @@ HELP = {
     "help_search": "αναζήτηση",
     "help_keys": "αυτή η λίστα",
     "help_quit": "έξοδος",
+    "help_dew": "toggle dew point",
 }
 
 

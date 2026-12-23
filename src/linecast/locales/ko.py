@@ -112,6 +112,7 @@ HELP = {
     "help_search": "검색",
     "help_keys": "이 목록",
     "help_quit": "종료",
+    "help_dew": "toggle dew point",
 }
 
 

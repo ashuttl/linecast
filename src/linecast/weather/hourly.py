@@ -202,6 +202,7 @@ def _precip_columns(amounts, probs, weather_codes, graph_w, full):
     An hour's amount falls from its sample to the next, so it is drawn
     at its full height halfway between the two.
     """
+
     def mid_hour(values):
         last = len(values) - 1
         for x in range(graph_w):
@@ -230,8 +231,16 @@ def _precip_columns(amounts, probs, weather_codes, graph_w, full):
     return columns
 
 
-def _build_precip_blocks(amounts, probs, weather_codes, graph_w, n_rows=1, indicator_cols=None,
-                         full=PRECIP_BAR_FULL["mm"], through_col=None):
+def _build_precip_blocks(
+    amounts,
+    probs,
+    weather_codes,
+    graph_w,
+    n_rows=1,
+    indicator_cols=None,
+    full=PRECIP_BAR_FULL["mm"],
+    through_col=None,
+):
     """Build multi-row block bar graph for precipitation.
 
     Returns a list of rendered line strings (n_rows lines).
@@ -264,8 +273,9 @@ def _build_precip_blocks(amounts, probs, weather_codes, graph_w, n_rows=1, indic
                 else:
                     line += " "
             else:
-                line += _bar_cell(_through_line(rgb, indicators, x, through_col),
-                                  bar_h - row_bottom)
+                line += _bar_cell(
+                    _through_line(rgb, indicators, x, through_col), bar_h - row_bottom
+                )
         result.append(f"{line}{RESET}")
 
     return result
@@ -310,8 +320,9 @@ GUST_CALM_KMH = 3
 GUST_INK_EASE = 1.5
 
 
-def _render_gust_rows(window_gusts, graph_w, runtime, n_rows=1, indicator_cols=None,
-                      through_col=None):
+def _render_gust_rows(
+    window_gusts, graph_w, runtime, n_rows=1, indicator_cols=None, through_col=None
+):
     """The wind gusts as eighth-blocks, n_rows high, top row first; []
     without data.
 
@@ -340,8 +351,7 @@ def _render_gust_rows(window_gusts, graph_w, runtime, n_rows=1, indicator_cols=N
             if height <= floor:
                 parts.append(f"{fg(*indicators[x])}\u2502" if x in indicators else " ")
                 continue
-            parts.append(_bar_cell(_through_line(rgb, indicators, x, through_col),
-                                   height - floor))
+            parts.append(_bar_cell(_through_line(rgb, indicators, x, through_col), height - floor))
         result.append(f"{''.join(parts)}{RESET}")
     return result
 
@@ -490,22 +500,22 @@ def _prepare_hourly_window(hourly, now, graph_w, offset_minutes=0, cols_per_hour
         if i >= start_idx and dt <= end_time:
             end_idx = i
 
-    window_temps = temps[start_idx:end_idx + 1]
+    window_temps = temps[start_idx : end_idx + 1]
     if len(window_temps) < 2:
         return None
 
-    window_precip = precip_prob[start_idx:end_idx + 1] if precip_prob else []
-    window_amount = precip_amount[start_idx:end_idx + 1] if precip_amount else []
-    window_snow = snowfall[start_idx:end_idx + 1] if snowfall else []
-    window_codes = weather_codes[start_idx:end_idx + 1] if weather_codes else []
-    window_winds = wind_speeds[start_idx:end_idx + 1] if wind_speeds else []
-    window_wind_dirs = wind_directions[start_idx:end_idx + 1] if wind_directions else []
-    window_gusts = wind_gusts[start_idx:end_idx + 1] if wind_gusts else []
-    window_apparent = apparent_temps[start_idx:end_idx + 1] if apparent_temps else []
-    window_humidity = humidity[start_idx:end_idx + 1] if humidity else []
-    window_dew = dew_points[start_idx:end_idx + 1] if dew_points else []
-    window_uv = uv_indices[start_idx:end_idx + 1] if uv_indices else []
-    window_cloud = cloud_cover[start_idx:end_idx + 1] if cloud_cover else []
+    window_precip = precip_prob[start_idx : end_idx + 1] if precip_prob else []
+    window_amount = precip_amount[start_idx : end_idx + 1] if precip_amount else []
+    window_snow = snowfall[start_idx : end_idx + 1] if snowfall else []
+    window_codes = weather_codes[start_idx : end_idx + 1] if weather_codes else []
+    window_winds = wind_speeds[start_idx : end_idx + 1] if wind_speeds else []
+    window_wind_dirs = wind_directions[start_idx : end_idx + 1] if wind_directions else []
+    window_gusts = wind_gusts[start_idx : end_idx + 1] if wind_gusts else []
+    window_apparent = apparent_temps[start_idx : end_idx + 1] if apparent_temps else []
+    window_humidity = humidity[start_idx : end_idx + 1] if humidity else []
+    window_dew = dew_points[start_idx : end_idx + 1] if dew_points else []
+    window_uv = uv_indices[start_idx : end_idx + 1] if uv_indices else []
+    window_cloud = cloud_cover[start_idx : end_idx + 1] if cloud_cover else []
     window_dts = [dt for i, dt in parsed if start_idx <= i <= end_idx]
 
     # Hours of real time across the window: the samples are an hour
@@ -518,6 +528,8 @@ def _prepare_hourly_window(hourly, now, graph_w, offset_minutes=0, cols_per_hour
     # Global stats across all available data for stable layout while scrolling
     all_temp_lo = min(temps) if temps else 0
     all_temp_hi = max(temps) if temps else 0
+    all_dew_lo = min(dew_points) if dew_points else 0
+    all_dew_hi = max(dew_points) if dew_points else 0
     all_wind_max = max(wind_gusts) if wind_gusts else 0
     all_uv_max = max(uv_indices) if uv_indices else 0
     all_precip_max = max(precip_amount) if precip_amount else 0
@@ -533,8 +545,11 @@ def _prepare_hourly_window(hourly, now, graph_w, offset_minutes=0, cols_per_hour
         "gusts": window_gusts,
         "apparent_temps": window_apparent,
         # Canada's indices, where the forecast carries them (weather.humidex)
-        **{key: hourly[key][start_idx:end_idx + 1]
-           for key in ("humidex", "wind_chill") if key in hourly},
+        **{
+            key: hourly[key][start_idx : end_idx + 1]
+            for key in ("humidex", "wind_chill")
+            if key in hourly
+        },
         "humidity": window_humidity,
         "dew_points": window_dew,
         "uv": window_uv,
@@ -553,6 +568,8 @@ def _prepare_hourly_window(hourly, now, graph_w, offset_minutes=0, cols_per_hour
         "all_wind_max": all_wind_max,
         "all_uv_max": all_uv_max,
         "all_precip_max": all_precip_max,
+        "all_dew_range": (all_dew_lo, all_dew_hi),
+        "all_dews": dew_points,
     }
 
 
@@ -614,8 +631,7 @@ def _compute_sun_labels(window_dts, sun_events, graph_w, runtime):
     sunset_icon = "↓"
     if window_dts and sun_events:
         for rise, sset in sun_events:
-            for moment, icon, is_rise in ((rise, sunrise_icon, True),
-                                          (sset, sunset_icon, False)):
+            for moment, icon, is_rise in ((rise, sunrise_icon, True), (sset, sunset_icon, False)):
                 if not moment:
                     continue
                 col = _column_of(moment, window_dts, graph_w)
@@ -723,7 +739,7 @@ def _find_temperature_extrema(col_temps, graph_w):
 
     # --- Peaks and valleys (scored by topographic prominence in degrees) ---
     for i in range(2, n - 2):
-        local = col_temps[max(0, i - 3):i + 4]
+        local = col_temps[max(0, i - 3) : i + 4]
         is_peak = col_temps[i] >= max(local) and (
             col_temps[i] > col_temps[i - 1] or col_temps[i] > col_temps[i + 1]
         )
@@ -759,14 +775,13 @@ def _find_temperature_extrema(col_temps, graph_w):
         if abs_sag < 1:
             continue
         # Only label slope bends — skip near local temperature extrema
-        local_slice = col_temps[max(0, i - min_gap):min(n, i + min_gap + 1)]
+        local_slice = col_temps[max(0, i - min_gap) : min(n, i + min_gap + 1)]
         local_hi, local_lo = max(local_slice), min(local_slice)
         band = (local_hi - local_lo) * 0.15
         if col_temps[i] > local_hi - band or col_temps[i] < local_lo + band:
             continue
         # Must be a local maximum of |sagitta|
-        if any(abs(sagittas[j]) > abs_sag
-               for j in range(i - detect_r, i + detect_r + 1)):
+        if any(abs(sagittas[j]) > abs_sag for j in range(i - detect_r, i + detect_r + 1)):
             continue
         # Concave up (sag<0, elbow) → label above; concave down (sag>0) → below
         is_peak = sagittas[i] < 0
@@ -779,23 +794,34 @@ def _find_temperature_extrema(col_temps, graph_w):
     # collide even when adjacent.  A day's morning valley and afternoon peak sit
     # closer than min_gap, and gating across kinds would let one silently evict
     # the other (topographic prominence makes the pair score almost equally).
-    for x, temp, is_peak, _score, _is_curve in sorted(
-        scored, key=lambda c: (c[4], -c[3])
-    ):
+    for x, temp, is_peak, _score, _is_curve in sorted(scored, key=lambda c: (c[4], -c[3])):
         if any(abs(x - ex) < min_gap for ex, _, ep in extrema if ep == is_peak):
             continue
         # Skip if a nearby same-kind label already shows the same rounded temp.
         label_int = int(round(temp))
-        if any(abs(x - ex) < min_gap * 3 and int(round(t)) == label_int
-               for ex, t, ep in extrema if ep == is_peak):
+        if any(
+            abs(x - ex) < min_gap * 3 and int(round(t)) == label_int
+            for ex, t, ep in extrema
+            if ep == is_peak
+        ):
             continue
         extrema.append((x, temp, is_peak))
 
     return extrema
 
 
-def _render_today_line(width, chart_lo, chart_hi, midnight_day_names, sun_labels, runtime,
-                       window_dts=None, now=None, offset_minutes=0):
+def _render_today_line(
+    width,
+    chart_lo,
+    chart_hi,
+    midnight_day_names,
+    sun_labels,
+    runtime,
+    window_dts=None,
+    now=None,
+    offset_minutes=0,
+    is_dew=False,
+):
     """Render the hourly section header with day and sun-event labels."""
     # Show "Today" only when the window starts on today's date;
     # otherwise show the actual day name so scrolled views make sense.
@@ -803,6 +829,8 @@ def _render_today_line(width, chart_lo, chart_hi, midnight_day_names, sun_labels
     if window_dts and now and window_dts[0].date() != now.date():
         day_name = table_for(FULL_DAY_NAMES, lang)[window_dts[0].weekday()]
         today_left = f"{TEXT}{day_name}"
+    elif is_dew:
+        today_left = f"{TEXT}{_s('dew_pt', runtime)}"
     else:
         today_left = f"{TEXT}{_s('today', runtime)}"
     if offset_minutes:
@@ -858,8 +886,7 @@ def _render_today_line(width, chart_lo, chart_hi, midnight_day_names, sun_labels
         if pos + lbl_w > fit_w:
             continue
         # clear of a day name or another sun time on both sides, too
-        if all(mid_canvas[j] == " "
-               for j in range(max(0, pos - 1), min(mid_w, pos + lbl_w + 1))):
+        if all(mid_canvas[j] == " " for j in range(max(0, pos - 1), min(mid_w, pos + lbl_w + 1))):
             color = SUNRISE_LABEL_RGB if is_rise else SUNSET_LABEL_RGB
             for c, glyph in text_cells(lbl)[0]:
                 mid_canvas[pos + c] = glyph
@@ -1024,8 +1051,16 @@ def _label_freezing_rule(rule, braille_rows, graph_w, overlays, now_col=None):
         return
 
 
-def _render_braille_rows(braille_rows, col_daylight, midnight_cols, runtime,
-                         overlays=None, hover_col=None, now_col=None, rule=None):
+def _render_braille_rows(
+    braille_rows,
+    col_daylight,
+    midnight_cols,
+    runtime,
+    overlays=None,
+    hover_col=None,
+    now_col=None,
+    rule=None,
+):
     """Render braille temperature rows with optional day/night shading.
 
     rule: the freezing line (_freezing_rule), drawn dim in the cells of
@@ -1155,8 +1190,7 @@ def _place_labels(items, graph_w):
             start = graph_w - len(text)
         if start < 0:
             continue
-        if any(occupied[j] for j in range(max(0, start - 1),
-                                          min(graph_w, start + len(text) + 1))):
+        if any(occupied[j] for j in range(max(0, start - 1), min(graph_w, start + len(text) + 1))):
             continue
         for j in range(len(text)):
             occupied[start + j] = True
@@ -1251,8 +1285,9 @@ def _place_uv_labels(uv_values, total_hours, graph_w, runtime):
     return _place_labels(candidates, graph_w)
 
 
-def _render_label_canvas(canvas, graph_w, color, midnight_cols=None, hover_col=None,
-                         now_col=None, colors=None):
+def _render_label_canvas(
+    canvas, graph_w, color, midnight_cols=None, hover_col=None, now_col=None, colors=None
+):
     """Render a pre-computed label canvas with styling and indicator lines.
 
     `colors`, when given, names an escape per column for the label cells
@@ -1269,7 +1304,7 @@ def _render_label_canvas(canvas, graph_w, color, midnight_cols=None, hover_col=N
     for x in range(graph_w):
         ch = canvas[x] if x < len(canvas) else " "
         if ch != " ":
-            want = (colors[x] if colors and x < len(colors) and colors[x] else color)
+            want = colors[x] if colors and x < len(colors) and colors[x] else color
             if want != current:
                 parts.append(want)
                 current = want
@@ -1312,8 +1347,10 @@ def _render_shared_row(wind, uv, graph_w, midnight_cols=None, hover_col=None, no
     The sets were checked apart before the window took them, so they should
     not meet; if the window's rounding brings two together, the one on the
     left stays, as it does within a kind."""
-    labels = sorted([(start, text, WIND_COLOR) for start, text in wind]
-                    + [(start, text, UV_COLOR) for start, text in uv])
+    labels = sorted(
+        [(start, text, WIND_COLOR) for start, text in wind]
+        + [(start, text, UV_COLOR) for start, text in uv]
+    )
     canvas = [" "] * graph_w
     colors = [None] * graph_w
     last_end = -1
@@ -1325,24 +1362,47 @@ def _render_shared_row(wind, uv, graph_w, midnight_cols=None, hover_col=None, no
                 canvas[start + j] = ch
                 colors[start + j] = color
         last_end = start + len(text) - 1
-    return _render_label_canvas(canvas, graph_w, WIND_COLOR, midnight_cols=midnight_cols,
-                                hover_col=hover_col, now_col=now_col, colors=colors)
+    return _render_label_canvas(
+        canvas,
+        graph_w,
+        WIND_COLOR,
+        midnight_cols=midnight_cols,
+        hover_col=hover_col,
+        now_col=now_col,
+        colors=colors,
+    )
 
 
-def _render_precip_rows(window_amount, window_precip, window_codes, graph_w, n_precip_rows,
-                        indicator_cols=None, full=PRECIP_BAR_FULL["mm"], through_col=None):
+def _render_precip_rows(
+    window_amount,
+    window_precip,
+    window_codes,
+    graph_w,
+    n_precip_rows,
+    indicator_cols=None,
+    full=PRECIP_BAR_FULL["mm"],
+    through_col=None,
+):
     """Render precipitation graph rows: height is amount, color is probability."""
     if not window_amount or max(window_amount, default=0) <= 0:
         return []
     if n_precip_rows >= 1:
-        return _build_precip_blocks(window_amount, window_precip, window_codes, graph_w,
-                                    n_precip_rows, indicator_cols=indicator_cols, full=full,
-                                    through_col=through_col)
+        return _build_precip_blocks(
+            window_amount,
+            window_precip,
+            window_codes,
+            graph_w,
+            n_precip_rows,
+            indicator_cols=indicator_cols,
+            full=full,
+            through_col=through_col,
+        )
 
     indicators = _as_indicators(indicator_cols)
     precip_chars = []
-    for x, (frac, rgb) in enumerate(_precip_columns(window_amount, window_precip, window_codes,
-                                                    graph_w, full)):
+    for x, (frac, rgb) in enumerate(
+        _precip_columns(window_amount, window_precip, window_codes, graph_w, full)
+    ):
         if frac <= 0:
             if x in indicators:
                 precip_chars.append(f"{fg(*indicators[x])}\u2502")
@@ -1355,11 +1415,12 @@ def _render_precip_rows(window_amount, window_precip, window_codes, graph_w, n_p
     return [f"{''.join(precip_chars)}{RESET}"]
 
 
-def _full_canvas(window, graph_w):
+def _full_canvas(window, graph_w, show_dewpoint=False):
     """The virtual canvas of the whole forecast that labels are placed on,
     so they hold still while the chart scrolls: (all_graph_w, win_start_col,
     win_span), or None when the window already shows the whole forecast."""
-    all_temps = window.get("all_temps", window["temps"])
+    use_dew = show_dewpoint and window.get("dew_points")
+    all_temps = window.get("all_dews" if use_dew else "all_temps", window["temps"])
     start_idx = window.get("start_idx", 0)
     end_idx = window.get("end_idx", len(all_temps) - 1)
     n_window = end_idx - start_idx + 1
@@ -1377,7 +1438,7 @@ def _full_canvas(window, graph_w):
     return all_graph_w, win_start_col, win_end_col - win_start_col
 
 
-def _place_week_labels(window, graph_w, runtime, show_wind=True, show_uv=True):
+def _place_week_labels(window, graph_w, runtime, show_wind=True, show_uv=True, show_dewpoint=False):
     """Place the wind and UV labels on the whole forecast, so they hold
     still while the chart scrolls, and decide whether they can share a row.
 
@@ -1387,23 +1448,32 @@ def _place_week_labels(window, graph_w, runtime, show_wind=True, show_uv=True):
     window_winds = window["gusts"] if show_wind else []
     window_wind_dirs = window["wind_dirs"]
     window_uv = window.get("uv", []) if show_uv else []
-    canvas = _full_canvas(window, graph_w)
+    canvas = _full_canvas(window, graph_w, show_dewpoint=show_dewpoint)
     if canvas:
         all_graph_w, win_start_col, win_span = canvas
         all_winds = window.get("all_winds", window_winds) if show_wind else []
         all_wind_dirs = window.get("all_wind_dirs", window_wind_dirs)
         all_uv = window.get("all_uv", window_uv) if show_uv else []
-        placed_wind = (_place_wind_labels(all_winds, all_wind_dirs, max(1, len(all_winds) - 1),
-                                          all_graph_w, runtime) if all_winds else [])
-        placed_uv = (_place_uv_labels(all_uv, max(1, len(all_uv) - 1), all_graph_w, runtime)
-                     if all_uv else [])
+        placed_wind = (
+            _place_wind_labels(
+                all_winds, all_wind_dirs, max(1, len(all_winds) - 1), all_graph_w, runtime
+            )
+            if all_winds
+            else []
+        )
+        placed_uv = (
+            _place_uv_labels(all_uv, max(1, len(all_uv) - 1), all_graph_w, runtime)
+            if all_uv
+            else []
+        )
 
         def in_window(placed):
             return _labels_in_window(placed, win_start_col, win_span, graph_w)
     else:
         total_hours = window["total_hours"]
-        placed_wind = _place_wind_labels(window_winds, window_wind_dirs, total_hours, graph_w,
-                                         runtime)
+        placed_wind = _place_wind_labels(
+            window_winds, window_wind_dirs, total_hours, graph_w, runtime
+        )
         placed_uv = _place_uv_labels(window_uv, total_hours, graph_w, runtime)
 
         def in_window(placed):
@@ -1426,7 +1496,7 @@ def _has_week_uv(window):
     return _uv_label_value(window.get("all_uv_max", 0)) >= UV_LABEL_MIN
 
 
-def label_rows(window, graph_w, runtime):
+def label_rows(window, graph_w, runtime, show_dewpoint=False):
     """How many rows the wind and UV labels take under the chart, as
     (wind, uv): the rows the wind reserves, and the rows UV adds beyond
     them.  UV adds none when its labels can share the wind's row, so
@@ -1435,13 +1505,29 @@ def label_rows(window, graph_w, runtime):
     has_uv = _has_week_uv(window)
     if not has_uv:
         return int(has_wind), 0
-    _wind, _uv, shared, _in_window = _place_week_labels(window, graph_w, runtime)
+    _wind, _uv, shared, _in_window = _place_week_labels(
+        window, graph_w, runtime, show_dewpoint=show_dewpoint
+    )
     return int(has_wind), int(not shared or not has_wind)
 
 
-def render_hourly(data, width, n_braille_rows=2, n_precip_rows=0, now=None, runtime=None,
-                  hover_col=None, offset_minutes=0, show_cloud=True, historical=None,
-                  show_wind=True, show_uv=True, n_gust_rows=1, strips=None):
+def render_hourly(
+    data,
+    width,
+    n_braille_rows=2,
+    n_precip_rows=0,
+    now=None,
+    runtime=None,
+    hover_col=None,
+    offset_minutes=0,
+    show_cloud=True,
+    historical=None,
+    show_wind=True,
+    show_uv=True,
+    n_gust_rows=1,
+    strips=None,
+    show_dewpoint=False,
+):
     """Hourly forecast: braille temperature curve + precipitation graph.
 
     show_cloud, show_wind and show_uv: draw the cloud strip, the wind row
@@ -1470,23 +1556,34 @@ def render_hourly(data, width, n_braille_rows=2, n_precip_rows=0, now=None, runt
         now = local_now(data)
 
     graph_w = max(10, width)
-    window = _prepare_hourly_window(data.get("hourly", {}), now, graph_w,
-                                    offset_minutes=offset_minutes,
-                                    cols_per_hour=time_scale(data, runtime))
+    window = _prepare_hourly_window(
+        data.get("hourly", {}),
+        now,
+        graph_w,
+        offset_minutes=offset_minutes,
+        cols_per_hour=time_scale(data, runtime),
+    )
     if window is None:
         return []
 
-    window_temps = window["temps"]
+    use_dew = show_dewpoint and window.get("dew_points")
+    if use_dew:
+        plot_temps = window["dew_points"]
+        all_range = window.get("all_dew_range")
+    else:
+        plot_temps = window["temps"]
+        all_range = window.get("all_temp_range")
+
+    chart_lo = min(plot_temps)
+    chart_hi = max(plot_temps)
+    # The curve is scaled to the whole forecast, so it holds still while
+    # scrolling; --temp-range can widen that to the climate or the world.
+    value_range = temperature_scale(runtime, historical, all_range, n_rows=n_braille_rows)
+
     window_precip = window["precip"]
     window_amount = window["precip_amount"]
     window_codes = window["codes"]
     window_dts = window["dts"]
-    chart_lo = min(window_temps)
-    chart_hi = max(window_temps)
-    # The curve is scaled to the whole forecast, so it holds still while
-    # scrolling; --temp-range can widen that to the climate or the world.
-    value_range = temperature_scale(runtime, historical, window.get("all_temp_range"),
-                                     n_rows=n_braille_rows)
 
     midnight_cols, _noon_cols, midnight_day_names = _compute_time_markers(
         window_dts, graph_w, runtime
@@ -1500,18 +1597,19 @@ def render_hourly(data, width, n_braille_rows=2, n_precip_rows=0, now=None, runt
         col = _column_of(now, window_dts, graph_w)
         if col is not None:
             now_col = int(col)
-    sun_labels = _compute_sun_labels(window_dts, _parse_sun_events(daily, sun_crossings),
-                                     graph_w, runtime)
+    sun_labels = _compute_sun_labels(
+        window_dts, _parse_sun_events(daily, sun_crossings), graph_w, runtime
+    )
     col_daylight = _compute_daylight_columns(window_dts, daylight, graph_w)
-    col_temps = _interpolate_columns(window_temps, graph_w)
+    col_temps = _interpolate_columns(plot_temps, graph_w)
 
     # Full-data virtual canvas for stable label placement while scrolling.
     # Temperature extrema and wind labels are computed on this canvas, then
     # remapped into the visible window so they don't jump around.
-    canvas = _full_canvas(window, graph_w)
+    canvas = _full_canvas(window, graph_w, show_dewpoint=show_dewpoint)
     if canvas:
         all_graph_w, win_start_col, win_span = canvas
-        all_temps = window.get("all_temps", window_temps)
+        all_temps = window.get("all_dews" if use_dew else "all_temps", plot_temps)
         all_col_temps = _interpolate_columns(all_temps, all_graph_w)
         all_extrema = _find_temperature_extrema(all_col_temps, all_graph_w)
         extrema = []
@@ -1534,25 +1632,38 @@ def render_hourly(data, width, n_braille_rows=2, n_precip_rows=0, now=None, runt
             window_dts=window_dts,
             now=now,
             offset_minutes=offset_minutes,
+            is_dew=use_dew,
         )
     ]
 
-    tick_line = _render_tick_labels(window_dts, graph_w, runtime, hover_col=hover_col,
-                                    now_col=now_col)
+    tick_line = _render_tick_labels(
+        window_dts, graph_w, runtime, hover_col=hover_col, now_col=now_col
+    )
     if tick_line:
         lines.append(tick_line)
 
-    braille_rows = build_braille_curve(window_temps, graph_w, n_braille_rows,
-                                       value_range=value_range)
-    overlays = _compute_extrema_overlays(extrema, col_temps, n_braille_rows, graph_w, runtime,
-                                          value_range=value_range)
-    _compute_axis_overlays(value_range, braille_rows, n_braille_rows, graph_w, overlays,
-                           now_col=now_col)
+    braille_rows = build_braille_curve(plot_temps, graph_w, n_braille_rows, value_range=value_range)
+    overlays = _compute_extrema_overlays(
+        extrema, col_temps, n_braille_rows, graph_w, runtime, value_range=value_range
+    )
+    _compute_axis_overlays(
+        value_range, braille_rows, n_braille_rows, graph_w, overlays, now_col=now_col
+    )
     rule = _freezing_rule(value_range, window.get("all_temp_range"), n_braille_rows, runtime)
     if rule:
         _label_freezing_rule(rule, braille_rows, graph_w, overlays, now_col=now_col)
-    lines.extend(_render_braille_rows(braille_rows, col_daylight, midnight_cols, runtime, overlays,
-                                       hover_col=hover_col, now_col=now_col, rule=rule))
+    lines.extend(
+        _render_braille_rows(
+            braille_rows,
+            col_daylight,
+            midnight_cols,
+            runtime,
+            overlays,
+            hover_col=hover_col,
+            now_col=now_col,
+            rule=rule,
+        )
+    )
 
     has_global_wind = show_wind and _has_week_wind(window, runtime)
     has_global_uv = show_uv and _has_week_uv(window)
@@ -1561,19 +1672,35 @@ def render_hourly(data, width, n_braille_rows=2, n_precip_rows=0, now=None, runt
     # Place wind and UV labels on the full dataset, then move the ones that
     # fall inside the window into it, so they hold still while scrolling.
     placed_wind, placed_uv, shared, in_window = _place_week_labels(
-        window, graph_w, runtime, show_wind=show_wind, show_uv=show_uv)
+        window, graph_w, runtime, show_wind=show_wind, show_uv=show_uv, show_dewpoint=show_dewpoint
+    )
     if shared:
-        wind_line = _render_shared_row(in_window(placed_wind), in_window(placed_uv), graph_w,
-                                       midnight_cols=midnight_cols, hover_col=hover_col,
-                                       now_col=now_col)
+        wind_line = _render_shared_row(
+            in_window(placed_wind),
+            in_window(placed_uv),
+            graph_w,
+            midnight_cols=midnight_cols,
+            hover_col=hover_col,
+            now_col=now_col,
+        )
         uv_line = None
     else:
-        wind_line = _render_label_canvas(_labels_to_canvas(in_window(placed_wind), graph_w),
-                                         graph_w, WIND_COLOR, midnight_cols=midnight_cols,
-                                         hover_col=hover_col, now_col=now_col)
-        uv_line = _render_label_canvas(_labels_to_canvas(in_window(placed_uv), graph_w),
-                                       graph_w, UV_COLOR, midnight_cols=midnight_cols,
-                                       hover_col=hover_col, now_col=now_col)
+        wind_line = _render_label_canvas(
+            _labels_to_canvas(in_window(placed_wind), graph_w),
+            graph_w,
+            WIND_COLOR,
+            midnight_cols=midnight_cols,
+            hover_col=hover_col,
+            now_col=now_col,
+        )
+        uv_line = _render_label_canvas(
+            _labels_to_canvas(in_window(placed_uv), graph_w),
+            graph_w,
+            UV_COLOR,
+            midnight_cols=midnight_cols,
+            hover_col=hover_col,
+            now_col=now_col,
+        )
 
     # Always reserve rows for wind/UV/precip if they appear anywhere in the
     # full dataset, so the chart height stays stable while scrolling.  A
@@ -1595,22 +1722,38 @@ def render_hourly(data, width, n_braille_rows=2, n_precip_rows=0, now=None, runt
 
     # The gust strip sits under the wind labels, which then read as its
     # captions, and above the cloud.
-    gust_lines = _render_gust_rows(window.get("gusts", []), graph_w, runtime, n_gust_rows,
-                                   indicator_cols=indicators, through_col=hover_col)
+    gust_lines = _render_gust_rows(
+        window.get("gusts", []),
+        graph_w,
+        runtime,
+        n_gust_rows,
+        indicator_cols=indicators,
+        through_col=hover_col,
+    )
     holds("gusts", len(gust_lines))
     lines.extend(gust_lines)
 
-    cloud_line = (_render_cloud_row(window.get("cloud", []), graph_w, indicator_cols=indicators,
-                                    through_col=hover_col)
-                  if show_cloud else None)
+    cloud_line = (
+        _render_cloud_row(
+            window.get("cloud", []), graph_w, indicator_cols=indicators, through_col=hover_col
+        )
+        if show_cloud
+        else None
+    )
     if cloud_line:
         holds("cloud")
         lines.append(cloud_line)
 
-    precip_lines = _render_precip_rows(window_amount, window_precip, window_codes, graph_w,
-                                       n_precip_rows, indicator_cols=indicators,
-                                       full=_precip_bar_full(data, runtime),
-                                       through_col=hover_col)
+    precip_lines = _render_precip_rows(
+        window_amount,
+        window_precip,
+        window_codes,
+        graph_w,
+        n_precip_rows,
+        indicator_cols=indicators,
+        full=_precip_bar_full(data, runtime),
+        through_col=hover_col,
+    )
     if precip_lines:
         holds("precip", len(precip_lines))
         lines.extend(precip_lines)
@@ -1618,5 +1761,6 @@ def render_hourly(data, width, n_braille_rows=2, n_precip_rows=0, now=None, runt
         holds("precip", n_precip_rows)
         lines.extend([_indicator_row(graph_w, indicators)] * n_precip_rows)
     return lines
+
 
 _theme.track_imports(globals(), "linecast.weather.style")

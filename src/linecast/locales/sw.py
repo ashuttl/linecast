@@ -112,6 +112,7 @@ HELP = {
     "help_search": "tafuta",
     "help_keys": "orodha hii",
     "help_quit": "toka",
+    "help_dew": "toggle dew point",
 }
 
 

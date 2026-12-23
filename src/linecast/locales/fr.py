@@ -112,6 +112,7 @@ HELP = {
     "help_search": "rechercher",
     "help_keys": "cette liste",
     "help_quit": "quitter",
+    "help_dew": "toggle dew point",
 }
 
 

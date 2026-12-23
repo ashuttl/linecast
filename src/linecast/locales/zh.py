@@ -113,6 +113,7 @@ HELP = {
     "help_search": "搜索",
     "help_keys": "此列表",
     "help_quit": "退出",
+    "help_dew": "toggle dew point",
 }
 
 

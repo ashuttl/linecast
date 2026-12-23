@@ -149,6 +149,7 @@ HELP = {
     "help_search": "ፈልግ",
     "help_keys": "ይህ ዝርዝር",
     "help_quit": "ውጣ",
+    "help_dew": "toggle dew point",
 }
 
 

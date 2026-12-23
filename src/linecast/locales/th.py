@@ -114,6 +114,7 @@ HELP = {
     "help_search": "ค้นหา",
     "help_keys": "รายการนี้",
     "help_quit": "ออก",
+    "help_dew": "toggle dew point",
 }
 
 

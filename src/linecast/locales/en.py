@@ -4,7 +4,6 @@ Every key any language can have is here, with notes on what it is
 for; a key another language leaves out reads in English.
 """
 
-
 # The language's name in itself, as `linecast language` lists it:
 # "English", "Français", "日本語".  Every interface language shows
 # the same name, so a reader finds their own language in the list
@@ -111,11 +110,22 @@ DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 FULL_DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
 
-MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
-          "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 # In full, for a title with room for it: "October 2026"
-FULL_MONTHS = ["January", "February", "March", "April", "May", "June",
-               "July", "August", "September", "October", "November", "December"]
+FULL_MONTHS = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+]
 
 
 # The months of the Solar Hijri calendar, Iran's civil calendar, in
@@ -146,8 +156,16 @@ SOLAR_HIJRI_MONTHS = {
 MONTH_DAY = "{month} {day}"
 
 
-MOON_PHASES = ["New Moon", "Waxing Crescent", "First Quarter", "Waxing Gibbous",
-               "Full Moon", "Waning Gibbous", "Last Quarter", "Waning Crescent"]
+MOON_PHASES = [
+    "New Moon",
+    "Waxing Crescent",
+    "First Quarter",
+    "Waxing Gibbous",
+    "Full Moon",
+    "Waning Gibbous",
+    "Last Quarter",
+    "Waning Crescent",
+]
 
 
 HELP = {
@@ -222,6 +240,7 @@ HELP = {
     "help_search": "search",
     "help_keys": "this list",
     "help_quit": "quit",
+    "help_dew": "toogle to dew point",
 }
 
 
@@ -252,8 +271,9 @@ WEATHER = {
     "today": "Today",
     "today_short": "Tod",
     "forecast_stale": "This forecast is from {day}; a newer one could not be fetched.",
-    "forecast_stale_at": ("This forecast is from {day}; a newer one could not be "
-                          "fetched at {time}."),
+    "forecast_stale_at": (
+        "This forecast is from {day}; a newer one could not be fetched at {time}."
+    ),
     "forecast_fetching": "Fetching a newer forecast…",
     # The spinner on the terminal while the forecast first loads, before
     # the view is drawn
@@ -773,16 +793,23 @@ SUNSHINE = {
 }
 
 
-HOURS = {"night": "night", "in_time": "in {dur}", "koku": "1 koku", "fast": "fast",
-         "midnight": "midnight", "iftar": "iftar",
-         # The lighting of the Sabbath candles before sunset on Friday, a
-         # mark of the halachic hours (`sunshine --hours halachic`): its
-         # short name on the marks line, and its name in full for
-         # --json.  The other zmanim are names and stay transliterated.
-         "candles": "candles", "candle_lighting": "candle lighting",
-         # The second half of an Edo koku in the corner's reading,
-         # {name} the koku: "morning four ½", "朝四つ半"
-         "koku_half": "{name} ½"}
+HOURS = {
+    "night": "night",
+    "in_time": "in {dur}",
+    "koku": "1 koku",
+    "fast": "fast",
+    "midnight": "midnight",
+    "iftar": "iftar",
+    # The lighting of the Sabbath candles before sunset on Friday, a
+    # mark of the halachic hours (`sunshine --hours halachic`): its
+    # short name on the marks line, and its name in full for
+    # --json.  The other zmanim are names and stay transliterated.
+    "candles": "candles",
+    "candle_lighting": "candle lighting",
+    # The second half of an Edo koku in the corner's reading,
+    # {name} the koku: "morning four ½", "朝四つ半"
+    "koku_half": "{name} ½",
+}
 
 
 # The Edo hours (`sunshine --hours japanese`): the twelve koku Japan
@@ -991,29 +1018,29 @@ MOON_CALENDARS = {
 # the Chinese name is beside each, and most languages that write about
 # the terms have their own.
 SOLAR_TERMS = {
-    "spring_equinox": "Spring Equinox",        # 春分
-    "clear_and_bright": "Clear and Bright",    # 清明
-    "grain_rain": "Grain Rain",                # 谷雨
-    "start_of_summer": "Start of Summer",      # 立夏
-    "grain_buds": "Grain Buds",                # 小满
-    "grain_in_ear": "Grain in Ear",            # 芒种
-    "summer_solstice": "Summer Solstice",      # 夏至
-    "minor_heat": "Minor Heat",                # 小暑
-    "major_heat": "Major Heat",                # 大暑
-    "start_of_autumn": "Start of Autumn",      # 立秋
-    "end_of_heat": "End of Heat",              # 处暑
-    "white_dew": "White Dew",                  # 白露
-    "autumn_equinox": "Autumn Equinox",        # 秋分
-    "cold_dew": "Cold Dew",                    # 寒露
-    "frosts_descent": "Frost's Descent",       # 霜降
-    "start_of_winter": "Start of Winter",      # 立冬
-    "minor_snow": "Minor Snow",                # 小雪
-    "major_snow": "Major Snow",                # 大雪
-    "winter_solstice": "Winter Solstice",      # 冬至
-    "minor_cold": "Minor Cold",                # 小寒
-    "major_cold": "Major Cold",                # 大寒
-    "start_of_spring": "Start of Spring",      # 立春
-    "rain_water": "Rain Water",                # 雨水
+    "spring_equinox": "Spring Equinox",  # 春分
+    "clear_and_bright": "Clear and Bright",  # 清明
+    "grain_rain": "Grain Rain",  # 谷雨
+    "start_of_summer": "Start of Summer",  # 立夏
+    "grain_buds": "Grain Buds",  # 小满
+    "grain_in_ear": "Grain in Ear",  # 芒种
+    "summer_solstice": "Summer Solstice",  # 夏至
+    "minor_heat": "Minor Heat",  # 小暑
+    "major_heat": "Major Heat",  # 大暑
+    "start_of_autumn": "Start of Autumn",  # 立秋
+    "end_of_heat": "End of Heat",  # 处暑
+    "white_dew": "White Dew",  # 白露
+    "autumn_equinox": "Autumn Equinox",  # 秋分
+    "cold_dew": "Cold Dew",  # 寒露
+    "frosts_descent": "Frost's Descent",  # 霜降
+    "start_of_winter": "Start of Winter",  # 立冬
+    "minor_snow": "Minor Snow",  # 小雪
+    "major_snow": "Major Snow",  # 大雪
+    "winter_solstice": "Winter Solstice",  # 冬至
+    "minor_cold": "Minor Cold",  # 小寒
+    "major_cold": "Major Cold",  # 大寒
+    "start_of_spring": "Start of Spring",  # 立春
+    "rain_water": "Rain Water",  # 雨水
     "awakening_of_insects": "Awakening of Insects",  # 惊蛰
 }
 
@@ -1026,30 +1053,30 @@ SOLAR_TERMS = {
 # same night.  The name at home and the lunar date are beside each.
 LUNAR_FESTIVALS = {
     # China
-    "chinese_new_year": "Chinese New Year",    # 春节, 1/1
-    "lantern_festival": "Lantern Festival",    # 元宵节, 1/15
-    "dragon_boat": "Dragon Boat Festival",     # 端午节, 5/5
-    "qixi": "Qixi",                            # 七夕, 7/7
-    "mid_autumn": "Mid-Autumn Festival",       # 中秋节, 8/15
-    "double_ninth": "Double Ninth",            # 重阳节, 9/9
+    "chinese_new_year": "Chinese New Year",  # 春节, 1/1
+    "lantern_festival": "Lantern Festival",  # 元宵节, 1/15
+    "dragon_boat": "Dragon Boat Festival",  # 端午节, 5/5
+    "qixi": "Qixi",  # 七夕, 7/7
+    "mid_autumn": "Mid-Autumn Festival",  # 中秋节, 8/15
+    "double_ninth": "Double Ninth",  # 重阳节, 9/9
     # Japan: the two moon-viewing nights, all that stayed on the old
     # calendar when Japan moved its festivals to Gregorian dates in 1873
-    "tsukimi": "Tsukimi",                      # 十五夜, 8/15
-    "jusanya": "Jūsan'ya",                     # 十三夜, 9/13
+    "tsukimi": "Tsukimi",  # 十五夜, 8/15
+    "jusanya": "Jūsan'ya",  # 十三夜, 9/13
     # Korea
-    "seollal": "Seollal",                      # 설날, 1/1
-    "daeboreum": "Daeboreum",                  # 정월대보름, 1/15
-    "dano": "Dano",                            # 단오, 5/5
-    "chuseok": "Chuseok",                      # 추석, 8/15
+    "seollal": "Seollal",  # 설날, 1/1
+    "daeboreum": "Daeboreum",  # 정월대보름, 1/15
+    "dano": "Dano",  # 단오, 5/5
+    "chuseok": "Chuseok",  # 추석, 8/15
     # Vietnam: the public holidays and the days every household keeps
-    "tet": "Tết",                              # Tết Nguyên Đán, 1/1
-    "tet_nguyen_tieu": "Tết Nguyên Tiêu",      # Rằm tháng Giêng, 1/15
-    "hung_kings": "Hùng Kings' Day",           # Giỗ Tổ Hùng Vương, 3/10
-    "tet_doan_ngo": "Tết Đoan Ngọ",            # Tết Đoan Ngọ, 5/5
-    "vu_lan": "Vu Lan",                        # Lễ Vu Lan, 7/15
-    "tet_trung_thu": "Mid-Autumn Festival",    # Tết Trung Thu, 8/15
+    "tet": "Tết",  # Tết Nguyên Đán, 1/1
+    "tet_nguyen_tieu": "Tết Nguyên Tiêu",  # Rằm tháng Giêng, 1/15
+    "hung_kings": "Hùng Kings' Day",  # Giỗ Tổ Hùng Vương, 3/10
+    "tet_doan_ngo": "Tết Đoan Ngọ",  # Tết Đoan Ngọ, 5/5
+    "vu_lan": "Vu Lan",  # Lễ Vu Lan, 7/15
+    "tet_trung_thu": "Mid-Autumn Festival",  # Tết Trung Thu, 8/15
     # The Kitchen Gods' departure a week before Tết
-    "kitchen_gods": "Kitchen Gods' Day",       # Ông Táo về trời, 12/23
+    "kitchen_gods": "Kitchen Gods' Day",  # Ông Táo về trời, 12/23
 }
 
 
@@ -1058,14 +1085,14 @@ LUNAR_FESTIVALS = {
 # beside each.  Songkran, the Thai new year, is on 13 April; the rest
 # follow the Moon.
 THAI_FESTIVALS = {
-    "makha": "Makha Bucha",                    # มาฆบูชา
-    "visakha": "Visakha Bucha",                # วิสาขบูชา
-    "asalha": "Asalha Bucha",                  # อาสาฬหบูชา
+    "makha": "Makha Bucha",  # มาฆบูชา
+    "visakha": "Visakha Bucha",  # วิสาขบูชา
+    "asalha": "Asalha Bucha",  # อาสาฬหบูชา
     # The start and the end of the rains retreat
-    "khao_phansa": "Khao Phansa",              # เข้าพรรษา
-    "ok_phansa": "Ok Phansa",                  # ออกพรรษา
-    "loy_krathong": "Loy Krathong",            # ลอยกระทง
-    "songkran": "Songkran",                    # สงกรานต์
+    "khao_phansa": "Khao Phansa",  # เข้าพรรษา
+    "ok_phansa": "Ok Phansa",  # ออกพรรษา
+    "loy_krathong": "Loy Krathong",  # ลอยกระทง
+    "songkran": "Songkran",  # สงกรานต์
 }
 
 
@@ -1082,13 +1109,17 @@ THAI_FESTIVALS = {
 # by torchlight.
 PACIFIC_COUNSEL = {
     # The waxing span, nights 1 to 10
-    "anahulu_hoonui": ("Hoʻonui nights — good lamalama (torching) and net "
-                       "fishing in the first half; poor fishing the rest"),
+    "anahulu_hoonui": (
+        "Hoʻonui nights — good lamalama (torching) and net "
+        "fishing in the first half; poor fishing the rest"
+    ),
     # The round span, nights 11 to 20
     "anahulu_poepoe": "Poepoe nights — fair to good fishing, near shore and deep sea",
     # The waning span, nights 21 to 30
-    "anahulu_hoemi": ("Hōʻemi nights — poor fishing in the first half; the "
-                      "second half good at night and in the deep sea"),
+    "anahulu_hoemi": (
+        "Hōʻemi nights — poor fishing in the first half; the "
+        "second half good at night and in the deep sea"
+    ),
     # Hilo to Kūlua, the first four nights
     "kapu_ku": "Kapu Kū — spent at temple; no planting or fishing",
     # The four waxing ʻOle nights and the three waning ones
@@ -1177,23 +1208,28 @@ HIJRI_OBSERVANCES = {
 # on its night.  The Persian name and the date are beside each.
 SOLAR_HIJRI_OBSERVANCES = {
     # The new year, at the March equinox
-    "nowruz": "Nowruz",                        # نوروز, 1 Farvardin
+    "nowruz": "Nowruz",  # نوروز, 1 Farvardin
     # The thirteenth day of the new year, spent outdoors
-    "sizdah_bedar": "Sizdah Bedar",            # سیزده بدر, 13 Farvardin
-    "tirgan": "Tirgan",                        # جشن تیرگان, 13 Tir
-    "mehregan": "Mehregan",                    # جشن مهرگان, 10 Mehr
+    "sizdah_bedar": "Sizdah Bedar",  # سیزده بدر, 13 Farvardin
+    "tirgan": "Tirgan",  # جشن تیرگان, 13 Tir
+    "mehregan": "Mehregan",  # جشن مهرگان, 10 Mehr
     # The longest night of the year
-    "yalda": "Yalda Night",                    # شب یلدا, 30 Azar
-    "sadeh": "Sadeh",                          # جشن سده, 10 Bahman
+    "yalda": "Yalda Night",  # شب یلدا, 30 Azar
+    "sadeh": "Sadeh",  # جشن سده, 10 Bahman
     # The eve of the year's last Wednesday, with its bonfires
     "chaharshanbe_suri": "Chaharshanbe Suri",  # چهارشنبه سوری
 }
 
 
 SKY = {
-    "sun": "Sun", "moon": "Moon",
-    "mercury": "Mercury", "venus": "Venus", "mars": "Mars",
-    "jupiter": "Jupiter", "saturn": "Saturn", "uranus": "Uranus",
+    "sun": "Sun",
+    "moon": "Moon",
+    "mercury": "Mercury",
+    "venus": "Venus",
+    "mars": "Mars",
+    "jupiter": "Jupiter",
+    "saturn": "Saturn",
+    "uranus": "Uranus",
     "neptune": "Neptune",
     "facing": "facing {dir}",
     "field_of_view": "{deg}° wide",
@@ -1300,12 +1336,13 @@ CLI = {
     # already joined by ", ".
     "or_two": "{first} or {last}",
     "or_more": "{rest}, or {last}",
-
     # `linecast` alone, or `linecast --help`: the usage screen.
     # Its first line, under the usage line; {version} is the version
     # number, "2.13.1".
-    "usage_description": ("linecast {version} — weather, sunlight, the moon, the sky, "
-                          "tides, radar, and maps for the terminal"),
+    "usage_description": (
+        "linecast {version} — weather, sunlight, the moon, the sky, "
+        "tides, radar, and maps for the terminal"
+    ),
     # The section titles over the three lists of commands.  The second
     # says how a settings command works: alone it shows the setting,
     # given a value it saves it.
@@ -1316,9 +1353,11 @@ CLI = {
     # of a place, by name and by coordinates; a name from your own
     # language's world may stand in for Québec.  The flags stay as they
     # are.
-    "usage_epilog": ("For one run, a flag stands in for a setting: --location \"Québec\" "
-                     "or 41.88,-87.63, --lang fr, --imperial, --24h. Run any command with "
-                     "--help for options."),
+    "usage_epilog": (
+        'For one run, a flag stands in for a setting: --location "Québec" '
+        "or 41.88,-87.63, --lang fr, --imperial, --24h. Run any command with "
+        "--help for options."
+    ),
     # The line under the page about the Moon tonight: its icon, the
     # phase's name and how much of it is lit, "🌔 Waxing Gibbous, 82% lit".
     # {name} is the phase as MOON_PHASES gives it, in the nominative, so
@@ -1352,19 +1391,23 @@ CLI = {
     "blurb_dates": "{choices}, for writing dates (solar-hijri is the default in Persian)",
     # latin and native are typed as they are; 0-9 and ۰-۹ are the
     # digits each writes.
-    "blurb_digits": ("latin (0-9) or native, for writing numbers (native, ۰-۹, is the "
-                     "default in Persian)"),
+    "blurb_digits": (
+        "latin (0-9) or native, for writing numbers (native, ۰-۹, is the default in Persian)"
+    ),
     "blurb_icons": "{choices}",
     "blurb_calendar": "{choices}: the traditional calendar the moon follows",
     # The five named here are choices, typed as they are; seventeen is
     # how many more there are.
-    "blurb_culture": ("chinese, hawaiian, norse, maori, boorong, and seventeen more, or "
-                      "none: whose constellations the sky draws"),
+    "blurb_culture": (
+        "chinese, hawaiian, norse, maori, boorong, and seventeen more, or "
+        "none: whose constellations the sky draws"
+    ),
     # The choices named here are typed as they are; the list leaves out
     # the prayer-time conventions, which `linecast hours --help` lists.
-    "blurb_hours": ("halachic, halachic-mga, roman, japanese, islamic, swahili, or none: "
-                    "the hours sunshine reads the day in"),
-
+    "blurb_hours": (
+        "halachic, halachic-mga, roman, japanese, islamic, swahili, or none: "
+        "the hours sunshine reads the day in"
+    ),
     # argparse's own words, printed on every help page and error.  A
     # language without them leaves them to argparse, which writes them
     # in English.  argparse_usage opens the usage line, before the
@@ -1384,12 +1427,10 @@ CLI = {
     # messages ("unrecognized arguments: --foo") stay in English inside
     # it; linecast's own are translated.
     "argparse_error": "{prog}: error: {message}",
-
     # The flags every command shares, in its --help.
     "help_flag": "show this help message and exit",
     "version_flag": "show program's version number and exit",
     "debug_flag": "show diagnostic info on stderr",
-
     # A view's --help: the line under its options.  ? and Esc are keys.
     "view_epilog": "In a live view, press ? for controls; Esc closes help.",
     # The section titles over a view's flags, each followed by a colon.
@@ -1402,7 +1443,6 @@ CLI = {
     "group_icons_colors": "icons and colors",
     "group_output": "output",
     "group_other": "other",
-
     # The flags most views share.  A help with choices keeps the house
     # shape: {choices} alone on the first line, then one general
     # sentence, then the default; keep the line break after {choices}.
@@ -1413,32 +1453,39 @@ CLI = {
     # kn is the unit as typed; knots its name, in the --wind-units
     # choices.
     "kn_knots": "kn (knots)",
-    "wind_units_help": ("{choices}\nWind speeds in this unit, whatever the other units. "
-                        "Default: mph with imperial units; with metric, m/s in the "
-                        "languages whose forecasts use it, else km/h; 'linecast wind' "
-                        "saves one"),
+    "wind_units_help": (
+        "{choices}\nWind speeds in this unit, whatever the other units. "
+        "Default: mph with imperial units; with metric, m/s in the "
+        "languages whose forecasts use it, else km/h; 'linecast wind' "
+        "saves one"
+    ),
     "clock_24_help": "24-hour clock",
     "clock_12_help": "12-hour clock",
     # The house shape, with the codes for {codes} and the regional
     # variants' codes for {variants}.
-    "lang_help": ("{codes}; or a regional variant: {variants}\nThe language linecast "
-                  "speaks. Default: the terminal's; 'linecast language' saves one"),
+    "lang_help": (
+        "{codes}; or a regional variant: {variants}\nThe language linecast "
+        "speaks. Default: the terminal's; 'linecast language' saves one"
+    ),
     # Nerd Font is a family of fonts; emoji and Unicode as usual.
-    "icons_help": ("Nerd Font glyphs, standard emoji, or plain Unicode. Default: what the "
-                   "terminal can show; 'linecast icons' saves one"),
+    "icons_help": (
+        "Nerd Font glyphs, standard emoji, or plain Unicode. Default: what the "
+        "terminal can show; 'linecast icons' saves one"
+    ),
     "classic_colors_help": "a fixed palette, instead of one matched to the terminal's colors",
     "print_help": "print once, instead of the live view",
     # 80, 24 and 50% are examples of what the flag takes.
-    "width_help": ("rendering width in cells or terminal percentage, e.g. 80 or 50% "
-                   "(implies --print)"),
-    "height_help": ("rendering height in cells or terminal percentage, e.g. 24 or 50% "
-                    "(implies --print)"),
+    "width_help": (
+        "rendering width in cells or terminal percentage, e.g. 80 or 50% (implies --print)"
+    ),
+    "height_help": (
+        "rendering height in cells or terminal percentage, e.g. 24 or 50% (implies --print)"
+    ),
     "oneline_help": "a single line, for a status bar or prompt",
     "prose_help": "print the prose forecast; follows --oneline when combined",
     "json_help": "machine-readable JSON output (implies --print)",
     # --search on weather, radar and maps.
     "search_help": "search for a location and exit",
-
     # Errors in the flags, after the usage line and argparse_error's
     # "error:".  {value} is what was typed, quoted.
     "zoom_invalid": "expected degrees above 0, got {value}",
@@ -1458,127 +1505,161 @@ CLI = {
     # one that gives the present moment (moon).
     "view_flag_refused_today": "{flag} has no {mode} output ({flag} is a view; {mode} describes today)",
     "view_flag_refused_now": "{flag} has no {mode} output ({flag} is a view; {mode} describes now)",
-
     # weather --help.  climate, forecast, world and auto in the
     # temp-range help are its choices, typed as they are; v and m are
     # keys in the live view.
     "weather_metric_help": "metric units: celsius, km/h (m/s in the languages that use it), mm",
     "weather_imperial_help": "imperial units: fahrenheit, mph, inches",
-    "weather_temp_range_help": ("the temperature graph's scale: a typical year here (climate), "
-                                "this forecast alone (forecast), or -40 to 50°C (world). "
-                                "Default: auto, which is climate when the window is tall "
-                                "enough for it"),
+    "weather_temp_range_help": (
+        "the temperature graph's scale: a typical year here (climate), "
+        "this forecast alone (forecast), or -40 to 50°C (world). "
+        "Default: auto, which is climate when the window is tall "
+        "enough for it"
+    ),
     "weather_no_shading_help": "no day and night shading behind the hourly graph",
-    "weather_year_help": ("open on the year view: highs, lows and precipitation against the "
-                          "past ten years (v cycles forecast / month / year)"),
-    "weather_month_help": ("open on this month's hourly temperatures (arrows browse months; "
-                           "m switches temperature / departure)"),
+    "weather_year_help": (
+        "open on the year view: highs, lows and precipitation against the "
+        "past ten years (v cycles forecast / month / year)"
+    ),
+    "weather_month_help": (
+        "open on this month's hourly temperatures (arrows browse months; "
+        "m switches temperature / departure)"
+    ),
     "weather_month_departure_help": "open on this month's departures from the ten-year hourly average",
-
     # tides --help.  v is the key that changes views.
     "tides_metric_help": "heights in meters",
     "tides_imperial_help": "heights in feet",
-    "tides_location_help": ("find the nearest station to 'lat,lng' or a place name instead "
-                            "of your location"),
+    "tides_location_help": (
+        "find the nearest station to 'lat,lng' or a place name instead of your location"
+    ),
     "tides_station_help": "station ID or name (any provider)",
     "tides_search_help": "search for a station and exit; with no query, the same as --nearby",
     "tides_nearby_help": "list the nearest tide stations and exit",
     "tides_month_help": "open on the month view: a row for each day's tides (v cycles through the views)",
-    "tides_year_help": ("open on the year view: predicted daily ranges and measured extremes, "
-                        "where available; requires a source with year-round predictions"),
-    "tides_makeup_help": ("open on what moves the tide: its causes through the month, year, "
-                          "and Moon's long cycle; requires a source with year-round predictions"),
-
+    "tides_year_help": (
+        "open on the year view: predicted daily ranges and measured extremes, "
+        "where available; requires a source with year-round predictions"
+    ),
+    "tides_makeup_help": (
+        "open on what moves the tide: its causes through the month, year, "
+        "and Moon's long cycle; requires a source with year-round predictions"
+    ),
     # sunshine --help.  t and v are keys in the live view.
     "sunshine_no_text_help": "hide supporting text, keeping the location and clock (t toggles)",
-    "sunshine_year_help": ("open on the year view: each day of the year as a column of day and "
-                           "night sky (v flips between the views)"),
-    "sunshine_dst_help": ("in the year view, show clock changes as steps, each day in its own "
-                          "UTC offset (default: today's offset all year)"),
+    "sunshine_year_help": (
+        "open on the year view: each day of the year as a column of day and "
+        "night sky (v flips between the views)"
+    ),
+    "sunshine_dst_help": (
+        "in the year view, show clock changes as steps, each day in its own "
+        "UTC offset (default: today's offset all year)"
+    ),
     # The house shape.  islamic-mwl is a choice, typed as it is.
-    "sunshine_hours_help": ("{choices}\nReads the day in a tradition's hours. The prayer times "
-                            "by a named convention or school, such as islamic-mwl, are listed "
-                            "in 'linecast hours --help'. Default: your language's own, if any; "
-                            "'linecast hours' saves one"),
-
+    "sunshine_hours_help": (
+        "{choices}\nReads the day in a tradition's hours. The prayer times "
+        "by a named convention or school, such as islamic-mwl, are listed "
+        "in 'linecast hours --help'. Default: your language's own, if any; "
+        "'linecast hours' saves one"
+    ),
     # moon --help.  t and v are keys in the live view.
     "moon_no_text_help": "hide the disc view's text (t toggles; calendar unchanged)",
-    "moon_month_help": ("open on the month view: a calendar of the month's phases (v flips "
-                        "between the views)"),
+    "moon_month_help": (
+        "open on the month view: a calendar of the month's phases (v flips between the views)"
+    ),
     # The house shape.  The Old Farmer's Almanac is a book's title.
-    "moon_calendar_help": ("{choices}\nAdds a traditional calendar and its festivals, or the "
-                           "Old Farmer's Almanac. Default: your language's own calendar, if "
-                           "any; 'linecast calendar' saves one"),
-    "moon_week_start_help": ("the day the month view's week opens on. Default: whichever your "
-                             "country's calendars use; 'linecast week' saves one"),
-
+    "moon_calendar_help": (
+        "{choices}\nAdds a traditional calendar and its festivals, or the "
+        "Old Farmer's Almanac. Default: your language's own calendar, if "
+        "any; 'linecast calendar' saves one"
+    ),
+    "moon_week_start_help": (
+        "the day the month view's week opens on. Default: whichever your "
+        "country's calendars use; 'linecast week' saves one"
+    ),
     # sky --help.  N, NE, E are compass points as typed; Vega, Jupiter,
     # Orion and M31 are examples, which may take your language's names;
     # + and - are keys.
-    "sky_facing_help": ("which way to look: a compass point (N, NE, E, …) or a bearing in "
-                        "degrees (default: the Moon if it is up, else a bright planet, else "
-                        "south)"),
-    "sky_at_help": ("open on a sky object by name or catalog ID (Vega, Jupiter, Orion, M31), "
-                    "zoomed to frame it"),
-    "sky_fov_help": ("how many degrees of sky across the screen, 6 to 236 (default 110; zoom "
-                     "live with + and -)"),
+    "sky_facing_help": (
+        "which way to look: a compass point (N, NE, E, …) or a bearing in "
+        "degrees (default: the Moon if it is up, else a bright planet, else "
+        "south)"
+    ),
+    "sky_at_help": (
+        "open on a sky object by name or catalog ID (Vega, Jupiter, Orion, M31), zoomed to frame it"
+    ),
+    "sky_fov_help": (
+        "how many degrees of sky across the screen, 6 to 236 (default 110; zoom live with + and -)"
+    ),
     # The house shape.  The IAU is the International Astronomical Union,
     # whose constellations are the default; t is a key.
-    "sky_culture_help": ("{choices}\nDraws another tradition's constellations and star names "
-                         "in place of the IAU's; t steps through them live. Default: your "
-                         "language's own sky, if any; 'linecast culture' saves one"),
-
+    "sky_culture_help": (
+        "{choices}\nDraws another tradition's constellations and star names "
+        "in place of the IAU's; t steps through them live. Default: your "
+        "language's own sky, if any; 'linecast culture' saves one"
+    ),
     # radar --help.  t, S, c and W are keys in the live view.
-    "radar_metric_help": ("metric units: celsius, km/h (m/s in the languages that use it), "
-                          "kilometers"),
+    "radar_metric_help": (
+        "metric units: celsius, km/h (m/s in the languages that use it), kilometers"
+    ),
     "radar_imperial_help": "imperial units: fahrenheit, mph, miles",
     "radar_zoom_help": "degrees of latitude shown top-to-bottom (default 6)",
     # The house shape; "terminal" is the default theme's name, typed as
     # it is.
-    "radar_theme_help": ("{choices}\nThe color scale rain and snow are drawn in; t picks one "
-                         "live. Default: terminal, a scale made from your terminal's own palette"),
-    "radar_layer_help": ("{choices}\nWhat the map shows: rain and snow from radar, or the "
-                         "hourly satellite mosaic of clouds; S switches between them live. "
-                         "Default: radar"),
-    "radar_layers_help": ("{choices}\nAdded to it: the temperature as a tint and the wind as "
-                          "arrows; c and W toggle them live. Default: neither"),
+    "radar_theme_help": (
+        "{choices}\nThe color scale rain and snow are drawn in; t picks one "
+        "live. Default: terminal, a scale made from your terminal's own palette"
+    ),
+    "radar_layer_help": (
+        "{choices}\nWhat the map shows: rain and snow from radar, or the "
+        "hourly satellite mosaic of clouds; S switches between them live. "
+        "Default: radar"
+    ),
+    "radar_layers_help": (
+        "{choices}\nAdded to it: the temperature as a tint and the wind as "
+        "arrows; c and W toggle them live. Default: neither"
+    ),
     # librewxr, rainviewer and iem are the choices, typed as they are;
     # NEXRAD is the US radar network.
-    "radar_source_help": ("librewxr, rainviewer, or iem (NEXRAD, US only): one source for the "
-                          "frames, instead of the one chosen for the place, to compare what "
-                          "each shows"),
-
+    "radar_source_help": (
+        "librewxr, rainviewer, or iem (NEXRAD, US only): one source for the "
+        "frames, instead of the one chosen for the place, to compare what "
+        "each shows"
+    ),
     # maps --help.  t, l and r are keys in the live view.
     "maps_metric_help": "metric units: kilometers and meters",
     "maps_imperial_help": "imperial units: miles and feet",
     "maps_no_text_help": "hide the header and footer (t toggles; l controls labels)",
-    "maps_zoom_help": ("degrees of latitude shown top-to-bottom (default 0.05 in street view, "
-                       "4 in terrain)"),
+    "maps_zoom_help": (
+        "degrees of latitude shown top-to-bottom (default 0.05 in street view, 4 in terrain)"
+    ),
     # street, terrain and now are the choices, typed as they are.
-    "maps_view_help": ("a street map, terrain relief, or now: the terrain globe with daylight "
-                       "and clouds, slowly rotating with text and labels hidden (t, l, r "
-                       "toggle). Default: street"),
+    "maps_view_help": (
+        "a street map, terrain relief, or now: the terrain globe with daylight "
+        "and clouds, slowly rotating with text and labels hidden (t, l, r "
+        "toggle). Default: street"
+    ),
     "maps_to_help": "route to a place or 'lat,lng' from the origin",
     "maps_from_help": "route from a place or 'lat,lng' (default: your location)",
     # {choices} is car, bike, and foot, typed as they are; car is the
     # default.
     "maps_profile_help": "{choices}: how to travel the route (default car)",
-
     # `linecast completion --help`.  The commands in the last paragraph
     # are typed as they are; nushell's `use` is a command too.  The
     # scripts themselves are the same in every language.
-    "completion_description": ("Print a completion script for the shell, covering every "
-                               "command, flag, and the short names"),
-    "completion_epilog": ("Bash and zsh: source <(linecast completion bash). Fish: linecast "
-                          "completion fish | source. Nushell: save the script under "
-                          "~/.config/nushell/completions and `use` it from config.nu; it covers "
-                          "the short names `linecast link` has made by then."),
+    "completion_description": (
+        "Print a completion script for the shell, covering every command, flag, and the short names"
+    ),
+    "completion_epilog": (
+        "Bash and zsh: source <(linecast completion bash). Fish: linecast "
+        "completion fish | source. Nushell: save the script under "
+        "~/.config/nushell/completions and `use` it from config.nu; it covers "
+        "the short names `linecast link` has made by then."
+    ),
     "completion_shell_help": "bash, zsh, fish, or nu (nushell)",
     # A shell linecast has no script for: {shell} as typed, {shells}
     # the ones it has.
     "completion_unknown_shell": "linecast completion: unknown shell '{shell}'",
     "completion_shells": "Expected one of: {shells}",
-
     # `linecast link`, which makes the short commands (weather, moon, …)
     # as links to linecast.  {name} is a command's name, {names} several,
     # {directory} a directory's path; the alias line and the commands
@@ -1593,21 +1674,26 @@ CLI = {
     # Where links are not allowed (Windows), a copy is made instead.
     "link_copied": "{name}: copied to linecast",
     "link_kept": "already linked: {names}",
-    "link_refused": ("{name}: something else is installed here, left alone (alias "
-                     "{name}='linecast {name}' instead)"),
+    "link_refused": (
+        "{name}: something else is installed here, left alone (alias "
+        "{name}='linecast {name}' instead)"
+    ),
     "link_not_on_path": "{directory} is not on your PATH.",
     "link_removed": "removed: {names}",
     "link_none_removed": "nothing to remove",
     "link_not_ours": "{name}: not a link to linecast, left alone",
     # Run as `python -m linecast link`, there is no binary to link to.
-    "link_no_binary": ("linecast link needs the installed linecast binary; run it as `linecast "
-                       "link`, not through python -m."),
+    "link_no_binary": (
+        "linecast link needs the installed linecast binary; run it as `linecast "
+        "link`, not through python -m."
+    ),
     "link_not_a_directory": "{directory} is not a directory.",
     # {reason} is the system's, in English; --dir is the flag and
     # ~/.local/bin an example of a directory.
-    "link_cannot_write": ("Cannot write in {directory}: {reason}. --dir puts the links in a "
-                          "directory of your own on your PATH, such as ~/.local/bin."),
-
+    "link_cannot_write": (
+        "Cannot write in {directory}: {reason}. --dir puts the links in a "
+        "directory of your own on your PATH, such as ~/.local/bin."
+    ),
     # Errors a command ends with before a view opens, on stderr.
     # `linecast nosuch`: {command} as typed, and the nearest command,
     # 'linecast weather'.
@@ -1617,9 +1703,11 @@ CLI = {
     # A place --location, `linecast location`, or a search found
     # nothing; {query} is what was typed.  The second is for a pair of
     # numbers that are no place on Earth.
-    "place_not_found": "No locations matching \"{query}\".",
-    "place_off_planet": ("\"{query}\" is not on the planet: latitude runs from -90 to 90, and "
-                         "longitude from -180 to 180."),
+    "place_not_found": 'No locations matching "{query}".',
+    "place_off_planet": (
+        '"{query}" is not on the planet: latitude runs from -90 to 90, and '
+        "longitude from -180 to 180."
+    ),
     # The geocoder could not be reached; {error} is why, in English.
     "search_failed": "Search failed: {error}",
     # No place given, and none could be found from the internet address.
@@ -1641,8 +1729,8 @@ CLI = {
     "maps_geocoder_unreachable": "maps: could not reach a geocoder for {flag}",
     # radar: a theme, layer or source that is none of the choices; the
     # choices are typed as they are.
-    "radar_unknown_theme": "Unknown radar theme \"{theme}\". Themes: {themes}.",
-    "radar_unknown_layers": "Unknown radar layer in \"{layers}\". Layers: temp, wind.",
+    "radar_unknown_theme": 'Unknown radar theme "{theme}". Themes: {themes}.',
+    "radar_unknown_layers": 'Unknown radar layer in "{layers}". Layers: temp, wind.',
     "radar_unknown_layer": "Unknown radar layer. Layers: radar, satellite.",
     "radar_unknown_source": "Unknown radar source. Sources: librewxr, rainviewer, iem.",
     # sky --facing that is no direction, and --at that names nothing in
@@ -1657,20 +1745,28 @@ CLI = {
     "sky_not_found_near": "nothing in the sky called {name}; did you mean {near}?",
     # tides.  {query} is what was typed; the commands are typed as they
     # are; 100nm is a hundred nautical miles.
-    "tides_no_station_matching": ("No stations matching \"{query}\". Try `linecast tides "
-                                  "--nearby` to list the nearest stations."),
+    "tides_no_station_matching": (
+        'No stations matching "{query}". Try `linecast tides '
+        "--nearby` to list the nearest stations."
+    ),
     "tides_location_unknown": "Could not determine location for tide station lookup.",
     # Three lines, the second and third indented under the first.
-    "tides_no_station": ("No tide station within 100nm, and the global tide model has no "
-                         "coverage here (inland?)."),
-    "tides_no_station_try": ("Try `linecast tides --nearby` to list the nearest stations, or "
-                             "`linecast tides --station <id or name>`."),
-    "tides_tidecheck_hint": ("For more station coverage, set LINECAST_TIDECHECK_KEY (free at "
-                             "tidecheck.com)."),
+    "tides_no_station": (
+        "No tide station within 100nm, and the global tide model has no coverage here (inland?)."
+    ),
+    "tides_no_station_try": (
+        "Try `linecast tides --nearby` to list the nearest stations, or "
+        "`linecast tides --station <id or name>`."
+    ),
+    "tides_tidecheck_hint": (
+        "For more station coverage, set LINECAST_TIDECHECK_KEY (free at tidecheck.com)."
+    ),
     # --year or --makeup ({flag}) at a station ({station}, its name)
     # whose source predicts no further than a few days.
-    "tides_view_unavailable": ("{flag} is unavailable for {station}: this source has no "
-                               "year-round predictions; try --month"),
+    "tides_view_unavailable": (
+        "{flag} is unavailable for {station}: this source has no "
+        "year-round predictions; try --month"
+    ),
     # `tides --nearby` and `tides --search`: the list's title, the count
     # left off its end ({n}; a count, which may take the plural forms
     # your language has: tides_more_stations_one, _few, _many), and how
@@ -1686,16 +1782,18 @@ CLI = {
     # says when the day turns).  {used} and {limit} are counts and may
     # take the plural forms your language has (tidecheck_used_one, …).
     "tidecheck_used": "TideCheck: {used} of {limit} free-tier requests used today (UTC)",
-    "tidecheck_spent": ("TideCheck: all {limit} free-tier requests used today (UTC); cached "
-                        "results only until it resets"),
+    "tidecheck_spent": (
+        "TideCheck: all {limit} free-tier requests used today (UTC); cached "
+        "results only until it resets"
+    ),
     "tidecheck_sent": "TideCheck: {used} requests sent today (UTC)",
-
     # doctor --help.
-    "doctor_description": ("Show where linecast keeps its files, what it sees of the terminal, "
-                           "and which providers answer"),
+    "doctor_description": (
+        "Show where linecast keeps its files, what it sees of the terminal, "
+        "and which providers answer"
+    ),
     "doctor_offline_help": "skip the provider probes",
     "doctor_json_help": "the same report as one JSON object, for bug reports",
-
     # The settings commands: `linecast units`, `linecast wind`, and the
     # rest.  Run alone, one says what is in force on its first line, the
     # value and, in brackets, where it came from ("m/s  [auto: metric
@@ -1737,7 +1835,6 @@ CLI = {
     "config_unsaved": "Could not save settings to {path}: {reason}",
     "config_unreadable": "it could not be read ({error}); fix or remove it, then try again",
     "config_not_object": "it does not hold a JSON object; fix or remove it, then try again",
-
     # `linecast location`.  IP geolocation is the guess at the place
     # from the internet address.  {label} is the place's name as the
     # geocoder gives it, in the nominative (set it after a colon or in
@@ -1753,21 +1850,24 @@ CLI = {
     "location_run_auto": "Run 'linecast location auto' to return to IP geolocation.",
     "location_set": "Location set to {label} ({latlng})",
     "location_auto": "Location set to auto (IP geolocation)",
-
     # `linecast language`.  {code} is a language's code, {name} its
     # name in itself ("Français", whatever language this is in); a code
     # linecast has no words in is named by language_unspoken, which
     # says the app stays in English but a provider (India's alerts) may
     # publish in it.
     "language_description": "Show or set the language linecast speaks",
-    "language_help_action": ("show the current language (default), save a language code, or "
-                             "auto to follow the terminal's language"),
+    "language_help_action": (
+        "show the current language (default), save a language code, or "
+        "auto to follow the terminal's language"
+    ),
     # The page's last paragraph: {codes} and {variants} are the codes.
     # zh-TW, zh-Hant, pt_BR and pt are codes, as typed.
-    "language_epilog": ("Languages: {codes}; the regional variants {variants}. A locale's name "
-                        "works too (zh-TW is zh-Hant, pt_BR is pt), and another two-letter code "
-                        "is kept for the providers that publish in it (India's alerts, for one) "
-                        "while the rest stays in English."),
+    "language_epilog": (
+        "Languages: {codes}; the regional variants {variants}. A locale's name "
+        "works too (zh-TW is zh-Hant, pt_BR is pt), and another two-letter code "
+        "is kept for the providers that publish in it (India's alerts, for one) "
+        "while the rest stays in English."
+    ),
     "language_invalid": "'{value}' is not a language code; choose from {codes}",
     "language_unspoken": "not one linecast speaks, so English except where a provider has it",
     # The bracket's word when nothing chose a language and English is
@@ -1787,7 +1887,6 @@ CLI = {
     # gave the terminal's language, LANG.
     "language_auto_locale": "Language set to auto ({code} {name}, from {source})",
     "language_auto_english": "Language set to auto (English)",
-
     # `linecast units`.  metric and imperial are the choices, as typed;
     # the US is the United States.
     "units_description": "Show or set the preferred measurement units",
@@ -1800,7 +1899,6 @@ CLI = {
     "units_set_metric": "Units set to metric (celsius, km/h or m/s, mm, meters)",
     "units_set_imperial": "Units set to imperial (fahrenheit, mph, inches, feet)",
     "units_auto": "Units set to auto (metric; imperial in the US)",
-
     # `linecast wind`.  km/h, m/s, mph and kn are the choices, as typed.
     "wind_description": "Show or set the unit for wind speeds in weather and radar",
     "wind_help_kmh": "kilometers per hour, whatever the other units",
@@ -1813,7 +1911,6 @@ CLI = {
     "wind_auto_tag": "auto: {units} units, {code}",
     "wind_set": "Wind speeds set to {unit}",
     "wind_auto": "Wind speeds set to auto (follows the units and the language)",
-
     # `linecast clock`.  The choices are typed 12 and 24.
     "clock_description": "Show or set the preferred clock style (12-hour or 24-hour)",
     "clock_help_12": "12-hour clock everywhere",
@@ -1824,7 +1921,6 @@ CLI = {
     "clock_auto_unknown": "auto: country unknown, so 24-hour",
     "clock_set": "Clock set to {n}-hour",
     "clock_auto": "Clock set to auto (follows the country)",
-
     # `linecast week`: the day the moon's month view starts its weeks
     # on.  monday, sunday and saturday are the choices, as typed.
     "week_description": "Show or set the day the week opens on in the moon's month view",
@@ -1836,7 +1932,6 @@ CLI = {
     # {week} is the choice, as typed: "Week set to open on sunday".
     "week_set": "Week set to open on {week}",
     "week_auto": "Week set to auto (follows the country)",
-
     # `linecast dates`.  gregorian and solar-hijri are the choices, as
     # typed; the Solar Hijri calendar is Iran's civil calendar.
     "dates_description": "Show or set the calendar dates are written in",
@@ -1845,18 +1940,18 @@ CLI = {
     "dates_auto_tag": "auto: solar-hijri with --lang fa, gregorian otherwise",
     "dates_set": "Dates set to the {choice} calendar in every language",
     "dates_auto": "Dates set to auto (solar-hijri with --lang fa, gregorian otherwise)",
-
     # `linecast digits`.  latin and native are the choices, as typed;
     # 0-9 and ۰-۹ are the digits themselves.
     "digits_description": "Show or set the digits numbers are written in",
     "digits_help_latin": "0-9 in every language",
-    "digits_help_native": ("the language's own digits (Persian ۰-۹ in Persian); languages "
-                           "without their own are unaffected"),
+    "digits_help_native": (
+        "the language's own digits (Persian ۰-۹ in Persian); languages "
+        "without their own are unaffected"
+    ),
     "digits_auto_tag": "auto: the language's own digits where it has them, 0-9 otherwise",
     "digits_set_latin": "Digits set to 0-9 in every language",
     "digits_set_native": "Digits set to each language's own, where it has them",
     "digits_auto": "Digits set to auto (the language's own digits where it has them, 0-9 otherwise)",
-
     # `linecast icons`.  nerd, emoji and plain are the choices, as
     # typed; a Nerd Font is a font with extra icons patched in.
     "icons_description": "Show or set the preferred icon set",
@@ -1870,7 +1965,6 @@ CLI = {
     "icons_set_emoji": "Icons set to emoji (standard emoji)",
     "icons_set_plain": "Icons set to plain (plain Unicode)",
     "icons_auto": "Icons set to auto (detected from the terminal)",
-
     # `linecast calendar`: the traditional calendar the moon view shows.
     # The choices are typed as they are.  Each calendar's line in
     # --help opens with its own name, in its own script where it has
@@ -1885,21 +1979,29 @@ CLI = {
     # วันพระ are the Buddhist holy days; Suriyayart is the Thai
     # calendar's arithmetic.
     "calendar_help_thai": "จันทรคติไทย — the Suriyayart arithmetic, with วันพระ and festivals",
-    "calendar_help_hawaiian": ("Kaulana Mahina — nights counted from the first visible crescent "
-                               "over Hawaiʻi"),
-    "calendar_help_samoan": ("American Samoa — nights counted from the first visible crescent "
-                             "over Pago Pago"),
+    "calendar_help_hawaiian": (
+        "Kaulana Mahina — nights counted from the first visible crescent over Hawaiʻi"
+    ),
+    "calendar_help_samoan": (
+        "American Samoa — nights counted from the first visible crescent over Pago Pago"
+    ),
     "calendar_help_chamorro": "Guam — nights counted from the first visible crescent over Hagåtña",
     # CHamoru and Refaluwasch are the two languages of the Northern
     # Mariana Islands (CNMI).
     "calendar_help_refaluwasch": "CNMI — the same nights, CHamoru and Refaluwasch names together",
-    "calendar_help_islamic": ("Umm al-Qura — the Hijri date by Saudi Arabia's civil rule, with "
-                              "Ramadan, the Eids, and the other observances"),
-    "calendar_help_hebrew": ("Hebrew — the date by the fixed calendar, with Rosh Hashanah, "
-                             "Pesach, and the other holidays"),
-    "calendar_help_icelandic": ("Misseristal — the old Icelandic calendar's weeks of summer and "
-                                "winter, its months from Harpa to Einmánuður, and its named "
-                                "days and moons"),
+    "calendar_help_islamic": (
+        "Umm al-Qura — the Hijri date by Saudi Arabia's civil rule, with "
+        "Ramadan, the Eids, and the other observances"
+    ),
+    "calendar_help_hebrew": (
+        "Hebrew — the date by the fixed calendar, with Rosh Hashanah, "
+        "Pesach, and the other holidays"
+    ),
+    "calendar_help_icelandic": (
+        "Misseristal — the old Icelandic calendar's weeks of summer and "
+        "winter, its months from Harpa to Einmánuður, and its named "
+        "days and moons"
+    ),
     # The Old Farmer's Almanac is a book's title; solunar periods are
     # the hours the Moon is said to favour fishing and hunting.
     "calendar_help_almanac": "Old Farmer's Almanac — gardening by the moon and solunar periods",
@@ -1907,43 +2009,66 @@ CLI = {
     "calendar_help_auto": "clear the saved calendar and follow the language",
     # The tag when the language decides: which calendar comes with which
     # --lang.  The codes and the choices stay as they are.
-    "calendar_natural": ("chinese with --lang zh, japanese with ja, korean with ko, vietnamese "
-                         "with vi, thai with th, islamic with fa, ar, or ur, hebrew with he, "
-                         "icelandic with is; none otherwise"),
+    "calendar_natural": (
+        "chinese with --lang zh, japanese with ja, korean with ko, vietnamese "
+        "with vi, thai with th, islamic with fa, ar, or ur, hebrew with he, "
+        "icelandic with is; none otherwise"
+    ),
     "calendar_set_none": "Calendar turned off; the moon panel keeps the phase lines only",
     # What the moon shows once a calendar is set; {choice} is the
     # choice, as typed.  The lunisolar line is for chinese, japanese,
     # korean and vietnamese.  The pō mahina are the Hawaiian nights of
     # the moon, the anahulu its three ten-night periods; Masina Fou,
     # Masina Maunā, Sinahen Håcha and Sinahi are night names.
-    "calendar_set_lunisolar": ("Calendar set to {choice}: the moon shows its lunar date, solar "
-                               "term, and next festival in every language"),
-    "calendar_set_hawaiian": ("Calendar set to {choice}: the moon names each night — the pō "
-                              "mahina, its anahulu, and its counsel — in every language"),
-    "calendar_set_samoan": ("Calendar set to {choice}: the moon names each night by the American "
-                            "Samoa lunar calendar — Masina Fou to Masina Maunā — in every "
-                            "language"),
-    "calendar_set_chamorro": ("Calendar set to {choice}: the moon names each night by the Guam "
-                              "lunar calendar — Sinahen Håcha to Sinahi — in every language"),
-    "calendar_set_refaluwasch": ("Calendar set to {choice}: the moon names each night by the "
-                                 "CNMI lunar calendar, the CHamoru name with the Refaluwasch "
-                                 "beside it, in every language"),
-    "calendar_set_islamic": ("Calendar set to {choice}: the moon shows the Hijri date by the "
-                             "Umm al-Qura calendar, the coming month, and the next observance "
-                             "in every language"),
-    "calendar_set_hebrew": ("Calendar set to {choice}: the moon shows the Hebrew date, the "
-                            "coming month, and the next holiday in every language"),
-    "calendar_set_icelandic": ("Calendar set to {choice}: the moon shows the week of summer or "
-                               "winter, the month, and the named days and moons of the old "
-                               "Icelandic calendar in every language"),
-    "calendar_set_thai": ("Calendar set to {choice}: the moon shows its lunar date, the coming "
-                          "วันพระ, and the next festival in every language"),
-    "calendar_set_almanac": ("Calendar set to {choice}: the moon shows the Old Farmer's "
-                             "gardening rule and the day's solunar periods in every language"),
-    "calendar_auto": ("Calendar set to auto (chinese with --lang zh, japanese with ja, korean "
-                      "with ko, vietnamese with vi, thai with th, islamic with fa, ar, or ur, "
-                      "hebrew with he, icelandic with is; none otherwise)"),
-
+    "calendar_set_lunisolar": (
+        "Calendar set to {choice}: the moon shows its lunar date, solar "
+        "term, and next festival in every language"
+    ),
+    "calendar_set_hawaiian": (
+        "Calendar set to {choice}: the moon names each night — the pō "
+        "mahina, its anahulu, and its counsel — in every language"
+    ),
+    "calendar_set_samoan": (
+        "Calendar set to {choice}: the moon names each night by the American "
+        "Samoa lunar calendar — Masina Fou to Masina Maunā — in every "
+        "language"
+    ),
+    "calendar_set_chamorro": (
+        "Calendar set to {choice}: the moon names each night by the Guam "
+        "lunar calendar — Sinahen Håcha to Sinahi — in every language"
+    ),
+    "calendar_set_refaluwasch": (
+        "Calendar set to {choice}: the moon names each night by the "
+        "CNMI lunar calendar, the CHamoru name with the Refaluwasch "
+        "beside it, in every language"
+    ),
+    "calendar_set_islamic": (
+        "Calendar set to {choice}: the moon shows the Hijri date by the "
+        "Umm al-Qura calendar, the coming month, and the next observance "
+        "in every language"
+    ),
+    "calendar_set_hebrew": (
+        "Calendar set to {choice}: the moon shows the Hebrew date, the "
+        "coming month, and the next holiday in every language"
+    ),
+    "calendar_set_icelandic": (
+        "Calendar set to {choice}: the moon shows the week of summer or "
+        "winter, the month, and the named days and moons of the old "
+        "Icelandic calendar in every language"
+    ),
+    "calendar_set_thai": (
+        "Calendar set to {choice}: the moon shows its lunar date, the coming "
+        "วันพระ, and the next festival in every language"
+    ),
+    "calendar_set_almanac": (
+        "Calendar set to {choice}: the moon shows the Old Farmer's "
+        "gardening rule and the day's solunar periods in every language"
+    ),
+    "calendar_auto": (
+        "Calendar set to auto (chinese with --lang zh, japanese with ja, korean "
+        "with ko, vietnamese with vi, thai with th, islamic with fa, ar, or ur, "
+        "hebrew with he, icelandic with is; none otherwise)"
+    ),
     # `linecast hours`: the system of hours sunshine reads the day in.
     # The choices are typed as they are.  The zmanim are the halachic
     # times of day; the Gr"a and the Magen Avraham are two authorities,
@@ -1955,12 +2080,14 @@ CLI = {
     # Keep those words as they are, or as your language writes them.
     "hours_description": "Show or set the system of hours sunshine reads the day in",
     "hours_help_halachic": "the zmanim by the Gr\"a: sunrise to sunset in twelve, with the day's marks",
-    "hours_help_halachic_mga": ("the zmanim by the Magen Avraham: alot to tzeit, seventy-two "
-                                "minutes either side"),
+    "hours_help_halachic_mga": (
+        "the zmanim by the Magen Avraham: alot to tzeit, seventy-two minutes either side"
+    ),
     "hours_help_roman": "twelve horae by day, four vigiliae by night",
     "hours_help_japanese": "不定時法 — six koku of day and six of night, by the Edo bells",
-    "hours_help_islamic": ("the prayer times, Fajr to Isha, by the country's convention, and "
-                           "the fast in Ramadan"),
+    "hours_help_islamic": (
+        "the prayer times, Fajr to Isha, by the country's convention, and the fast in Ramadan"
+    ),
     "hours_help_islamic_hanafi": "the same, with the Hanafi Asr",
     "hours_help_islamic_shafii": "the same, with the Shafi'i Asr",
     # Each prayer-time convention's line: {name} is the body whose
@@ -1979,36 +2106,55 @@ CLI = {
     "hours_set_none": "Hours turned off; sunshine keeps the civil clock",
     # What sunshine shows once hours are set; {choice} is the choice, as
     # typed.
-    "hours_set_halachic": ("Hours set to {choice}: sunshine reads the day in the zmanim by the "
-                           "Gr\"a: twelve hours from sunrise to sunset, and the day's marks "
-                           "from alot to tzeit"),
-    "hours_set_halachic_mga": ("Hours set to {choice}: sunshine reads the day in the zmanim by "
-                               "the Magen Avraham: twelve hours from alot to tzeit, seventy-two "
-                               "minutes either side of the Sun"),
-    "hours_set_roman": ("Hours set to {choice}: sunshine reads the day in the twelve horae of "
-                        "the day and the four vigiliae of the night"),
-    "hours_set_japanese": ("Hours set to {choice}: sunshine reads the day in the six koku of day "
-                           "and night, 明六つ to 暮六つ, as the Edo bells struck them"),
-    "hours_set_islamic": ("Hours set to {choice}: sunshine reads the day in the prayer times, "
-                          "Fajr to Isha, by the country's convention, and the fast in Ramadan"),
-    "hours_set_swahili": ("Hours set to {choice}: sunshine reads the day in Swahili time: twelve "
-                          "hours from six in the morning and twelve from six in the evening, "
-                          "saa 1 asubuhi at seven"),
-    "hours_set_islamic_hanafi": ("Hours set to {choice}: sunshine reads the day in the prayer "
-                                 "times with the Hanafi school's later Asr"),
-    "hours_set_islamic_shafii": ("Hours set to {choice}: sunshine reads the day in the prayer "
-                                 "times with the Shafi'i school's Asr, whatever the country"),
+    "hours_set_halachic": (
+        "Hours set to {choice}: sunshine reads the day in the zmanim by the "
+        "Gr\"a: twelve hours from sunrise to sunset, and the day's marks "
+        "from alot to tzeit"
+    ),
+    "hours_set_halachic_mga": (
+        "Hours set to {choice}: sunshine reads the day in the zmanim by "
+        "the Magen Avraham: twelve hours from alot to tzeit, seventy-two "
+        "minutes either side of the Sun"
+    ),
+    "hours_set_roman": (
+        "Hours set to {choice}: sunshine reads the day in the twelve horae of "
+        "the day and the four vigiliae of the night"
+    ),
+    "hours_set_japanese": (
+        "Hours set to {choice}: sunshine reads the day in the six koku of day "
+        "and night, 明六つ to 暮六つ, as the Edo bells struck them"
+    ),
+    "hours_set_islamic": (
+        "Hours set to {choice}: sunshine reads the day in the prayer times, "
+        "Fajr to Isha, by the country's convention, and the fast in Ramadan"
+    ),
+    "hours_set_swahili": (
+        "Hours set to {choice}: sunshine reads the day in Swahili time: twelve "
+        "hours from six in the morning and twelve from six in the evening, "
+        "saa 1 asubuhi at seven"
+    ),
+    "hours_set_islamic_hanafi": (
+        "Hours set to {choice}: sunshine reads the day in the prayer "
+        "times with the Hanafi school's later Asr"
+    ),
+    "hours_set_islamic_shafii": (
+        "Hours set to {choice}: sunshine reads the day in the prayer "
+        "times with the Shafi'i school's Asr, whatever the country"
+    ),
     # {name} as hours_help_method's.
-    "hours_set_method": ("Hours set to {choice}: sunshine reads the day in the prayer times by "
-                         "the {name} convention, whatever the country"),
+    "hours_set_method": (
+        "Hours set to {choice}: sunshine reads the day in the prayer times by "
+        "the {name} convention, whatever the country"
+    ),
     "hours_auto": "Hours set to auto (swahili with --lang sw, else none)",
-
     # `linecast culture`: whose constellations the sky draws.  Each
     # culture's own line in --help is its name from SKY_CULTURES.  The
     # IAU is the International Astronomical Union; NAME is a
     # placeholder, as typed.
-    "culture_description": ("Show or set the sky culture the sky command draws: whose "
-                            "constellations and star names it uses"),
+    "culture_description": (
+        "Show or set the sky culture the sky command draws: whose "
+        "constellations and star names it uses"
+    ),
     "culture_help_none": "the IAU sky, whatever the language",
     "culture_help_auto": "clear the saved culture and follow the language",
     "culture_natural": "chinese with --lang zh; the IAU sky otherwise",
@@ -2019,8 +2165,10 @@ CLI = {
     # ("Norse").  Where your
     # grammar would bend the name, set it apart instead (in quotes,
     # after a colon), so it reads as it stands.
-    "culture_set": ("Culture set to {choice}: the sky draws the {title} constellations and star "
-                    "names in every language"),
+    "culture_set": (
+        "Culture set to {choice}: the sky draws the {title} constellations and star "
+        "names in every language"
+    ),
     "culture_auto": "Culture set to auto (chinese with --lang zh; the IAU sky otherwise)",
 }
 
@@ -2139,19 +2287,28 @@ DOCTOR = {
     # type; the set -g line is a tmux command.  A sentence after the
     # first follows it after joiner (below).
     "bidi_off": "not ordered (LINECAST_BIDI=off)",
-    "bidi_terminal_set": ("the terminal (LINECAST_BIDI=terminal) orders each piece and joins "
-                          "the letters, where linecast lays it out"),
-    "bidi_terminal_known": ("{terminal} orders each piece and joins the letters, where linecast "
-                            "lays it out"),
-    "bidi_misplaces": ("{terminal} draws what follows right-to-left text too far right, which "
-                       "linecast cannot correct: for Persian, Arabic, or Hebrew, use another "
-                       "terminal"),
-    "bidi_reads_backwards": ("if Persian, Arabic, or Hebrew reads backwards, the terminal's own "
-                             "bidi rendering is off: set LINECAST_BIDI=linecast"),
-    "bidi_linecast": ("linecast orders and joins the letters, and asks the terminal to draw "
-                      "them as sent"),
-    "bidi_tmux": ("inside tmux the request reaches the outer terminal only with 'set -g "
-                  "allow-passthrough on'"),
+    "bidi_terminal_set": (
+        "the terminal (LINECAST_BIDI=terminal) orders each piece and joins "
+        "the letters, where linecast lays it out"
+    ),
+    "bidi_terminal_known": (
+        "{terminal} orders each piece and joins the letters, where linecast lays it out"
+    ),
+    "bidi_misplaces": (
+        "{terminal} draws what follows right-to-left text too far right, which "
+        "linecast cannot correct: for Persian, Arabic, or Hebrew, use another "
+        "terminal"
+    ),
+    "bidi_reads_backwards": (
+        "if Persian, Arabic, or Hebrew reads backwards, the terminal's own "
+        "bidi rendering is off: set LINECAST_BIDI=linecast"
+    ),
+    "bidi_linecast": (
+        "linecast orders and joins the letters, and asks the terminal to draw them as sent"
+    ),
+    "bidi_tmux": (
+        "inside tmux the request reaches the outer terminal only with 'set -g allow-passthrough on'"
+    ),
     # Tides take their own units where they differ: "tides imperial
     # (TIDES_UNITS)", {units} and {source} as code.
     "tides_units": "tides {units} ({source})",

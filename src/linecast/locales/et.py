@@ -152,6 +152,7 @@ HELP = {
     "help_search": "otsi",
     "help_keys": "see loend",
     "help_quit": "välju",
+    "help_dew": "toggle dew point",
 }
 
 

@@ -112,6 +112,7 @@ HELP = {
     "help_search": "ara",
     "help_keys": "bu liste",
     "help_quit": "çık",
+    "help_dew": "toggle dew point",
 }
 
 

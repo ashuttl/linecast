@@ -136,6 +136,7 @@ HELP = {
     "help_search": "تلاش",
     "help_keys": "یہی فہرست",
     "help_quit": "باہر نکلیں",
+    "help_dew": "toggle dew point",
 }
 
 

@@ -153,6 +153,7 @@ HELP = {
     "help_search": "חיפוש",
     "help_keys": "רשימה זו",
     "help_quit": "יציאה",
+    "help_dew": "toggle dew point",
 }
 
 WEATHER = {

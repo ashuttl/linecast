@@ -159,6 +159,7 @@ HELP = {
     "help_search": "ieškoti",
     "help_keys": "šis sąrašas",
     "help_quit": "išeiti",
+    "help_dew": "toggle dew point",
 }
 
 

@@ -149,6 +149,7 @@ HELP = {
     "help_search": "بحث",
     "help_keys": "هذه القائمة",
     "help_quit": "خروج",
+    "help_dew": "toggle dew point",
 }
 
 WEATHER = {
