@@ -55,6 +55,13 @@ def failures(capfd):
     set_debug(False)
 
 
+def _over_cap(line):
+    """Whether a logged failure is only a MeteoAlarm JSON feed over the
+    cap. The runtime then reads the country's Atom feed, so the line
+    says which feed answered, not that none did."""
+    return "MeteoAlarm JSON feed failed" in line and "exceeds cap" in line
+
+
 def _today_span():
     today = date.today()
     return today, today + timedelta(days=1)
@@ -194,7 +201,7 @@ ALERT_FEEDS = [
 def test_alerts(failures, country, point, provider):
     from linecast.weather.alert_feeds import fetch_alerts
     alerts = fetch_alerts(*point, country_code=country, address={})
-    assert failures() == [], provider
+    assert [f for f in failures() if not _over_cap(f)] == [], provider
     assert isinstance(alerts, list)
     for alert in alerts:
         assert alert.get("event") or alert.get("headline"), alert
@@ -219,7 +226,7 @@ def test_meteoalarm_feed_is_placed(failures, country, slug):
     # as the runtime reads it: a JSON feed over the cap gives way to the
     # Atom feed, which says so in the log and is no failure
     feed = _fetch_feed(slug, 15)
-    assert [f for f in failures() if "exceeds cap" not in f] == []
+    assert [f for f in failures() if not _over_cap(f)] == []
     unplaced = {}
     for w in feed.get("warnings", []):
         for info in w.get("alert", {}).get("info", []):

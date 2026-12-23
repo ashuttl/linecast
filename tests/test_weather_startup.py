@@ -91,5 +91,13 @@ def test_ctrl_c_exits_without_traceback_or_waiting_for_providers(mode):
     """)
     assert proc.returncode == 130, proc.stderr
     assert proc.stderr == ""
-    # text=True translates the spinner's carriage return to a newline.
-    assert proc.stdout == ("\n\x1b[K" if mode == "--print" else "")
+    if mode != "--print":
+        assert proc.stdout == ""
+        return
+    # text=True translates the spinner's carriage returns to newlines. On
+    # a slow machine it draws a frame or more before the interrupt; what
+    # matters is that nothing else is printed and its line is cleared.
+    first, *frames, last = proc.stdout.split("\n")
+    assert first == ""
+    assert all("Loading" in frame for frame in frames), proc.stdout
+    assert last == "\x1b[K"
