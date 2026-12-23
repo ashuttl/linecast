@@ -11,6 +11,7 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 - Weather: The freezing line and the midnight lines stay in line with the rest of the hourly chart in terminals that draw braille wider than a character cell.
 - Weather: The forecast in words mentions gales up to a week ahead: "Rain on Thursday and Friday, heaviest on Thursday, with gusts to 54 mph." Before, it mentioned wind only in the next 24 hours.
 - Tides: A station more than 29 miles (46 km) away is shown with its distance, such as "Portland, ME (62 mi)", in the day view and `--oneline`. `--json` gives the distance to any station found for a place, as `station_distance`. By [@lulunac27a](https://github.com/lulunac27a) in [#180](https://github.com/ashuttl/linecast/pull/180).
+- Maps: The light on the terrain comes from the northwest. Before, it came from the southeast, and valleys could look like ridges.
 
 ## 2.15.1 — 2026-12-21
 

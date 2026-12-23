@@ -4,6 +4,7 @@ No network: the tile fetcher is monkeypatched to return synthetic
 terrarium-encoded PNGs (8-bit RGB, the real tiles' format).
 """
 
+import math
 import re
 import struct
 import zlib
@@ -114,6 +115,22 @@ class TestTerrainBuffer:
         b1 = build_terrain_buffer(rising, self.BBOX, 10, 6)[3][5]
         b2 = build_terrain_buffer(falling, self.BBOX, 10, 6)[3][5]
         assert b1 != b2
+
+    def test_light_comes_from_the_north_west(self):
+        # one cone, read at the same distance from its peak on every side,
+        # so the band and its colour are the same and only the light differs.
+        # Lit from below, as a south-east sun does, a valley reads as a ridge.
+        n, c = 41, 20
+        cone = [[3000.0 - 50.0 * math.hypot(x - c, y - c) for x in range(n)]
+                for y in range(n)]
+        buf = build_terrain_buffer(cone, (0.0, -0.5, 1.0, 0.5), n, n,
+                                   climate=[bytearray(n) for _ in range(n)])
+        side = {name: sum(buf[c + dy][c + dx]) for name, dx, dy in (
+            ("NW", -6, -6), ("NE", 6, -6), ("SE", 6, 6), ("SW", -6, 6),
+            ("N", 0, -8), ("E", 8, 0), ("S", 0, 8), ("W", -8, 0))}
+        assert max(side, key=side.get) == "NW", side
+        assert min(side, key=side.get) == "SE", side
+        assert min(side["N"], side["W"]) > max(side["S"], side["E"]), side
 
     def test_none_renders_background(self):
         elev = [[None] * 4 for _ in range(4)]

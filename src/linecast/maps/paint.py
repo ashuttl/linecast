@@ -263,13 +263,17 @@ def _hypso_band(e, fam=0):
             return c
     return stops[0][1]
 
-# A north-west sun 45° up, with two flanking lights a quarter turn to
-# either side: one azimuth lights every NW-SE ridge identically and
+# A north-west sun 45° up, with two flanking lights an eighth of a turn
+# to either side: one azimuth lights every NW-SE ridge identically and
 # drops every SE face into the same flat dark — the flanks are what let
 # a spur read differently from the ridge it leaves.  Weights sum to 1,
 # so the tonal range is the single sun's.
+#
+# Each is (weight, east, north).  The azimuths are compass bearings,
+# clockwise from north, so east is the sine and north the cosine; the
+# aspect they are set against below is measured from east.
 _ZENITH = math.radians(45.0)
-_SUNS = tuple((wgt, math.cos(math.radians(az)), math.sin(math.radians(az)))
+_SUNS = tuple((wgt, math.sin(math.radians(az)), math.cos(math.radians(az)))
               for wgt, az in ((0.55, 315.0), (0.225, 270.0), (0.225, 360.0)))
 
 
@@ -361,9 +365,9 @@ def build_terrain_buffer(elev, bbox, w, h, water=None, cover=None,
             cos_sl, sin_sl = math.cos(slope), math.sin(slope)
             ca, sa = math.cos(aspect), math.sin(aspect)
             shade = 0.0
-            for wgt, c_az, s_az in _SUNS:
-                s_ = cos_zen * cos_sl + sin_zen * sin_sl * (c_az * ca
-                                                            + s_az * sa)
+            for wgt, east, north in _SUNS:
+                s_ = cos_zen * cos_sl + sin_zen * sin_sl * (east * ca
+                                                            + north * sa)
                 if s_ > 0.0:
                     shade += wgt * s_
             shade = min(1.0, shade)

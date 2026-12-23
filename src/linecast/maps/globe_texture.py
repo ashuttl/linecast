@@ -677,9 +677,9 @@ def _digest(z, register):
     """What the baked bytes depend on, as one number in the file's name.
 
     The data the texture is carved from and, for the register that
-    paints colour, every ink it is carved with — so a terminal that
-    changes its theme misses the texture shaded for the old one
-    instead of painting last night's palette.
+    paints colour, every ink it is carved with and the light it is
+    shaded by — so a terminal that changes its theme misses the texture
+    shaded for the old one instead of painting last night's palette.
     """
     parts = [_FORMAT, z, register,
              _stat_key(data_path(f"globe_canvas_{z}.bin")),
@@ -692,7 +692,7 @@ def _digest(z, register):
         parts += [color_mode(), paint.HYPSO_FAMILIES,
                   paint.BATHY_STOPS, paint.LAKE_FILL,
                   style.COVER_COLOR, style.COVER_BLEND,
-                  BG_PRIMARY]
+                  BG_PRIMARY, paint._SUNS]
     return zlib.crc32(repr(parts).encode()) & 0xFFFFFFFF
 
 
