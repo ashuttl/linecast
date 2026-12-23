@@ -52,6 +52,7 @@ artifacts = ["src/linecast/data/*"]
 exclude = [
   "screenshots/",
   "scripts/",
+  "web/",
   ".github/",
   ".claude/",
   "get.sh",

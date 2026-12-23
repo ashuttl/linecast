@@ -11,3 +11,6 @@ build/
 # The recordings' 2x videos, for editing and for uploading to GitHub; the
 # README shows the GIFs.
 screenshots/*.mp4
+
+# The web port's data, built by web/bake
+web/data/

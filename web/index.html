@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>linecast</title>
+<meta name="claude:search" content="Weather, tides, the sun, the moon, a planetarium, radar and a globe, all on one clock and one place. Drag time along the strip at the bottom and every pane moves with it; click a pane to open it, and search for any town or star. A dial turns the picture from a terminal's blocks and dots into a fine one. A web port of the linecast terminal apps, an almanac in the manner of a Minitel.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="ink" aria-hidden="true"></canvas>
+<header>
+  <button id="home" title="All seven (Esc)">linecast</button>
+  <button id="place" title="Change place (/)"><span></span></button>
+  <time id="clock"></time>
+  <nav id="tabs" aria-label="Views"></nav>
+  <div class="tools">
+    <div id="dial" role="radiogroup" aria-label="Fineness of the picture"></div>
+    <button id="themes" title="Colors (T)">Colors</button>
+    <button id="help" title="Keys (?)">?</button>
+    <claude-comment></claude-comment><claude-share></claude-share>
+  </div>
+</header>
+<div id="bar" role="toolbar" aria-label="This view" hidden></div>
+<main id="desk"></main>
+<footer>
+  <div class="play">
+    <button id="play" title="Play time (p)">Play</button>
+    <button id="now" title="Back to now (space)">Now</button>
+  </div>
+  <div id="strip" tabindex="0" role="slider" aria-label="Time" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"></div>
+</footer>
+<div id="say" role="status" aria-live="polite"></div>
+<dialog id="search" aria-label="Find a place or a star"><form method="dialog"><input id="query" type="text" autocomplete="off" spellcheck="false" placeholder="A town, a star, or 43.66, -70.26" aria-label="Find"><ul id="found"></ul></form></dialog>
+<dialog id="sheet"><form method="dialog"><div id="sheetbody"></div><button class="close">Close</button></form></dialog>
+<p id="sorry" hidden>linecast needs WebGL 2 to draw, and this browser does not offer it.</p>
+<noscript>linecast draws with JavaScript and WebGL.</noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
