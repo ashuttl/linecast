@@ -339,6 +339,12 @@ class TestDiskCache:
                             [[(0, (1, 2, 3))]] * 4)
         assert globe_texture._load(1, "terrain") is None
 
+    def test_a_new_light_misses_the_cached_texture(self, tiny, monkeypatch):
+        # or an upgrade that moves the sun would draw the old shading
+        before = globe_texture._path(1, "terrain")
+        monkeypatch.setattr(paint, "_SUNS", ((1.0, 0.0, 1.0),))
+        assert globe_texture._path(1, "terrain") != before
+
     def test_a_short_file_is_rebaked_not_sampled(self, tiny):
         # a plane that came up short would not fail on load but on the
         # first frame that samples it, and on every frame after
