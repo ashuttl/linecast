@@ -958,7 +958,7 @@ class TestTheClockInTheSentence:
 
         # Snow that turns heavy later in the same night says the word once
         codes[21:25] = [71, 71, 71, 75]
-        hourly["weather_code"] = codes + [0]
+        hourly["weather_code"] = codes + [75]
         hourly["time"].append((dawn.replace(minute=0) + timedelta(hours=25))
                               .isoformat(timespec="minutes"))
         hourly["precipitation_probability"] = [70 if c else 0 for c in hourly["weather_code"]]
@@ -2470,6 +2470,25 @@ class TestRainAndSnowByTheHour:
             "Snow ending around 2am after about 3\u00a0inches more."
         assert self._prose(self.EVENING, [(0, 30)], snow=0.5) == \
             "Snow continuing through the night, about 12\u00a0inches more by tomorrow evening."
+
+    def test_the_last_hour_of_the_day_ahead_is_not_a_lasting_turn(self):
+        # Westbrook, December 24, 2026: rain all night, an hour of wet
+        # snow 24 hours off, and dry after it
+        def code(until):
+            return lambda hour: 73 if 24 <= hour < until else 63
+        rain = dict(prob=90, use_24h=False)
+        assert self._prose(self.AFTERNOON, [(0, 25)], code=code(25), **rain) == \
+            "Rain ending around 3pm tomorrow."
+        # One hour of snow and then rain again is no turn either
+        assert self._prose(self.AFTERNOON, [(0, 40)], code=code(25), **rain) == \
+            "Rain continuing through the day."
+        # Snow that goes on is
+        assert "becoming snow around 2pm tomorrow" in \
+            self._prose(self.AFTERNOON, [(0, 40)], code=code(40), **rain)
+        # A turn past the day ahead is left for later
+        assert self._prose(self.AFTERNOON, [(0, 40)],
+                           code=lambda hour: 73 if hour > 24 else 63, **rain) == \
+            "Rain continuing through the day."
 
     def test_snow_with_no_end_in_the_day_keeps_its_own_sentence(self):
         assert self._prose(self.EVENING, [(11, 30)], snow=0.5, use_24h=False) == \

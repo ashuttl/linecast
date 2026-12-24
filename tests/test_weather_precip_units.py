@@ -4,7 +4,7 @@ import re
 from datetime import datetime
 from types import SimpleNamespace
 
-from linecast.weather.daily import render_daily
+from linecast.weather.daily import day_codes, render_daily
 from linecast.weather.narrative import _past_precip_line
 
 _MM_PER_INCH = 25.4
@@ -146,11 +146,36 @@ class TestDailySnow:
     def test_ten_and_more_go_without_their_tenth(self):
         assert re.search(r"Snow 12″", _snow_row(30.5, 43.2, metric=False))
 
-    def test_a_flurry_in_a_day_of_rain_keeps_the_water(self):
+    def test_a_flurry_in_a_day_of_rain_is_a_day_of_rain(self):
         # 0.1 cm of snow in 15.7 mm of precipitation, the day coded as
-        # snow: its amount is the rain's, not "Snow 0.0″"
-        assert re.search(r"Snow 0\.62″", _snow_row(0.1, 15.7, metric=False))
-        assert re.search(r"Snow 16 ?mm", _snow_row(0.1, 15.7, metric=True))
+        # snow: neither "Snow 0.0″" nor the water under the snow's name
+        for metric, amount in ((False, r"0\.62″"), (True, "16 ?mm")):
+            row = _snow_row(0.1, 15.7, metric=metric)
+            assert re.search(f"Rain {amount}", row)
+            assert "now" not in row
+
+    def test_an_inch_of_snow_is_named_however_much_it_rains(self):
+        assert re.search(r"Snow 1\.0″", _snow_row(2.54, 40, metric=False))
+        assert re.search(r"Snow 2\.5 ?cm", _snow_row(2.5, 40, metric=True))
+        assert re.search(r"Rain 1\.6″", _snow_row(2.3, 40, metric=False))
+        assert re.search(r"Rain 40 ?mm", _snow_row(2.3, 40, metric=True))
+
+    def test_a_day_of_rain_is_named_by_its_heaviest_hour_of_rain(self):
+        assert self._mixed_day([61, 63, 61, 71]) == 63
+        assert self._mixed_day([61, 66, 75]) == 66
+
+    def test_wet_snow_with_no_rain_in_it_is_still_snow(self):
+        assert self._mixed_day([71, 73, 71]) == 73
+
+    @staticmethod
+    def _mixed_day(codes):
+        """The code of a day of `codes`, an inch of water in it and a
+        tenth of an inch of snow."""
+        data = {"daily": {"time": ["2026-12-25"], "weather_code": [max(codes)],
+                          "precipitation_sum": [1.0], "snowfall_sum": [0.1]},
+                "hourly": {"time": [f"2026-12-25T{h:02d}:00" for h in range(len(codes))],
+                           "weather_code": codes}}
+        return day_codes(data, _runtime(False))[0]
 
     def test_a_forecast_without_snowfall_keeps_the_water(self):
         # A forecast cached before the snowfall was asked for

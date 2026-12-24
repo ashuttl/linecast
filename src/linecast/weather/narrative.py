@@ -1388,7 +1388,7 @@ def _precip_partitives(lang):
     return forms
 
 
-def _peak_hour(run, amounts, codes, desc=None, open_ended=False):
+def _peak_hour(run, amounts, codes, desc=None, open_ended=False, horizon=None):
     """The hour in a run of precipitation worth naming on its own, or None.
 
     The peak is the hour with the most forecast, the tallest column of
@@ -1409,6 +1409,9 @@ def _peak_hour(run, amounts, codes, desc=None, open_ended=False):
     ice, ice to rain.  That is the news of a run whatever the ranks, but
     only where it holds.  Near freezing the hours flip between rain and
     snow, and a flip is not a turn.
+
+    A run may go on past the day ahead; `horizon` is the day's last hour.
+    The hours after it show whether a turn holds, and none is named there.
     """
     def amount(idx):
         return _at(amounts, idx) or 0
@@ -1434,12 +1437,14 @@ def _peak_hour(run, amounts, codes, desc=None, open_ended=False):
         """Where the run turns to snow, ice or water: its place in the run
         and the hour that names it, the wettest of the new weather, or
         None.  The new weather comes as three wet hours running, or as two
-        the run ends on; a run cut off by the day's window may turn in its
-        last hour.  Two hours of snow and then rain all night are a
+        the run ends on; a run cut off where the forecast stops may turn
+        in its last hour.  Two hours of snow and then rain all night are a
         wobble near freezing, and three hours of ice between the rain are
         the news."""
         wet = [(n, j) for n, (j, _) in enumerate(run) if n and phase(j)]
         for k, (n, _) in enumerate(wet):
+            if horizon is not None and run[n][1] > horizon:
+                break
             stretch = []
             for _, j in wet[k:]:
                 if phase(j) != to:
@@ -1459,6 +1464,11 @@ def _peak_hour(run, amounts, codes, desc=None, open_ended=False):
         n, i = min(turns)
         if desc is None or desc(i) != desc(first):
             return i, run[n][1]
+
+    if horizon is not None:
+        later = [h for h in later if h[1] <= horizon]
+        if not later:
+            return None
 
     def worth_naming(idx):
         """Whether an hour is a turn a person would mention: to another
@@ -1520,6 +1530,11 @@ def _peak_hour(run, amounts, codes, desc=None, open_ended=False):
     return i, dt
 
 
+# How many hours past the day ahead a run is followed, to learn whether it
+# stops there and whether a turn in its last hour holds.
+_LOOK_PAST = 3
+
+
 def _precip_parts(hourly, now, runtime, daily=None, after=None, current=None):
     """The precipitation sentence for the next 24 hours, and what it was
     built from, for the sentences that follow it: the run of wet hours,
@@ -1540,6 +1555,9 @@ def _precip_parts(hourly, now, runtime, daily=None, after=None, current=None):
     if len(window) < 2:
         return parts
     parts["window"] = window
+    horizon = window[-1][1]
+    day_ahead = len(window)
+    window = _hours_ahead(hourly, now, span=24 + _LOOK_PAST)
 
     def prob(idx):
         # A null probability or code is an hour that says nothing
@@ -1583,6 +1601,11 @@ def _precip_parts(hourly, now, runtime, daily=None, after=None, current=None):
             k += 1
         return run, None
 
+    def counted(run, end_n):
+        """The run's hours to count: all of one that ends, and only the
+        day ahead's of one still falling when the look past it stops."""
+        return run if end_n is not None else [h for h in run if h[1] <= horizon]
+
     def salience(run):
         heavy = any(_PRECIP_RANK.get(codes[i], 0) >= _HEAVY_RANK
                     or codes[i] in _FREEZING_CODES for i, _ in run if i < len(codes))
@@ -1609,7 +1632,7 @@ def _precip_parts(hourly, now, runtime, daily=None, after=None, current=None):
         to a part of the day and says no end, and rain that is likely
         says both, "from 3pm to 6pm"."""
         exact = hedge != "chance"
-        peak = _peak_hour(run, amounts, codes, desc, open_ended)
+        peak = _peak_hour(run, amounts, codes, desc, open_ended, horizon)
         # The hour whose noun the sentence opens with, for agreement.
         # What is falling now is named, however soon it turns: "heavy
         # drizzle now, becoming rain soon".
@@ -1692,13 +1715,13 @@ def _precip_parts(hourly, now, runtime, daily=None, after=None, current=None):
 
     if is_precip(first_idx):
         run, end_n = run_from(0)
-        parts["run"] = run
+        parts["run"] = counted(run, end_n)
         parts["salience"] = salience(run)
         if end_n is not None:
             end = window[end_n][1]
             parts["kind"] = "ending"
             parts["end"] = end
-            for i, dt in window[end_n + 1:]:
+            for i, dt in window[end_n + 1:day_ahead]:
                 if is_precip(i):
                     parts["next"] = (i, dt)
                     break
@@ -1718,7 +1741,7 @@ def _precip_parts(hourly, now, runtime, daily=None, after=None, current=None):
     # The chance then goes unsaid: the paragraph has better to say.
     leading = None
     n = 1
-    while n < len(window):
+    while n < day_ahead:
         i, dt = window[n]
         if not is_precip(i):
             n += 1
@@ -1734,7 +1757,7 @@ def _precip_parts(hourly, now, runtime, daily=None, after=None, current=None):
         return parts
 
     i, dt, run, end_n, best = leading
-    parts["run"] = run
+    parts["run"] = counted(run, end_n)
     parts["kind"] = "starting"
     parts["salience"] = salience(run)
     hedge = ("chance" if best < _PRECIP_CHANCE_BELOW
