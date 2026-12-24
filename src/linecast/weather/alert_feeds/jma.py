@@ -58,6 +58,12 @@ _JMA_WARNING_NAMES = {
     "36": ("Special Heavy Snow Warning", "大雪特別警報", "Extreme"),
     "37": ("Special High Wave Warning", "波浪特別警報", "Extreme"),
     "38": ("Special Storm Surge Warning", "高潮特別警報", "Extreme"),
+    "39": ("Special Landslide Warning", "土砂災害特別警報", "Extreme"),
+    # Urgent Warnings (\u5371\u967a\u8b66\u5831), Level 4 of 5: leave dangerous places now.
+    # Issued since 29 May 2026, between the warnings and the special ones.
+    "43": ("Urgent Heavy Rain Warning", "大雨危険警報", "Extreme"),
+    "48": ("Urgent Storm Surge Warning", "高潮危険警報", "Extreme"),
+    "49": ("Urgent Landslide Warning", "土砂災害危険警報", "Extreme"),
     # Warnings (\u8b66\u5831)
     "02": ("Blizzard Warning", "暴風雪警報", "Severe"),
     "03": ("Heavy Rain Warning", "大雨警報", "Severe"),
@@ -66,6 +72,7 @@ _JMA_WARNING_NAMES = {
     "06": ("Heavy Snow Warning", "大雪警報", "Severe"),
     "07": ("High Wave Warning", "波浪警報", "Severe"),
     "08": ("Storm Surge Warning", "高潮警報", "Severe"),
+    "09": ("Landslide Warning", "土砂災害警報", "Severe"),
     # Watches (\u6ce8\u610f\u5831)
     "10": ("Heavy Rain Watch", "大雨注意報", "Moderate"),
     "12": ("Heavy Snow Watch", "大雪注意報", "Moderate"),
@@ -84,9 +91,15 @@ _JMA_WARNING_NAMES = {
     "25": ("Icing Watch", "着氷注意報", "Moderate"),
     "26": ("Snow Accretion Watch", "着雪注意報", "Moderate"),
     "27": ("Other Watch", "その他の注意報", "Minor"),
+    "29": ("Landslide Watch", "土砂災害注意報", "Moderate"),
 }
 
-_JMA_ACTIVE = {"発表", "継続"}
+# Any other status is in force, as JMA's own page reads it.
+_JMA_LIFTED = "解除"
+
+# The file JMA's own page reads. The one before it, data/warning/, still
+# answers, but with what was in force on 28 May 2026.
+_JMA_WARNING_URL = "https://www.jma.go.jp/bosai/warning/data/r8/{office}.json"
 
 # Every JMA area, from the centers down to the municipalities: a name, an
 # English name, and a parent. A municipality's code is its JIS code with
@@ -251,51 +264,54 @@ def fetch(lat, lng, lang="en", address=None):
         key = office_code
     return _cached_feed(
         cache_dir("weather") / f"alerts_jp_{key}_{lang}.json",
-        f"https://www.jma.go.jp/bosai/warning/data/warning/{office_code}.json",
+        _JMA_WARNING_URL.format(office=office_code),
         lambda data: _parse_jma(data, office_code, area, lang), timeout=10)
 
 
 def _parse_jma(data, office_code, area, lang):
-    """An office's warning file as normalized alerts for the area."""
-    # both are null, not absent, when the office has nothing to say
-    headline = data.get("headlineText") or ""
-    report_dt = data.get("reportDatetime") or ""
+    """An office's warning file as normalized alerts for the area.
+
+    The file is a list of reports, the latest for each kind of hazard,
+    each with a headline and a time of its own.
+    """
     use_ja = lang == "ja"
 
-    rows = [a for t in data.get("areaTypes") or [] for a in t.get("areas") or []]
+    rows = []
+    for report in data:
+        warning = report.get("warning") or {}
+        for level in ("class10Items", "class15Items", "class20Items"):
+            rows += [(report, item) for item in warning.get(level) or []]
     mine = []
     if area:
-        mine = [r for r in rows if r.get("code") in area["codes"]]
-        if mine:
-            headline = _jma_headline_for(headline, area["names"])
+        mine = [r for r in rows if r[1].get("areaCode") in area["codes"]]
+    names = area["names"] if mine else None
     if not mine:
         # an area code's first two digits are its prefecture
-        mine = [r for r in rows if str(r.get("code", "")).startswith(office_code[:2])]
+        mine = [r for r in rows if str(r[1].get("areaCode", "")).startswith(office_code[:2])]
     rows = mine or rows
 
-    active_codes = set()
-    for row in rows:
-        for w in row.get("warnings") or []:
-            if w.get("status", "") in _JMA_ACTIVE and w.get("code") in _JMA_WARNING_NAMES:
-                active_codes.add(w["code"])
+    active = {}  # code -> the report it is in
+    for report, item in rows:
+        for kind in item.get("kinds") or []:
+            if kind.get("status") != _JMA_LIFTED and kind.get("code") in _JMA_WARNING_NAMES:
+                active.setdefault(kind["code"], report)
 
     alerts = []
-    seen = set()
-    # The codes are a set; within a severity, JMA's own numbering orders
-    # them, so the same warnings come out the same way every run.
-    for code in sorted(active_codes,
+    # Within a severity, JMA's own numbering orders the codes, so the
+    # same warnings come out the same way every run.
+    for code in sorted(active,
                        key=lambda c: (_SEVERITY_RANK[_JMA_WARNING_NAMES[c][2]], c)):
         en_name, ja_name, severity = _JMA_WARNING_NAMES[code]
         event = ja_name if use_ja else en_name
-        dedup_key = (event, severity)
-        if dedup_key in seen:
-            continue
-        seen.add(dedup_key)
+        # both are null, not absent, when the office has nothing to say
+        headline = active[code].get("headlineText") or ""
+        if names:
+            headline = _jma_headline_for(headline, names)
         alerts.append({
             "event": event,
             "headline": headline if use_ja else event,
             "description": headline,
-            "effective": report_dt,
+            "effective": active[code].get("reportDatetime") or "",
             "expires": "",
             "severity": severity,
             "url": "https://www.jma.go.jp/bosai/warning/",

@@ -18,6 +18,7 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 - Weather: A day that is mostly rain with a little snow is called rain in the daily forecast. Before, a single hour of snow could make it "Light snow, Snow 1.3″" when the 1.3″ was nearly all rain. A day is called snow when at least half of what falls is snow, or when an inch (2.5 cm) of snow is forecast.
 - Weather: The forecast in words no longer takes an hour of snow or rain at the end of its 24 hours for a lasting change.
 - Tides: A station more than 29 miles (46 km) away is shown with its distance, such as "Portland, ME (62 mi)", in the day view and `--oneline`. `--json` gives the distance to any station found for a place, as `station_distance`. By [@lulunac27a](https://github.com/lulunac27a) in [#180](https://github.com/ashuttl/linecast/pull/180).
+- Weather: Alerts in Japan are current again, and include the Level 4 and landslide warnings. The file linecast read stopped changing on May 28, 2026, so it showed that day's alerts and no new ones.
 - Maps: The light on the terrain comes from the northwest. Before, it came from the southeast, and valleys could look like ridges.
 
 ## 2.15.1 — 2026-12-21

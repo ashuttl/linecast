@@ -422,10 +422,11 @@ class TestJMAAlerts:
         self.data = _load("jma_warning_tokyo.json")
 
     def test_top_level_structure(self):
-        assert "headlineText" in self.data
-        assert "reportDatetime" in self.data
-        assert "areaTypes" in self.data
-        assert isinstance(self.data["areaTypes"], list)
+        assert isinstance(self.data, list)
+        for report in self.data:
+            assert "headlineText" in report
+            assert "reportDatetime" in report
+            assert "class10Items" in report["warning"]
 
     def test_parse_produces_normalized_alerts_en(self):
         from linecast.weather.alert_feeds import jma
@@ -455,14 +456,47 @@ class TestJMAAlerts:
         assert len(alerts) == 2
         # In Japanese mode, event names are localized and headline uses JMA headline text.
         assert alerts[0]["event"] == "大雨警報"
-        assert alerts[0]["headline"] == self.data["headlineText"]
-        assert alerts[0]["description"] == self.data["headlineText"]
+        assert alerts[0]["headline"] == self.data[0]["headlineText"]
+        assert alerts[0]["description"] == self.data[0]["headlineText"]
+
+    @staticmethod
+    def _report(*codes, status="発表"):
+        return [{"headlineText": "", "reportDatetime": "", "warning": {"class10Items": [
+            {"areaCode": "130010", "kinds": [{"code": c, "status": status} for c in codes]}]}}]
+
+    def test_the_file_read_is_the_one_jma_still_updates(self):
+        # data/warning/ still answers, frozen on 28 May 2026
+        _alerts, urls = self._alerts_with_urls(35.6764, 139.6500)
+        assert urls == ["https://www.jma.go.jp/bosai/warning/data/r8/130000.json"]
+
+    def test_level_4_and_landslide_warnings_are_known(self):
+        from linecast.weather.alert_feeds import jma
+        with answering(self._report("03", "09", "29", "39", "43", "48", "49")):
+            alerts = jma.fetch(35.68, 139.76, lang="ja")
+        assert [(a["event"], a["severity"]) for a in alerts] == [
+            ("土砂災害特別警報", "Extreme"), ("大雨危険警報", "Extreme"),
+            ("高潮危険警報", "Extreme"), ("土砂災害危険警報", "Extreme"),
+            ("大雨警報", "Severe"), ("土砂災害警報", "Severe"),
+            ("土砂災害注意報", "Moderate")]
+
+    def test_a_warning_lowered_to_a_watch_is_still_in_force(self):
+        from linecast.weather.alert_feeds import jma
+        with answering(self._report("10", status="警報から注意報")):
+            alerts = jma.fetch(35.68, 139.76, lang="en")
+        assert [a["event"] for a in alerts] == ["Heavy Rain Watch"]
+
+    def test_each_warning_has_the_headline_and_time_of_its_own_report(self):
+        # Asahikawa's file of 24 December 2026, cut to two cities: six
+        # reports, one with a watch in force and five that lift theirs.
+        from linecast.weather.alert_feeds import jma
+        with answering(_load("jma_warning_asahikawa.json")):
+            alerts = jma.fetch(43.94, 141.64, lang="ja")
+        assert [(a["event"], a["headline"], a["effective"]) for a in alerts] == [
+            ("風雪注意報", "留萌地方では、風雪に注意してください。", "2026-12-24T06:31:00+09:00")]
 
     def test_a_code_the_table_does_not_know_is_passed_over(self):
         from linecast.weather.alert_feeds import jma
-        data = {"headlineText": "", "reportDatetime": "", "areaTypes": [{"areas": [
-            {"code": "130010", "warnings": [{"code": c, "status": "発表"}
-                                            for c in ("21", None, "99", "24")]}]}]}
+        data = self._report("21", None, "99", "24")
         with answering(data):
             alerts = jma.fetch(35.68, 139.76, lang="en")
         assert [a["event"] for a in alerts] == ["Dry Air Watch", "Frost Watch"]
@@ -473,9 +507,7 @@ class TestJMAAlerts:
         # next listed the same watches differently.
         from linecast.weather.alert_feeds import jma
         codes = ["19", "16", "15", "14", "13", "12", "10"]
-        data = {"headlineText": "", "reportDatetime": "", "areaTypes": [{"areas": [
-            {"code": "130010", "warnings": [{"code": c, "status": "発表"} for c in codes]}]}]}
-        with answering(data):
+        with answering(self._report(*codes)):
             alerts = jma.fetch(35.68, 139.76, lang="en")
         assert [a["event"] for a in alerts] == [
             "Heavy Rain Watch", "Heavy Snow Watch", "Wind Snow Watch", "Thunderstorm Watch",
@@ -501,8 +533,8 @@ class TestJMAAlerts:
         assert [a["event"] for a in alerts] == ["Heavy Rain Warning", "High Wind Watch"]
 
     def test_a_file_with_no_area_in_the_prefecture_is_read_whole(self):
-        data = dict(self.data, areaTypes=[{"areas": [
-            a for t in self.data["areaTypes"] for a in t["areas"] if a["code"] == "140000"]}])
+        data = [dict(self.data[0], warning={"class10Items": [
+            a for a in self.data[0]["warning"]["class10Items"] if a["areaCode"] == "140000"]})]
         alerts, _urls = self._alerts_with_urls(35.6764, 139.6500, data=data)
         assert [a["event"] for a in alerts] == ["Heavy Rain Warning", "High Wind Watch"]
 
@@ -573,7 +605,7 @@ class TestJMAAreaFilter:
     def test_no_address_pools_the_whole_office(self):
         alerts, urls = self._alerts(None)
         assert len(alerts) == 4
-        assert alerts[0]["description"] == self.feed["headlineText"]
+        assert alerts[0]["description"] == self.feed[0]["headlineText"]
         assert not any(u.endswith("area.json") for u in urls)
 
     def test_an_unlisted_municipality_pools_the_whole_office(self):
