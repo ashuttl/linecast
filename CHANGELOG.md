@@ -4,6 +4,8 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 
 ## Unreleased
 
+- Weather: Alerts in Japan are current again, and include the Level 4 and landslide warnings. The file linecast read stopped changing on May 28, 2026, so it showed that day's alerts and no new ones.
+
 ## 2.15.1 — 2026-12-21
 
 - Install: Corrected the address in the README's curl command, which pointed to a GitHub account that does not exist.

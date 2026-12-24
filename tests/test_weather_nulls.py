@@ -241,8 +241,8 @@ def _load(name):
 class TestAlertFeedsWithNulls:
     def test_jma_with_a_null_headline_renders_and_serialises(self):
         data = _load("jma_warning_tokyo.json")
-        data["headlineText"] = None
-        data["reportDatetime"] = None
+        data[0]["headlineText"] = None
+        data[0]["reportDatetime"] = None
         alerts = _with_feed(data, lambda: alert_feeds.fetch_alerts(35.7, 139.7, "JP"))
         assert alerts
         assert all(alert["description"] == "" for alert in alerts)

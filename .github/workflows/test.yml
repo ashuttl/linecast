@@ -37,10 +37,10 @@ jobs:
         os: [ubuntu-latest]
         python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
         include:
-          # One macOS leg: the code carries BSD/%-I workarounds that only
-          # a Darwin runner actually exercises.
-          - os: macos-latest
-            python-version: "3.14"
+          # No macOS leg: GitHub's runners are too often unavailable, and
+          # a job that gets no runner fails the run and holds up a
+          # release. The code carries BSD/%-I workarounds that only a Mac
+          # exercises, so run the suite on one before releasing.
           # One Windows leg: console modes, USERPROFILE, and UTF-8 reads
           # only mean anything on a Windows runner. hermetic and smoke
           # stay POSIX-only (chmod 555, venv/bin/, shell scripts).
@@ -168,8 +168,6 @@ jobs:
           # The oldest interpreter the wheel claims to support.
           - os: ubuntu-latest
             python-version: "3.10"
-          - os: macos-latest
-            python-version: "3.14"
 
     steps:
       # The checkout is only here for the scripts. The wheel is installed
