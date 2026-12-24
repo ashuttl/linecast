@@ -22,6 +22,12 @@ def refused(code):
     return HTTPError(URL, code, "refused")
 
 
+@pytest.fixture
+def _no_stray_climate():
+    """The climate scale's own thread runs here; conftest.py stops it
+    everywhere else."""
+
+
 @pytest.fixture(autouse=True)
 def no_sleep():
     # One mock: the archive's pauses and the view's delay are both time.sleep.

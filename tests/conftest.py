@@ -287,3 +287,17 @@ def _no_stray_loads(_no_network):
         thread.join(5.0)
         if thread.is_alive():
             pytest.fail(f"the test left a {thread.name!r} thread running")
+
+
+@pytest.fixture(autouse=True)
+def _no_stray_climate(monkeypatch):
+    """A weather view opened without a climate scale does not go and get
+    one.
+
+    It asks the archive on a thread of its own, 20 seconds after it
+    opens. By then the test that opened it is long over, and the request
+    reaches whatever another test has put in place of the fetchers.
+    test_weather_climate_retry.py, which tests the asking, overrides this.
+    """
+    from linecast.weather.live import WeatherApp
+    monkeypatch.setattr(WeatherApp, "_start_climate", lambda self, delay=0: None)
