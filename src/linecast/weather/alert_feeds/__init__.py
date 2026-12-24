@@ -34,6 +34,9 @@ ALERTS_STALE = "stale"              # it did not; an older copy stands in
 ALERTS_UNAVAILABLE = "unavailable"  # it did not, and there is no copy
 ALERTS_UNSUPPORTED = "unsupported"  # linecast has no feed for the country
 
+# From good to bad, for a service read from more than one file
+_STATUS_RANK = {ALERTS_OK: 0, ALERTS_STALE: 1, ALERTS_UNAVAILABLE: 2}
+
 
 class AlertList(list):
     """The alerts, a list like any other, carrying how they were got.
@@ -77,6 +80,10 @@ def _note_alert_cache(cache_file, max_age, answered):
     one is the stale copy the fetch stood in with; no file is a failure
     with nothing to stand in, unless the provider `answered` and only
     the cache could not be written.
+
+    A service read from two files is noted twice, and the worse of the
+    two stands, or the older of two alike: with one file unread, an
+    empty list does not say that nothing is in force.
     """
     check = _ALERT_CHECK.get()
     if check is None:
@@ -87,14 +94,20 @@ def _note_alert_cache(cache_file, max_age, answered):
         mtime = None
     if mtime is None:
         if not answered:
-            check.update(status=ALERTS_UNAVAILABLE, fetched_at=None)
+            status, fetched_at = ALERTS_UNAVAILABLE, None
         else:
-            check.update(status=ALERTS_OK,
-                         fetched_at=_utc_iso(datetime.now(timezone.utc).timestamp()))
+            status, fetched_at = ALERTS_OK, _utc_iso(datetime.now(timezone.utc).timestamp())
     elif is_fresh(mtime, max_age):
-        check.update(status=ALERTS_OK, fetched_at=_utc_iso(mtime))
+        status, fetched_at = ALERTS_OK, _utc_iso(mtime)
     else:
-        check.update(status=ALERTS_STALE, fetched_at=_utc_iso(mtime))
+        status, fetched_at = ALERTS_STALE, _utc_iso(mtime)
+
+    def badness(status, fetched_at):
+        # the times are all UTC to the second, so the older sorts first
+        return -_STATUS_RANK[status], fetched_at or ""
+
+    if not check or badness(status, fetched_at) < badness(**check):
+        check.update(status=status, fetched_at=fetched_at)
 
 
 def _cached_feed(cache_file, url, parse, max_age=_ALERT_MAX_AGE, **kwargs):
@@ -151,7 +164,7 @@ def fetch_alerts(lat: float, lng: float, country_code: str = "", lang: str = "en
     feed = ALERT_FEEDS.get((country_code or "").upper())
     if feed is None:
         return AlertList(status=ALERTS_UNSUPPORTED)
-    check = {"status": ALERTS_OK, "fetched_at": None}
+    check: "dict[str, Any]" = {}
     token = _ALERT_CHECK.set(check)
     try:
         alerts = _trim_alerts(_drop_expired(feed.fetch(lat, lng, lang, address)))
