@@ -15,6 +15,10 @@ feed can look like a quiet day.  The `failures` fixture turns --debug
 on and reads the "<provider>: <operation> failed" lines that
 log_failure writes, and every test asserts there were none.
 
+A file its provider has stopped writing fails in neither way: it
+answers, in the right shape, with old news.  Where a feed says when it
+was last written, a test asks that too.
+
 TideCheck needs a key.  The conftest scrubs LINECAST_TIDECHECK_KEY so
 no test can lean on the user's; the live test reads
 LINECAST_LIVE_TIDECHECK_KEY instead and skips when it is unset.
@@ -208,6 +212,97 @@ def test_alerts(failures, country, point, provider):
 
 
 # ---------------------------------------------------------------------------
+# Alerts: the feeds are still being written
+# ---------------------------------------------------------------------------
+# JMA moved its warnings to a new file on 28 May 2026 and left the old
+# one up, so it went on answering with that day's warnings, and every
+# check above passed for seven months (#186). These ask how old the
+# newest entry is. The feeds here cover enough ground that something is
+# always being issued. The other services' answers can be empty for
+# weeks in fair weather, and nothing in them tells that from a feed
+# that has stopped; MeteoAlarm's are asked in the test below.
+
+
+def _jma_times(data):
+    # a list of reports; one report alone in the file JMA left behind
+    for report in data if isinstance(data, list) else [data]:
+        yield report.get("reportDatetime")
+
+
+def _cma_times(data):
+    from linecast.weather.alert_feeds.cma import _parse_cma_issuetime
+    body = data["data"]
+    for entry in (body.get("provinceAlarms") or []) + body["page"]["list"]:
+        issued = _parse_cma_issuetime(entry.get("issuetime"))
+        yield issued and f"{issued}+08:00"
+
+
+def _sachet_times(data):
+    from linecast.weather.alert_feeds.sachet import _sachet_datetime
+    for entry in data:
+        yield _sachet_datetime(entry.get("effective_start_time"))
+
+
+# provider: (module, the parser its raw answer goes to, the times in
+# that answer, the points to ask for, the most days between entries).
+# JMA's files are one to an office: four, from Hokkaido to Okinawa.
+WRITTEN_FEEDS = {
+    "JMA": ("jma", "_parse_jma", _jma_times,
+            [(43.06, 141.35), (35.68, 139.69), (31.60, 130.56), (26.21, 127.68)], 7),
+    "CMA": ("cma", "_parse_cma_data", _cma_times, [(39.90, 116.40)], 3),
+    # a point at sea, so that no alert's own file is fetched
+    "SACHET": ("sachet", "_sachet_feed", _sachet_times, [(0.0, 60.0)], 3),
+}
+
+
+def newest_entry(provider, monkeypatch, tmp_path):
+    """The latest time in what the runtime reads from a provider, or
+    None when it holds none."""
+    from importlib import import_module
+    from linecast._timefmt import from_iso
+    name, parser, times, points, _days = WRITTEN_FEEDS[provider]
+    feed = import_module(f"linecast.weather.alert_feeds.{name}")
+    parse, answers = getattr(feed, parser), []
+
+    def recorded(data, *args, **kwargs):
+        answers.append(data)
+        return parse(data, *args, **kwargs)
+
+    monkeypatch.setattr(feed, parser, recorded)
+    # only parsed alerts are cached, so a cached answer would show no times
+    monkeypatch.setenv("LINECAST_CACHE_DIR", str(tmp_path))
+    for point in points:
+        feed.fetch(*point, address={})
+    return max((from_iso(t) for data in answers for t in times(data) if t), default=None)
+
+
+@pytest.mark.parametrize("provider", WRITTEN_FEEDS)
+def test_alert_feed_is_still_written(failures, monkeypatch, tmp_path, provider):
+    newest = newest_entry(provider, monkeypatch, tmp_path)
+    assert failures() == []
+    assert newest, f"{provider}: no entry says when it was issued"
+    days = WRITTEN_FEEDS[provider][-1]
+    assert datetime.now(timezone.utc) - newest < timedelta(days=days), (
+        f"{provider}: nothing new since {newest.isoformat()}")
+
+
+# MeteoAlarm's feeds keep a warning for about six days past its end, so
+# a country with nothing in force has a feed that empties. One that
+# holds only warnings older than that has stopped.
+_METEOALARM_KEPT = timedelta(days=10)
+
+
+def meteoalarm_stopped(feed, now):
+    """When the last warning in a MeteoAlarm feed ended, if that is too
+    long ago for the feed to be still written; None for a live feed."""
+    from linecast.weather.alert_feeds import _alert_expiry
+    ends = [end for w in feed.get("warnings", [])
+            for info in w.get("alert", {}).get("info", [])
+            if (end := _alert_expiry(info))]
+    return max(ends) if ends and now - max(ends) > _METEOALARM_KEPT else None
+
+
+# ---------------------------------------------------------------------------
 # MeteoAlarm: every feed's warnings can still be placed
 # ---------------------------------------------------------------------------
 # A warning with no CAP polygon is matched by a geocode against the
@@ -227,6 +322,8 @@ def test_meteoalarm_feed_is_placed(failures, country, slug):
     # Atom feed, which says so in the log and is no failure
     feed = _fetch_feed(slug, 15)
     assert [f for f in failures() if not _over_cap(f)] == []
+    stopped = meteoalarm_stopped(feed, datetime.now(timezone.utc))
+    assert not stopped, f"{country}: the last warning in the feed ended {stopped}"
     unplaced = {}
     for w in feed.get("warnings", []):
         for info in w.get("alert", {}).get("info", []):
