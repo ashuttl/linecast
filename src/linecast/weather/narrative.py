@@ -266,7 +266,9 @@ def narrative_text(data, now, runtime=None, trace=None):
 
     `trace`, a list, collects every candidate sentence as a dict of its
     salience, hours from now, text, and whether it was chosen: how
-    `linecast prose` shows why a paragraph says what it says."""
+    `linecast prose` shows why a paragraph says what it says.  Chosen
+    entries carry their final contextual wording in paragraph order;
+    unchosen candidates keep their standalone preview."""
     if runtime is None:
         runtime = current_runtime(WeatherRuntime)
     daily = data.get("daily", {})
@@ -277,6 +279,7 @@ def narrative_text(data, now, runtime=None, trace=None):
     # sentence can be told what the one before it established: a
     # paragraph says "tomorrow" once and then carries it.
     candidates = []    # (salience, hours from now, anchor, build, rank, leaves)
+    trace_start = len(trace) if trace is not None else 0
 
     def hours(dt):
         return (dt - now).total_seconds() / 3600
@@ -393,9 +396,6 @@ def narrative_text(data, now, runtime=None, trace=None):
     if footnote is not None and footnote not in chosen:
         chosen.append(footnote)
     chosen.sort(key=lambda c: (c[1], c[4]))
-    if trace is not None:
-        for _, _, _, _, rank, _ in chosen:
-            trace[rank]["chosen"] = True
 
     # A sentence about the same later day as the one before it inherits
     # that day: "Gusts to 40 km/h tomorrow morning.  It will be 3° cooler
@@ -403,13 +403,22 @@ def narrative_text(data, now, runtime=None, trace=None):
     sentences = []
     previous = None
     said = set()
-    for _, _, anchor, build, _, leaves in chosen:
+    for _, _, anchor, build, rank, leaves in chosen:
         after = None
         if (previous is not None and anchor is not None
                 and anchor.date() == previous.date() and _names_the_day(previous, now)):
             after = previous
         said = _said_in(functools.partial(build, after), said, sentences)
+        if trace is not None:
+            entry = trace[trace_start + rank]
+            entry["chosen"] = True
+            entry["text"] = sentences[-1]
         previous = leaves if leaves is not None else previous
+
+    if trace is not None:
+        entries = trace[trace_start:]
+        trace[trace_start:] = [entries[rank] for _, _, _, _, rank, _
+                               in sorted(candidates, key=lambda c: (c[1], c[4]))]
 
     # Read as prose, so the sentences are punctuated as prose: a full stop
     # between sentences and at the end of the paragraph.  Which mark

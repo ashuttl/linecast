@@ -3,7 +3,7 @@ over a frozen set of forecasts."""
 
 import json
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 from io import StringIO
 from unittest import mock
 
@@ -11,7 +11,7 @@ import pytest
 
 from linecast import prose
 from linecast import __main__ as cli
-from linecast.weather.narrative import narrative_lines
+from linecast.weather.narrative import narrative_lines, narrative_text
 
 
 def _record(**overrides):
@@ -66,6 +66,76 @@ class TestTrace:
         assert lines[0].startswith("* 3")
         assert lines[1].startswith("  2")
         assert "week" in lines[1]
+
+    def test_chosen_trace_records_inherited_tomorrow_and_paragraph_order(self):
+        night = datetime(2026, 7, 15, 21, 0)
+        hours = [night + timedelta(hours=k) for k in range(26)]
+        codes = [0] * 17 + [61] * 4 + [0] * 5
+        data = {
+            "daily": {**_record()["data"]["daily"], "temperature_2m_max": [70, 72, 67]},
+            "hourly": {
+                "time": [h.isoformat(timespec="minutes") for h in hours],
+                "weather_code": codes,
+                "precipitation_probability": [90 if c else 0 for c in codes],
+            },
+        }
+        trace = []
+        paragraph = narrative_text(data, night, prose.runtime_for("en", False), trace=trace)
+
+        assert paragraph == (
+            "Tomorrow's high will be a bit cooler than today's. "
+            "Light rain from 14:00 to 18:00."
+        )
+        assert [t["text"] for t in trace if t["chosen"]] == [
+            "Tomorrow's high will be a bit cooler than today's",
+            "Light rain from 14:00 to 18:00",
+        ]
+        assert any(line.startswith("* ") and line.endswith("  Light rain from 14:00 to 18:00")
+                   for line in prose.trace_lines(trace))
+
+    def test_chosen_trace_records_period_elision_and_keeps_unchosen_preview(self):
+        noon = datetime(2026, 7, 15, 12, 0)
+        hours = [noon + timedelta(hours=k) for k in range(26)]
+        codes = [0] * 7 + [45] * 4 + [0] * 15
+        gusts = [10] * 8 + [42, 40] + [10] * 16
+        # Add a low-salience next-rain candidate alongside 4 higher-salience
+        # sentences so one candidate stays unchosen and keeps its preview.
+        data = {
+            "current": {
+                "temperature_2m": 40, "apparent_temperature": 30,
+                "relative_humidity_2m": 70, "wind_speed_10m": 18,
+                "wind_gusts_10m": 18, "weather_code": 0,
+            },
+            "daily": {
+                "time": ["2026-07-14", "2026-07-15", "2026-07-16", "2026-07-17", "2026-07-18"],
+                "sunrise": ["2026-07-14T05:40"] * 5,
+                "sunset": ["2026-07-14T20:55"] * 5,
+                "temperature_2m_max": [70, 78, 72, 72, 72],
+                "temperature_2m_min": [50, 51, 52, 52, 52],
+                "precipitation_sum": [0, 0, 0, 0, 0.5],
+                "precipitation_probability_max": [0, 0, 0, 0, 80],
+                "weather_code": [0, 0, 0, 0, 63],
+            },
+            "hourly": {
+                "time": [h.isoformat(timespec="minutes") for h in hours],
+                "weather_code": codes,
+                "wind_gusts_10m": gusts,
+            },
+        }
+        trace = []
+        paragraph = narrative_text(data, noon, prose.runtime_for("en", False), trace=trace)
+
+        chosen = [t["text"] for t in trace if t["chosen"]]
+        unchosen = [t["text"] for t in trace if not t["chosen"]]
+        assert chosen == [
+            "The wind is making it feel colder",
+            "Today's high will be 8° warmer than yesterday's",
+            "Fog this evening, clearing around 23:00",
+            "Gusts to 42\u00a0mph then",
+        ]
+        assert all(text in paragraph for text in chosen)
+        assert "this evening" not in chosen[-1]
+        assert unchosen and all(text not in paragraph for text in unchosen)
 
 
 class TestWindUnits:
