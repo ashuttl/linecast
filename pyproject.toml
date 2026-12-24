@@ -1,6 +1,6 @@
 [project]
 name = "linecast"
-version = "2.15.1"
+version = "2.15.2"
 description = "Weather, tides, the sun, the moon, maps, and a planetarium, in your terminal. The Old Farmer's Almanac meets Minitel."
 authors = [{name = "Andrew Shuttleworth Fowler"}]
 readme = "README.md"
