@@ -101,6 +101,24 @@ _JMA_LIFTED = "解除"
 # answers, but with what was in force on 28 May 2026.
 _JMA_WARNING_URL = "https://www.jma.go.jp/bosai/warning/data/r8/{office}.json"
 
+# Rivers are forecast one by one, in a file of their own for the whole
+# country: a row for each river with a report out, listing every
+# municipality it is for. Empty when no river is near flooding.
+_JMA_FLOOD_URL = "https://www.jma.go.jp/bosai/flood/data/r8/flood_xml.json"
+
+# A river code's first digit is its level -> (English name, Japanese
+# name, severity). The second says how it got there (22 is a warning
+# lowered to a watch), and 10 is a report that lifts the last one.
+_JMA_FLOOD_NAMES = {
+    "5": ("Special River Flood Warning", "氾濫特別警報", "Extreme"),
+    "4": ("Urgent River Flood Warning", "氾濫危険警報", "Extreme"),
+    "3": ("River Flood Warning", "氾濫警報", "Severe"),
+    "2": ("River Flood Watch", "氾濫注意報", "Moderate"),
+}
+
+# A report withdrawn as issued in error
+_JMA_WITHDRAWN = "取消"
+
 # Every JMA area, from the centers down to the municipalities: a name, an
 # English name, and a parent. A municipality's code is its JIS code with
 # two zeros after it; a big city split for warning purposes gets a part
@@ -254,6 +272,9 @@ def fetch(lat, lng, lang="en", address=None):
     municipality's when the address names one the office's file lists;
     otherwise every area's in the office's prefecture, pooled, or every
     area's in the file when none of its codes carry the prefecture.
+
+    The river floods come from a second file, cached on its own, so that
+    either one failing leaves the other's alerts standing.
     """
     office_code = _jma_office_for_coords(lat, lng, _jma_prefecture(address))
     area = _jma_area_for_address(address, office_code)
@@ -262,10 +283,15 @@ def fetch(lat, lng, lang="en", address=None):
         key = "-".join(area["codes"])
     else:
         key = office_code
-    return _cached_feed(
+    warnings = _cached_feed(
         cache_dir("weather") / f"alerts_jp_{key}_{lang}.json",
         _JMA_WARNING_URL.format(office=office_code),
         lambda data: _parse_jma(data, office_code, area, lang), timeout=10)
+    floods = _cached_feed(
+        cache_dir("weather") / f"alerts_jp_flood_{key}_{lang}.json",
+        _JMA_FLOOD_URL,
+        lambda data: _parse_jma_floods(data, office_code, area, lang), timeout=10)
+    return warnings + floods
 
 
 def _parse_jma(data, office_code, area, lang):
@@ -315,5 +341,44 @@ def _parse_jma(data, office_code, area, lang):
             "expires": "",
             "severity": severity,
             "url": "https://www.jma.go.jp/bosai/warning/",
+        })
+    return alerts
+
+
+def _parse_jma_floods(data, office_code, area, lang):
+    """The river file as normalized alerts for the area, or for the whole
+    office without one: an alert for each level in force, naming its
+    rivers, so that a reader among several does not get a band of them.
+    """
+    if not isinstance(data, list):
+        raise ValueError(f"JMA river file is a {type(data).__name__}, not a list")
+    use_ja = lang == "ja"
+
+    levels = {}  # level -> the reports at it
+    for report in data:
+        level = str((report.get("item") or {}).get("code") or "")[:1]
+        if level not in _JMA_FLOOD_NAMES or report.get("infoType") == _JMA_WITHDRAWN:
+            continue
+        if area:
+            mine = not set(area["codes"]).isdisjoint(report.get("class20Codes") or [])
+        else:
+            mine = office_code in (report.get("officeCodes") or [])
+        if mine:
+            levels.setdefault(level, []).append(report)
+
+    alerts = []
+    for level in sorted(levels, reverse=True):
+        en_name, ja_name, severity = _JMA_FLOOD_NAMES[level]
+        event = ja_name if use_ja else en_name
+        rivers = "、".join(dict.fromkeys(
+            r["riverName"] for r in levels[level] if r.get("riverName")))
+        alerts.append({
+            "event": event,
+            "headline": rivers if use_ja else event,
+            "description": rivers,
+            "effective": max(r.get("reportDatetime") or "" for r in levels[level]),
+            "expires": "",
+            "severity": severity,
+            "url": "https://www.jma.go.jp/bosai/flood/",
         })
     return alerts

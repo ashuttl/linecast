@@ -56,7 +56,7 @@ Fetched:
 - **Germany**. The DWD's warnings for the point through [Bright Sky](https://brightsky.dev/), in German or English.
 - **Norway**. [MET Norway's](https://api.met.no/weatherapi/metalerts/2.0/documentation) alerts for the point.
 - **Ireland**. [Met Éireann's](https://www.met.ie/) warnings, shown in the counties each one lists. Marine and environmental warnings list no counties and are shown everywhere.
-- **Japan**. The [JMA's](https://www.jma.go.jp/bosai/warning/) warnings from the nearest of its forecast offices in the prefecture, down to the municipality where the address names one. The event names are linecast's own table, in Japanese or English, with the JMA's headline as issued.
+- **Japan**. The [JMA's](https://www.jma.go.jp/bosai/warning/) warnings from the nearest of its forecast offices in the prefecture, down to the municipality where the address names one, and its [river flood forecasts](https://www.jma.go.jp/bosai/flood/) for the same place, with the rivers named. The event names are linecast's own table, in Japanese or English, with the JMA's headline as issued.
 - **Hong Kong**. The [Observatory's](https://www.hko.gov.hk/en/wxinfo/dailywx/warnsum.htm) warning summary for the territory, in English, simplified Chinese, or traditional Chinese.
 - **China**. The [CMA's](http://www.nmc.cn/) alarm list for the country, matched to the province. A Chinese reader gets the title as issued; otherwise an English name is put together from the type and the color.
 - **India**. [SACHET](https://sachet.ndma.gov.in/), the national aggregator. An alert is kept when the point is within its area plus 25 km, and is shown in the display language where the issuer wrote one, else in English.

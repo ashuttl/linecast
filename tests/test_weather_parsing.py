@@ -11,6 +11,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
+import pytest
+
 from conftest import answering
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -518,6 +520,8 @@ class TestJMAAlerts:
         urls = []
 
         def answer(url):
+            if url.endswith("flood_xml.json"):
+                return []
             urls.append(url)
             return None if url.endswith("area.json") else (data or self.data)
 
@@ -568,6 +572,8 @@ class TestJMAAreaFilter:
         urls = []
 
         def answer(url):
+            if url.endswith("flood_xml.json"):
+                return []
             urls.append(url)
             if url.endswith("area.json"):
                 return self.table if table is None else table
@@ -658,6 +664,122 @@ class TestJMAAreaFilter:
         from linecast.weather.alert_feeds.jma import _jma_headline_for
         headline = "落雷に注意してください。伊豆諸島南部では、高波に注意してください。"
         assert _jma_headline_for(headline, {"品川区"}) == "落雷に注意してください。"
+
+
+class TestJMARiverFloods:
+    """The river file, as the Wayback Machine has it from 2 June 2026 with
+    thirteen rivers at every level, and rows made after it."""
+
+    SHINAGAWA = {"city": "品川区", "ISO3166-2-lvl4": "JP-13"}
+
+    @staticmethod
+    def _river(name, code, *municipalities, office="130000", at="2026-09-15T16:30:00+09:00",
+               info="発表"):
+        return {"riverName": name, "riverCode": "830304000100", "reportDatetime": at,
+                "infoType": info, "item": {"code": code, "name": ""},
+                "officeCodes": [office], "class20Codes": list(municipalities)}
+
+    def _alerts(self, rivers, address=SHINAGAWA, lang="ja"):
+        from linecast.weather.alert_feeds import jma
+
+        def answer(url):
+            if url.endswith("area.json"):
+                return _load("jma_area_tokyo.json")
+            return rivers if url.endswith("flood/data/r8/flood_xml.json") else []
+
+        with answering(answer):
+            return jma.fetch(35.61, 139.73, lang=lang, address=address)
+
+    def test_a_real_day_in_a_suginami_street(self):
+        alerts = self._alerts(_load("jma_floods.json"),
+                              {"city": "杉並区", "ISO3166-2-lvl4": "JP-13"})
+        assert [(a["event"], a["description"], a["effective"]) for a in alerts] == [
+            ("氾濫危険警報", "善福寺川", "2026-06-03T07:10:00+09:00")]
+        assert self._alerts(_load("jma_floods.json")) == []
+
+    @pytest.mark.parametrize("point, expected", [
+        # Wakayama had a river out of its banks and another about to be
+        ((34.23, 135.17), [("Special River Flood Warning", "和歌山県古座川水系古座川"),
+                           ("Urgent River Flood Warning", "熊野川中流（日足区間）")]),
+        # a warning lowered to a watch (22) in Tokushima, and one lifted (10)
+        ((34.07, 134.56), [("River Flood Watch", "勝浦川水系勝浦川")]),
+        # Miyazaki's were all lifted
+        ((31.91, 131.42), []),
+    ])
+    def test_a_real_day_by_office(self, point, expected):
+        from linecast.weather.alert_feeds import jma
+        rivers = _load("jma_floods.json")
+        with answering(lambda url: rivers if url.endswith("flood_xml.json") else []):
+            alerts = jma.fetch(*point, lang="en")
+        assert [(a["event"], a["description"]) for a in alerts] == expected
+
+    def test_the_levels_are_named_and_graded(self):
+        rivers = [self._river(f"川{code}", code, "1310900")
+                  for code in ("10", "20", "31", "40", "53", "99", None)]
+        assert [(a["event"], a["severity"], a["description"]) for a in self._alerts(rivers)] == [
+            ("氾濫特別警報", "Extreme", "川53"), ("氾濫危険警報", "Extreme", "川40"),
+            ("氾濫警報", "Severe", "川31"), ("氾濫注意報", "Moderate", "川20")]
+        assert [a["event"] for a in self._alerts(rivers, lang="en")] == [
+            "Special River Flood Warning", "Urgent River Flood Warning",
+            "River Flood Warning", "River Flood Watch"]
+
+    def test_only_the_readers_municipality_hears_of_a_river(self):
+        rivers = [self._river("多摩川", "30", "1310900", "1320600"),
+                  self._river("荒川", "40", "1310800")]
+        assert [a["description"] for a in self._alerts(rivers)] == ["多摩川"]
+
+    def test_without_an_address_the_office_is_pooled(self):
+        rivers = [self._river("多摩川", "30", "1310900"),
+                  self._river("荒川", "40", "1310800"),
+                  self._river("太田川", "50", "3410000", office="340000")]
+        assert [a["description"] for a in self._alerts(rivers, address=None)] == ["荒川", "多摩川"]
+
+    def test_rivers_at_one_level_share_an_alert_with_the_latest_time(self):
+        rivers = [self._river("多摩川", "30", "1310900", at="2026-09-15T16:30:00+09:00"),
+                  self._river("目黒川", "31", "1310900", at="2026-09-15T18:10:00+09:00")]
+        [alert] = self._alerts(rivers)
+        assert alert["headline"] == alert["description"] == "多摩川、目黒川"
+        assert alert["effective"] == "2026-09-15T18:10:00+09:00"
+        assert alert["url"] == "https://www.jma.go.jp/bosai/flood/"
+
+    def test_a_withdrawn_report_is_not_in_force(self):
+        assert self._alerts([self._river("多摩川", "40", "1310900", info="取消")]) == []
+
+    def test_nulls_in_a_report_are_passed_over(self):
+        rivers = [self._river(None, "30", "1310900", at=None),
+                  {"item": None, "class20Codes": None}]
+        [alert] = self._alerts(rivers)
+        assert (alert["event"], alert["description"], alert["effective"]) == ("氾濫警報", "", "")
+
+    @staticmethod
+    def _checked(monkeypatch, tmp_path, failing):
+        """fetch_alerts for Tokyo with one of the two files refused."""
+        from linecast import _http
+        from linecast.weather import alert_feeds
+
+        def fetch_bytes(url, *args, **kwargs):
+            if failing in url:
+                raise OSError("refused")
+            if "flood" in url:
+                return json.dumps([TestJMARiverFloods._river("多摩川", "30", "1310900")]).encode()
+            return json.dumps(TestJMAAlerts._report("14")).encode()
+
+        monkeypatch.setenv("LINECAST_CACHE_DIR", str(tmp_path))
+        monkeypatch.setattr(_http, "fetch_bytes", fetch_bytes)
+        return alert_feeds.fetch_alerts(35.68, 139.76, "JP")
+
+    def test_either_file_failing_leaves_the_other_and_is_reported(self, monkeypatch, tmp_path):
+        alerts = self._checked(monkeypatch, tmp_path / "a", "flood")
+        assert [a["event"] for a in alerts] == ["Thunderstorm Watch"]
+        assert alerts.status == "unavailable"
+        alerts = self._checked(monkeypatch, tmp_path / "b", "warning")
+        assert [a["event"] for a in alerts] == ["River Flood Warning"]
+        assert alerts.status == "unavailable"
+
+    def test_both_files_answering_is_a_good_answer(self, monkeypatch, tmp_path):
+        alerts = self._checked(monkeypatch, tmp_path, "nothing")
+        assert [a["event"] for a in alerts] == ["River Flood Warning", "Thunderstorm Watch"]
+        assert alerts.status == "ok" and alerts.fetched_at
 
 
 # ---------------------------------------------------------------------------

@@ -245,7 +245,8 @@ def _sachet_times(data):
 
 # provider: (module, the parser its raw answer goes to, the times in
 # that answer, the points to ask for, the most days between entries).
-# JMA's files are one to an office: four, from Hokkaido to Okinawa.
+# JMA's files are one to an office: four, from Hokkaido to Okinawa. Its
+# river file is not timed here: it is empty when no river is high.
 WRITTEN_FEEDS = {
     "JMA": ("jma", "_parse_jma", _jma_times,
             [(43.06, 141.35), (35.68, 139.69), (31.60, 130.56), (26.21, 127.68)], 7),

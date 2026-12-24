@@ -37,6 +37,8 @@ def test_every_point_is_asked(monkeypatch, tmp_path):
     asked = []
 
     def answer(url):
+        if url.endswith("flood_xml.json"):
+            return []
         asked.append(url)
         day = 10 + len(asked)
         return {"reportDatetime": f"2026-12-{day}T09:00:00+09:00", "areaTypes": []}
