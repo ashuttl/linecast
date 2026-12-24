@@ -108,11 +108,32 @@ def _station_for_location(lat, lng, country_code, label="", model=None):
                 continue
             if station_id is not None:
                 return provider, station_id, plain_text(station_name)
+    
+        return _nearest_any_distance(lat, lng)
     finally:
         model.cancel()
     if unreachable is not None:
         raise unreachable
     return None, None, None
+
+def _nearest_any_distance(lat, lng):
+    """Return (provider, id, name) for the closest station at any distance."""
+    best = (None, None, None)
+    best_dist = float("inf")
+    for provider in PROVIDERS.values():
+        try:
+            candidates = provider.search("", [])
+        except Exception:
+            continue
+        for c in candidates:
+            try:
+                dist = haversine_nm(lat, lng, float(c["lat"]), float(c["lng"]))
+            except (KeyError, TypeError, ValueError):
+                continue
+            if dist < best_dist:
+                best_dist = dist
+                best = (provider, c["id"], plain_text(c.get("name", "")))
+    return best
 
 
 # Open-Meteo's model has the last word on every place, and asking it is
@@ -170,6 +191,19 @@ def _station_details(provider, station_id, station_name):
         meta_state = station_meta.get("state", "")
         if meta_name:
             station_name = f"{meta_name}, {meta_state}" if meta_state else meta_name
+    if (
+        lat is not None
+        and lng is not None
+        and station_meta
+        and "lat" in station_meta
+        and "lng" in station_meta
+    ):
+        try:
+            station_meta["dist_nm"] = haversine_nm(
+                lat, lng, float(station_meta["lat"]), float(station_meta["lng"])
+            )
+        except (TypeError, ValueError):
+            pass
     return station_meta, station_name, _station_tzinfo(station_meta)
 
 

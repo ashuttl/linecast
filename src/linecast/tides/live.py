@@ -167,7 +167,7 @@ class TidesApp(LocationMenu, _live.LiveApp):
         if station_id is None:
             return None
         station_meta, station_name, station_tz = _station_details(
-            provider, station_id, station_name)
+            provider, station_id, station_name, lat=place.lat, lng=place.lon)
         fetched = _fetch_station(provider, station_id, station_meta, station_tz, live=True)
         if not fetched[4]:
             return "failed"
@@ -689,7 +689,11 @@ def main():
                             station=station_name))
 
         station_meta, station_name, station_tz = _station_details(
-            provider, station_id, station_name)
+            provider, station_id, station_name,
+            lat=place[0] if place else None,
+            lng=place[1] if place else None,
+        )
+
         now_local = _station_now(station_meta)
         today = now_local.date()
 
@@ -708,6 +712,7 @@ def main():
             payload = build_payload(
                 station_name, runtime, now_local, preds, hilo_data,
                 station_id=station_id, source=provider.name, tz_name=tz_name,
+                dist_nm=station_meta.get("dist_nm") if station_meta else None,
             )
             print(_json.dumps(payload, ensure_ascii=False))
             return
@@ -718,9 +723,12 @@ def main():
             hilo_data = provider.hilo_range(
                 station_id, today - timedelta(days=1),
                 today + timedelta(days=1), station_tz)
-            line = tides_oneline(station_name, hilo_data or [],
-                                 _station_now(station_meta, hilo_data),
-                                 runtime)
+            line = tides_oneline(
+                station_name, hilo_data or [],
+                _station_now(station_meta, hilo_data),
+                runtime,
+                dist_nm=station_meta.get("dist_nm") if station_meta else None,
+            )
             spin.stop()
             emit(line)
             return
