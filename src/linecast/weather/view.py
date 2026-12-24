@@ -35,7 +35,8 @@ from linecast.weather.i18n import fmt_gusts, fmt_wind, felt_index, wmo_label, _s
 from linecast._i18n import FULL_DAY_NAMES
 from linecast.weather.alerts import alerts_notice, build_alert_modal, render_alerts_mapped
 from linecast.weather.daily import (
-    fmt_precip_amount, fmt_snow_amount, mostly_snow, render_daily_mapped,
+    day_codes, fmt_day_snow, fmt_precip_amount, fmt_snow_amount, mostly_snow,
+    render_daily_mapped,
 )
 from linecast.weather.day_chart import temperature_chip
 from linecast.weather.hourly import (
@@ -330,7 +331,7 @@ def _build_daily_tooltip(data, mouse_col, mouse_row, daily_start, daily_spans, c
     TBG = bg(*TOOLTIP_BG_RGB)
     TFG = fg(*TOOLTIP_TEXT_RGB)
     deg = "°"
-    code = day_value("weather_code", 0) or 0
+    code = _at(day_codes(data, runtime), i, 0) or 0
 
     # Every chip opens with the day it speaks for, in dim type.
     now_local = local_now(data) if now is None else now
@@ -370,10 +371,10 @@ def _build_daily_tooltip(data, mouse_col, mouse_row, daily_start, daily_spans, c
         # Full color here, unlike the hourly chip: the fade explains the
         # bar it sits under, and the daily rows have no such bar.  A snowy
         # day's amount is its snow, as the row gives it.
-        shown = (fmt_snow_amount(snow, runtime)
-                 if _precip_type(code) == "Snow" and mostly_snow(snow, total, runtime)
+        shown = (fmt_day_snow(snow, runtime)
+                 if _precip_type(code) == "Snow" and daily.get("snowfall_sum")
                  else fmt_precip_amount(total, runtime))
-        amount = f"{ink}{shown}{TFG}" if total > 0 else ""
+        amount = f"{ink}{shown}{TFG}" if total > 0 and shown else ""
         if prob > 0:
             odds = _s("chance_of", runtime, p=f"{ink}{fmt_percent(prob, runtime)}{TFG}",
                       what=_precip_kind_lower(code, runtime))

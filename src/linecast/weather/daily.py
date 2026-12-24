@@ -66,7 +66,8 @@ def render_daily_mapped(data, width, runtime=None, now=None):
     times = daily.get("time", [])
     hi_temps = daily.get("temperature_2m_max", [])
     lo_temps = daily.get("temperature_2m_min", [])
-    wmo_codes = daily.get("weather_code", [])
+    daily = {**daily, "weather_code": day_codes(data, runtime)}
+    wmo_codes = daily["weather_code"]
     cover_means = daily.get("cloud_cover_mean") or []
 
     lines = []
@@ -238,10 +239,10 @@ def _day_details(daily, i, runtime):
     snow_i = _at(daily.get("snowfall_sum"), i) or 0
     if precip_i >= (1 if runtime.metric else 0.04):
         ptype = _s(_precip_type(wmo_i), runtime)
-        if _precip_type(wmo_i) == "Snow" and mostly_snow(snow_i, precip_i, runtime):
+        if _precip_type(wmo_i) == "Snow" and daily.get("snowfall_sum"):
             # A snowy day's amount is the snow, as it lies, not the
             # water it melts to: "Snow 3.5″", not "Snow 0.50″"
-            precip_amt = fmt_snow_amount(snow_i, runtime)
+            precip_amt = fmt_day_snow(snow_i, runtime)
         elif runtime.metric:
             sep = _s("metric_unit_sep", runtime)
             precip_amt = f"{precip_i:.0f}{sep}{precip_unit_label(runtime)}"
@@ -432,6 +433,53 @@ def mostly_snow(snow, water, runtime):
     coded as snow for a flurry in a day of rain is still its rain."""
     melted = snow_water(snow, runtime)
     return melted > 0 and 2 * melted >= (water or 0)
+
+
+# With this much snow in it a day is called snow however much rain comes
+# with it: an inch, 2.5 cm.
+_SNOW_TO_NAME_CM = 2.5
+
+# The rain as hard as each kind of snow, for a day of rain whose hours
+# are not there to say how hard it rains.
+_RAIN_FOR_SNOW = {71: 61, 73: 63, 75: 65, 77: 61, 85: 80, 86: 82}
+
+
+def day_codes(data, runtime):
+    """Each day's weather code, with a day of rain called rain.
+
+    Open-Meteo gives a day the highest code among its hours, and snow's
+    codes are above rain's, so an hour of wet snow after an inch of rain
+    makes the whole day "Light snow".  A day coded as snow keeps its code
+    when the snow is at least half of the water (mostly_snow) or an inch
+    deep, and otherwise takes the highest code of its hours of rain or
+    ice.  With no such hour it is snow after all."""
+    daily, hourly = data.get("daily") or {}, data.get("hourly") or {}
+    codes = list(daily.get("weather_code") or [])
+    snowfall = daily.get("snowfall_sum")
+    if not snowfall:
+        # A forecast cached before the snowfall was asked for
+        return codes
+    for i, code in enumerate(codes):
+        water = _at(daily.get("precipitation_sum"), i) or 0
+        snow = _at(snowfall, i) or 0
+        depth_cm = snow if runtime.metric else snow * 2.54
+        if (code not in _RAIN_FOR_SNOW or not water or mostly_snow(snow, water, runtime)
+                or depth_cm >= _SNOW_TO_NAME_CM):
+            continue
+        day = _at(daily.get("time"), i)
+        wet = [c for t, c in zip(hourly.get("time") or [], hourly.get("weather_code") or [])
+               if day and str(t).startswith(day) and c is not None and c >= 51]
+        rain = [c for c in wet if c not in _RAIN_FOR_SNOW]
+        if rain:
+            codes[i] = max(rain)
+        elif not wet:
+            codes[i] = _RAIN_FOR_SNOW[code]
+    return codes
+
+
+def fmt_day_snow(snow, runtime):
+    """A snowy day's snow, or "" for less than the tenth it is given to."""
+    return fmt_snow_amount(snow, runtime) if snow >= 0.05 else ""
 
 
 def fmt_snow_amount(amount, runtime):

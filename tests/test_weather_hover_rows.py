@@ -416,6 +416,30 @@ def test_daily_chips_answer_for_each_part():
     assert f"\x1b[{row + 2};{a + 1}H" in raw["rain"]
 
 
+def test_daily_chips_call_a_day_of_rain_rain():
+    # Its row does, whatever the day's own code: an hour of snow in it
+    data = _hourly_data()
+    times = data["hourly"]["time"]
+    date = times[30][:10]
+    day = [t for t in times if t.startswith(date)]
+    data["hourly"]["weather_code"] = [
+        71 if t == day[-1] else 63 if t in day else 3 for t in times]
+    data["hourly"]["precipitation"] = [0.05 if t in day else 0.0 for t in times]
+    data["daily"] = {
+        "time": [times[0][:10], date, "2099-01-01"],
+        "temperature_2m_max": [50, 50, 50], "temperature_2m_min": [40, 40, 40],
+        "precipitation_sum": [0.0, 1.2, 0.0], "snowfall_sum": [0.0, 0.03, 0.0],
+        "precipitation_probability_max": [0, 90, 0], "weather_code": [3, 71, 3],
+        "wind_speed_10m_max": [5, 5, 5],
+    }
+    runtime = _runtime()
+    _, spans = render_daily_mapped(data, 120, runtime)
+    chips = {field: _plain(_build_daily_tooltip(data, a + 1, 1, 0, spans, 200, 40, runtime))
+             for field, (a, _) in spans[0]["cols"].items() if field in ("day", "rain")}
+    assert "Rain" in chips["day"]
+    assert "90% chance of rain" in chips["rain"] and "1.2″" in chips["rain"]
+
+
 def test_daily_rain_chip_says_through_the_day_for_all_day_rain():
     data = _hourly_data()
     times = data["hourly"]["time"]
