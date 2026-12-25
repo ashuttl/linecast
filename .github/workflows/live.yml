@@ -25,11 +25,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # What people have, and what they get next: a provider added on next
+  # is asked before it is released. One after the other, so that no
+  # provider is asked twice at once.
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        branch: [main, next]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ matrix.branch }}
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -65,18 +75,12 @@ jobs:
           fi
           echo "status=$status" >> "$GITHUB_OUTPUT"
 
-      # Kept for the next day's run to compare against.
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: live-report
-          path: ${{ runner.temp }}/report.txt
-          retention-days: 14
-
       # The newest finished run from at least 20 hours ago: yesterday's
       # scheduled run, whether this one is scheduled or started by hand.
       # A run started by hand an hour after a failure is not a second day.
       - name: Fetch the report from a day before
         id: earlier
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -85,7 +89,7 @@ jobs:
           run=$(gh run list --workflow live.yml --status completed --limit 30 \
                 --json databaseId,createdAt \
                 --jq "[.[] | select(.createdAt <= \"$cutoff\")][0].databaseId // empty")
-          if [ -n "$run" ] && gh run download "$run" --name live-report --dir "$RUNNER_TEMP/earlier"; then
+          if [ -n "$run" ] && gh run download "$run" --name "live-report-${{ matrix.branch }}" --dir "$RUNNER_TEMP/earlier"; then
               echo "url=${{ github.server_url }}/${{ github.repository }}/actions/runs/$run" >> "$GITHUB_OUTPUT"
           else
               echo "no earlier report; nothing can count as failing twice on this run"
@@ -93,7 +97,9 @@ jobs:
 
       - name: Open, update, or close the issue
         id: issue
+        if: always()
         env:
+          BRANCH: ${{ matrix.branch }}
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -101,6 +107,16 @@ jobs:
         run: >-
           sh scripts/live_issue.sh "${{ steps.probe.outputs.status }}"
           "$RUNNER_TEMP/report.txt" "$RUNNER_TEMP/earlier/report.txt"
+
+      # Kept for the next day's run to compare against. After the issue
+      # step, which adds a line when no test could run, and on a failure
+      # too: a day with no report is one that cannot count.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: live-report-${{ matrix.branch }}
+          path: ${{ runner.temp }}/report.txt
+          retention-days: 14
 
       - name: Report the result
         run: test "${{ steps.issue.outputs.failing }}" = 0

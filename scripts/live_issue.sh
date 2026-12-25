@@ -11,6 +11,9 @@
 # earlier report, which the workflow takes from a run a day or so
 # before. A first failure is a warning on the run and nothing more.
 #
+# BRANCH is the branch checked, main when unset; each has its own label,
+# and so its own issue.
+#
 # One issue carrying the live-check label is open while any test is
 # failing in that sense, titled with what is failing, and closed once
 # none is. While it stays open it is only touched when the set of
@@ -22,10 +25,17 @@
 # Writes failing=<count> to $GITHUB_OUTPUT when that is set.
 set -eu
 
-status=$1
+status=${1:-1}     # empty when the install failed and nothing was asked
 report=$2
+[ -e "$report" ] || : > "$report"
 earlier=${3:-}
+branch=${BRANCH:-main}
 label=live-check
+where=
+if [ "$branch" != main ]; then
+    label="live-check-$branch"
+    where=" on $branch"
+fi
 
 failed_lines() {
     # "FAILED tests/test_live_providers.py::test_x - reason" lines, the
@@ -43,8 +53,9 @@ trap 'rm -rf "$work"' EXIT
 
 failed_lines "$report" > "$work/now"
 if [ "$status" -ne 0 ] && [ ! -s "$work/now" ]; then
-    # pytest failed without naming a test: it could not start or collect
-    echo "FAILED (no test ran) - pytest exited with status $status" > "$work/now"
+    # pytest failed without naming a test: it could not start or collect.
+    # Said in the report too, where tomorrow's run will look for it.
+    echo "FAILED (no test ran) - pytest exited with status $status" | tee -a "$report" > "$work/now"
 fi
 
 : > "$work/earlier_ids"
@@ -97,7 +108,7 @@ fi
 # "Live check failing: photon_search and 2 more"
 name=$(ids < "$work/again" | sed -n '1s/^test_//p')
 [ -n "$name" ] || name=$(ids < "$work/again" | sed -n 1p)
-title="Live check failing: $name"
+title="Live check failing$where: $name"
 if [ "$failing" -gt 1 ]; then
     title="$title and $((failing - 1)) more"
 fi

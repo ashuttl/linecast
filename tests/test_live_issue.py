@@ -151,3 +151,19 @@ def test_pytest_failing_without_a_named_test_is_still_a_failure(run):
     calls, failing, _body, out = run(["no tests ran in 0.01s"], earlier=[])
     assert calls == [] and failing == "failing=0"
     assert "(no test ran)" in out
+
+
+def test_pytest_failing_without_a_named_test_two_days_running(run, tmp_path):
+    run(["no tests ran in 0.01s"], earlier=[])
+    yesterday = (tmp_path / "report.txt").read_text().splitlines()   # as it is kept
+    calls, failing, _body, _out = run(["no tests ran in 0.01s"], earlier=yesterday)
+    assert failing == "failing=1"
+    assert any(c.startswith("issue create") for c in calls)
+
+
+def test_another_branch_has_an_issue_of_its_own(run, monkeypatch):
+    monkeypatch.setenv("BRANCH", "next")
+    calls, _failing, _body, _out = run([PHOTON], earlier=[PHOTON])
+    created = next(c for c in calls if c.startswith("issue create"))
+    assert "Live check failing on next: photon_search" in created
+    assert "--label live-check-next" in created
