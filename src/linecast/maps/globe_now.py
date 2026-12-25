@@ -56,6 +56,9 @@ def attribution(lang="en"):
 # the mosaic ends at the mercator tile edge, like the elevation canvas
 _CLOUD_BBOX = (-180.0, -85.05, 180.0, 85.05)
 _REFRESH_S = 300     # trust a fetched index this long before re-asking
+# The mosaic is hourly. By this age its clouds are a good way from where
+# they are drawn, and none are drawn instead.
+_CLOUD_REACH_S = 6 * 3600
 
 # the mosaic's alpha feathers to nothing between about the 70th and
 # 72.6th parallels (measured; the ring's horizon, softened upstream).
@@ -295,7 +298,7 @@ def flat_lls(bbox, w, h):
 _cloud_lock = threading.Lock()
 # "missing": the tiles the canvas under "stamp" is still without, and
 # "short": how many stitches and mends in a row have left it so
-_cloud = {"stamp": None, "canvas": None, "checked": 0.0, "white": None,
+_cloud = {"stamp": None, "canvas": None, "time": None, "checked": 0.0, "white": None,
           "cover": None, "failures": 0, "missing": [], "short": 0}
 
 
@@ -370,8 +373,16 @@ def _provider():
 
 
 def peek():
-    """The stitched cloud canvas, or None — never the network."""
+    """The stitched cloud canvas, or None — never the network. None too
+    once its hour is long past: the sky has moved on, and the globe
+    would show it as the sky now."""
+    if _too_old(_cloud.get("time")):
+        return None
     return _cloud["canvas"]
+
+
+def _too_old(made):
+    return made is not None and time.time() - made > _CLOUD_REACH_S
 
 
 def stale():
@@ -393,8 +404,9 @@ def refresh(zoom, h, timeout=15):
     """Bring the canvas to the newest mosaic frame.  Blocking.
 
     Returns True when the canvas changed.  A canvas, once stitched, is
-    never dropped on failure — stale clouds over a live terminator beat
-    no clouds at all.  One stitched with tiles missing is mended under
+    never dropped on failure — clouds an hour or two old over a live
+    terminator beat no clouds at all, until peek() finds them too old.
+    One stitched with tiles missing is mended under
     the same frame: those tiles alone are asked for again, as often as
     stale() allows, and pasted in as they come.
     """
@@ -412,6 +424,11 @@ def refresh(zoom, h, timeout=15):
         _cloud["checked"] = time.time()
         _cloud["failures"] = 0
     if not frames:
+        return False
+    made = frames[-1].get("time")
+    if _too_old(made):
+        log_failure("maps/clouds", "satellite frame", LookupError("newest is old"),
+                    fallback="no cloud layer")
         return False
     z = _source_zoom(zoom, h)
     path = frames[-1]["path"]
@@ -449,7 +466,7 @@ def refresh(zoom, h, timeout=15):
         if held is not None and _cloud["canvas"] is not held:
             return False   # another refresh got there first
         if changed:
-            _cloud.update(stamp=(path, z), canvas=canvas, white=white, cover=cover)
+            _cloud.update(stamp=(path, z), time=made, canvas=canvas, white=white, cover=cover)
         _cloud["missing"] = missing
         if missing:
             _cloud["short"] = _cloud.get("short", 0) + 1 if held is not None else 1

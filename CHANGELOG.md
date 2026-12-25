@@ -29,6 +29,7 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 - Weather: A forecast more than three hours old is shown with the time it is from, and `--json` marks it `stale`. Before, only a forecast from an earlier day was.
 - Radar: When the newest picture is more than half an hour old, its age is shown instead of "now", and when it is more than two hours old another source is used where there is one.
 - Radar: Where the weather model has no temperature or wind, none is shown. Before, it was shown as 0°C or calm.
+- Maps: The globe's clouds are left out when the newest picture of them is more than six hours old.
 
 ## 2.15.2 — 2026-12-24
 

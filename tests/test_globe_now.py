@@ -1,5 +1,6 @@
 """Tests for the sky overlays: subsolar point, daylight, clouds, lights."""
 
+import time
 import types
 
 import pytest
@@ -210,9 +211,9 @@ class TestApply:
 
 
 class TestRefresh:
-    def _index(self, paths):
+    def _index(self, paths, ago=0):
         return {"host": "https://example.invalid",
-                "satellite": {"infrared": [{"time": 0, "path": p}
+                "satellite": {"infrared": [{"time": time.time() - ago, "path": p}
                                            for p in paths]}}
 
     TILE = (256, 256, bytearray((255, 255, 255, 200) * (256 * 256)))
@@ -242,6 +243,24 @@ class TestRefresh:
         del asked[:]
         assert globe_now.refresh(130.0, 208) is False
         assert asked == []
+
+    def test_clouds_from_hours_ago_are_not_the_sky_now(self, monkeypatch):
+        tiles = globe_now.tiles
+        hours = [7]
+        monkeypatch.setattr(globe_now, "_cloud",
+                            {"stamp": None, "canvas": None, "checked": 0.0})
+        monkeypatch.setattr(tiles, "fetch_index", lambda prov, timeout=15:
+                            self._index(["/v2/s/1"], ago=hours[0] * 3600))
+        asked = self._serve(monkeypatch)
+        assert globe_now.refresh(130.0, 208) is False
+        assert asked == [] and globe_now.peek() is None
+        hours[0] = 2
+        assert globe_now.refresh(130.0, 208) is True
+        assert globe_now.peek() is not None
+        # and a canvas kept through a long failure goes the same way
+        later = time.time() + 5 * 3600
+        monkeypatch.setattr(globe_now, "time", types.SimpleNamespace(time=lambda: later))
+        assert globe_now.peek() is None
 
     def test_a_missing_tile_is_asked_for_again_alone_and_pasted_in(self, monkeypatch):
         # the canvas kept its hole under the frame's stamp until the

@@ -961,8 +961,8 @@ def _get_clouds(zoom, hc, block):
     Blocking mode fetches only when no canvas exists at all, and never
     on the live loop, where every warm globe frame blocks: a frame must
     not wait on the network, and the whole view would stop dead for a
-    layer that is only the weather over it.  A stale canvas is still
-    this hour's, and a missing one is a planet without cloud for a few
+    layer that is only the weather over it.  A stale canvas is
+    still a few hours old at most, and a missing one is a planet without cloud for a few
     frames.  Live, freshening happens in the background and nudges a
     repaint when it lands.  Without a canvas the index is asked only as
     often as `globe_now.stale` allows, which after a failure is the
