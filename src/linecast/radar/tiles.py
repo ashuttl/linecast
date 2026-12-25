@@ -137,6 +137,16 @@ def fetch_index(provider: Provider, timeout: float = 15) -> dict[str, Any]:
     return index
 
 
+def index_answered(provider: Provider) -> bool:
+    """Whether the index in hand came from the service, now or within its
+    cache time, rather than being an older copy kept for want of one."""
+    path = _cache_dir(provider) / "weather-maps.json"
+    try:
+        return is_fresh(path.stat().st_mtime, _INDEX_TTL)
+    except OSError:
+        return False
+
+
 def _stale_index(path):
     """The last index we managed to keep, whatever its age, or None."""
     try:

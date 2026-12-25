@@ -45,6 +45,10 @@ from linecast._log import log_failure
 # rough lower-48 bounding box; IEM/NEXRAD coverage
 _CONUS = (-127.0, 23.0, -65.0, 50.0)
 
+# A tile source whose newest frame is older than this is stepped over.
+# Both make one every ten minutes, and an hour's gap is a bad morning.
+_STOPPED_S = 2 * 3600
+
 _REFRESH_S = 60  # how long a tile source trusts its frame list
 
 # Called from the refresh thread when a background index refresh changes
@@ -276,6 +280,12 @@ class _TileSource:
             self._refresh_in_background()
         return self._frames
 
+    def stopped(self) -> bool:
+        """Whether the newest frame is too old to be the weather now: a
+        service that has stopped, or an index kept from before."""
+        newest = max(f.time for f in self._frames)
+        return time.time() - newest.timestamp() > _STOPPED_S
+
     def satellite_frames(self) -> list[Frame]:
         self.current_frames()  # shares the index refresh
         return self._sat_frames
@@ -413,6 +423,7 @@ def _first_answering(kinds, n_frames, theme):
         tiled.append(kind)
     fanout = Fanout()
     asked = {}
+    behind = None
     for i, kind in enumerate(tiled):
         if kind not in asked:
             asked[kind] = fanout.submit(_tile_class(kind), theme)
@@ -420,10 +431,20 @@ def _first_answering(kinds, n_frames, theme):
             asked[tiled[i + 1]] = fanout.submit(_tile_class(tiled[i + 1]), theme)
         try:
             src = asked[kind].result()
-            if src.current_frames():
+            if not src.current_frames():
+                continue
+            if not src.stopped():
                 return src
+            log_failure(src.tag, "source", LookupError("newest frame is old"),
+                        fallback="next source")
+            behind = behind or src
         except Exception as exc:
             log_failure(_tile_class(kind).tag, "source", exc, fallback="next source")
+    # Old frames, which the header dates, are better than IEM's outside
+    # the lower 48, where an empty map would read as a dry day, and are
+    # all there is offline, where IEM could not be asked either.
+    if behind is not None and ("rv" in kinds or not tiles.index_answered(behind.provider)):
+        return behind
     return IEMSource(n_frames)
 
 

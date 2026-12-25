@@ -117,23 +117,30 @@ class Field:
         p10 = arr[j * nx + i + 1][t]
         p01 = arr[(j + 1) * nx + i][t]
         p11 = arr[(j + 1) * nx + i + 1][t]
+        if None in (p00, p10, p01, p11):
+            return None
         top = p00 + (p10 - p00) * tx
         bot = p01 + (p11 - p01) * tx
         return top + (bot - top) * ty
 
     def sample_temp(self, t, lon, lat):
+        """°C at a point, or None where the model has no value."""
         return self._bilinear(self.temp, t, lon, lat)
 
     def sample_wind(self, t, lon, lat):
-        """(speed_kmh, bearing_toward_deg) at a point."""
+        """(speed_kmh, bearing_toward_deg) at a point, or None where the
+        model has no value."""
         u = self._bilinear(self.u, t, lon, lat)
         v = self._bilinear(self.v, t, lon, lat)
+        if u is None or v is None:
+            return None
         speed = math.hypot(u, v)
         bearing = math.degrees(math.atan2(u, v)) % 360.0
         return speed, bearing
 
     def sample_gust(self, t, lon, lat):
-        """The gust speed in km/h at a point, or None in a field without."""
+        """The gust speed in km/h at a point, or None in a field without
+        gusts or where the model has no value."""
         if not self.gust:
             return None
         return self._bilinear(self.gust, t, lon, lat)
@@ -251,13 +258,13 @@ def fetch_field(bbox, timeout=10):
     temp, u, v, gust = [], [], [], []
     for point in results:
         h = point["hourly"]
-        temp.append([x if x is not None else 0.0
-                     for x in h["temperature_2m"]])
+        # a missing value stays None: 0 would be drawn as a frost or a calm
+        temp.append(list(h["temperature_2m"]))
         pu, pv = [], []
         for spd, wdir in zip(h["wind_speed_10m"], h["wind_direction_10m"]):
             if spd is None or wdir is None:
-                pu.append(0.0)
-                pv.append(0.0)
+                pu.append(None)
+                pv.append(None)
                 continue
             # meteorological direction is where wind comes *from*; the
             # vector (and our arrows) point where it is going
@@ -266,8 +273,7 @@ def fetch_field(bbox, timeout=10):
             pv.append(-spd * math.cos(rad))
         u.append(pu)
         v.append(pv)
-        gust.append([x if x is not None else 0.0
-                     for x in h["wind_gusts_10m"]])
+        gust.append(list(h["wind_gusts_10m"]))
 
     payload = {"lats": lats, "lons": lons,
                "times": results[0]["hourly"]["time"],
@@ -285,22 +291,23 @@ def build_temp_buffer(field, t_idx, bbox, graph_w, height_cells, alpha=0.5):
     minlon, minlat, maxlon, maxlat = bbox
     spy_h = height_cells * 2
     buf = []
+
+    def tint(lon, lat):
+        t = field.sample_temp(t_idx, lon, lat)
+        return None if t is None else lerp(BG_PRIMARY, interp_stops(TEMP_STOPS, t), alpha)
+
     from linecast.radar import window
     cam = window.camera(bbox, graph_w, height_cells)
     if cam is not None:
         for row in window.grid(cam, graph_w, spy_h):
-            buf.append([None if at is None else
-                        lerp(BG_PRIMARY, interp_stops(
-                            TEMP_STOPS, field.sample_temp(t_idx, at[1], at[0])),
-                            alpha) for at in row])
+            buf.append([None if at is None else tint(at[1], at[0]) for at in row])
         return buf
     for spy in range(spy_h):
         lat = maxlat - (spy + 0.5) / spy_h * (maxlat - minlat)
         row = []
         for x in range(graph_w):
             lon = minlon + (x + 0.5) / graph_w * (maxlon - minlon)
-            t = field.sample_temp(t_idx, lon, lat)
-            row.append(lerp(BG_PRIMARY, interp_stops(TEMP_STOPS, t), alpha))
+            row.append(tint(lon, lat))
         buf.append(row)
     return buf
 
@@ -327,7 +334,10 @@ def wind_overlays(field, t_idx, bbox, graph_w, height_cells,
                 if at is None:
                     continue
                 lat, lon = at
-            speed, bearing = field.sample_wind(t_idx, lon, lat)
+            wind = field.sample_wind(t_idx, lon, lat)
+            if wind is None:
+                continue
+            speed, bearing = wind
             color = wind_color(speed)
             if color is None:
                 continue

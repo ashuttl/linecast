@@ -18,14 +18,22 @@ from linecast.radar.sources import (
 
 UTC = datetime.timezone.utc
 
-_INDEX = {
-    "host": "https://h",
-    "radar": {
-        "past": [{"time": 1000, "path": "/p1"},
-                 {"time": 2000, "path": "/p2"}],
-        "nowcast": [{"time": 3000, "path": "/f1"}],
-    },
-}
+_T0 = int(time.time())
+
+
+def _made(ago=0):
+    """An index whose newest frame was made `ago` seconds ago."""
+    return {
+        "host": "https://h",
+        "radar": {
+            "past": [{"time": _T0 - ago - 1000, "path": "/p1"},
+                     {"time": _T0 - ago, "path": "/p2"}],
+            "nowcast": [{"time": _T0 - ago + 1000, "path": "/f1"}],
+        },
+    }
+
+
+_INDEX = _made()
 
 
 def _stub_index(by_provider):
@@ -212,6 +220,33 @@ class TestGetSource:
             tiles.fetch_index = original
         assert isinstance(src, IEMSource)
 
+    def _route(self, monkeypatch, by_provider, point, answered=True):
+        monkeypatch.setattr(tiles, "fetch_index", _stub_index(by_provider))
+        monkeypatch.setattr(tiles, "index_answered", lambda provider: answered)
+        return get_source(*point, 5)
+
+    LONDON, KANSAS = (51.5, -0.12), (38.5, -97.0)
+    OLD = _made(ago=5 * 3600)
+
+    def test_a_source_that_has_stopped_is_stepped_over(self, monkeypatch):
+        src = self._route(monkeypatch, {"lwxr": self.OLD, "rv": _INDEX}, self.LONDON)
+        assert isinstance(src, RainViewerSource)
+        src = self._route(monkeypatch, {"lwxr": self.OLD}, self.KANSAS)
+        assert isinstance(src, IEMSource)
+
+    def test_an_hours_gap_is_not_a_stop(self, monkeypatch):
+        src = self._route(monkeypatch, {"lwxr": _made(ago=3600), "rv": _INDEX}, self.LONDON)
+        assert isinstance(src, LibreWXRSource)
+
+    def test_old_frames_beat_an_empty_map(self, monkeypatch):
+        # IEM has nothing to draw over London
+        src = self._route(monkeypatch, {"lwxr": self.OLD, "rv": self.OLD}, self.LONDON)
+        assert isinstance(src, LibreWXRSource)
+
+    def test_offline_the_kept_frames_are_shown(self, monkeypatch):
+        src = self._route(monkeypatch, {"lwxr": self.OLD}, self.KANSAS, answered=False)
+        assert isinstance(src, LibreWXRSource)
+
     def test_theme_survives_the_fall_back_to_rainviewer(self):
         original = self._patch({"rv": _INDEX})
         try:
@@ -384,7 +419,7 @@ class TestTileSourceFrames:
 
     def test_stale_list_served_while_refresh_runs_in_background(self):
         newer = {"host": "https://h", "radar": {
-            "past": _INDEX["radar"]["past"] + [{"time": 2500, "path": "/p3"}],
+            "past": _INDEX["radar"]["past"] + [{"time": _T0 + 500, "path": "/p3"}],
             "nowcast": _INDEX["radar"]["nowcast"]}}
         gate, landed = threading.Event(), threading.Event()
         original, calls = self._counting_stub([_INDEX, newer], gate)

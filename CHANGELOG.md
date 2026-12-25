@@ -27,6 +27,8 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 - Tides: In Queensland, a gauge with no predictions for this year is no longer chosen as the nearest.
 - Weather, Tides, Radar: When a service cannot be reached, an old copy of the air quality, the waves, or the radar's temperature and wind is no longer shown as the present.
 - Weather: A forecast more than three hours old is shown with the time it is from, and `--json` marks it `stale`. Before, only a forecast from an earlier day was.
+- Radar: When the newest picture is more than half an hour old, its age is shown instead of "now", and when it is more than two hours old another source is used where there is one.
+- Radar: Where the weather model has no temperature or wind, none is shown. Before, it was shown as 0°C or calm.
 
 ## 2.15.2 — 2026-12-24
 

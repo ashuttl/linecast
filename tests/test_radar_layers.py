@@ -140,6 +140,29 @@ class TestFieldFetch:
         assert again.sample_gust(0, -70.0, 43.5) == pytest.approx(24.0)
 
 
+class TestMissingValues:
+    """A value the model does not have is not a zero, which would be
+    drawn as a frost or a calm."""
+    BOX = (-31.0, 43.0, -29.0, 44.0)   # its own, as fields are cached by it
+
+    @pytest.fixture
+    def field(self, monkeypatch):
+        from linecast.radar import layers
+        hourly = {"time": ["2026-09-28T00:00"], "temperature_2m": [None],
+                  "wind_speed_10m": [None], "wind_direction_10m": [90.0],
+                  "wind_gusts_10m": [None]}
+        monkeypatch.setattr(layers, "fetch_json",
+                            lambda url, timeout=10: [{"hourly": hourly}] * 60)
+        return layers.fetch_field(self.BOX)
+
+    def test_nothing_is_read_or_drawn(self, field):
+        from linecast.radar.ui import conditions_at
+        box = self.BOX
+        assert conditions_at(field, 0, {"temp", "wind"}, -30.0, 43.5, None) == []
+        assert wind_overlays(field, 0, box, 40, 12) == {}
+        assert {c for row in build_temp_buffer(field, 0, box, 8, 4) for c in row} == {None}
+
+
 class TestOldField:
     """The network is down and a kept field is all there is."""
 

@@ -218,6 +218,38 @@ class TestCompose:
         assert _strip_ansi(line).count(" ") >= 1
 
 
+class TestFrameAge:
+    """What the header says of a frame's age."""
+
+    @staticmethod
+    def _age(frame_min, behind_min, layer="radar"):
+        """The frame `frame_min` from the newest, itself `behind_min` old."""
+        from datetime import datetime, timedelta, timezone
+        from linecast.radar.view import frame_age
+        clock = datetime(2026, 12, 24, 12, 0, tzinfo=timezone.utc)
+        newest = clock - timedelta(minutes=behind_min)
+        return frame_age(newest + timedelta(minutes=frame_min), newest, layer, clock)
+
+    def test_the_newest_frame_is_now_while_it_is_recent(self):
+        assert self._age(0, 0) == self._age(0, 25) == ""
+        assert self._age(-20, 9) == "-20m"
+        assert self._age(-60, 9) == "-1h"
+        assert self._age(30, 9) == "+30m"
+
+    def test_an_old_one_is_not(self):
+        assert self._age(0, 45) == "-45m"
+        assert self._age(-20, 45) == "-65m"
+        assert self._age(0, 5 * 60 + 10) == "-5h"
+        assert self._age(0, 26 * 60) == "-26h"
+
+    def test_a_forecast_for_a_time_gone_by_is_behind_the_clock(self):
+        assert self._age(30, 45) == "-15m"
+
+    def test_the_hourly_clouds_are_given_longer(self):
+        assert self._age(0, 100, "sat") == ""
+        assert self._age(0, 240, "sat") == "-4h"
+
+
 class TestHeaderPlace:
     def test_a_wide_place_name_is_cut_by_cells(self, monkeypatch):
         """A place too long for the header is cut to the room there is,
@@ -233,6 +265,7 @@ class TestHeaderPlace:
         cols = 40
         runtime = RuntimeConfig(live=False, icons='plain', lang='ja', oneline=False)
         monkeypatch.setattr(radar, 'get_terminal_size', lambda: (cols, 24))
+        monkeypatch.setattr(radar, '_now', lambda: now)
         radar._frames.use(SimpleNamespace(attribution='LibreWXR', current_frames=lambda: [
             SimpleNamespace(time=now, future=False)]))
         monkeypatch.setattr(radar, '_get_basemap', lambda *a: SimpleNamespace(

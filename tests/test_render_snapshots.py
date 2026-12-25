@@ -348,6 +348,7 @@ class TestRadarSnapshot:
         from linecast.radar import warnings
 
         rf.use(self.Storm())
+        monkeypatch.setattr(radar, "_now", lambda: self.Storm().current_frames()[-1].time)
         monkeypatch.setattr(warnings, "covers", lambda bbox: False)
         monkeypatch.setattr(radar, "get_terminal_size", lambda: (80, 24))
         # the frame's time is written in the machine's zone; pin it at the

@@ -328,12 +328,16 @@ def conditions_at(field, t_idx, layers, lon, lat, runtime):
     """The condition layers' reading at a place: ["14°C", "↗ 12km/h",
     "gusts 31km/h"].  The arrow points where the wind blows, as the
     map's do, and is left off where the map draws none.  The gusts
-    come with the wind layer, where they blow harder than the wind."""
+    come with the wind layer, where they blow harder than the wind.  A
+    value the model does not have is left out."""
     parts = []
     if "temp" in layers:
-        parts.append(_degrees(field.sample_temp(t_idx, lon, lat), runtime))
-    if "wind" in layers:
-        speed, bearing = field.sample_wind(t_idx, lon, lat)
+        temp = field.sample_temp(t_idx, lon, lat)
+        if temp is not None:
+            parts.append(_degrees(temp, runtime))
+    wind = field.sample_wind(t_idx, lon, lat) if "wind" in layers else None
+    if wind is not None:
+        speed, bearing = wind
         shown = fmt_wind(runtime.wind_from_kmh(speed), runtime)
         parts.append(f"{arrow_toward(bearing)} {shown}" if speed >= CALM_KMH
                      else shown)

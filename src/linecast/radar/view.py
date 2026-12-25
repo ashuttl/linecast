@@ -29,6 +29,7 @@ Usage: radar [--location LAT,LNG | PLACE] [--zoom DEG] [--theme NAME]
 """
 
 import time as _time
+from datetime import datetime, timezone
 
 from linecast.terminal.color import fg, RESET
 from linecast.terminal.framebuffer import get_terminal_size
@@ -171,6 +172,35 @@ _place_width = 0
 
 def place_width():
     return _place_width
+
+
+# How far behind the clock the newest frame may be and still be called
+# now. A radar composite is a few minutes old when it is listed; the
+# cloud mosaic is made hourly, and listed up to an hour after that.
+_NOW_REACH_MIN = {"radar": 30, "sat": 180}
+
+
+def _now():
+    return datetime.now(timezone.utc)
+
+
+def frame_age(when, present, layer="radar", clock=None):
+    """How far a frame is from now, "-20m" or "+1h", or "" for the
+    newest one. The newest stands for now, and the others count from it,
+    as long as it is about now: a source that has stopped goes on
+    listing its last frames, and those count from the clock instead."""
+    clock = clock or _now()
+    reach = _NOW_REACH_MIN["sat" if layer == "sat" else "radar"]
+    late = (clock - present).total_seconds() / 60 > reach
+    delta = round((when - (clock if late else present)).total_seconds() / 60)
+    if delta == 0:
+        return ""
+    mag, sign = abs(delta), "-" if delta < 0 else "+"
+    if late and mag >= 120:
+        mag = round(mag / 60) * 60  # hours are near enough
+    # sat-mode frames sit whole hours back; "-9h" reads, "-540m" doesn't
+    return (f"{sign}{mag // 60}h" if mag >= 60 and mag % 60 == 0
+            else f"{sign}{mag}m")
 
 
 def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
@@ -401,12 +431,7 @@ def render_radar(lat, lon, location_name, zoom, play_frame=0, playing=True,
     panned = abs(lat - m_lat) > 1e-9 or abs(lon - m_lon) > 1e-9
     place = (panned_place(lat, lon, lang) if panned
              else location_name or f"{lat:.2f}, {lon:.2f}")
-    delta = round((when - present).total_seconds() / 60)
-    # sat-mode frames sit whole hours back; "-9h" reads, "-540m" doesn't
-    mag, sign = abs(delta), "-" if delta < 0 else "+"
-    span = (f"{sign}{mag // 60}h" if mag >= 60 and mag % 60 == 0
-            else f"{sign}{mag}m")
-    age = rs("now", lang) if delta == 0 else span
+    age = frame_age(when, present, layer) or rs("now", lang)
     tag = f" {rs('forecast', lang)}" if frame.future else ""
     if buffering:
         # spinner + frame-window progress while auto-play waits to start
