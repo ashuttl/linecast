@@ -50,7 +50,9 @@ from linecast.weather.style import (
 )
 from linecast.weather.alert_feeds import alert_source
 from linecast.weather.credits import observed_credit
-from linecast.weather.forecast import _at, local_now, forecast_date, FORECAST_SOURCE
+from linecast.weather.forecast import (
+    _at, local_now, forecast_date, forecast_is_old, forecast_made, FORECAST_SOURCE,
+)
 from linecast.weather.cover import _PRECIP_CODES, sky_condition
 from linecast.terminal.glyphs import arrow_toward
 from linecast._log import exits_on_user_error
@@ -427,26 +429,29 @@ def _build_daily_tooltip(data, mouse_col, mouse_row, daily_start, daily_spans, c
 
 
 def forecast_notice(data, runtime, live=False, fetching=False, failed_at=None):
-    """One line saying the forecast on screen is from an earlier day and
-    how to get a newer one, or None while it is today's.
+    """One line saying the forecast on screen is from an earlier day, or
+    from hours ago today, and how to get a newer one, or None while it
+    is current.
 
-    A forecast on screen from another day means every fetch since has
-    failed and the cache stood in (see forecast_is_todays).  The line
-    names the day, says a fetch is under way while one is, and after a
+    An old forecast on screen means every fetch since has failed and
+    the cache stood in (see forecast_is_old).  The line names the day,
+    and the time as well when the day is today, says a fetch is under way while one is, and after a
     failed one says when it failed, so a retry visibly did something.
     """
     made = forecast_date(data)
     if made is None:
         return None
     now_local = local_now(data)
-    if made == now_local.date():
+    if not forecast_is_old(data, now_local):
         return None
     if fetching:
         return f"{MUTED}{_s('forecast_fetching', runtime)}{RESET}"
     days_ago = (now_local.date() - made).days
-    if 1 <= days_ago <= 6:
+    if 0 <= days_ago <= 6:
         names = table_for(FULL_DAY_NAMES, runtime.lang)
         day = names[made.weekday()]
+        if days_ago == 0:
+            day += " " + fmt_time_dt(forecast_made(data), sentence_24h(runtime))
     else:
         day = made.isoformat()
     if failed_at is not None:

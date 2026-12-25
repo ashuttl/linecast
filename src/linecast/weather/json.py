@@ -12,7 +12,9 @@ from datetime import datetime
 from linecast.weather.cover import sky_condition
 from linecast.weather.i18n import _wmo_icons, wmo_label
 from linecast.weather.narrative import comparative_sentence, narrative_text
-from linecast.weather.forecast import FORECAST_SOURCE, _at, forecast_date, local_now, sun_crossings
+from linecast.weather.forecast import (
+    FORECAST_SOURCE, _at, forecast_is_old, local_now, sun_crossings,
+)
 from linecast.weather.alert_feeds import alert_source, alerts_status
 
 SCHEMA_VERSION = 1
@@ -139,10 +141,9 @@ def build_payload(data, location_name, country_code, runtime,
             computed = aqi_current.get("aqhi_source") == "computed"
             aqi_out["aqhi_source"] = FORECAST_SOURCE if computed else alert_source("CA")
 
-    # A forecast from an earlier day means every fetch since has failed and
-    # the cache stood in; the TUI says so under the header.
-    made = forecast_date(data)
-    stale = made is not None and made != now.date()
+    # An old forecast means every fetch since has failed and the cache
+    # stood in; the TUI says so under the header.
+    stale = forecast_is_old(data, now)
 
     return {
         "schema": SCHEMA_VERSION,

@@ -4,7 +4,7 @@ about it, and how a newer one is asked for (issue #68)."""
 import json
 import re
 import threading
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -14,7 +14,7 @@ import pytest
 from linecast.weather import live as _weather_live
 from linecast.weather import view as weather
 from linecast.weather import forecast as _forecast
-from linecast.weather.forecast import forecast_date, forecast_is_todays
+from linecast.weather.forecast import forecast_date, forecast_is_old, forecast_is_todays
 from linecast.weather.header import render_header
 from linecast.weather.narrative import comparative_sentence
 from linecast.weather.historical import HistoricalAverages
@@ -71,6 +71,28 @@ class TestForecastIsTodays:
                           return_value={"ok": 1}) as cached:
             assert _forecast.fetch_forecast(43.0, -70.0, runtime) == {"ok": 1}
         assert cached.call_args.kwargs["fresh"] is forecast_is_todays
+
+
+class TestForecastIsOld:
+    MORNING = {**FIXTURE, "current": {"time": "2026-03-05T00:30"}}
+
+    @pytest.mark.parametrize("hours, old", [(0, False), (2.5, False), (4, True), (20, True)])
+    def test_by_its_age(self, hours, old):
+        now = datetime(2026, 3, 5, 0, 30) + timedelta(hours=hours)
+        assert forecast_is_old(self.MORNING, now) is old
+
+    def test_a_new_day_makes_it_old_at_once(self):
+        just_before = {"daily": FIXTURE["daily"], "current": {"time": "2026-03-05T23:45"}}
+        assert not forecast_is_old(just_before, datetime(2026, 3, 5, 23, 59))
+        assert forecast_is_old(just_before, datetime(2026, 3, 6, 0, 1))
+
+    def test_not_without_a_time_to_go_by(self):
+        assert not forecast_is_old({"daily": FIXTURE["daily"]}, MADE)
+
+    def test_the_notice_gives_the_time_when_it_is_from_today(self):
+        with patch.object(weather, "local_now", return_value=datetime(2026, 3, 5, 23, 0)):
+            line = _strip(forecast_notice(self.MORNING, _runtime(use_24h=True)))
+        assert line.startswith("This forecast is from Thursday 00:30; a newer one")
 
 
 class TestForecastNotice:
@@ -228,8 +250,7 @@ class TestRetryKey:
              patch.object(_weather_live, "fetch_alerts", return_value=[]), \
              patch.object(_weather_live, "reverse_geocode", return_value=("", "US", {})), \
              patch.object(_weather_live, "fetch_aqi", return_value=None), \
-             patch.object(_forecast, "datetime") as dt:
-            dt.now.return_value = MADE
+             patch.object(_forecast, "local_now", return_value=MADE):
             app.on_action("r")
             app._worker.join(1.0)
         assert app.attempted is None

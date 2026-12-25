@@ -312,7 +312,7 @@ def test_the_refresh_asks_again_until_the_climate_arrives(no_sleep):
          patch.object(_weather_live, "fetch_alerts", return_value=[]), \
          patch.object(_weather_live, "fetch_aqi", return_value=None), \
          patch.object(_weather_live, "reverse_geocode", return_value=("", "US", {})), \
-         patch.object(_weather_live, "forecast_is_todays", return_value=True), \
+         patch.object(_weather_live, "forecast_is_old", return_value=False), \
          patch.object(_weather_live, "local_now", return_value=datetime(2026, 9, 18)), \
          patch.object(_weather_live, "fetch_historical", return_value="at last"):
         view._start_refresh()

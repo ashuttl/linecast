@@ -58,6 +58,32 @@ def forecast_is_todays(data) -> bool:
     return made is not None and made == local_now(data).date()
 
 
+# A forecast is asked for again after an hour. One this much older than
+# that has been missed more than once, and what it calls the
+# conditions now are not.
+_CURRENT_FOR = timedelta(hours=3)
+
+
+def forecast_made(data) -> "datetime | None":
+    """When the forecast was fetched, on the clock where it is for: its
+    current conditions' time.  None when the payload has none."""
+    try:
+        return datetime.fromisoformat(data["current"]["time"]).replace(tzinfo=None)
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def forecast_is_old(data, now=None) -> bool:
+    """Whether every fetch for some while has failed and the cache stood
+    in: the forecast is from an earlier day, or from hours ago today."""
+    now = now or local_now(data)
+    day = forecast_date(data)
+    if day is not None and day != now.date():
+        return True
+    made = forecast_made(data)
+    return made is not None and now - made > _CURRENT_FOR
+
+
 def wall_clock(data):
     """The forecast's timestamps as the clock on the wall reads them.
 

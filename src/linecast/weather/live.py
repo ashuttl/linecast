@@ -29,7 +29,7 @@ from linecast.weather.alert_feeds import ALERTS_UNAVAILABLE, AlertList, fetch_al
 from linecast.weather.credits import (
     alert_attribution, forecast_attribution, observation_attribution,
 )
-from linecast.weather.forecast import local_now, fetch_forecast, forecast_is_todays
+from linecast.weather.forecast import local_now, fetch_forecast, forecast_is_old
 from linecast.weather.air import apply_national_index, fetch_canada_aqhi, fetch_aqi
 from linecast.maps.search import Result
 from linecast.weather.location_menu import LocationMenu
@@ -163,8 +163,8 @@ class WeatherApp(LocationMenu, _live.LiveApp):
                         self.data = data
                     self.alerts, self.aqi = alerts, aqi
                     self.fetched = _t.monotonic()
-                    self.attempted = (None if forecast_is_todays(self.data)
-                                      else local_now(self.data))
+                    self.attempted = (local_now(self.data) if forecast_is_old(self.data)
+                                      else None)
         _live.nudge()
         # The refresh is also the climate scale's next chance: a
         # location that arrived without one keeps asking every interval.

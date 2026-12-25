@@ -134,8 +134,8 @@ WEATHER = {
     "today_short": "Bugün",
     # "{day} gününe ait" takes a weekday or an ISO date alike; a bare
     # "{day}'den" would need the suffix to agree with the day's vowels.
-    "forecast_stale": "Bu tahmin {day} gününe ait; daha yenisi alınamadı.",
-    "forecast_stale_at": "Bu tahmin {day} gününe ait; {time} itibarıyla daha yenisi alınamadı.",
+    "forecast_stale": "Bu tahmin eski ({day}); daha yenisi alınamadı.",
+    "forecast_stale_at": "Bu tahmin eski ({day}); {time} itibarıyla daha yenisi alınamadı.",
     "forecast_fetching": "Daha yeni tahmin alınıyor…",
     "loading": "Yükleniyor",
     "alerts_unavailable": "Uyarılar kontrol edilemedi.",
