@@ -4,6 +4,11 @@ from linecast._i18n import base_language
 from linecast._paths import cache_dir
 from linecast.weather.alert_feeds import _cached_feed
 
+# One page of the whole country's list. The service gives as many as are
+# asked for, the newest first, and a cold day has 1,700: a page too small
+# would leave out the older warnings, still in force, without a word.
+_CMA_URL = "http://www.nmc.cn/rest/findAlarm?pageNo=1&pageSize=5000"
+
 # Warning type names parsed from titles: Chinese -> English
 _CMA_WARNING_NAMES = {
     "台风": "Typhoon",
@@ -15,7 +20,7 @@ _CMA_WARNING_NAMES = {
     "高温": "Heat Wave",
     "干旱": "Drought",
     "雷电": "Thunderstorm",
-    "冰隹": "Hail",
+    "冰雹": "Hail",
     "霜冻": "Frost",
     "大雾": "Dense Fog",
     "霾": "Haze",
@@ -112,7 +117,7 @@ def fetch(lat, lng, lang="en", address=None):
     provinces = _cma_provinces_for_coords(lat, lng)
     return _cached_feed(
         cache_dir("weather") / f"alerts_cn_{provinces[0]}_{lang}.json",
-        "http://www.nmc.cn/rest/findAlarm?pageNo=1&pageSize=500",
+        _CMA_URL,
         lambda data: _parse_cma_data(data, provinces, lang), timeout=10)
 
 

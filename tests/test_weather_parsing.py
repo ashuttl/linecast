@@ -1011,6 +1011,13 @@ class TestLocationMatching:
         assert _parse_meteireann_dt("") == ""
         assert _parse_meteireann_dt(None) == ""
 
+    def test_cma_hail_has_an_english_name(self):
+        from linecast.weather.alert_feeds.cma import _parse_cma_data
+        data = {"data": {"page": {"list": [
+            {"alertid": "11000041600000_1", "title": "北京市气象台发布冰雹橙色预警",
+             "issuetime": "2026/12/24 09:00"}]}}}
+        assert [a["event"] for a in _parse_cma_data(data, ["11"])] == ["Orange Hail Warning"]
+
     def test_cma_severity_from_pic(self):
         from linecast.weather.alert_feeds.cma import _cma_severity_from_pic
         assert (_cma_severity_from_pic("https://image.nmc.cn/assets/img/alarm/p0005001.png")

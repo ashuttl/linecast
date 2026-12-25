@@ -20,6 +20,7 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 - Tides: A station more than 29 miles (46 km) away is shown with its distance, such as "Portland, ME (62 mi)", in the day view and `--oneline`. `--json` gives the distance to any station found for a place, as `station_distance`. By [@lulunac27a](https://github.com/lulunac27a) in [#180](https://github.com/ashuttl/linecast/pull/180).
 - Maps: The light on the terrain comes from the northwest. Before, it came from the southeast, and valleys could look like ridges.
 - Weather: Alerts in Japan include river floods, from watch to special warning, with the names of the rivers. By [@jmanuellb](https://github.com/jmanuellb) in [#191](https://github.com/ashuttl/linecast/pull/191).
+- Weather: Alerts in China include every warning in force. Before, on a day with more than 500 across the country, the older ones were left out. Hail warnings have an English name.
 
 ## 2.15.2 — 2026-12-24
 
