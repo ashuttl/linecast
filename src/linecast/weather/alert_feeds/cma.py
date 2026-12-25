@@ -28,6 +28,19 @@ _CMA_WARNING_NAMES = {
     "森林火险": "Forest Fire Risk",
     "雷雨大风": "Thunderstorm Gale",
     "强对流": "Severe Convection",
+    # the provinces' and the coast's own kinds, beside the national ones
+    "寒冷": "Cold",
+    "严寒": "Severe Cold",
+    "低温": "Low Temperature",
+    "降温": "Temperature Drop",
+    "低温凝冻": "Freezing Weather",
+    "道路冰雪": "Snow and Ice on Roads",
+    "海上大风": "Gale at Sea",
+    "海区大风": "Gale at Sea",
+    "海区大雾": "Fog at Sea",
+    "强季风": "Strong Monsoon",
+    "地质灾害": "Geological Hazard",
+    "山洪灾害": "Flash Flood",
 }
 
 # CMA color -> severity
