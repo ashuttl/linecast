@@ -26,7 +26,7 @@ def build_payload(station_name, runtime, now_local, predictions, hilo,
     Either may be None/empty — the payload degrades to nulls and [].
     dist_nm: how far the station is from the place, in nautical miles.
     """
-    from linecast.tides.chart import as_instant, hours_after, interp_height
+    from linecast.tides.chart import as_instant, has_height, hours_after, interp_height
     from linecast.tides.stations import _in_units
 
     predictions = predictions or []
@@ -70,7 +70,7 @@ def build_payload(station_name, runtime, now_local, predictions, hilo,
                     "height": round(convert(interp_height(t, predictions)), 2),
                 })
     now_height = (round(convert(interp_height(now_local, predictions)), 2)
-                  if predictions else None)
+                  if has_height(now_local, predictions) else None)
 
     return {
         "schema": SCHEMA_VERSION,

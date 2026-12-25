@@ -31,8 +31,7 @@ def tides_oneline(station_name, hilo_data, now_local, runtime, dist_nm=None):
         parts.append(f"{TEXT}{ts('no_data', runtime)}")
         return " ".join(parts) + RESET
 
-    # Find the next two tide events (from now onward), falling back to the
-    # last two if we're past all events.
+    # Find the next two tide events (from now onward)
     upcoming = [(dt, h, t) for dt, h, t in hilo_data if dt >= now_local]
     if len(upcoming) >= 2:
         events = upcoming[:2]
@@ -44,8 +43,10 @@ def tides_oneline(station_name, hilo_data, now_local, runtime, dist_nm=None):
         else:
             events = upcoming[:1]
     else:
-        # All past — show the last two
-        events = hilo_data[-2:]
+        # All past: the predictions have run out, and a time with no date
+        # beside it would read as today's
+        parts.append(f"{TEXT}{ts('no_data', runtime)}")
+        return " ".join(parts) + RESET
 
     use_24h = runtime.use_24h
 

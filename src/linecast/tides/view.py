@@ -48,6 +48,7 @@ from linecast.tides.chart import (
     as_instant,
     hours_after,
     hours_between,
+    has_height,
     interp_height,
     prepare_tide_window,
     render_day_label_line,
@@ -475,11 +476,14 @@ def render(station_id, station_name, station_meta=None, runtime=None,
 
     # --- interpolate predictions to graph columns, by the hours that pass ---
     col_heights = []
+    unknown = []  # columns the predictions do not reach
     w_from = as_instant(w_start)
     for x in range(graph_w):
         frac = (x + 0.5) / graph_w
         dt = w_from + timedelta(hours=frac * w_total)
         col_heights.append(interp_height(dt, w_preds))
+        if not has_height(dt, w_preds):
+            unknown.append(x)
 
     # --- now position ---
     now_offset = hours_between(w_start, now_local) * 3600
@@ -508,6 +512,9 @@ def render(station_id, station_name, station_meta=None, runtime=None,
     braille_rows = build_braille_curve(
         col_heights, graph_w, n_braille_rows, pad_frac=0.15, value_range=y_range,
     )
+    for row in braille_rows:
+        for x in unknown:
+            row[x] = ("\u2800", row[x][1])
 
     # --- extrema labels + y-axis labels ---
     extrema = _hilo_to_extrema(window, graph_w, runtime)
@@ -524,7 +531,7 @@ def render(station_id, station_name, station_meta=None, runtime=None,
 
     # --- now info for header ---
     now_info = None
-    if now_col is not None:
+    if now_col is not None and has_height(now_local, w_preds):
         now_height = interp_height(now_local, w_preds)
         h_display = runtime.convert_height(now_height)
         time_str = fmt_time_dt(now_local, use_24h=runtime.use_24h)

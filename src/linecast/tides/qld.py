@@ -157,7 +157,7 @@ def fetch_all_stations_qld(max_age: float = 30 * 86400) -> list[dict[str, Any]]:
     """
     params = urllib.parse.urlencode({
         "q": '"predicted interval data"',
-        "rows": "100",
+        "rows": "1000",
     })
     return fetch_json_cached(
         cache_dir() / "qld_stations.json", max_age, f"{QLD_BASE}/package_search?{params}",
@@ -213,6 +213,15 @@ def _station_record(station_name: str) -> dict[str, Any] | None:
     return legacy_station_for_slug(station_name)
 
 
+def _current_gauges():
+    """The gauges with predictions for this year. The portal keeps one it
+    no longer predicts for, with the years it had. All of them, should
+    none have this year: a new year's tables may be a few days late."""
+    gauges = fetch_all_stations_qld()
+    year = str(datetime.now(AEST).year)
+    return [g for g in gauges if year in (g.get("years") or {})] or gauges
+
+
 def find_nearest_station_qld(lat: float, lng: float) -> tuple[str | None, str | None]:
     """Find closest QLD tide gauge by haversine distance.
 
@@ -221,7 +230,7 @@ def find_nearest_station_qld(lat: float, lng: float) -> tuple[str | None, str | 
     """
     return nearest_station(
         cache_dir() / f"qld_station_{location_cache_key(lat, lng)}.json", lat, lng,
-        fetch_all_stations_qld, station_coords,
+        _current_gauges, station_coords,
         lambda s: (s["name"], s["name"]),
         tag="tides/qld",
     )

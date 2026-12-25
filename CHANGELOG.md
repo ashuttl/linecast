@@ -23,6 +23,8 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 - Weather: Alerts in China include every warning in force. Before, on a day with more than 500 across the country, the older ones were left out. Hail warnings have an English name.
 - Weather: Alerts in Canada no longer include ones that Environment Canada has ended.
 - Weather: Alerts in Japan and China that are more than a week old are shown with their date and a note that newer ones could not be checked.
+- Tides: When a station's predictions run out, the chart is blank from there on and no height is given for now. Before, the last height was drawn on as a flat line.
+- Tides: In Queensland, a gauge with no predictions for this year is no longer chosen as the nearest.
 
 ## 2.15.2 — 2026-12-24
 

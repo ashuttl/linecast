@@ -71,6 +71,22 @@ def interp_height(target_dt, predictions):
     return predictions[-1][1]
 
 
+# The coarsest predictions are hourly, so a moment this far past the last
+# is still within a sample of it.
+_SAMPLE_REACH = timedelta(hours=1)
+
+
+def has_height(target_dt, predictions):
+    """Whether the predictions reach a moment. interp_height gives the
+    nearest end's height outside them, which past the end of a year's
+    table would be a flat sea drawn as the tide."""
+    if not predictions:
+        return False
+    target = as_instant(target_dt)
+    return (as_instant(predictions[0][0]) - _SAMPLE_REACH <= target
+            <= as_instant(predictions[-1][0]) + _SAMPLE_REACH)
+
+
 def prepare_tide_window(predictions, hilo, start_dt, hours_shown=24):
     """Slice prediction data to a visible window starting at start_dt.
 
@@ -440,6 +456,8 @@ def build_tide_hover_tooltip(window, graph_col, mouse_row, chart_start, chart_en
 
     t_frac = graph_col / max(1, graph_w - 1)
     target_dt = hours_after(start_dt, t_frac * total_hours)
+    if not has_height(target_dt, predictions):
+        return ""
     height = interp_height(target_dt, predictions)
 
     tip_bg = bg(*TIP_BG_RGB)
