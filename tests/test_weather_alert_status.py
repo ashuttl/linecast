@@ -13,9 +13,11 @@ from unittest.mock import patch
 
 import pytest
 
+from conftest import answering
 from linecast import _cache, _http
 from linecast._runtime import WeatherRuntime
 from linecast.weather.json import build_payload
+from linecast.weather import alert_feeds
 from linecast.weather.alert_feeds import AlertList, alerts_status, fetch_alerts
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -179,6 +181,44 @@ class TestFetchStatus:
         assert (got, got.status) == ([], "ok")
 
 
+class TestFeedThatStopped:
+    """A service that answers with old news (#186): JMA's old file held
+    the warnings of 28 May 2026 for seven months, and none has an expiry."""
+
+    def _alert(self, days_ago, **more):
+        issued = datetime.now(timezone.utc) - timedelta(days=days_ago)
+        return {"event": "Dense Fog Advisory", "effective": _iso(issued), "expires": "",
+                "severity": "Minor", "description": "", "headline": "", "url": "", **more}
+
+    def _fetch(self, country, *alerts):
+        module = alert_feeds.ALERT_FEEDS[country].module
+        with patch(f"linecast.weather.alert_feeds.{module}.fetch", return_value=list(alerts)):
+            return fetch_alerts(35.7, 139.7, country, address={})
+
+    @pytest.mark.parametrize("country", ["JP", "CN"])
+    def test_old_news_is_stale_as_of_the_newest(self, country):
+        newest = self._alert(30)
+        got = self._fetch(country, self._alert(210), newest)
+        assert len(got) == 2        # still shown, with the note beside them
+        assert (got.status, got.fetched_at) == ("stale", newest["effective"])
+
+    def test_one_new_warning_shows_the_feed_is_written(self):
+        assert self._fetch("JP", self._alert(210), self._alert(1)).status == "ok"
+
+    def test_nothing_in_force_is_ok(self):
+        assert self._fetch("JP").status == "ok"
+
+    def test_a_service_that_gives_expiries_is_not_asked(self):
+        assert self._fetch("US", self._alert(30)).status == "ok"
+
+    def test_the_file_jma_left_behind(self):
+        data = json.loads((FIXTURES / "jma_warning_izu.json").read_text(encoding="utf-8"))
+        with answering(lambda url: [] if "flood" in url else data):
+            got = fetch_alerts(35.68, 139.69, "JP", address={})
+        assert got.status == "stale"
+        assert got.fetched_at == "2026-05-28T01:16:00+00:00"
+
+
 class TestJson:
     def _payload(self, alerts):
         data = json.loads((FIXTURES / "open_meteo_forecast.json").read_text(encoding="utf-8"))
@@ -243,6 +283,14 @@ class TestView:
         note = next(i for i, line in enumerate(lines) if "Alerts as of" in line)
         assert "Wind Advisory" in lines[note - 1]
         assert note - 1 in row_map and note not in row_map
+
+    def test_a_copy_older_than_a_week_is_named_by_its_date(self):
+        now = datetime.now(timezone.utc)
+        old, recent = now - timedelta(days=210), now - timedelta(days=2)
+        said, _ = self._render(AlertList(status="stale", fetched_at=_iso(old)))
+        assert f"Alerts as of {old.date().isoformat()};" in said
+        said, _ = self._render(AlertList(status="stale", fetched_at=_iso(recent)))
+        assert "Alerts as of" in said and recent.date().isoformat() not in said
 
     def test_the_note_never_costs_the_forecast(self):
         full, _ = self._render([], rows=24)

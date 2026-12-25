@@ -788,6 +788,9 @@ class TestJMARiverFloods:
         assert alerts.status == "unavailable"
 
     def test_both_files_answering_is_a_good_answer(self, monkeypatch, tmp_path):
+        from linecast.weather import alert_feeds
+        # the captures are months old, which would be reported (#186)
+        monkeypatch.setattr(alert_feeds, "_stopped_at", lambda *args: None)
         alerts = self._checked(monkeypatch, tmp_path, "nothing")
         assert [a["event"] for a in alerts] == ["River Flood Warning", "Thunderstorm Watch"]
         assert alerts.status == "ok" and alerts.fetched_at

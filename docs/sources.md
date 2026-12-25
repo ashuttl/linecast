@@ -47,12 +47,12 @@ Computed from:
 
 ## Alerts
 
-The country of the place shown decides the feed. Eleven countries have a feed of their own and thirty-five read MeteoAlarm; each has one feed, with no second behind it, save that MeteoAlarm publishes each country's in two forms. A country with no feed shows no alerts. Iran is one, since its meteorological organization (IRIMO) publishes no warning feed that linecast has found. When a feed cannot be reached, the last copy fetched stands in with a line saying when it is from, and with no copy the view says the alerts could not be checked; `--json` reports this as `alerts_status`. linecast does not translate the text of an alert.
+The country of the place shown decides the feed. Eleven countries have a feed of their own and thirty-five read MeteoAlarm; each has one feed, with no second behind it, save that MeteoAlarm publishes each country's in two forms. A country with no feed shows no alerts. Iran is one, since its meteorological organization (IRIMO) publishes no warning feed that linecast has found. When a feed cannot be reached, the last copy fetched stands in with a line saying when it is from, and with no copy the view says the alerts could not be checked; `--json` reports this as `alerts_status`. Japan's and China's alerts carry no expiry, so when the newest in force is more than a week old they are shown as an old copy is, with its date. linecast does not translate the text of an alert.
 
 Fetched:
 
 - **United States**. The [National Weather Service's](https://www.weather.gov/documentation/services-web-api) alerts for the point, in English. Only alerts whose status is Actual are shown, since the feed carries test messages.
-- **Canada**. [Environment Canada's](https://api.weather.gc.ca/) alerts within about 50 km of the point, in English or French.
+- **Canada**. [Environment Canada's](https://api.weather.gc.ca/) alerts within about 50 km of the point, in English or French. One marked as ended is left out.
 - **Germany**. The DWD's warnings for the point through [Bright Sky](https://brightsky.dev/), in German or English.
 - **Norway**. [MET Norway's](https://api.met.no/weatherapi/metalerts/2.0/documentation) alerts for the point.
 - **Ireland**. [Met Éireann's](https://www.met.ie/) warnings, shown in the counties each one lists. Marine and environmental warnings list no counties and are shown everywhere.

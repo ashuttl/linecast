@@ -1,7 +1,7 @@
 """Weather alert rendering."""
 
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from linecast.terminal import theme as _theme
 from linecast.terminal.box import centre, place
@@ -71,9 +71,14 @@ def alerts_notice(alerts, width, runtime=None, tz_name=""):
     if status == ALERTS_UNAVAILABLE:
         text = _s("alerts_unavailable", runtime)
     elif status == ALERTS_STALE:
-        when = _parse_alert_time(getattr(alerts, "fetched_at", None) or "", runtime, tz_name)
+        fetched_at = getattr(alerts, "fetched_at", None) or ""
+        when = _parse_alert_time(fetched_at, runtime, tz_name)
         if not when:
             return None
+        made = from_iso(fetched_at)
+        if datetime.now(made.tzinfo) - made > timedelta(days=6):
+            # a weekday alone would read as this week's
+            when = made.date().isoformat()
         text = _s("alerts_stale", runtime, when=when)
     else:
         return None

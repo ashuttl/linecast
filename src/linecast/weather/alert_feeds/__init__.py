@@ -6,7 +6,7 @@ imported when its country is first asked for; cap.py holds what the
 services that send CAP files share."""
 
 from contextvars import ContextVar
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any, NamedTuple
 
 from linecast._cache import is_fresh
@@ -30,7 +30,7 @@ _ALERT_MAX_AGE = 900
 # either a service saying nothing is in force or a service that could
 # not be asked, and the reader must be able to tell the two apart.
 ALERTS_OK = "ok"                    # the provider answered, now or within its cache time
-ALERTS_STALE = "stale"              # it did not; an older copy stands in
+ALERTS_STALE = "stale"              # it did not, or with old news; an older copy stands in
 ALERTS_UNAVAILABLE = "unavailable"  # it did not, and there is no copy
 ALERTS_UNSUPPORTED = "unsupported"  # linecast has no feed for the country
 
@@ -174,7 +174,25 @@ def fetch_alerts(lat: float, lng: float, country_code: str = "", lang: str = "en
         return AlertList(status=ALERTS_UNAVAILABLE)
     finally:
         _ALERT_CHECK.reset(token)
-    return AlertList(alerts, **check)
+    found = AlertList(alerts, **check)
+    stopped = _stopped_at(found, feed.reissued_days)
+    if found.status == ALERTS_OK and stopped:
+        # the service answered, but with old news: the copy is as of then
+        return AlertList(alerts, ALERTS_STALE, stopped.isoformat(timespec="seconds"))
+    return found
+
+
+def _stopped_at(alerts, days, now=None):
+    """When the newest of the alerts was issued, as an aware UTC
+    datetime, if that is more than `days` ago; None when it is not, when
+    none says, or when `days` is 0."""
+    if not days:
+        return None
+    now = now or datetime.now(timezone.utc)
+    issued = [when for a in alerts if (when := _utc(a.get("effective")))]
+    if not issued or now - max(issued) <= timedelta(days=days):
+        return None
+    return max(issued)
 
 
 def _alert_expiry(alert):
@@ -186,11 +204,15 @@ def _alert_expiry(alert):
     with no offset is taken as UTC: an hour or two out is a far smaller
     error than never expiring.
     """
-    expires = alert.get("expires") if isinstance(alert, dict) else None
-    if not isinstance(expires, str) or not expires:
+    return _utc(alert.get("expires")) if isinstance(alert, dict) else None
+
+
+def _utc(text):
+    """An alert's ISO 8601 time as an aware UTC datetime, or None."""
+    if not isinstance(text, str) or not text:
         return None
     try:
-        dt = from_iso(expires)
+        dt = from_iso(text)
     except ValueError:
         return None
     if dt.tzinfo is None:
@@ -242,6 +264,11 @@ class AlertFeed(NamedTuple):
     `names` has it for the display languages the service has one in, and
     `name` stands for the rest. `slug` names the country's feed at
     MeteoAlarm, which serves 35 countries from one module.
+
+    `reissued_days` is for a service whose alerts give no expiry but are
+    issued again while they last: when the newest in force is older than
+    this, the feed has stopped, whatever it answers. JMA's did in May
+    2026 and went on answering for seven months (#186). 0 is no limit.
     """
 
     name: str
@@ -249,6 +276,7 @@ class AlertFeed(NamedTuple):
     module: str
     names: "dict[str, str] | None" = None
     slug: str = ""
+    reissued_days: int = 0
 
     def source(self, lang: str = "en") -> str:
         """The service's name for a reader in `lang`."""
@@ -295,11 +323,11 @@ ALERT_FEEDS = {
                     {"no": "Meteorologisk institutt"}),
     "IE": AlertFeed("Met Éireann", "https://prodapi.metweb.ie/", "meteireann"),
     "JP": AlertFeed("Japan Meteorological Agency", "https://www.jma.go.jp/", "jma",
-                    {"ja": "気象庁"}),
+                    {"ja": "気象庁"}, reissued_days=7),
     "HK": AlertFeed("Hong Kong Observatory", "https://data.weather.gov.hk/", "hko",
                     {"zh": "香港天文台", "zh-Hant": "香港天文台"}),
     "CN": AlertFeed("China Meteorological Administration", "http://www.nmc.cn/", "cma",
-                    {"zh": "中国气象局", "zh-Hant": "中國氣象局"}),
+                    {"zh": "中国气象局", "zh-Hant": "中國氣象局"}, reissued_days=7),
     "IN": AlertFeed("SACHET", "https://sachet.ndma.gov.in/", "sachet"),
     "NZ": AlertFeed("MetService", "https://alerts.metservice.com/", "metservice"),
     "AU": AlertFeed("Bureau of Meteorology", "ftp://ftp.bom.gov.au/", "bom"),
