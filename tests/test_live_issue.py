@@ -167,3 +167,10 @@ def test_another_branch_has_an_issue_of_its_own(run, monkeypatch):
     created = next(c for c in calls if c.startswith("issue create"))
     assert "Live check failing on next: photon_search" in created
     assert "--label live-check-next" in created
+
+
+def test_a_skipped_test_is_a_warning_on_the_run(run):
+    calls, failing, _body, out = run(
+        ["SKIPPED [1] tests/test_live_providers.py:800: no TideCheck key"], earlier=[])
+    assert calls == [] and failing == "failing=0"
+    assert "::warning title=Not checked::SKIPPED [1]" in out

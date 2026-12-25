@@ -339,11 +339,13 @@ class TestOneSunrise:
 
     HOBART = (-42.88, 147.33)
 
-    def test_the_json_and_its_hours_block_agree(self):
+    def test_the_json_and_its_hours_block_agree(self, monkeypatch):
         from zoneinfo import ZoneInfo
+        from linecast.sunshine import solar
         from linecast.astro.hours import hours_now
         hobart = ZoneInfo("Australia/Hobart")
         now = datetime(2026, 10, 23, 9, 0, tzinfo=hobart)
+        monkeypatch.setattr(solar, "_local_today", now.date)
         hours = hours_now("roman", now, *self.HOBART, hobart)[0]
         p = build_payload(*self.HOBART, now=now, location="Hobart", hours=hours)
         assert p["sunrise"] == p["hours"]["day_start"]

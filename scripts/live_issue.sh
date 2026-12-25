@@ -84,6 +84,9 @@ while IFS= read -r line; do
     echo "::warning title=Failed once::$line"
 done < "$work/first"
 
+# A test that skips asks nothing, and the run is green all the same.
+grep -E '^SKIPPED ' "$report" | sed 's/^/::warning title=Not checked::/' || true
+
 issue=$(gh issue list --label "$label" --state open --limit 1 \
         --json number --jq '.[0].number // empty')
 

@@ -29,6 +29,7 @@ LINECAST_LIVE_TIDECHECK_KEY instead and skips when it is unset.
 """
 
 import os
+import re
 from datetime import date, datetime, timedelta, timezone
 
 import pytest
@@ -319,7 +320,8 @@ def test_alerts(failures, country, point, provider):
 # always being issued. The services asked by the point can be quiet
 # there for weeks, so NATIONAL_FEEDS asks them for the whole country.
 # MeteoAlarm's and the Bureau of Meteorology's are asked further down.
-# Hong Kong's answer in fair weather is {}, which says nothing of when.
+# Hong Kong's answer in fair weather is {}, which says nothing of when;
+# it is held against the Observatory's own current report.
 
 
 def _jma_times(data):
@@ -426,6 +428,33 @@ def test_cma_list_is_whole():
     from linecast.weather.alert_feeds.cma import _CMA_URL
     page = fetch_json(_CMA_URL, timeout=20)["data"]["page"]
     assert page["count"] == len(page["list"])
+
+
+def test_cma_kinds_have_names():
+    """A kind with no name is shown in Chinese to everyone. A province
+    may coin one for the day, so a few are let by."""
+    from linecast._http import fetch_json
+    from linecast.weather.alert_feeds import cma
+    page = fetch_json(cma._CMA_URL, timeout=20)["data"]["page"]
+    kinds = [m.group(1) for e in page["list"]
+             if (m := re.search("发布(.+?)[红橙黄蓝]色预警", e.get("title") or ""))]
+    assert kinds
+    unnamed = [kind for kind in kinds if kind not in cma._CMA_WARNING_NAMES]
+    assert len(unnamed) <= len(kinds) / 20, sorted(set(unnamed))
+
+
+def test_hko_warnings_match_the_current_report():
+    """The Observatory's current weather report is timed, and lists the
+    warnings in force in words. When it has any, the warnings feed must
+    too, and linecast must know at least one of their kinds."""
+    from linecast._http import fetch_json
+    from linecast.weather.alert_feeds import hko
+    report = fetch_json("https://data.weather.gov.hk/weatherAPI/opendata/"
+                        "weather.php?dataType=rhrread&lang=en", timeout=15)
+    assert _age(report["updateTime"]) < timedelta(hours=3), report["updateTime"]
+    warnings = fetch_json(hko.HKO_WARNINGS_URL.format(lang="en"), timeout=15)
+    if report["warningMessage"]:
+        assert hko._parse_hko_warnsum(warnings), (report["warningMessage"], warnings)
 
 
 def test_met_eireann_warnings_are_not_all_over():
@@ -687,6 +716,24 @@ def test_jma_tides(failures):
     assert failures() == []
     assert meta and meta.get("name")
     _check_hilo(hilo)
+
+
+def test_jma_station_list_is_ours():
+    """JMA lists its tide stations again each year. When one comes or
+    goes, rerun scripts/build_jma_tide_stations.py."""
+    from linecast._http import fetch_bytes
+    from linecast.tides import jma
+    page = fetch_bytes("https://www.data.jma.go.jp/kaiyou/db/tide/suisan/station.php",
+                       timeout=20).decode("utf-8")
+    listed = set()
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", page, flags=re.S):
+        cells = [re.sub(r"<[^>]+>", "", c).strip()
+                 for c in re.findall(r"<td[^>]*>(.*?)</td>", row, flags=re.S)]
+        # a station's row opens with its number in the list, then its code
+        if len(cells) > 4 and cells[0].isdigit():
+            listed.add(cells[1])
+    ours = {station[0] for station in jma._TABLE}
+    assert listed == ours, f"new: {sorted(listed - ours)}, gone: {sorted(ours - listed)}"
 
 
 def test_jma_gauge(failures):
@@ -970,7 +1017,7 @@ CHECKED = {
     "radar.warnings": ["test_iem_warnings", "test_iem_warnings_of_a_known_day"],
     "tides.chs": ["test_chs_tides", "test_chs_gauge"],
     "tides.hko": ["test_hko_tides"],
-    "tides.jma": ["test_jma_tides", "test_jma_gauge"],
+    "tides.jma": ["test_jma_tides", "test_jma_gauge", "test_jma_station_list_is_ours"],
     "tides.kartverket": ["test_kartverket_tides", "test_kartverket_gauge"],
     "tides.marine": ["test_open_meteo_marine"],
     "tides.noaa": ["test_noaa_tides", "test_noaa_gauge", "test_noaa_water_temperature"],

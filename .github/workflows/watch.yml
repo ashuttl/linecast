@@ -1,0 +1,27 @@
+name: Schedules
+
+# Whether the scheduled workflows are still running, asked on each push:
+# a schedule that has stopped cannot say so itself. It is apart from the
+# tests so that it never holds up a release.
+
+on:
+  push:
+    branches: [main, next]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read   # to list the runs
+
+jobs:
+  schedules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Ask when each last ran
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: sh scripts/schedule_watch.sh live.yml 3 editions.yml 15

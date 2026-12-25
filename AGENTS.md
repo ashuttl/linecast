@@ -15,6 +15,7 @@ A feed can answer in the right shape and be wrong. Japan's old warning file went
 - When capturing a live answer for a fixture, compare the times in it with the clock, and what it says with the agency's own page.
 - A new provider gets a test in `tests/test_live_providers.py` that asks whether its answer is current, not only whether it parses, and a line in `CHECKED` there. `tests/test_live_coverage.py` fails without one.
 - A list that says how many entries it has is compared with the number received.
+- The suite also runs with the clock a year ahead (`tests/a_year_ahead.py`), so a table that ends is found before it does. A test that compares a fixture with today pins today.
 - An old copy that stands in for a failed fetch has an age limit, or the view says how old it is.
 
 ## Releases

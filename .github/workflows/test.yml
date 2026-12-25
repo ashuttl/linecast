@@ -113,6 +113,26 @@ jobs:
               https_proxy=http://127.0.0.1:1 \
               "$RUNNER_TEMP/venv/bin/python" -m pytest tests -q -p no:cacheprovider -n auto
 
+  ahead:
+    # The suite with the clock a year on (tests/a_year_ahead.py), so a
+    # table or a fixture that runs out is heard of a year before it does.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14"
+
+      - name: Install
+        run: |
+          pip install -e .
+          pip install pytest pytest-xdist time-machine
+
+      - name: Run tests as of next year
+        run: PYTHONPATH=tests pytest tests -q -p no:cacheprovider -p a_year_ahead -n auto
+
   build:
     runs-on: ubuntu-latest
     steps:
