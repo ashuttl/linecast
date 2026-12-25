@@ -21,6 +21,7 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 - Maps: The light on the terrain comes from the northwest. Before, it came from the southeast, and valleys could look like ridges.
 - Weather: Alerts in Japan include river floods, from watch to special warning, with the names of the rivers. By [@jmanuellb](https://github.com/jmanuellb) in [#191](https://github.com/ashuttl/linecast/pull/191).
 - Weather: Alerts in China include every warning in force. Before, on a day with more than 500 across the country, the older ones were left out. Hail warnings have an English name.
+- Weather: Alerts in Canada no longer include ones that Environment Canada has ended.
 
 ## 2.15.2 — 2026-12-24
 

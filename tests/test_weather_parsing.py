@@ -205,6 +205,17 @@ class TestECCCAlerts:
             # At minimum, ECCC features have these
             assert isinstance(props, dict)
 
+    def test_an_alert_that_was_ended_is_not_shown(self):
+        from linecast.weather.alert_feeds.eccc import _parse_eccc
+        def feature(name, status):
+            return {"properties": {"alert_name_en": name, "alert_type": "warning",
+                                   "alert_text_en": "", "status_en": status}}
+        data = {"features": [feature("blizzard warning", "ended"),
+                             feature("wind warning", "continued"),
+                             feature("snow squall warning", "changed_from")]}
+        assert [a["event"] for a in _parse_eccc(data, "en")] == [
+            "Wind warning", "Snow squall warning"]
+
 
 # ---------------------------------------------------------------------------
 # Bright Sky (DWD/Germany) alerts parsing

@@ -17,7 +17,7 @@ def fetch(lat, lng, lang="en", address=None):
     bbox = f"{lng - 0.5},{lat - 0.5},{lng + 0.5},{lat + 0.5}"
     url = (
         f"https://api.weather.gc.ca/collections/weather-alerts/items"
-        f"?f=json&bbox={bbox}&lang={lang}&limit=20"
+        f"?f=json&bbox={bbox}&lang={lang}&limit=100"
     )
     return _cached_feed(cache_file, url, lambda data: _parse_eccc(data, lang),
                         headers={"Accept": "application/json"}, timeout=10)
@@ -37,6 +37,10 @@ def _parse_eccc(data, lang):
     seen_events = set()  # deduplicate by event name
     for feature in features:
         props = feature.get("properties") or {}
+        # An alert called off stays in the feed as "ended" until its event
+        # was due to be over: "Blizzard conditions are no longer expected."
+        if props.get("status_en") == "ended":
+            continue
         # a name the feed has no translation for comes back null
         event = (
             (props.get(name_key) or "").capitalize()
