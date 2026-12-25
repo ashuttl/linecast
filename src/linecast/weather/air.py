@@ -27,13 +27,30 @@ def fetch_aqi(lat: float, lng: float) -> dict[str, Any] | None:
         "carbon_monoxide,ozone"
         "&past_days=1&forecast_days=1"
     )
-    return fetch_json_cached(
+    data = fetch_json_cached(
         cache_file,
         3600,
         url,
         timeout=10,
         fallback=None,
     )
+    return None if _too_old(data) else data
+
+
+# Kept for an hour, and good for the hour it was asked in: past this, the
+# copy on disk is standing in for a service that does not answer.
+_AIR_MAX_AGE = timedelta(hours=3)
+
+
+def _too_old(data):
+    """Whether an air quality answer is for a time too long ago to be
+    given as now's. The view has nowhere to say how old it is."""
+    try:
+        zone = timezone(timedelta(seconds=data.get("utc_offset_seconds") or 0))
+        read = datetime.fromisoformat(data["current"]["time"]).replace(tzinfo=zone)
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return False
+    return datetime.now(timezone.utc) - read > _AIR_MAX_AGE
 
 
 # CPCB National AQI (India, 2014): each pollutant maps onto the shared

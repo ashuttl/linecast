@@ -99,6 +99,9 @@ _WAVE_KEYS = ("wave_height", "wave_period", "wave_direction",
               "swell_height", "swell_period", "swell_direction")
 
 
+_WAVES_REACH_S = 2 * 3600
+
+
 def _waves_at(data, target_dt):
     """The waves and swell of the hour nearest target_dt, or None."""
     hourly = data.get("hourly")
@@ -125,6 +128,11 @@ def _waves_at(data, target_dt):
         if best_diff is None or diff < best_diff:
             best_diff = diff
             best_idx = i
+
+    # A copy from days ago, kept while the network is down, can end before
+    # now; its last hour is not the sea's state
+    if best_diff is None or best_diff > _WAVES_REACH_S:
+        return None
 
     def _val(key):
         arr = hourly.get(key) or []

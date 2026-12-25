@@ -214,6 +214,14 @@ def fetch_sea(bbox, timeout=10):
     return SeaField(payload)
 
 
+def _reaches_now(payload):
+    """Whether a kept field has hours up to the present."""
+    if not payload:
+        return False
+    last = Field(payload).times[-1]
+    return datetime.datetime.now(datetime.timezone.utc) - last <= datetime.timedelta(hours=1)
+
+
 def fetch_field(bbox, timeout=10):
     """Fetch (or load from cache) the Field for the lattice covering `bbox`."""
     key = field_key(bbox)
@@ -232,8 +240,9 @@ def fetch_field(bbox, timeout=10):
     except Exception as exc:
         stale = read_stale(cpath)  # network down: an old field beats none
         log_failure("radar/layers", "field fetch", exc, url=url,
-                    fallback="stale field" if stale is not None else "raised")
-        if stale is not None:
+                    fallback="stale field" if _reaches_now(stale) else "raised")
+        # one that ends before now would be drawn as the wind it is
+        if _reaches_now(stale):
             return Field(stale)
         raise
     if isinstance(results, dict):  # single point never happens, but be safe

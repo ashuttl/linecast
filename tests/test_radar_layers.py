@@ -140,6 +140,30 @@ class TestFieldFetch:
         assert again.sample_gust(0, -70.0, 43.5) == pytest.approx(24.0)
 
 
+class TestOldField:
+    """The network is down and a kept field is all there is."""
+
+    @pytest.mark.parametrize("hours_left, stands_in", [(5, True), (-5, False)])
+    def test_only_one_that_reaches_now_stands_in(self, monkeypatch, hours_left, stands_in):
+        import datetime
+        from linecast.radar import layers
+        last = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=hours_left)
+        kept = {"lats": [44, 43], "lons": [-71, -70], "temp": [], "u": [], "v": [],
+                "times": [last.strftime("%Y-%m-%dT%H:%M")]}
+
+        def down(url, timeout=10):
+            raise OSError("offline")
+
+        monkeypatch.setattr(layers, "fetch_json", down)
+        monkeypatch.setattr(layers, "read_cache", lambda *a: None)
+        monkeypatch.setattr(layers, "read_stale", lambda *a: kept)
+        if stands_in:
+            assert layers.fetch_field((-71.0, 43.0, -69.0, 44.0)).lats == [44, 43]
+        else:
+            with pytest.raises(OSError):
+                layers.fetch_field((-71.0, 43.0, -69.0, 44.0))
+
+
 class TestTempBuffer:
     def test_shape_and_tint(self):
         f = _make_field()

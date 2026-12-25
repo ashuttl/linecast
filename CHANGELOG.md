@@ -25,6 +25,7 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 - Weather: Alerts in Japan and China that are more than a week old are shown with their date and a note that newer ones could not be checked.
 - Tides: When a station's predictions run out, the chart is blank from there on and no height is given for now. Before, the last height was drawn on as a flat line.
 - Tides: In Queensland, a gauge with no predictions for this year is no longer chosen as the nearest.
+- Weather, Tides, Radar: When a service cannot be reached, an old copy of the air quality, the waves, or the radar's temperature and wind is no longer shown as the present.
 
 ## 2.15.2 — 2026-12-24
 

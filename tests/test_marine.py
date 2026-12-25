@@ -96,6 +96,12 @@ class ParseMarineCurrentTests(unittest.TestCase):
         result = marine.parse_marine_current(data, datetime(2026, 3, 27, 11, 40))
         self.assertEqual(result["wave_height"], 2.0)
 
+    def test_an_old_copy_has_no_waves_for_now(self):
+        data = self._make_data(["2026-03-27T22:00", "2026-03-27T23:00"], wave_height=[1.0, 2.0])
+        late = marine.parse_marine_current(data, datetime(2026, 3, 28, 0, 30))
+        self.assertEqual(late["wave_height"], 2.0)
+        self.assertIsNone(marine.parse_marine_current(data, datetime(2026, 3, 30, 12, 0)))
+
     def test_returns_none_for_empty_data(self):
         self.assertIsNone(marine.parse_marine_current(None))
         self.assertIsNone(marine.parse_marine_current({}))
