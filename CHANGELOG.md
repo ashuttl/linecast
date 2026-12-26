@@ -4,32 +4,43 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 
 ## Unreleased
 
-- All live views: Press `,` for settings: the language, and the units, clock and other settings the view uses. A choice takes effect at once and lasts until you quit; "Save changes" keeps it. The panel shows where each value comes from and the command that sets it.
-- Moon, Sky, Sunshine: Press `l` or click the place name to change location, as in the weather, tides, and radar views. Moon names the place when it is not your own.
-- Moon: Press `c` in the live view to choose a traditional calendar from a list, without restarting.
-- Maps: The land, the water, the borders and the cities are drawn all the way across the window during a flight or a zoom out, in both views. Before, most of the window was empty until the new view loaded.
-- Maps: After a single zoom step with `+` or `-`, the new view loads sooner.
-- Maps: A flight eases in and out. Before, it started and stopped at full speed.
-- Maps: The globe no longer shows land in places that are open sea, such as southeast of Cape Cod.
-- Maps: In terminals with 16 colors, water in the street map no longer spills over the land beside it.
-- Weather: The wind and rain bars under the hourly chart no longer have gaps between their rows in terminals that space lines more widely than the font.
-- Weather: The freezing line and the midnight lines stay in line with the rest of the hourly chart in terminals that draw braille wider than a character cell.
+Every live view has a settings panel, opened with `,`. The Moon, sky, and sunshine views let you change location without restarting, as weather, tides, and radar do. The map fills the window while it moves.
+
+When a service is down or has stopped updating, linecast gives the age of what it shows, or leaves it out, instead of showing it as current.
+
+Changes you may notice:
+
+- All live views: Press `,` to change the language, the units, the clock, and the view's other settings. A choice takes effect at once and lasts until you quit; choose "Save changes" to keep it. The panel shows where each value comes from and the command that sets it.
+- Moon, Sky, Sunshine: Press `l` or click the place name to change location. Moon names the place when it is not your own.
+- Moon: Press `c` to choose a traditional calendar from a list.
+- Maps: During a flight or a zoom out, the land, water, borders, and cities are drawn all the way across the window. Before, most of it was empty until the new view loaded.
+- Maps: Flights ease in and out, and the view loads sooner after a single zoom step with `+` or `-`.
 - Weather: The forecast in words mentions gales up to a week ahead: "Rain on Thursday and Friday, heaviest on Thursday, with gusts to 54 mph." Before, it mentioned wind only in the next 24 hours.
+- Weather: Alerts in Japan include river floods, from watch to special warning, with the names of the rivers. By [@jmanuellb](https://github.com/jmanuellb) in [#191](https://github.com/ashuttl/linecast/pull/191).
+- Weather: Alerts in China include every warning in force, where before the older ones were left out on a day with more than 500 across the country. More of them have English names, such as those for hail, cold, and ice on roads.
+- Tides: A station more than 29 miles (46 km) away is shown with its distance, such as "Portland, ME (62 mi)", in the day view and `--oneline`. `--json` gives the distance to any station found for a place, as `station_distance`. By [@lulunac27a](https://github.com/lulunac27a) in [#180](https://github.com/ashuttl/linecast/pull/180).
+
+When a service is down or out of date:
+
+- Weather: A forecast more than three hours old is shown with the time it is from, and `--json` marks it `stale`. Before, only a forecast from an earlier day was.
+- Weather: Alerts in Japan and China that are more than a week old are shown with their date and a note that newer ones could not be checked.
+- Weather, Tides, Radar: An old copy of the air quality, the waves, or the radar's temperature and wind is no longer shown as the present.
+- Radar: When the newest radar picture is more than half an hour old, its age is shown instead of "now". When it is more than two hours old, another source is used where there is one.
+- Maps: The globe's clouds are left out when the newest picture of them is more than six hours old.
+- Tides: When a station's predictions run out, the chart is blank from there on and no height is given for now. Before, the last height was drawn on as a flat line.
+
+Fixes:
+
 - Weather: A day that is mostly rain with a little snow is called rain in the daily forecast. Before, a single hour of snow could make it "Light snow, Snow 1.3″" when the 1.3″ was nearly all rain. A day is called snow when at least half of what falls is snow, or when an inch (2.5 cm) of snow is forecast.
 - Weather: The forecast in words no longer takes an hour of snow or rain at the end of its 24 hours for a lasting change.
-- Tides: A station more than 29 miles (46 km) away is shown with its distance, such as "Portland, ME (62 mi)", in the day view and `--oneline`. `--json` gives the distance to any station found for a place, as `station_distance`. By [@lulunac27a](https://github.com/lulunac27a) in [#180](https://github.com/ashuttl/linecast/pull/180).
-- Maps: The light on the terrain comes from the northwest. Before, it came from the southeast, and valleys could look like ridges.
-- Weather: Alerts in Japan include river floods, from watch to special warning, with the names of the rivers. By [@jmanuellb](https://github.com/jmanuellb) in [#191](https://github.com/ashuttl/linecast/pull/191).
-- Weather: Alerts in China include every warning in force. Before, on a day with more than 500 across the country, the older ones were left out. Hail and the provinces' own kinds of warning, such as cold and ice on roads, have English names.
 - Weather: Alerts in Canada no longer include ones that Environment Canada has ended.
-- Weather: Alerts in Japan and China that are more than a week old are shown with their date and a note that newer ones could not be checked.
-- Tides: When a station's predictions run out, the chart is blank from there on and no height is given for now. Before, the last height was drawn on as a flat line.
-- Tides: In Queensland, a gauge with no predictions for this year is no longer chosen as the nearest.
-- Weather, Tides, Radar: When a service cannot be reached, an old copy of the air quality, the waves, or the radar's temperature and wind is no longer shown as the present.
-- Weather: A forecast more than three hours old is shown with the time it is from, and `--json` marks it `stale`. Before, only a forecast from an earlier day was.
-- Radar: When the newest picture is more than half an hour old, its age is shown instead of "now", and when it is more than two hours old another source is used where there is one.
+- Weather: The wind and rain bars under the hourly chart no longer have gaps between their rows in terminals that space lines more widely than the font.
+- Weather: The freezing line and the midnight lines stay in line with the rest of the hourly chart in terminals that draw braille wider than a character cell.
+- Maps: The light on the terrain comes from the northwest. Before, it came from the southeast, and valleys could look like ridges.
+- Maps: The globe no longer shows land in places that are open sea, such as southeast of Cape Cod.
+- Maps: In terminals with 16 colors, water in the street map no longer spills over the land beside it.
 - Radar: Where the weather model has no temperature or wind, none is shown. Before, it was shown as 0°C or calm.
-- Maps: The globe's clouds are left out when the newest picture of them is more than six hours old.
+- Tides: In Queensland, a gauge with no predictions for this year is no longer chosen as the nearest.
 
 ## 2.15.2 — 2026-12-24
 
