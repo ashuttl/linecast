@@ -32,6 +32,7 @@ When a service is down or out of date:
 Fixes:
 
 - Install: On a Mac, linecast installed with uv can reach the services for tides in Canada and Norway and alerts in India. Before, their certificates could be refused, and tides could show a station farther away.
+- Install: The curl command uses a newer Python when `python3` is older than 3.10, as Apple's is, and says what to install when there is none.
 - Weather: A day that is mostly rain with a little snow is called rain in the daily forecast. Before, a single hour of snow could make it "Light snow, Snow 1.3″" when the 1.3″ was nearly all rain. A day is called snow when at least half of what falls is snow, or when an inch (2.5 cm) of snow is forecast.
 - Weather: The forecast in words no longer takes an hour of snow or rain at the end of its 24 hours for a lasting change.
 - Weather: Alerts in Canada no longer include ones that Environment Canada has ended.

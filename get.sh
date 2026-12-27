@@ -12,7 +12,7 @@
 #   1. an installed linecast on PATH
 #   2. uvx (from uv), which runs the latest release without installing it
 #   3. pipx, the same way
-#   4. plain python3: a small venv of our own, kept between runs
+#   4. Python 3.10 or newer: a small venv of our own, kept between runs
 #
 # The venv lives at <cache>/venv, where <cache> is the directory linecast
 # itself caches in: $LINECAST_CACHE_DIR if set, else $XDG_CACHE_HOME/linecast,
@@ -109,12 +109,31 @@ sys.exit(time.time() - os.stat(sys.argv[1]).st_mtime >= 86400)' "$stamp" 2>/dev/
 
 vpip() { "$python" -I -m pip -q --disable-pip-version-check "$@"; }
 
+# The first Python on PATH that linecast runs on.  python3 can be too old
+# with a newer one beside it: Apple's developer tools have 3.9.  Without
+# those tools macOS has a /usr/bin/python3 that only opens a window
+# offering to install them, so it is passed over.
+find_python() {
+    for name in python3 python3.15 python3.14 python3.13 python3.12 python3.11 python3.10; do
+        found=$(command -v "$name" 2>/dev/null) || continue
+        if [ "$found" = /usr/bin/python3 ] && [ "$(uname -s 2>/dev/null)" = Darwin ] \
+            && ! xcode-select -p >/dev/null 2>&1; then
+            continue
+        fi
+        if "$found" -I -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null; then
+            printf '%s\n' "$found"
+            return
+        fi
+    done
+    return 1
+}
+
 # Make the venv from scratch and install linecast into it.  Every failure
 # exits, so callers need not check.  The stamp is best-effort: without it
 # the next run only repeats the upgrade check.
 build() {
     note "installing linecast..."
-    if ! ( umask 077 && python3 -I -m venv --clear "$venv" ); then
+    if ! ( umask 077 && "$base" -I -m venv --clear "$venv" ); then
         rm -rf "$venv"
         die "python3 -m venv failed. On Debian/Ubuntu: sudo apt install python3-venv, then run this again."
     fi
@@ -158,13 +177,11 @@ main() {
         return
     fi
 
-    # Fallback: a venv of our own (works on bare macOS with just python3).
-    # Without the developer tools, macOS has a python3 that command -v
-    # finds but that cannot run.
-    command -v python3 >/dev/null 2>&1 \
-        || die "Python 3 required — install from python.org or: brew install python"
-    python3 -I -c '' \
-        || die "python3 is not usable (on macOS run: xcode-select --install)"
+    # Fallback: a venv of our own
+    base=$(find_python) || die "needs Python 3.10 or newer, and there is none here.
+uv brings its own, and needs no administrator:
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+Then open a new terminal and run this again."
 
     venv=
     if dir=$(cache_dir) && ( umask 077 && mkdir -p "$dir" ) 2>/dev/null; then

@@ -8,8 +8,9 @@
 # be asserted.  Then, with those stand-ins gone, the venv fallback runs
 # against the wheel in the given directory, with pip pointed at that
 # directory and no index, in a cache under a temp dir of our own.  Nothing
-# reaches the network, the real cache, or /tmp/linecast.  Needs only sh,
-# coreutils and python3.  Prints one line per check, TAP style, and exits
+# reaches the network, the real cache, or /tmp/linecast.  On macOS the
+# directory must hold a truststore wheel too, as linecast asks for it
+# there.  Needs only sh, coreutils and python3.  Prints one line per check, TAP style, and exits
 # non-zero when any check fails.
 #
 # GET_SH names the script under test (default: get.sh beside scripts/).
@@ -373,6 +374,24 @@ BREAK=
 is "python3 -m venv failing exits 1" 1 "$rc"
 has "python3 -m venv failing names python3-venv" "python3-venv" "$(err)"
 is "python3 -m venv failing leaves no half-made venv" no "$(exists "$venv")"
+
+# A python3 too old for linecast, as Apple's 3.9 is, on its own and then
+# with a newer one beside it.
+rm -rf "$appdir"
+mkdir "$work/oldpy"
+for t in "$tools"/*; do ln -s "$t" "$work/oldpy/"; done
+rm "$work/oldpy/python3"
+printf '#!/bin/sh\nexit 1\n' > "$work/oldpy/python3"; chmod +x "$work/oldpy/python3"
+P=$work/oldpy
+out=$(venv_run sunshine --version); rc=$?
+is "python3 too old: exits 1" 1 "$rc"
+has "python3 too old: says what is needed" "needs Python 3.10 or newer" "$(err)"
+is "python3 too old: makes no venv" no "$(exists "$venv")"
+ln -s "$tools/python3" "$work/oldpy/python3.12"
+out=$(venv_run sunshine --version); rc=$?
+P=$tools
+is "newer Python beside an old python3: exits 0" 0 "$rc"
+has "newer Python beside an old python3: prints the version" "linecast $version" "$out"
 
 if [ "$had_tmp_linecast" = yes ]; then
     skip "/tmp/linecast existed before this run"
