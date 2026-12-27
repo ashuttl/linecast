@@ -43,6 +43,7 @@ Fixes:
 - Maps: In terminals with 16 colors, water in the street map no longer spills over the land beside it.
 - Radar: Where the weather model has no temperature or wind, none is shown. Before, it was shown as 0°C or calm.
 - Tides: In Queensland, a gauge with no predictions for this year is no longer chosen as the nearest.
+- Moon: The solar terms of the Chinese, Korean, Japanese, and Vietnamese calendars are more accurate. They came about ten minutes early, which could put a term on the day before, and gave Korea's leap month of 2017 as the sixth instead of the fifth.
 
 ## 2.15.2 — 2026-12-24
 

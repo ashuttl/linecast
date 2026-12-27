@@ -9,6 +9,7 @@ these are end-to-end checks of the month, day, and leap arithmetic.
 from datetime import date, datetime, timedelta, timezone
 
 from linecast.astro.ephemeris import next_moon_phase_utc
+from linecast.astro.seasons import season_event_utc
 from linecast._i18n import LOCALE_CODES, setting
 from linecast.astro.calendars.lunisolar import (
     CALENDAR_MERIDIAN_HOURS,
@@ -64,6 +65,16 @@ class TestLunisolarDate:
         assert lunisolar_date(date(1985, 1, 21), 8) == (12, 1, False)
         assert lunisolar_date(date(1985, 2, 20), 8) == (1, 1, False)
 
+    def test_leap_fifth_month_2017_in_korea(self):
+        # 대서 fell at 00:15 on 23 July 2017 in Seoul, the day of a new
+        # moon, and at 23:15 on the 22nd in Beijing. The month before it
+        # held no major term in Korea and was leap; China's leap month
+        # was the one after, the sixth.
+        assert lunisolar_date(date(2017, 6, 24), 9) == (5, 1, True)
+        assert lunisolar_date(date(2017, 7, 23), 9) == (6, 1, False)
+        assert lunisolar_date(date(2017, 6, 24), 8) == (6, 1, False)
+        assert lunisolar_date(date(2017, 7, 23), 8) == (6, 1, True)
+
     def test_hung_kings_day_2026(self):
         assert lunisolar_date(date(2026, 4, 26), 7) == (3, 10, False)
 
@@ -112,6 +123,14 @@ class TestSolarTerms:
         ws = sun_crossing_utc(
             datetime(2026, 12, 1, tzinfo=timezone.utc), 270.0)
         assert _civil(ws, 8) == date(2026, 12, 22)
+
+    def test_equinoxes_and_solstices_agree_with_the_seasons(self):
+        # seasons has them to a minute or so, by a series of their own.
+        for year in range(2000, 2051):
+            for event in range(4):
+                exact = season_event_utc(year, event)
+                term = sun_crossing_utc(exact - timedelta(days=3), event * 90.0)
+                assert abs(term - exact) < timedelta(minutes=10), (year, event)
 
     def test_term_names_line_up_across_languages(self):
         # Index 18 is the December solstice in every table.
