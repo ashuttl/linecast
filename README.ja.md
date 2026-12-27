@@ -55,7 +55,7 @@ uv tool install linecast
 uvx linecast weather
 ```
 
-curlだけでも動きます。[`get.sh`](get.sh)がマシンにあるPythonを探し、それでlinecastを実行します:
+Python 3.10以降があれば、curlでも試せます。[`get.sh`](get.sh)がマシンにあるPythonを探し、それでlinecastを実行します:
 
 ```sh
 curl -sL https://raw.githubusercontent.com/ashuttl/linecast/main/get.sh | sh

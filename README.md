@@ -53,7 +53,7 @@ To try it without installing, with uv:
 uvx linecast weather
 ```
 
-With nothing but curl:
+With curl, if you have Python 3.10 or newer:
 
 ```sh
 curl -sL https://raw.githubusercontent.com/ashuttl/linecast/main/get.sh | sh
