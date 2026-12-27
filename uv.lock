@@ -4,7 +4,7 @@ requires-python = ">=3.10"
 
 [[package]]
 name = "linecast"
-version = "2.15.2"
+version = "2.16.0"
 source = { editable = "." }
 dependencies = [
     { name = "truststore", marker = "sys_platform == 'darwin' or sys_platform == 'win32'" },
