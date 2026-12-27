@@ -7,10 +7,9 @@
 #
 # Needs shiv on PATH (pip install shiv). The pyz is a zip of linecast
 # with shiv's bootstrap in front, run by whatever python3 is on PATH.
-# linecast needs nothing but Python outside Windows, so one file serves
-# every platform; tzdata and truststore, which the wheel asks for only
-# on Windows, go in as well, because pip leaves them out on the Linux
-# machine that builds it.
+# One file serves every platform: tzdata, which the wheel asks for only on
+# Windows, and truststore, only on Windows and macOS, go in as well,
+# because pip leaves them out on the Linux machine that builds it.
 #
 # The first run of each build unpacks it under ~/.cache/linecast-pyz,
 # beside linecast's own cache rather than in it: on macOS, a

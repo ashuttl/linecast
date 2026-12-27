@@ -20,8 +20,10 @@ dependencies = [
     # machine zone, which is the wrong zone for anywhere but here.
     "tzdata; sys_platform == 'win32'",
     # Windows caches trusted roots lazily, so Python's ssl sees only the
-    # handful it has met; truststore asks the OS to verify instead.
-    "truststore; sys_platform == 'win32'",
+    # handful it has met, and the list macOS keeps for OpenSSL lacks some
+    # that Safari has; truststore asks the OS to verify instead. linecast
+    # runs without it, on Python's own list.
+    "truststore; sys_platform == 'win32' or sys_platform == 'darwin'",
 ]
 
 [project.urls]

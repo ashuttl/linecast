@@ -24,6 +24,7 @@ HTTPS to plain HTTP fails rather than going out in the clear.
 
 import json
 import os
+import sys
 import threading
 import urllib.parse
 from pathlib import Path
@@ -180,6 +181,7 @@ def _request_urllib(url, headers, timeout, limit):
             return None  # the 3xx surfaces as an HTTPError below
 
     _check_scheme(urllib.parse.urlsplit(url))
+    _use_os_certificates()
     opener = urllib.request.build_opener(_NoRedirect)
     req = urllib.request.Request(url, headers=headers)
     try:
@@ -225,6 +227,43 @@ def _redirect_headers(origin, url, target, headers, status, reason,
             if k.lower() not in _SENSITIVE_HEADERS}
 
 
+_os_certificates_lock = threading.Lock()
+_os_certificates_asked = False
+
+
+def _use_os_certificates():
+    """Verify TLS through the OS rather than Python's list of roots, on
+    Windows and macOS. Called before a connection is made, as importing
+    ssl costs a command that needs no network 20 ms.
+
+    Windows fills its certificate store lazily, and Python trusts only
+    the roots already in it: a fresh install can hold barely a dozen,
+    and the terrain tiles on s3.amazonaws.com came back empty. On macOS
+    the Python that uv installs reads /etc/ssl/cert.pem, which in macOS
+    27.4 lacks roots from Sectigo and DigiCert that Safari has: Canada's
+    and Norway's tides and India's alerts all failed.
+
+    truststore hands verification to the OS, which also honors any root
+    an administrator added, so a corporate TLS proxy keeps working. On
+    macOS a list the user names in SSL_CERT_FILE or SSL_CERT_DIR comes
+    first, as truststore would pass over it.
+    """
+    global _os_certificates_asked
+    if sys.platform not in ("win32", "darwin"):
+        return
+    with _os_certificates_lock:
+        if _os_certificates_asked:
+            return
+        if not (sys.platform == "darwin"
+                and (os.environ.get("SSL_CERT_FILE") or os.environ.get("SSL_CERT_DIR"))):
+            try:
+                import truststore
+                truststore.inject_into_ssl()
+            except Exception:
+                pass  # not installed or refused: Python's own verification stands
+        _os_certificates_asked = True
+
+
 def _connection(key, timeout):
     """The calling thread's connection for (scheme, host, port), opened
     lazily by http.client on the first request; the timeout is refreshed
@@ -236,6 +275,8 @@ def _connection(key, timeout):
     conn = conns.get(key)
     if conn is None:
         scheme, host, port = key
+        if scheme == "https":
+            _use_os_certificates()
         cls = (http.client.HTTPSConnection if scheme == "https"
                else http.client.HTTPConnection)
         conn = conns[key] = cls(host, port, timeout=timeout)
