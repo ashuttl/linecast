@@ -14,8 +14,7 @@ first one containing no major solar term — the no-zhōngqì rule.
 The solar terms are the 24 points where the Sun's ecliptic longitude
 is a multiple of 15°, the even multiples of 30° being the major terms.
 Instants come from the same solar and lunar positions the rest of the
-app draws with: a term to within a quarter of an hour or so, a new
-moon to within ten minutes. One falling that close to the meridian's
+app draws with, each to within ten minutes or so. One falling that close to the meridian's
 midnight can land a boundary a day off, as the new moons of 17 August
 2012 and 8 June 2013 did, at 23:54 and 23:56 in Beijing: linecast
 starts those months a day late. The next at UTC+8 is in 2057.
@@ -25,7 +24,7 @@ import math
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 
-from linecast.astro.ephemeris import sun_ecliptic, next_moon_phase_utc
+from linecast.astro.ephemeris import julian_day, next_moon_phase_utc, sun_ecliptic
 from linecast._i18n import setting
 
 # The four calendars, each computed at its own meridian (hours east
@@ -70,8 +69,15 @@ _MEAN_DEG_PER_DAY = 360.0 / 365.2422
 
 
 def _sun_lon_deg(dt_utc):
+    """The Sun's apparent longitude, which the solar terms are defined by.
+
+    The geometric longitude corrected for aberration and nutation
+    (Meeus, ch. 25). Aberration alone puts a term eight minutes later.
+    """
     lon, _dist = sun_ecliptic(dt_utc)
-    return math.degrees(lon) % 360.0
+    centuries = (julian_day(dt_utc) - 2451545.0) / 36525.0
+    node = math.radians(125.04 - 1934.136 * centuries)
+    return (math.degrees(lon) - 0.00569 - 0.00478 * math.sin(node)) % 360.0
 
 
 def sun_crossing_utc(start_utc, target_deg, backwards=False):
