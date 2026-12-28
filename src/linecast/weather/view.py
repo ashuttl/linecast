@@ -46,7 +46,7 @@ from linecast.weather.header import render_header
 from linecast.weather.narrative import narrative_lines
 from linecast.weather.style import (
     ALERT_AMBER, CLOUD_RGB, DIM, MUTED, TEXT, TOOLTIP_BG_RGB, TOOLTIP_DIM_RGB, TOOLTIP_TEXT_RGB,
-    _colored_temp, _precip_rgb, _precip_type, notable_moisture, notable_wind,
+    WIND_RGB, _colored_temp, _precip_rgb, _precip_type, notable_moisture, notable_wind,
 )
 from linecast.weather.alert_feeds import alert_source
 from linecast.weather.credits import observed_credit
@@ -200,10 +200,14 @@ def _build_hover_tooltip(data, mouse_col, mouse_row, hourly_start, hourly_end, c
         if wmo_name:
             lines.append(f"{TBG}{_conditions_ink(condition, TFG)} {wmo_name} ")
 
-        # Humidity / dew point (when notable)
-        moisture = notable_moisture(humidity, dew, runtime, deg)
-        if moisture:
-            key, shown = moisture
+        # Humidity / dew point (when notable); the dew point at every hour
+        # when its line is on the graph, and then in the line's gray, so
+        # the chip says which line it is
+        key, shown = notable_moisture(humidity, dew, runtime, deg) or (None, None)
+        if key == "dew_pt" or (runtime.dewpoint and dew is not None):
+            ink = _dew_ink() if runtime.dewpoint else ""
+            lines.append(f"{TBG}{TFG} {_s('dew_pt', runtime)} {ink}{round(dew)}{deg}{TFG} ")
+        if key == "humidity":
             lines.append(f"{TBG}{TFG} {_s(key, runtime)} {shown} ")
 
     # Precipitation: the hour's amount, and its chance in the very shade
@@ -273,6 +277,12 @@ def _precip_shade(code, prob):
 def _cloud_shade(cover):
     """The cloud strip's color for this cover, as _render_cloud_row draws it."""
     return fg(*_theme.lerp_rgb(_theme.theme_bg, CLOUD_RGB, max(0.0, min(1.0, cover / 100))))
+
+
+def _dew_ink():
+    """The gray of the dew point's line, darkened where a light theme's
+    chip would leave it too faint to read."""
+    return fg(*_theme.ensure_contrast(WIND_RGB, TOOLTIP_BG_RGB, minimum=4.5))
 
 
 def _precip_kind_lower(code, runtime):

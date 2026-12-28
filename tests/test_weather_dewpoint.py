@@ -13,6 +13,7 @@ from linecast.terminal.braille import BLANK
 from linecast.terminal.color import fg
 from linecast.weather.hourly import _merge_curves, render_hourly
 from linecast.weather.style import WIND_RGB
+from linecast.weather.view import _build_hover_tooltip
 
 
 def _runtime(argv=(), environ=None):
@@ -110,3 +111,53 @@ class TestDewpointLine:
     def test_a_forecast_with_no_dew_points_is_drawn_without_the_line(self):
         assert _draw([None] * HOURS) == _draw([None] * HOURS, dewpoint=False)
         assert _draw([]) == _draw([], dewpoint=False)
+
+
+class TestDewpointInTheChip:
+    # Lines 2 to 12 of the screen are the hourly section, the wind strip
+    # on the fifth row of it
+    STRIPS = {"gusts": range(5, 6)}
+
+    def _chip(self, dew, humidity, dewpoint=True, row=5, plain=True):
+        times = [(NOW + timedelta(hours=i)).isoformat(timespec="minutes") for i in range(HOURS)]
+        data = {"hourly": {"time": times, "temperature_2m": [80] * HOURS,
+                           "dew_point_2m": [dew] * HOURS,
+                           "relative_humidity_2m": [humidity] * HOURS}}
+        runtime = WeatherRuntime(live=False, icons="plain", lang="en", oneline=False,
+                                 metric=False, celsius=False, use_24h=True, dewpoint=dewpoint)
+        chip = _build_hover_tooltip(data, 30, row, 2, 12, 100, 40, runtime,
+                                    strips=self.STRIPS, now=NOW)
+        return re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", chip) if plain else chip
+
+    def test_it_is_given_at_an_ordinary_hour_only_with_the_line_on(self):
+        assert "Dew pt 45°" in self._chip(45, 50)
+        assert "Dew pt" not in self._chip(45, 50, dewpoint=False)
+
+    def test_notable_humidity_is_still_given(self):
+        text = self._chip(23, 70)
+        assert "Dew pt 23°" in text and "Humidity 70%" in text
+
+    def test_a_muggy_hour_gives_it_once(self):
+        assert self._chip(68, 80).count("Dew pt 68°") == 1
+
+    def test_a_missing_reading_and_the_strips_go_without(self):
+        assert "Dew pt" not in self._chip(None, 70)
+        assert "Dew pt" not in self._chip(45, 50, row=8)
+
+    @pytest.mark.parametrize("dew", [45, 68])
+    def test_it_is_in_the_gray_of_the_line(self, dew, monkeypatch):
+        monkeypatch.setattr("linecast.terminal.color._COLOR_MODE", "truecolor")
+        assert f"Dew pt {fg(*WIND_RGB)}{dew}°" in self._chip(dew, 50, plain=False)
+
+    def test_with_no_line_it_is_in_the_text_s_ink(self, monkeypatch):
+        monkeypatch.setattr("linecast.terminal.color._COLOR_MODE", "truecolor")
+        assert "Dew pt 68°" in self._chip(68, 50, dewpoint=False, plain=False)
+
+    def test_the_gray_can_be_read_on_a_light_theme_s_chip(self, monkeypatch):
+        from linecast.terminal import theme
+        from linecast.weather import view
+        monkeypatch.setattr("linecast.terminal.color._COLOR_MODE", "truecolor")
+        monkeypatch.setattr(view, "WIND_RGB", (150, 150, 150))
+        monkeypatch.setattr(view, "TOOLTIP_BG_RGB", (225, 225, 223))
+        ink = tuple(map(int, re.search(r"38;2;(\d+);(\d+);(\d+)m", view._dew_ink()).groups()))
+        assert theme.contrast_ratio(ink, view.TOOLTIP_BG_RGB) >= 4.5
