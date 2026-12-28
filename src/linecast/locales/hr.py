@@ -1034,6 +1034,7 @@ CLI = {
     "blurb_wind": "{choices}: jedinica brzine vjetra, neovisno o ostalima",
     "blurb_clock": "12-satni ili 24-satni",
     "blurb_week": "{choices}: prvi dan tjedna u kalendaru mijena",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}: kalendar datuma (na perzijskom je zadan solar-hijri)",
     "blurb_digits": ("latin (0-9) ili native: znamenke brojeva (na perzijskom je zadano native, "
                      "۰-۹)"),
@@ -1104,6 +1105,7 @@ CLI = {
                                 "(world). Zadano: auto, što je climate kad je prozor dovoljno "
                                 "visok"),
     "weather_no_shading_help": "bez sjenčanja dana i noći iza grafa po satima",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("otvara godišnji prikaz: najviše i najniže temperature i oborine u "
                           "usporedbi s proteklih deset godina (v izmjenjuje prognozu / mjesec / "
                           "godinu)"),
@@ -1342,6 +1344,9 @@ CLI = {
     "week_help_sunday": "tjedan posvuda počinje nedjeljom",
     "week_help_saturday": "tjedan posvuda počinje subotom",
     "week_help_auto": "briše spremljeni početak tjedna i koristi običaj vaše zemlje",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: zemlja nepoznata, pa monday",
     "week_set": "Početak tjedna postavljen na {week}",
     "week_auto": "Početak tjedna postavljen na auto (ravna se prema zemlji)",

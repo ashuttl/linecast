@@ -1086,6 +1086,7 @@ CLI = {
     "blurb_wind": "{choices}: vėjo greičio vienetas, nepaisant kitų",
     "blurb_clock": "12 valandų arba 24 valandų",
     "blurb_week": "{choices}: savaitės pradžia Mėnulio mėnesio rodinyje",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}, datoms rašyti (persų kalboje numatytasis solar-hijri)",
     "blurb_digits": ("latin (0-9) arba native, skaičiams rašyti (persų kalboje numatytasis "
                      "native, ۰-۹)"),
@@ -1160,6 +1161,7 @@ CLI = {
                                 "Numatytoji: auto, t. y. climate, kai langas tam pakankamai "
                                 "aukštas"),
     "weather_no_shading_help": "be dienos ir nakties šešėlių už valandinio grafiko",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("atverti metų rodinį: aukščiausia ir žemiausia temperatūra bei "
                           "krituliai, palyginti su pastaraisiais dešimčia metų (v perjungia "
                           "prognozę / mėnesį / metus)"),
@@ -1399,6 +1401,9 @@ CLI = {
     "week_help_sunday": "savaitė visur prasideda sekmadienį",
     "week_help_saturday": "savaitė visur prasideda šeštadienį",
     "week_help_auto": "išvalyti išsaugotą savaitės pradžią ir naudoti jūsų šalies",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: šalis nežinoma, todėl monday",
     "week_set": "Savaitės pradžia nustatyta: {week}",
     "week_auto": "Savaitės pradžia nustatyta: auto (seka šalį)",

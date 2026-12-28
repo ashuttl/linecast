@@ -854,6 +854,7 @@ CLI = {
     "blurb_wind": "{choices}: enheden for vindhastighed, uanset de øvrige enheder",
     "blurb_clock": "12-timersur eller 24-timersur",
     "blurb_week": "{choices}: dagen ugen begynder med i månens månedsvisning",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}, til datoer (solar-hijri er standard på persisk)",
     "blurb_digits": ("latin (0-9) eller native, til tal (native, ۰-۹, er standard på "
                      "persisk)"),
@@ -925,6 +926,7 @@ CLI = {
                                 "Standard: auto, som er climate, når vinduet er højt nok "
                                 "til det"),
     "weather_no_shading_help": "ingen skygge for dag og nat bag timegrafen",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("åbn i årsvisningen: højeste og laveste temperaturer og nedbør "
                           "sammenlignet med de seneste ti år (v skifter mellem udsigt / "
                           "måned / år)"),
@@ -1157,6 +1159,9 @@ CLI = {
     "week_help_sunday": "begynd ugen søndag overalt",
     "week_help_saturday": "begynd ugen lørdag overalt",
     "week_help_auto": "ryd den gemte ugestart og brug dit lands",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: land ukendt, derfor monday",
     "week_set": "Ugestart sat til {week}",
     "week_auto": "Ugestart sat til auto (følger landet)",

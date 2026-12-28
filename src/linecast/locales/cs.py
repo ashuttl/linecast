@@ -970,6 +970,7 @@ CLI = {
     "blurb_wind": "{choices}: jednotka rychlosti větru bez ohledu na ostatní jednotky",
     "blurb_clock": "12hodinový nebo 24hodinový",
     "blurb_week": "{choices}: kterým dnem začíná týden v kalendáři Měsíce",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}: kalendář, ve kterém se píší data (v perštině je výchozí solar-hijri)",
     "blurb_digits": ("latin (0-9) nebo native: číslice, kterými se píší čísla (v perštině je "
                      "výchozí native, ۰-۹)"),
@@ -1039,6 +1040,7 @@ CLI = {
                                 "tato předpověď (forecast), nebo -40 až 50 °C (world). Výchozí: "
                                 "auto, tedy climate, je-li okno dost vysoké"),
     "weather_no_shading_help": "bez stínování dne a noci za hodinovým grafem",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("otevře roční zobrazení: maxima, minima a srážky ve srovnání s "
                           "posledními deseti lety (v přepíná předpověď / měsíc / rok)"),
     "weather_month_help": ("otevře hodinové teploty tohoto měsíce (šipky listují měsíci; m "
@@ -1274,6 +1276,9 @@ CLI = {
     "week_help_sunday": "týden všude začíná nedělí",
     "week_help_saturday": "týden všude začíná sobotou",
     "week_help_auto": "smaže uložený začátek týdne a použije zvyk vaší země",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: země neznámá, proto monday",
     "week_set": "Začátek týdne nastaven na {week}",
     "week_auto": "Začátek týdne nastaven na auto (řídí se zemí)",

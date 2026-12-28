@@ -661,7 +661,7 @@ def render_from_data(data, alerts, runtime, location_name="", offset_minutes=0, 
         render_hourly, data, cols, n_precip_rows=layout.precip, now=now_local,
         runtime=runtime, offset_minutes=offset_minutes, show_cloud=layout.cloud,
         show_wind=layout.wind, show_uv=layout.uv, n_gust_rows=layout.gusts,
-        historical=historical,
+        historical=historical, dewpoint=runtime.dewpoint,
     )
     n_braille = layout.braille
     strips = {}   # the rows each strip under the curve holds, for the hover chip

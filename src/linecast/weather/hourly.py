@@ -31,6 +31,7 @@ from linecast.weather.style import (
     TEXT,
     UV_COLOR,
     WIND_COLOR,
+    WIND_RGB,
     PRECIP_BAR_FULL,
     _colored_temp,
     _precip_rgb,
@@ -1025,7 +1026,7 @@ def _label_freezing_rule(rule, braille_rows, graph_w, overlays, now_col=None):
 
 
 def _render_braille_rows(braille_rows, col_daylight, midnight_cols, runtime,
-                         overlays=None, hover_col=None, now_col=None, rule=None):
+                         overlays=None, hover_col=None, now_col=None, rule=None, dew_mask=None):
     """Render braille temperature rows with optional day/night shading.
 
     rule: the freezing line (_freezing_rule), drawn dim in the cells of
@@ -1090,7 +1091,10 @@ def _render_braille_rows(braille_rows, col_daylight, midnight_cols, runtime,
                 elif ruled:
                     line += f"{bg_str}{rule_fgs[ci % 2]}{rule_ch}{RESET}"
                 else:
-                    r, g, b = _temp_color(temp, runtime)
+                    if dew_mask is not None and ci in dew_mask[row_idx]:
+                        r, g, b = WIND_RGB
+                    else:
+                        r, g, b = _temp_color(temp, runtime)
                     line += f"{bg_str}{fg(r, g, b)}{ch}{RESET}"
             else:
                 if indicator:
@@ -1098,13 +1102,40 @@ def _render_braille_rows(braille_rows, col_daylight, midnight_cols, runtime,
                 elif ruled:
                     line += f"{rule_fgs[ci % 2]}{rule_ch}"
                 else:
-                    r, g, b = _temp_color(temp, runtime)
+                    if dew_mask is not None and ci in dew_mask[row_idx]:
+                        r, g, b = WIND_RGB
+                    else:
+                        r, g, b = _temp_color(temp, runtime)
                     brightness = night_dim + (1.0 - night_dim) * dl
                     line += fg(int(r * brightness), int(g * brightness), int(b * brightness))
                     line += ch
         lines.append(f"{line}{RESET}")
     return lines
 
+def _merge_curves(temp_rows, dew_rows):
+    """Overlay the dew point's braille dots on the temperature's.
+
+    Returns (merged_rows, dew_mask): the rows with both series' dots
+    raised (the temperature's value kept where both fall in a cell),
+    and for each row the columns that hold only the dew point, so the
+    render can ink them in WIND_RGB.
+    """
+    merged = []
+    dew_mask = []
+    for t_row, d_row in zip(temp_rows, dew_rows):
+        row = []
+        mask = set()
+        for ci, ((t_ch, t_val), (d_ch, _d_val)) in enumerate(zip(t_row, d_row)):
+            if t_ch != BLANK:
+                row.append((t_ch, t_val))
+            elif d_ch != BLANK:
+                row.append((d_ch, t_val))
+                mask.add(ci)
+            else:
+                row.append((t_ch, t_val))
+        merged.append(row)
+        dew_mask.append(mask)
+    return merged, dew_mask
 
 def _render_tick_labels(window_dts, graph_w, runtime=None, hover_col=None, now_col=None):
     """Render compact timeline tick labels under the chart.
@@ -1441,7 +1472,7 @@ def label_rows(window, graph_w, runtime):
 
 def render_hourly(data, width, n_braille_rows=2, n_precip_rows=0, now=None, runtime=None,
                   hover_col=None, offset_minutes=0, show_cloud=True, historical=None,
-                  show_wind=True, show_uv=True, n_gust_rows=1, strips=None):
+                  show_wind=True, show_uv=True, n_gust_rows=1, strips=None, dewpoint=False):
     """Hourly forecast: braille temperature curve + precipitation graph.
 
     show_cloud, show_wind and show_uv: draw the cloud strip, the wind row
@@ -1485,6 +1516,12 @@ def render_hourly(data, width, n_braille_rows=2, n_precip_rows=0, now=None, runt
     chart_hi = max(window_temps)
     # The curve is scaled to the whole forecast, so it holds still while
     # scrolling; --temp-range can widen that to the climate or the world.
+    scale_range = window.get("all_temp_range")
+    if dewpoint and window.get("dew_points"):
+        dws = [d for d in window["dew_points"] if d is not None]
+        if dws and scale_range:
+            lo, hi = scale_range
+            scale_range = (min(lo, min(dws)), max(hi, max(dws)))
     value_range = temperature_scale(runtime, historical, window.get("all_temp_range"),
                                      n_rows=n_braille_rows)
 
@@ -1544,6 +1581,11 @@ def render_hourly(data, width, n_braille_rows=2, n_precip_rows=0, now=None, runt
 
     braille_rows = build_braille_curve(window_temps, graph_w, n_braille_rows,
                                        value_range=value_range)
+    dew_mask = None
+    if dewpoint and window.get("dew_points"):
+        dew_rows = build_braille_curve(window["dew_points"], graph_w, n_braille_rows,
+                                       value_range=value_range)
+        braille_rows, dew_mask = _merge_curves(braille_rows, dew_rows)
     overlays = _compute_extrema_overlays(extrema, col_temps, n_braille_rows, graph_w, runtime,
                                           value_range=value_range)
     _compute_axis_overlays(value_range, braille_rows, n_braille_rows, graph_w, overlays,

@@ -860,6 +860,7 @@ CLI = {
     "blurb_wind": "{choices}: enheten för vindhastighet, oavsett övriga enheter",
     "blurb_clock": "12-timmarsklocka eller 24-timmarsklocka",
     "blurb_week": "{choices}: dagen veckan börjar på i månens månadsvy",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}, för datum (solar-hijri är standard på persiska)",
     "blurb_digits": ("latin (0-9) eller native, för tal (native, ۰-۹, är standard på "
                      "persiska)"),
@@ -931,6 +932,7 @@ CLI = {
                                 "(world). Standard: auto, som är climate när fönstret är "
                                 "tillräckligt högt"),
     "weather_no_shading_help": "ingen skuggning för dag och natt bakom timdiagrammet",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("öppna årsvyn: högsta och lägsta temperaturer och nederbörd jämfört "
                           "med de senaste tio åren (v växlar mellan prognos / månad / år)"),
     "weather_month_help": ("öppna med månadens timtemperaturer (piltangenterna bläddrar mellan "
@@ -1165,6 +1167,9 @@ CLI = {
     "week_help_sunday": "börja veckan på söndag överallt",
     "week_help_saturday": "börja veckan på lördag överallt",
     "week_help_auto": "rensa den sparade veckostarten och använd ditt lands",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: okänt land, alltså monday",
     "week_set": "Veckostart inställd på {week}",
     "week_auto": "Veckostart inställd på auto (följer landet)",

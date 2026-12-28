@@ -943,6 +943,7 @@ CLI = {
     "blurb_wind": "{choices}: tuulen nopeuden yksikkö muista yksiköistä riippumatta",
     "blurb_clock": "12- tai 24-tuntinen kello",
     "blurb_week": "{choices}: viikon ensimmäinen päivä kuun kuukausinäkymässä",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}: päivämäärien kalenteri (persiaksi oletus on solar-hijri)",
     "blurb_digits": ("latin (0-9) tai native: numeroiden kirjoitustapa (persiaksi oletus on "
                      "native, ۰-۹)"),
@@ -1017,6 +1018,7 @@ CLI = {
                                 "pelkkä tämä ennuste (forecast) tai -40…50°C (world). Oletus: "
                                 "auto, eli climate, kun ikkuna on siihen tarpeeksi korkea"),
     "weather_no_shading_help": "ei päivän ja yön varjostusta tuntikuvaajan taustalla",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("avaa vuosinäkymä: ylimmät ja alimmat lämpötilat sekä sademäärät "
                           "verrattuna kymmeneen edelliseen vuoteen (v vaihtaa ennuste / kuukausi / "
                           "vuosi)"),
@@ -1249,6 +1251,9 @@ CLI = {
     "week_help_sunday": "viikko alkaa sunnuntaina kaikkialla",
     "week_help_saturday": "viikko alkaa lauantaina kaikkialla",
     "week_help_auto": "tyhjennä tallennettu viikko ja käytä maasi käytäntöä",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: maa tuntematon, joten monday",
     "week_set": "Viikon alkupäiväksi asetettu {week}",
     "week_auto": "Viikon alkupäiväksi asetettu auto (seuraa maata)",

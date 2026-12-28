@@ -194,6 +194,8 @@ SETTINGS = (
     Setting("wind", ("km/h", "m/s", "mph", "kn"), "LINECAST_WIND_UNITS",
             "blurb_wind", _wind),
     Setting("clock", ("12", "24"), "LINECAST_CLOCK", "blurb_clock"),
+    # Show dew point alongside temperature in weather/hourly
+    Setting("dewpoint", ("off", "on"), "LINECAST_DEWPOINT", "blurb_dewpoint"),
     # The day a printed calendar opens the week on. Monday nearly
     # everywhere; Sunday and Saturday where the wall calendars say so,
     # after CLDR's week data. Australia and China are left on Monday,

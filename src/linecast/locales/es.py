@@ -867,6 +867,7 @@ CLI = {
     "blurb_wind": "{choices}: la unidad de velocidad del viento, sean cuales sean las demás unidades",
     "blurb_clock": "12 horas o 24 horas",
     "blurb_week": "{choices}: el día en que empieza la semana en la vista mensual de la Luna",
+    "blurb_dewpoint": "{choices}: muestra el punto de rocío en el gráfico por horas",
     "blurb_dates": "{choices}, para escribir las fechas (solar-hijri es el predeterminado en persa)",
     "blurb_digits": ("latin (0-9) o native, para escribir los números (native, ۰-۹, es el "
                      "predeterminado en persa)"),
@@ -941,6 +942,7 @@ CLI = {
                                 "(world). Por defecto: auto, que es climate cuando la ventana es "
                                 "lo bastante alta"),
     "weather_no_shading_help": "sin el sombreado de día y noche detrás del gráfico horario",
+    "weather_dewpoint_help": "muestra el punto de rocío en el gráfico por horas",
     "weather_year_help": ("abre en la vista anual: máximas, mínimas y precipitación frente a los "
                           "últimos diez años (v alterna pronóstico / mes / año)"),
     "weather_month_help": ("abre en las temperaturas horarias de este mes (las flechas cambian de "
@@ -1194,6 +1196,9 @@ CLI = {
     "week_help_sunday": "la semana empieza el domingo en todas partes",
     "week_help_saturday": "la semana empieza el sábado en todas partes",
     "week_help_auto": "borra la semana guardada y usa la de su país",
+    "dewpoint_help_auto": "utiliza la configuración guardada",
+    "dewpoint_help_on": "agrega una linea de punto de rocío, suave, por detrás de la línea de la temperatura",
+    "dewpoint_help_off": "sin línea de punto de rocío",
     "week_auto_unknown": "auto: país desconocido, así que monday",
     "week_set": "Inicio de semana establecido en {week}",
     "week_auto": "Inicio de semana establecido en auto (sigue el país)",

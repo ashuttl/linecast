@@ -978,6 +978,7 @@ CLI = {
     "blurb_wind": "{choices}: одиниці швидкості вітру, незалежно від інших",
     "blurb_clock": "12-годинний або 24-годинний формат",
     "blurb_week": "{choices}: перший день тижня в календарі Місяця",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}, для запису дат (у перській типово solar-hijri)",
     "blurb_digits": "latin (0-9) або native, для запису чисел (у перській типово native, ۰-۹)",
     "blurb_icons": "{choices}",
@@ -1048,6 +1049,7 @@ CLI = {
                                 "лише цей прогноз (forecast) або від -40 до 50 °C (world). "
                                 "Типово: auto, тобто climate, якщо вікно досить високе"),
     "weather_no_shading_help": "без затінення дня й ночі за погодинним графіком",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("відкрити вигляд року: максимуми, мінімуми й опади на тлі останніх "
                           "десяти років (v перемикає прогноз / місяць / рік)"),
     "weather_month_help": ("відкрити погодинну температуру цього місяця (стрілки гортають "
@@ -1280,6 +1282,9 @@ CLI = {
     "week_help_sunday": "тиждень усюди починається з неділі",
     "week_help_saturday": "тиждень усюди починається із суботи",
     "week_help_auto": "скинути збережений день і використовувати перший день тижня вашої країни",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: країна невідома, тож monday",
     "week_set": "Перший день тижня задано: {week}",
     "week_auto": "Перший день тижня задано: auto (за країною)",

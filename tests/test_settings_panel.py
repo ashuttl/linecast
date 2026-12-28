@@ -499,6 +499,8 @@ class TestWeather:
         self.finish(app)
         assert app.lat == 48.85 and app.data == {"v": "°C"} and app.runtime.metric
 
+    def test_dewpoint_is_in_the_weather_settings(self, app):
+        assert "dewpoint" in app.settings
 
 def test_the_runtime_takes_each_setting(monkeypatch):
     rt = TidesRuntime(live=True, icons="plain", lang="en", oneline=False)

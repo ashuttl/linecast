@@ -863,6 +863,7 @@ CLI = {
     "blurb_wind": "{choices}: satuan kecepatan angin, apa pun satuan lainnya",
     "blurb_clock": "12 jam atau 24 jam",
     "blurb_week": "{choices}: hari pertama minggu di tampilan bulanan moon",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}, untuk menulis tanggal (solar-hijri adalah bawaan dalam bahasa Persia)",
     "blurb_digits": ("latin (0-9) atau native, untuk menulis angka (native, ۰-۹, adalah bawaan "
                      "dalam bahasa Persia)"),
@@ -933,6 +934,7 @@ CLI = {
                                 "prakiraan ini saja (forecast), atau -40 hingga 50°C (world). "
                                 "Bawaan: auto, yaitu climate jika jendela cukup tinggi"),
     "weather_no_shading_help": "tanpa arsiran siang dan malam di belakang grafik per jam",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("buka di tampilan tahun: suhu tertinggi, terendah, dan curah hujan "
                           "dibandingkan sepuluh tahun terakhir (v berganti prakiraan / bulan / "
                           "tahun)"),
@@ -1168,6 +1170,9 @@ CLI = {
     "week_help_sunday": "minggu dimulai hari Minggu di mana saja",
     "week_help_saturday": "minggu dimulai hari Sabtu di mana saja",
     "week_help_auto": "hapus pengaturan minggu tersimpan dan gunakan kebiasaan negara Anda",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: negara tidak diketahui, jadi monday",
     "week_set": "Minggu diatur dimulai pada {week}",
     "week_auto": "Minggu diatur ke auto (mengikuti negara)",

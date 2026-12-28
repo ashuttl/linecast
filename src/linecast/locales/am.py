@@ -1011,6 +1011,7 @@ CLI = {
     "blurb_wind": "{choices}: የንፋስ ፍጥነት አሃድ፣ ሌሎቹ አሃዶች ምንም ቢሆኑ",
     "blurb_clock": "12 ሰዓት ወይም 24 ሰዓት",
     "blurb_week": "{choices}: በጨረቃ ወር እይታ የሳምንቱ መጀመሪያ",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}፣ ቀኖች የሚጻፉበት (በፋርስኛ ነባሪው solar-hijri ነው)",
     "blurb_digits": "latin (0-9) ወይም native፣ ቁጥሮች የሚጻፉበት (በፋርስኛ ነባሪው native፣ ۰-۹ ነው)",
     "blurb_icons": "{choices}",
@@ -1075,6 +1076,7 @@ CLI = {
                                 "(forecast)፣ ወይም ከ−40 እስከ 50°C (world)። ነባሪ: auto፣ መስኮቱ በቂ "
                                 "ቁመት ሲኖረው climate ነው"),
     "weather_no_shading_help": "ከሰዓት በሰዓት ግራፉ ጀርባ የቀንና የሌሊት ጥላ የለም",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("በዓመት እይታ ክፈት: ከፍተኛ፣ ዝቅተኛና ዝናብ ካለፉት 10 ዓመታት ጋር ሲነፃፀር "
                           "(v ትንበያ / ወር / ዓመትን ያፈራርቃል)"),
     "weather_month_help": ("በዚህ ወር የሰዓት በሰዓት የሙቀት መጠን ክፈት (ቀስቶች ወራትን ይቃኛሉ፤ m የሙቀት "
@@ -1291,6 +1293,9 @@ CLI = {
     "week_help_sunday": "ሳምንቱን በሁሉም ቦታ በእሑድ ጀምር",
     "week_help_saturday": "ሳምንቱን በሁሉም ቦታ በቅዳሜ ጀምር",
     "week_help_auto": "የተቀመጠውን ሳምንት አጥፋና የአገርዎን ተጠቀም",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: አገሩ አልታወቀም፣ ስለዚህ monday",
     "week_set": "ሳምንቱ የሚጀምርበት ቀን: {week}",
     "week_auto": "ሳምንቱ auto ሆኗል (አገሩን ይከተላል)",

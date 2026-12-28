@@ -890,6 +890,7 @@ CLI = {
     "blurb_wind": "{choices}: eining vindhraða, óháð öðrum einingum",
     "blurb_clock": "12 eða 24 stunda klukka",
     "blurb_week": "{choices}: fyrsti dagur vikunnar í mánaðarsýn tunglsins",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}: tímatal dagsetninga (solar-hijri er sjálfgefið á persnesku)",
     "blurb_digits": ("latin (0-9) eða native: tölustafir talna (native, ۰-۹, er sjálfgefið á "
                      "persnesku)"),
@@ -961,6 +962,7 @@ CLI = {
                                 "(forecast) eða -40 til 50°C (world). Sjálfgefið: auto, sem er "
                                 "climate þegar glugginn er nógu hár fyrir það"),
     "weather_no_shading_help": "engin dags- og næturskygging á bak við klukkustundaritið",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("opna í árssýn: hámarkshiti, lágmarkshiti og úrkoma borin saman við "
                           "síðustu tíu ár (v flettir milli spár / mánaðar / árs)"),
     "weather_month_help": ("opna á klukkustundarhita þessa mánaðar (örvar fletta milli mánaða; m "
@@ -1192,6 +1194,9 @@ CLI = {
     "week_help_sunday": "vikan hefst á sunnudegi alls staðar",
     "week_help_saturday": "vikan hefst á laugardegi alls staðar",
     "week_help_auto": "hreinsa vistaða viku og nota venju lands þíns",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: land óþekkt, svo monday",
     "week_set": "Fyrsti dagur vikunnar stilltur: {week}",
     "week_auto": "Fyrsti dagur vikunnar stilltur: auto (fylgir landinu)",

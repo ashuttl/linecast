@@ -948,6 +948,7 @@ CLI = {
     "blurb_wind": "{choices}: وحدة سرعة الرياح، أيا كانت الوحدات الأخرى",
     "blurb_clock": "نظام 12 ساعة أو 24 ساعة",
     "blurb_week": "{choices}: اليوم الذي يبدأ به الأسبوع في عرض الشهر للقمر",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}، لكتابة التواريخ (solar-hijri هو الافتراضي في الفارسية)",
     "blurb_digits": ("latin (0-9) أو native، لكتابة الأرقام (native، ۰-۹، هو الافتراضي في "
                      "الفارسية)"),
@@ -1014,6 +1015,7 @@ CLI = {
                                 "وحدها (forecast)، أو من -40 إلى 50°م (world). الافتراضي: auto، أي "
                                 "climate حين تكون النافذة طويلة بما يكفي"),
     "weather_no_shading_help": "بلا تظليل النهار والليل خلف المخطط الساعي",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("الفتح على عرض السنة: العظمى والصغرى والهطول مقارنة بالسنوات العشر "
                           "الماضية (v يتنقل بين التوقعات / الشهر / السنة)"),
     "weather_month_help": ("الفتح على درجات الحرارة الساعية لهذا الشهر (الأسهم تتصفح الأشهر؛ m "
@@ -1249,6 +1251,9 @@ CLI = {
     "week_help_sunday": "بدء الأسبوع يوم الأحد في كل مكان",
     "week_help_saturday": "بدء الأسبوع يوم السبت في كل مكان",
     "week_help_auto": "مسح الأسبوع المحفوظ واستخدام ما يتبعه بلدك",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: البلد غير معروف، لذا monday",
     "week_set": "تم ضبط بداية الأسبوع على {week}",
     "week_auto": "تم ضبط الأسبوع على auto (يتبع البلد)",
