@@ -14,10 +14,11 @@ first one containing no major solar term — the no-zhōngqì rule.
 The solar terms are the 24 points where the Sun's ecliptic longitude
 is a multiple of 15°, the even multiples of 30° being the major terms.
 Instants come from the same solar and lunar positions the rest of the
-app draws with, each to within ten minutes or so. One falling that close to the meridian's
-midnight can land a boundary a day off, as the new moons of 17 August
-2012 and 8 June 2013 did, at 23:54 and 23:56 in Beijing: linecast
-starts those months a day late. The next at UTC+8 is in 2057.
+app draws with, each to within ten minutes or so. One falling that
+close to the meridian's midnight can land a boundary a day off, as the
+new moons of 17 August 2012 and 8 June 2013 did, at 23:54 and 23:56 in
+Beijing: linecast starts those months a day late. The next at UTC+8 is
+in 2057.
 """
 
 import math
