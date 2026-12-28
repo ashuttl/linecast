@@ -150,6 +150,7 @@ export LINECAST_LANG=ja         # 環境変数で。保存した設定より優�
 | `linecast units` | `metric`、`imperial` | `--metric`、`--imperial` |
 | `linecast wind` | `km/h`、`m/s`、`mph`、`kn` | `--wind-units` |
 | `linecast clock` | `12`、`24` | `--12h`、`--24h` |
+| `linecast dewpoint` | `off`、`on` | `--dewpoint` |
 | `linecast week` | `monday`、`sunday`、`saturday` | `--week-start` |
 | `linecast calendar` | `japanese`、`chinese`、`hebrew`、… | `--calendar` |
 | `linecast culture` | `chinese`、`hawaiian`、`norse`、… | `--culture` |

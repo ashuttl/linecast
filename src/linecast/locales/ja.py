@@ -888,7 +888,7 @@ CLI = {
     "blurb_wind": "{choices}：風速の単位（ほかとは別）",
     "blurb_clock": "12時間制または24時間制",
     "blurb_week": "{choices}：月の暦で週を始める曜日",
-    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
+    "blurb_dewpoint": "{choices}：時間別の気温の曲線の後ろに露点を淡い線で表示",
     "blurb_dates": "{choices}：日付の暦（ペルシア語では solar-hijri が既定）",
     "blurb_digits": "latin（0-9）または native：数字の書き方（ペルシア語では native、۰-۹ が既定）",
     "blurb_icons": "{choices}",
@@ -957,7 +957,7 @@ CLI = {
                                 "（forecast）、-40〜50°C（world）。既定：auto（ウィンドウの高さが"
                                 "十分なら climate）"),
     "weather_no_shading_help": "時間別グラフの背景に昼夜の陰影を付けない",
-    "weather_dewpoint_help": "show the dew point line on the hourly chart",
+    "weather_dewpoint_help": "時間別の気温の曲線の後ろに露点を淡い線で表示",
     "weather_year_help": ("年表示で開く：最高・最低気温と降水量を過去10年と比べる（vで予報 / "
                           "月表示 / 年表示を切り替え）"),
     "weather_month_help": ("今月の1時間ごとの気温で開く（矢印キーで月を移動、mで気温 / "
@@ -1187,12 +1187,16 @@ CLI = {
     "week_help_sunday": "どこでも週を日曜日から始める",
     "week_help_saturday": "どこでも週を土曜日から始める",
     "week_help_auto": "保存した週の始まりを消去し、国の慣習に従う",
-    "dewpoint_help_auto": "follow the saved setting",
-    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
-    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: 国が不明のため monday",
     "week_set": "週の始まりを {week} に設定しました",
     "week_auto": "週の始まりを auto（国に従う）に設定しました",
+
+    "dewpoint_description": "時間別グラフの露点の線を表示・設定",
+    "dewpoint_help_off": "時間別グラフに露点の線を表示しない",
+    "dewpoint_help_on": "時間別の気温の曲線の後ろに露点を淡い線で表示",
+    "dewpoint_help_auto": "保存した設定を消去（既定は off）",
+    "dewpoint_set": "露点の線を {value} に設定しました",
+    "dewpoint_auto": "露点の線を auto（既定は off）に設定しました",
 
     # linecast dates
     "dates_description": "日付を書く暦を表示・設定",
@@ -1352,6 +1356,7 @@ DOCTOR = {
     "units": "単位",
     "wind": "風速",
     "clock": "時刻表示",
+    "dewpoint": "露点",
     "week": "週の始まり",
     "dates": "日付",
     "digits": "数字",

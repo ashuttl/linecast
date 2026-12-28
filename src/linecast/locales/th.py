@@ -880,7 +880,7 @@ CLI = {
     "blurb_wind": "{choices}: หน่วยความเร็วลม ไม่ว่าหน่วยอื่นจะเป็นอะไร",
     "blurb_clock": "แบบ 12 ชั่วโมง หรือ 24 ชั่วโมง",
     "blurb_week": "{choices}: วันแรกของสัปดาห์ในมุมมองรายเดือนของ moon",
-    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
+    "blurb_dewpoint": "{choices}: เส้นจุดน้ำค้างสีจาง หลังเส้นอุณหภูมิรายชั่วโมง",
     "blurb_dates": "{choices} สำหรับเขียนวันที่ (solar-hijri เป็นค่าเริ่มต้นในภาษาเปอร์เซีย)",
     "blurb_digits": ("latin (0-9) หรือ native สำหรับเขียนตัวเลข (native คือ ۰-۹ "
                      "เป็นค่าเริ่มต้นในภาษาเปอร์เซีย)"),
@@ -950,7 +950,7 @@ CLI = {
                                 "(forecast) หรือ -40 ถึง 50°C (world) ค่าเริ่มต้น: auto ซึ่งเป็น "
                                 "climate เมื่อหน้าต่างสูงพอ"),
     "weather_no_shading_help": "ไม่แรเงากลางวันและกลางคืน หลังกราฟรายชั่วโมง",
-    "weather_dewpoint_help": "show the dew point line on the hourly chart",
+    "weather_dewpoint_help": "เส้นจุดน้ำค้างสีจาง หลังเส้นอุณหภูมิรายชั่วโมง",
     "weather_year_help": ("เปิดที่มุมมองรายปี: อุณหภูมิสูงสุด ต่ำสุด และปริมาณฝน "
                           "เทียบกับสิบปีที่ผ่านมา (v สลับ พยากรณ์ / เดือน / ปี)"),
     "weather_month_help": ("เปิดที่อุณหภูมิรายชั่วโมงของเดือนนี้ (ลูกศรเลื่อนเดือน m สลับ "
@@ -1175,12 +1175,16 @@ CLI = {
     "week_help_sunday": "เริ่มสัปดาห์ด้วยวันอาทิตย์ในทุกที่",
     "week_help_saturday": "เริ่มสัปดาห์ด้วยวันเสาร์ในทุกที่",
     "week_help_auto": "ล้างการตั้งค่าสัปดาห์ที่บันทึกไว้ และใช้แบบของประเทศคุณ",
-    "dewpoint_help_auto": "follow the saved setting",
-    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
-    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: ไม่ทราบประเทศ จึงใช้ monday",
     "week_set": "ตั้งให้สัปดาห์เริ่มด้วย {week} แล้ว",
     "week_auto": "ตั้งสัปดาห์เป็น auto (ตามประเทศ) แล้ว",
+
+    "dewpoint_description": "แสดงหรือตั้งเส้นจุดน้ำค้าง บนกราฟรายชั่วโมง",
+    "dewpoint_help_off": "ไม่มีเส้นจุดน้ำค้างบนกราฟรายชั่วโมง",
+    "dewpoint_help_on": "เส้นจุดน้ำค้างสีจาง หลังเส้นอุณหภูมิรายชั่วโมง",
+    "dewpoint_help_auto": "ล้างค่าที่บันทึกไว้ (ค่าเริ่มต้นคือ off)",
+    "dewpoint_set": "ตั้งเส้นจุดน้ำค้างเป็น {value} แล้ว",
+    "dewpoint_auto": "ตั้งเส้นจุดน้ำค้างเป็น auto (ค่าเริ่มต้นคือ off) แล้ว",
 
     "dates_description": "แสดงหรือตั้งปฏิทินที่ใช้เขียนวันที่",
     "dates_help_gregorian": "วันที่แบบเกรกอเรียนในทุกภาษา",
@@ -1341,6 +1345,7 @@ DOCTOR = {
     "units": "หน่วย",
     "wind": "ลม",
     "clock": "นาฬิกา",
+    "dewpoint": "จุดน้ำค้าง",
     "week": "สัปดาห์",
     "dates": "วันที่",
     "digits": "ตัวเลข",

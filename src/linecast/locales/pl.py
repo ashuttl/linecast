@@ -930,7 +930,7 @@ CLI = {
     "blurb_wind": "{choices}: jednostka prędkości wiatru, niezależnie od innych jednostek",
     "blurb_clock": "12-godzinny lub 24-godzinny",
     "blurb_week": "{choices}: od którego dnia zaczyna się tydzień w kalendarzu Księżyca",
-    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
+    "blurb_dewpoint": "{choices}: punkt rosy jako blada linia za godzinową krzywą temperatury",
     "blurb_dates": ("{choices}: kalendarz, w którym zapisywane są daty (w perskim domyślnie "
                     "solar-hijri)"),
     "blurb_digits": ("latin (0-9) lub native: cyfry, którymi zapisywane są liczby (w perskim "
@@ -1004,7 +1004,7 @@ CLI = {
                                 "Domyślnie: auto, czyli climate, gdy okno jest wystarczająco "
                                 "wysokie"),
     "weather_no_shading_help": "bez cieniowania dnia i nocy za wykresem godzinowym",
-    "weather_dewpoint_help": "show the dew point line on the hourly chart",
+    "weather_dewpoint_help": "punkt rosy jako blada linia za godzinową krzywą temperatury",
     "weather_year_help": ("otwiera widok roku: maksima, minima i opady na tle ostatnich dziesięciu "
                           "lat (v przełącza prognozę / miesiąc / rok)"),
     "weather_month_help": ("otwiera godzinowe temperatury tego miesiąca (strzałki zmieniają "
@@ -1249,12 +1249,16 @@ CLI = {
     "week_help_sunday": "tydzień wszędzie od niedzieli",
     "week_help_saturday": "tydzień wszędzie od soboty",
     "week_help_auto": "usuwa zapisany początek tygodnia i używa zwyczaju twojego kraju",
-    "dewpoint_help_auto": "follow the saved setting",
-    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
-    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: kraj nieznany, więc monday",
     "week_set": "Ustawiono początek tygodnia: {week}",
     "week_auto": "Ustawiono początek tygodnia na auto (wynika z kraju)",
+
+    "dewpoint_description": "Pokazuje lub ustawia linię punktu rosy na wykresie godzinowym",
+    "dewpoint_help_off": "bez linii punktu rosy na wykresie godzinowym",
+    "dewpoint_help_on": "punkt rosy jako blada linia za godzinową krzywą temperatury",
+    "dewpoint_help_auto": "usuwa zapisane ustawienie (domyślnie off)",
+    "dewpoint_set": "Ustawiono linię punktu rosy na {value}",
+    "dewpoint_auto": "Ustawiono linię punktu rosy na auto (domyślnie off)",
 
     "dates_description": "Pokazuje lub ustawia kalendarz, w którym zapisywane są daty",
     "dates_help_gregorian": "daty gregoriańskie we wszystkich językach",
@@ -1431,6 +1435,7 @@ DOCTOR = {
     "units": "jednostki",
     "wind": "wiatr",
     "clock": "zegar",
+    "dewpoint": "punkt rosy",
     "week": "tydzień",
     "dates": "daty",
     "digits": "cyfry",

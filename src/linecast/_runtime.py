@@ -216,22 +216,22 @@ def resolve_week_start(namespace=None, environ=None, country=_UNSET):
         country = own_country()
     return default_week_start(country), "auto"
 
+
 def resolve_dewpoint(namespace=None, environ=None):
-    """Whether the dew point overlay is on, and where it came from.
+    """Whether the hourly graph has the dew point line, and where that
+    came from.
 
     Returns ("off" | "on", source); source is "flag", "LINECAST_DEWPOINT",
-    "config", or "default".  Precedence: --dewpoint flag,
-    LINECAST_DEWPOINT, the `dewpoint` key in config.json, then "off".
+    "config", or "auto".  Precedence: --dewpoint, LINECAST_DEWPOINT, the
+    `dewpoint` key in config.json (`linecast dewpoint on`), then off.
     """
-    env = _environ(environ)
     if namespace is not None and getattr(namespace, "dewpoint", False):
         return "on", "flag"
-    if env_truthy(env.get("LINECAST_DEWPOINT", "")):
-        return "on", "LINECAST_DEWPOINT"
-    value, source = chosen("dewpoint", env)
+    value, source = chosen("dewpoint", _environ(environ))
     if value is not None:
         return value, source
-    return "off", "default"
+    return "off", "auto"
+
 
 # The locale variables, in the order gettext consults them.  LANGUAGE is
 # a colon-separated list of preferences; the other three name one locale.
@@ -718,6 +718,8 @@ def with_setting(runtime, name):
         return replace(runtime, use_24h=resolve_clock()[0] == "24")
     if name == "week":
         return replace(runtime, week_start=resolve_week_start()[0])
+    if name == "dewpoint" and hasattr(runtime, "dewpoint"):
+        return replace(runtime, dewpoint=resolve_dewpoint()[0] == "on")
     if name == "icons":
         return replace(runtime, icons=resolve_icons()[0])
     return runtime

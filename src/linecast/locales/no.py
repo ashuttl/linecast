@@ -861,7 +861,7 @@ CLI = {
     "blurb_wind": "{choices}: enheten for vindhastighet, uavhengig av de andre enhetene",
     "blurb_clock": "12-timersklokke eller 24-timersklokke",
     "blurb_week": "{choices}: dagen uken starter på i månens månedsvisning",
-    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
+    "blurb_dewpoint": "{choices}: duggpunktet som en svak linje bak timekurven for temperatur",
     "blurb_dates": "{choices}, for datoer (solar-hijri er standard på persisk)",
     "blurb_digits": ("latin (0-9) eller native, for tall (native, ۰-۹, er standard på "
                      "persisk)"),
@@ -932,7 +932,7 @@ CLI = {
                                 "dette varselet (forecast) eller -40 til 50 °C (world). "
                                 "Standard: auto, som er climate når vinduet er høyt nok"),
     "weather_no_shading_help": "ingen skyggelegging av dag og natt bak timegrafen",
-    "weather_dewpoint_help": "show the dew point line on the hourly chart",
+    "weather_dewpoint_help": "duggpunktet som en svak linje bak timekurven for temperatur",
     "weather_year_help": ("åpne årsvisningen: høyeste og laveste temperaturer og nedbør "
                           "sammenlignet med de siste ti årene (v bytter mellom varsel / måned "
                           "/ år)"),
@@ -1167,12 +1167,16 @@ CLI = {
     "week_help_sunday": "start uken på søndag overalt",
     "week_help_saturday": "start uken på lørdag overalt",
     "week_help_auto": "fjern den lagrede ukestarten og bruk landets",
-    "dewpoint_help_auto": "follow the saved setting",
-    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
-    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: ukjent land, derfor monday",
     "week_set": "Ukestart satt til {week}",
     "week_auto": "Ukestart satt til auto (følger landet)",
+
+    "dewpoint_description": "Vis eller angi om timegrafen har en duggpunktlinje",
+    "dewpoint_help_off": "ingen duggpunktlinje på timegrafen",
+    "dewpoint_help_on": "duggpunktet som en svak linje bak timekurven for temperatur",
+    "dewpoint_help_auto": "fjern den lagrede innstillingen (off som standard)",
+    "dewpoint_set": "Duggpunktlinje satt til {value}",
+    "dewpoint_auto": "Duggpunktlinje satt til auto (off som standard)",
 
     "dates_description": "Vis eller angi kalenderen datoer skrives i",
     "dates_help_gregorian": "gregorianske datoer på alle språk",
@@ -1338,6 +1342,7 @@ DOCTOR = {
     "units": "enheter",
     "wind": "vind",
     "clock": "klokke",
+    "dewpoint": "duggpunkt",
     "week": "uke",
     "dates": "datoer",
     "digits": "sifre",

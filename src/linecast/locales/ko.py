@@ -913,7 +913,7 @@ CLI = {
     "blurb_wind": "{choices}: 풍속 단위 (다른 단위와 별개)",
     "blurb_clock": "12시간제 또는 24시간제",
     "blurb_week": "{choices}: 달력 보기의 주 시작 요일",
-    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
+    "blurb_dewpoint": "{choices}: 시간별 기온 곡선 뒤에 이슬점을 흐린 선으로 표시",
     "blurb_dates": "{choices}: 날짜를 쓰는 달력 (페르시아어 기본값은 solar-hijri)",
     "blurb_digits": "latin (0-9) 또는 native: 숫자 표기 (페르시아어 기본값은 native, ۰-۹)",
     "blurb_icons": "{choices}",
@@ -983,7 +983,7 @@ CLI = {
                                 "(forecast), -40~50°C (world). 기본값: auto, 창 높이가 충분하면 "
                                 "climate"),
     "weather_no_shading_help": "시간별 그래프 뒤에 낮과 밤 음영을 넣지 않음",
-    "weather_dewpoint_help": "show the dew point line on the hourly chart",
+    "weather_dewpoint_help": "시간별 기온 곡선 뒤에 이슬점을 흐린 선으로 표시",
     "weather_year_help": ("연 보기로 열기: 최고·최저 기온과 강수량을 지난 10년과 비교 (v로 예보 / "
                           "월 / 연 보기 전환)"),
     "weather_month_help": ("이번 달 시간별 기온으로 열기 (화살표로 달 이동, m으로 기온 / 평균과의 "
@@ -1213,12 +1213,16 @@ CLI = {
     "week_help_sunday": "어디서나 일요일부터 주 시작",
     "week_help_saturday": "어디서나 토요일부터 주 시작",
     "week_help_auto": "저장된 주 시작 요일을 지우고 국가의 관습 사용",
-    "dewpoint_help_auto": "follow the saved setting",
-    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
-    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: 국가를 알 수 없어 monday",
     "week_set": "주 시작 요일을 {week}(으)로 설정했습니다",
     "week_auto": "주 시작 요일을 auto로 설정했습니다 (국가를 따름)",
+
+    "dewpoint_description": "시간별 그래프의 이슬점 선을 표시하거나 설정",
+    "dewpoint_help_off": "시간별 그래프에 이슬점 선을 넣지 않음",
+    "dewpoint_help_on": "시간별 기온 곡선 뒤에 이슬점을 흐린 선으로 표시",
+    "dewpoint_help_auto": "저장된 설정을 지움 (기본값: off)",
+    "dewpoint_set": "이슬점 선 설정: {value}",
+    "dewpoint_auto": "이슬점 선 설정: auto (기본값: off)",
 
     # linecast dates
     "dates_description": "날짜를 쓰는 달력을 표시하거나 설정",
@@ -1380,6 +1384,7 @@ DOCTOR = {
     "units": "단위",
     "wind": "풍속",
     "clock": "시간 형식",
+    "dewpoint": "이슬점",
     "week": "주 시작",
     "dates": "날짜",
     "digits": "숫자",

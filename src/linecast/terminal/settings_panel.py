@@ -70,6 +70,8 @@ def value(app, name):
         return "24" if runtime.use_24h else "12"
     if name == "week":
         return runtime.week_start
+    if name == "dewpoint":
+        return "on" if runtime.dewpoint else "off"
     if name == "icons":
         return runtime.icons
     if name == "digits":

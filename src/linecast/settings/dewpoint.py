@@ -1,4 +1,4 @@
-"""Show or set whether the dew point line is drawn on the hourly chart.
+"""Show or set whether the hourly graph has a dew point line.
 
 Usage: linecast dewpoint [show]
        linecast dewpoint off
@@ -6,7 +6,7 @@ Usage: linecast dewpoint [show]
        linecast dewpoint auto
 
 Precedence: --dewpoint flag > LINECAST_DEWPOINT env > saved dewpoint
-(this command) > default (off).
+(this command) > off.
 """
 
 from linecast._runtime import resolve_dewpoint
@@ -27,7 +27,7 @@ def _cmd_show():
     lang = _lang()
     value, source = resolve_dewpoint(None, None)
     show(value, source,
-         (fix_line("dewpoint", SETTING["dewpoint"].choices, lang),),
+         ("auto", fix_line("dewpoint", SETTING["dewpoint"].choices, lang)),
          auto_line("dewpoint", lang), lang, saved("dewpoint"))
 
 

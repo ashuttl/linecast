@@ -864,7 +864,8 @@ CLI = {
     "blurb_wind": "{choices}: die Einheit für Wind, unabhängig von den übrigen Einheiten",
     "blurb_clock": "12-Stunden- oder 24-Stunden-Format",
     "blurb_week": "{choices}: womit die Woche in der Monatsansicht des Mondes beginnt",
-    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
+    "blurb_dewpoint": ("{choices}: der Taupunkt als blasse Linie hinter der stündlichen "
+                       "Temperaturkurve"),
     "blurb_dates": "{choices}: der Kalender für Datumsangaben (auf Persisch standardmäßig solar-hijri)",
     "blurb_digits": "latin (0-9) oder native: die Ziffern für Zahlen (auf Persisch standardmäßig native, ۰-۹)",
     "blurb_icons": "{choices}",
@@ -934,7 +935,7 @@ CLI = {
                                 "Standard: auto, also climate, wenn das Fenster hoch genug dafür "
                                 "ist"),
     "weather_no_shading_help": "keine Tag- und Nachtschattierung hinter dem Stundengraphen",
-    "weather_dewpoint_help": "show the dew point line on the hourly chart",
+    "weather_dewpoint_help": "der Taupunkt als blasse Linie hinter der stündlichen Temperaturkurve",
     "weather_year_help": ("mit der Jahresansicht öffnen: Höchst- und Tiefstwerte und Niederschlag "
                           "im Vergleich zu den letzten zehn Jahren (v wechselt Vorhersage / Monat "
                           "/ Jahr)"),
@@ -1176,12 +1177,16 @@ CLI = {
     "week_help_sunday": "die Woche überall am Sonntag beginnen",
     "week_help_saturday": "die Woche überall am Samstag beginnen",
     "week_help_auto": "die gespeicherte Woche löschen und die des eigenen Landes verwenden",
-    "dewpoint_help_auto": "follow the saved setting",
-    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
-    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: Land unbekannt, daher monday",
     "week_set": "Wochenbeginn festgelegt: {week}",
     "week_auto": "Wochenbeginn auf auto gesetzt (folgt dem Land)",
+
+    "dewpoint_description": "Anzeigen oder festlegen, ob der Stundengraph eine Taupunktlinie hat",
+    "dewpoint_help_off": "keine Taupunktlinie im Stundengraphen",
+    "dewpoint_help_on": "der Taupunkt als blasse Linie hinter der stündlichen Temperaturkurve",
+    "dewpoint_help_auto": "die gespeicherte Einstellung löschen (Standard: off)",
+    "dewpoint_set": "Taupunktlinie auf {value} gesetzt",
+    "dewpoint_auto": "Taupunktlinie auf auto gesetzt (Standard: off)",
 
     "dates_description": "Den Kalender für Datumsangaben anzeigen oder festlegen",
     "dates_help_gregorian": "gregorianische Daten in jeder Sprache",
@@ -1353,6 +1358,7 @@ DOCTOR = {
     "units": "Einheiten",
     "wind": "Wind",
     "clock": "Uhrzeit",
+    "dewpoint": "Taupunkt",
     "week": "Woche",
     "dates": "Datum",
     "digits": "Ziffern",

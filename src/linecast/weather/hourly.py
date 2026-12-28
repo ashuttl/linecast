@@ -1031,7 +1031,10 @@ def _render_braille_rows(braille_rows, col_daylight, midnight_cols, runtime,
     """Render braille temperature rows with optional day/night shading.
 
     rule: the freezing line (_freezing_rule), drawn dim in the cells of
-    its row that the curve, the labels and the time lines leave empty."""
+    its row that the curve, the labels and the time lines leave empty.
+
+    dew_mask: for each row, the columns that hold only the dew point
+    (_merge_curves), drawn gray where the temperature has its color."""
     if overlays is None:
         overlays = {}
     shading = runtime.shading
@@ -1113,6 +1116,7 @@ def _render_braille_rows(braille_rows, col_daylight, midnight_cols, runtime,
         lines.append(f"{line}{RESET}")
     return lines
 
+
 def _merge_curves(temp_rows, dew_rows):
     """Overlay the dew point's braille dots on the temperature's.
 
@@ -1137,6 +1141,7 @@ def _merge_curves(temp_rows, dew_rows):
         merged.append(row)
         dew_mask.append(mask)
     return merged, dew_mask
+
 
 def _render_tick_labels(window_dts, graph_w, runtime=None, hover_col=None, now_col=None):
     """Render compact timeline tick labels under the chart.
@@ -1595,7 +1600,8 @@ def render_hourly(data, width, n_braille_rows=2, n_precip_rows=0, now=None, runt
     if rule:
         _label_freezing_rule(rule, braille_rows, graph_w, overlays, now_col=now_col)
     lines.extend(_render_braille_rows(braille_rows, col_daylight, midnight_cols, runtime, overlays,
-                                       hover_col=hover_col, now_col=now_col, rule=rule))
+                                       hover_col=hover_col, now_col=now_col, rule=rule,
+                                       dew_mask=dew_mask))
 
     has_global_wind = show_wind and _has_week_wind(window, runtime)
     has_global_uv = show_uv and _has_week_uv(window)

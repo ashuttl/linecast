@@ -870,7 +870,7 @@ CLI = {
     "blurb_wind": "{choices}: la unuo por ventrapidoj, kiaj ajn la aliaj unuoj",
     "blurb_clock": "12-hora aŭ 24-hora",
     "blurb_week": "{choices}: la tago, per kiu la semajno komenciĝas en la monata vido de moon",
-    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
+    "blurb_dewpoint": "{choices}: la rosopunkto kiel pala linio malantaŭ la hora temperaturkurbo",
     "blurb_dates": "{choices}, por skribi datojn (solar-hijri estas la defaŭlto en la persa)",
     "blurb_digits": ("latin (0-9) aŭ native, por skribi nombrojn (native, ۰-۹, estas la "
                      "defaŭlto en la persa)"),
@@ -939,7 +939,7 @@ CLI = {
                                 "nur ĉi tiu prognozo (forecast), aŭ -40 ĝis 50°C (world). "
                                 "Defaŭlte: auto, t.e. climate, kiam la fenestro estas sufiĉe alta"),
     "weather_no_shading_help": "sen ombrigo de tago kaj nokto malantaŭ la hora grafikaĵo",
-    "weather_dewpoint_help": "show the dew point line on the hourly chart",
+    "weather_dewpoint_help": "la rosopunkto kiel pala linio malantaŭ la hora temperaturkurbo",
     "weather_year_help": ("malfermi la jaran vidon: maksimumoj, minimumoj kaj precipitaĵoj kompare "
                           "kun la pasintaj dek jaroj (v alternas inter prognozo / monato / jaro)"),
     "weather_month_help": ("malfermi la horajn temperaturojn de ĉi tiu monato (sagoj foliumas "
@@ -1175,12 +1175,16 @@ CLI = {
     "week_help_sunday": "komenci la semajnon per dimanĉo ĉie",
     "week_help_saturday": "komenci la semajnon per sabato ĉie",
     "week_help_auto": "forviŝi la konservitan semajnon kaj uzi tiun de via lando",
-    "dewpoint_help_auto": "follow the saved setting",
-    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
-    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: lando nekonata, do monday",
     "week_set": "La semajno nun komenciĝas per {week}",
     "week_auto": "Semajno agordita al auto (sekvas la landon)",
+
+    "dewpoint_description": "Montri aŭ agordi la linion de la rosopunkto en la hora grafikaĵo",
+    "dewpoint_help_off": "sen linio de la rosopunkto en la hora grafikaĵo",
+    "dewpoint_help_on": "la rosopunkto kiel pala linio malantaŭ la hora temperaturkurbo",
+    "dewpoint_help_auto": "forviŝi la konservitan agordon (defaŭlte off)",
+    "dewpoint_set": "Linio de la rosopunkto agordita al {value}",
+    "dewpoint_auto": "Linio de la rosopunkto agordita al auto (defaŭlte off)",
 
     "dates_description": "Montri aŭ agordi la kalendaron, en kiu datoj estas skribataj",
     "dates_help_gregorian": "gregoriaj datoj en ĉiu lingvo",
@@ -1350,6 +1354,7 @@ DOCTOR = {
     "units": "unuoj",
     "wind": "vento",
     "clock": "horloĝo",
+    "dewpoint": "rosopunkto",
     "week": "semajno",
     "dates": "datoj",
     "digits": "ciferoj",

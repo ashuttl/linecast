@@ -365,7 +365,7 @@ class WeatherApp(LocationMenu, _live.LiveApp):
 
     # --- the settings panel (LiveApp) -------------------------------------
     settings = ("language", "units", "wind", "clock", "week", "dates", "digits", "icons",
-                               "dewpoint")
+                "dewpoint")
 
     # A forecast is fetched in its units, so other units are another
     # forecast: the runtime that waits for it, and the panel's choices to

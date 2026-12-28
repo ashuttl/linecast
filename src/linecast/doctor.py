@@ -498,7 +498,8 @@ def _is_tty(stream):
 def _collect_preferences(lang="en"):
     from linecast._config import SETTING, saved_location
     from linecast._location import own_country
-    from linecast._runtime import resolve_clock, resolve_units, resolve_week_start
+    from linecast._runtime import (
+        resolve_clock, resolve_dewpoint, resolve_units, resolve_week_start)
     env = os.environ
     country = own_country()
 
@@ -514,6 +515,7 @@ def _collect_preferences(lang="en"):
     week, week_source = resolve_week_start(None, env, country)
     if week_source == "auto" and country:
         week_source = f"auto: {country}"
+    dewpoint, dewpoint_source = resolve_dewpoint(None, env)
     var = SETTING["location"].env
     override = env.get(var, "").strip()
     loc = saved_location()
@@ -557,6 +559,8 @@ def _collect_preferences(lang="en"):
         "wind_source": wind_source,
         "clock": f"{clock}-hour",
         "clock_source": clock_source,
+        "dewpoint": dewpoint,
+        "dewpoint_source": dewpoint_source,
         "week": week,
         "week_source": week_source,
         "location": location,
@@ -729,6 +733,7 @@ def render(report, lang="en"):
         (say("units"), units),
         (say("wind"), f"{prefs['wind']} ({wind_source})"),
         (say("clock"), f"{clock} ({prefs['clock_source']})"),
+        (say("dewpoint"), f"{prefs['dewpoint']} ({prefs['dewpoint_source']})"),
         (say("week"), f"{prefs['week']} ({prefs['week_source']})"),
         (say("dates"), f"{prefs['dates']} ({prefs['dates_source']})"),
         (say("digits"), f"{prefs['digits']} ({prefs['digits_source']})"),

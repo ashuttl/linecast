@@ -857,7 +857,7 @@ CLI = {
     "blurb_wind": "{choices}: de eenheid voor windsnelheid, los van de andere eenheden",
     "blurb_clock": "12-uurs of 24-uurs",
     "blurb_week": "{choices}: waarmee de week begint in de maandweergave van de maan",
-    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
+    "blurb_dewpoint": "{choices}: het dauwpunt als vage lijn achter de temperatuurcurve per uur",
     "blurb_dates": "{choices}: de kalender voor datums (in het Perzisch standaard solar-hijri)",
     "blurb_digits": "latin (0-9) of native: de cijfers voor getallen (in het Perzisch standaard native, ۰-۹)",
     "blurb_icons": "{choices}",
@@ -926,7 +926,7 @@ CLI = {
                                 "(world). Standaard: auto, dat is climate als het venster er hoog "
                                 "genoeg voor is"),
     "weather_no_shading_help": "geen dag- en nachtschaduw achter de uurgrafiek",
-    "weather_dewpoint_help": "show the dew point line on the hourly chart",
+    "weather_dewpoint_help": "het dauwpunt als vage lijn achter de temperatuurcurve per uur",
     "weather_year_help": ("openen in de jaarweergave: maxima, minima en neerslag vergeleken met de "
                           "afgelopen tien jaar (v wisselt verwachting / maand / jaar)"),
     "weather_month_help": ("openen met de uurtemperaturen van deze maand (pijltjes bladeren door "
@@ -1160,12 +1160,16 @@ CLI = {
     "week_help_sunday": "de week overal op zondag laten beginnen",
     "week_help_saturday": "de week overal op zaterdag laten beginnen",
     "week_help_auto": "de opgeslagen week wissen en die van je land gebruiken",
-    "dewpoint_help_auto": "follow the saved setting",
-    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
-    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: land onbekend, dus monday",
     "week_set": "Begin van de week ingesteld op {week}",
     "week_auto": "Begin van de week ingesteld op auto (volgt het land)",
+
+    "dewpoint_description": "Tonen of instellen of de uurgrafiek een dauwpuntlijn heeft",
+    "dewpoint_help_off": "geen dauwpuntlijn in de uurgrafiek",
+    "dewpoint_help_on": "het dauwpunt als vage lijn achter de temperatuurcurve per uur",
+    "dewpoint_help_auto": "de opgeslagen instelling wissen (standaard off)",
+    "dewpoint_set": "Dauwpuntlijn ingesteld op {value}",
+    "dewpoint_auto": "Dauwpuntlijn ingesteld op auto (standaard off)",
 
     "dates_description": "De kalender tonen of instellen waarin datums worden geschreven",
     "dates_help_gregorian": "gregoriaanse datums in elke taal",
@@ -1336,6 +1340,7 @@ DOCTOR = {
     "units": "eenheden",
     "wind": "wind",
     "clock": "klok",
+    "dewpoint": "dauwpunt",
     "week": "week",
     "dates": "datums",
     "digits": "cijfers",

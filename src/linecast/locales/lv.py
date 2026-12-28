@@ -1053,7 +1053,7 @@ CLI = {
     "blurb_wind": "{choices}: vēja ātruma mērvienība neatkarīgi no citām",
     "blurb_clock": "12 stundu vai 24 stundu",
     "blurb_week": "{choices}: nedēļas sākums Mēness mēneša skatā",
-    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
+    "blurb_dewpoint": "{choices}: rasas punkts kā blāva līnija aiz stundu temperatūras līknes",
     "blurb_dates": "{choices}, datumu rakstībai (persiešu valodā noklusējums ir solar-hijri)",
     "blurb_digits": ("latin (0-9) vai native, skaitļu rakstībai (persiešu valodā noklusējums ir "
                      "native, ۰-۹)"),
@@ -1129,7 +1129,7 @@ CLI = {
                                 "šī prognoze (forecast) vai no -40 līdz 50 °C (world). "
                                 "Noklusējums: auto, kas ir climate, ja logs ir pietiekami augsts"),
     "weather_no_shading_help": "bez dienas un nakts ēnojuma aiz stundu grafika",
-    "weather_dewpoint_help": "show the dew point line on the hourly chart",
+    "weather_dewpoint_help": "rasas punkts kā blāva līnija aiz stundu temperatūras līknes",
     "weather_year_help": ("atvērt gada skatu: maksimālā un minimālā temperatūra un nokrišņi "
                           "salīdzinājumā ar pēdējiem desmit gadiem (v pārslēdz prognozi / "
                           "mēnesi / gadu)"),
@@ -1378,12 +1378,16 @@ CLI = {
     "week_help_sunday": "sākt nedēļu ar svētdienu visur",
     "week_help_saturday": "sākt nedēļu ar sestdienu visur",
     "week_help_auto": "notīrīt saglabāto nedēļu un lietot jūsu valsts paradumu",
-    "dewpoint_help_auto": "follow the saved setting",
-    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
-    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: valsts nav zināma, tāpēc monday",
     "week_set": "Nedēļas sākums iestatīts uz {week}",
     "week_auto": "Nedēļa iestatīta uz auto (seko valstij)",
+
+    "dewpoint_description": "Parādīt vai iestatīt rasas punkta līniju stundu grafikā",
+    "dewpoint_help_off": "bez rasas punkta līnijas stundu grafikā",
+    "dewpoint_help_on": "rasas punkts kā blāva līnija aiz stundu temperatūras līknes",
+    "dewpoint_help_auto": "notīrīt saglabāto iestatījumu (pēc noklusējuma off)",
+    "dewpoint_set": "Rasas punkta līnija iestatīta uz {value}",
+    "dewpoint_auto": "Rasas punkta līnija iestatīta uz auto (pēc noklusējuma off)",
 
     # linecast dates; Saules hidžra as lv.wikipedia's "Irānas kalendārs"
     # names Iran's civil calendar
@@ -1556,6 +1560,7 @@ DOCTOR = {
     "units": "mērvienības",
     "wind": "vējš",
     "clock": "pulkstenis",
+    "dewpoint": "rasas punkts",
     "week": "nedēļa",
     "dates": "datumi",
     "digits": "cipari",

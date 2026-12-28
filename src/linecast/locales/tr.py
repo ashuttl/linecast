@@ -944,7 +944,8 @@ CLI = {
     "blurb_wind": "{choices}: diğer birimlerden bağımsız olarak rüzgar hızı birimi",
     "blurb_clock": "12 saatlik veya 24 saatlik",
     "blurb_week": "{choices}: Ay'ın aylık görünümünde haftanın başladığı gün",
-    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
+    "blurb_dewpoint": ("{choices}: saatlik sıcaklık eğrisinin arkasında soluk bir çiy noktası "
+                       "çizgisi"),
     "blurb_dates": "{choices}: tarihlerin yazıldığı takvim (Farsçada varsayılan solar-hijri)",
     "blurb_digits": ("latin (0-9) veya native: sayıların yazıldığı rakamlar (Farsçada varsayılan "
                      "native, ۰-۹)"),
@@ -1014,7 +1015,7 @@ CLI = {
                                 "yalnızca bu tahmin (forecast) ya da -40 ile 50°C arası (world). "
                                 "Varsayılan: auto, pencere yeterince yüksekse climate"),
     "weather_no_shading_help": "saatlik grafiğin arkasında gece ve gündüz gölgelendirmesi olmasın",
-    "weather_dewpoint_help": "show the dew point line on the hourly chart",
+    "weather_dewpoint_help": "saatlik sıcaklık eğrisinin arkasında soluk bir çiy noktası çizgisi",
     "weather_year_help": ("yıl görünümünde aç: en yüksek ve en düşük sıcaklıklar ve yağış, son on "
                           "yılla karşılaştırmalı (v tahmin / ay / yıl arasında geçer)"),
     "weather_month_help": ("bu ayın saatlik sıcaklıklarıyla aç (oklar aylar arasında gezinir; m "
@@ -1253,12 +1254,16 @@ CLI = {
     "week_help_sunday": "haftayı her yerde Pazar başlat",
     "week_help_saturday": "haftayı her yerde Cumartesi başlat",
     "week_help_auto": "kaydedilmiş haftayı sil ve ülkenizinkini kullan",
-    "dewpoint_help_auto": "follow the saved setting",
-    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
-    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: ülke bilinmiyor, bu yüzden monday",
     "week_set": "Haftanın ilk günü ayarlandı: {week}",
     "week_auto": "Hafta auto olarak ayarlandı (ülkeyi izler)",
+
+    "dewpoint_description": "Saatlik grafikteki çiy noktası çizgisini göster ya da ayarla",
+    "dewpoint_help_off": "saatlik grafikte çiy noktası çizgisi olmasın",
+    "dewpoint_help_on": "saatlik sıcaklık eğrisinin arkasında soluk bir çiy noktası çizgisi",
+    "dewpoint_help_auto": "kaydedilmiş ayarı sil (varsayılan: off)",
+    "dewpoint_set": "Çiy noktası çizgisi {value} olarak ayarlandı",
+    "dewpoint_auto": "Çiy noktası çizgisi auto olarak ayarlandı (varsayılan: off)",
 
     "dates_description": "Tarihlerin yazıldığı takvimi göster ya da ayarla",
     "dates_help_gregorian": "her dilde Miladi tarihler",
@@ -1425,6 +1430,7 @@ DOCTOR = {
     "units": "birimler",
     "wind": "rüzgar",
     "clock": "saat",
+    "dewpoint": "çiy noktası",
     "week": "hafta",
     "dates": "tarihler",
     "digits": "rakamlar",

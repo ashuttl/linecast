@@ -979,7 +979,8 @@ CLI = {
     "blurb_wind": "{choices}: kipimo cha kasi ya upepo, bila kujali vipimo vingine",
     "blurb_clock": "mfumo wa saa 12 au wa saa 24",
     "blurb_week": "{choices}: siku ambayo wiki huanza katika kalenda ya mwezi",
-    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
+    "blurb_dewpoint": ("{choices}: mstari hafifu wa kiwango cha umande nyuma ya mchoro wa "
+                       "halijoto ya kila saa"),
     "blurb_dates": "{choices}: kalenda ya kuandika tarehe (solar-hijri ni chaguomsingi kwa Kiajemi)",
     "blurb_digits": ("latin (0-9) au native: tarakimu za kuandika namba (native, ۰-۹, ni "
                      "chaguomsingi kwa Kiajemi)"),
@@ -1051,7 +1052,8 @@ CLI = {
                                 "huu pekee (forecast), au -40 hadi 50°C (world). Chaguomsingi: "
                                 "auto, yaani climate dirisha likiwa refu vya kutosha"),
     "weather_no_shading_help": "bila kivuli cha mchana na usiku nyuma ya grafu ya kila saa",
-    "weather_dewpoint_help": "show the dew point line on the hourly chart",
+    "weather_dewpoint_help": ("mstari hafifu wa kiwango cha umande nyuma ya mchoro wa halijoto ya "
+                              "kila saa"),
     "weather_year_help": ("fungua kwenye mwonekano wa mwaka: viwango vya juu, vya chini na mvua "
                           "ikilinganishwa na miaka kumi iliyopita (v hupitia utabiri / mwezi / "
                           "mwaka)"),
@@ -1297,12 +1299,17 @@ CLI = {
     "week_help_sunday": "anza wiki Jumapili kila mahali",
     "week_help_saturday": "anza wiki Jumamosi kila mahali",
     "week_help_auto": "futa wiki iliyohifadhiwa na utumie ya nchi yako",
-    "dewpoint_help_auto": "follow the saved setting",
-    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
-    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: nchi haijulikani, kwa hiyo monday",
     "week_set": "Siku ya kwanza ya wiki imewekwa: {week}",
     "week_auto": "Wiki imewekwa kuwa auto (hufuata nchi)",
+
+    "dewpoint_description": "Onyesha au weka mstari wa kiwango cha umande kwenye grafu ya kila saa",
+    "dewpoint_help_off": "bila mstari wa kiwango cha umande kwenye grafu ya kila saa",
+    "dewpoint_help_on": ("mstari hafifu wa kiwango cha umande nyuma ya mchoro wa halijoto ya kila "
+                         "saa"),
+    "dewpoint_help_auto": "futa mpangilio uliohifadhiwa (chaguomsingi ni off)",
+    "dewpoint_set": "Mstari wa kiwango cha umande umewekwa kuwa {value}",
+    "dewpoint_auto": "Mstari wa kiwango cha umande umewekwa kuwa auto (chaguomsingi ni off)",
 
     "dates_description": "Onyesha au weka kalenda inayotumika kuandika tarehe",
     "dates_help_gregorian": "tarehe za Gregori katika kila lugha",
@@ -1477,6 +1484,7 @@ DOCTOR = {
     "units": "vipimo",
     "wind": "upepo",
     "clock": "saa",
+    "dewpoint": "kiwango cha umande",
     "week": "wiki",
     "dates": "tarehe",
     "digits": "tarakimu",

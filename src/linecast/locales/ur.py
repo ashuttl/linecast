@@ -1019,7 +1019,7 @@ CLI = {
     "blurb_wind": "{choices}: ہوا کی رفتار کی اکائی، باقی اکائیاں جو بھی ہوں",
     "blurb_clock": "12 گھنٹے یا 24 گھنٹے",
     "blurb_week": "{choices}: چاند کے مہینے والے منظر میں ہفتے کا پہلا دن",
-    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
+    "blurb_dewpoint": "{choices}: گھنٹہ وار درجہ حرارت کے خم کے پیچھے نقطہ شبنم کی مدھم لکیر",
     "blurb_dates": "{choices}، تاریخیں لکھنے کے لیے (فارسی میں solar-hijri طے شدہ)",
     "blurb_digits": "latin (0-9) یا native، اعداد لکھنے کے لیے (فارسی میں طے شدہ native، ۰-۹)",
     "blurb_icons": "{choices}",
@@ -1089,7 +1089,7 @@ CLI = {
                                 "پیش گوئی (forecast)، یا -40 سے 50°C (world)۔ طے شدہ: auto، جو "
                                 "کھڑکی کافی اونچی ہو تو climate ہے"),
     "weather_no_shading_help": "گھنٹہ وار گراف کے پیچھے دن اور رات کا سایہ نہیں",
-    "weather_dewpoint_help": "show the dew point line on the hourly chart",
+    "weather_dewpoint_help": "گھنٹہ وار درجہ حرارت کے خم کے پیچھے نقطہ شبنم کی مدھم لکیر",
     "weather_year_help": ("سال کے منظر پر کھولیں: زیادہ سے زیادہ، کم سے کم درجہ حرارت اور بارش، "
                           "گزشتہ دس سال کے مقابلے میں (v پیش گوئی / مہینہ / سال بدلتا ہے)"),
     "weather_month_help": ("اس مہینے کے گھنٹہ وار درجہ حرارت پر کھولیں (تیر کی کلیدیں مہینے بدلتی ہیں؛ "
@@ -1337,12 +1337,16 @@ CLI = {
     "week_help_sunday": "ہر جگہ ہفتے کا پہلا دن اتوار رکھیں",
     "week_help_saturday": "ہر جگہ ہفتے کا پہلا دن ہفتہ رکھیں",
     "week_help_auto": "محفوظ شدہ ہفتہ صاف کریں اور اپنے ملک کا ہفتہ استعمال کریں",
-    "dewpoint_help_auto": "follow the saved setting",
-    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
-    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: ملک نامعلوم، اس لیے monday",
     "week_set": "ہفتے کا آغاز {week} پر طے ہو گیا",
     "week_auto": "ہفتہ auto پر طے ہو گیا (ملک کے مطابق)",
+
+    "dewpoint_description": "گھنٹہ وار گراف پر نقطہ شبنم کی لکیر دکھائیں یا طے کریں",
+    "dewpoint_help_off": "گھنٹہ وار گراف پر نقطہ شبنم کی لکیر نہیں",
+    "dewpoint_help_on": "گھنٹہ وار درجہ حرارت کے خم کے پیچھے نقطہ شبنم کی مدھم لکیر",
+    "dewpoint_help_auto": "محفوظ شدہ ترتیب صاف کریں (طے شدہ: off)",
+    "dewpoint_set": "نقطہ شبنم کی لکیر {value} پر طے ہو گئی",
+    "dewpoint_auto": "نقطہ شبنم کی لکیر auto پر طے ہو گئی (طے شدہ: off)",
 
     # linecast dates
     "dates_description": "وہ کیلنڈر دکھائیں یا طے کریں جس میں تاریخیں لکھی جاتی ہیں",
@@ -1505,6 +1509,7 @@ DOCTOR = {
     "units": "اکائیاں",
     "wind": "ہوا",
     "clock": "گھڑی",
+    "dewpoint": "نقطہ شبنم",
     "week": "ہفتہ",
     "dates": "تاریخیں",
     "digits": "ہندسے",

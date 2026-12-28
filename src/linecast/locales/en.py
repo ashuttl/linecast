@@ -1349,7 +1349,7 @@ CLI = {
     # The two choices are typed 12 and 24; these are their names.
     "blurb_clock": "12-hour or 24-hour",
     "blurb_week": "{choices}: where the week opens in the moon's month view",
-    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
+    "blurb_dewpoint": "{choices}: a dim dew point line behind the hourly temperature curve",
     "blurb_dates": "{choices}, for writing dates (solar-hijri is the default in Persian)",
     # latin and native are typed as they are; 0-9 and ۰-۹ are the
     # digits each writes.
@@ -1470,7 +1470,7 @@ CLI = {
                                 "Default: auto, which is climate when the window is tall "
                                 "enough for it"),
     "weather_no_shading_help": "no day and night shading behind the hourly graph",
-    "weather_dewpoint_help": "show the dew point line on the hourly chart",
+    "weather_dewpoint_help": "a dim dew point line behind the hourly temperature curve",
     "weather_year_help": ("open on the year view: highs, lows and precipitation against the "
                           "past ten years (v cycles forecast / month / year)"),
     "weather_month_help": ("open on this month's hourly temperatures (arrows browse months; "
@@ -1834,13 +1834,18 @@ CLI = {
     "week_help_sunday": "open the week on Sunday everywhere",
     "week_help_saturday": "open the week on Saturday everywhere",
     "week_help_auto": "clear the saved week and use your country's",
-    "dewpoint_help_auto": "follow the saved setting",
-    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
-    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: country unknown, so monday",
     # {week} is the choice, as typed: "Week set to open on sunday".
     "week_set": "Week set to open on {week}",
     "week_auto": "Week set to auto (follows the country)",
+
+    "dewpoint_description": "Show or set whether the hourly graph has a dew point line",
+    "dewpoint_help_off": "no dew point line on the hourly graph",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_auto": "clear the saved setting; the line is off by default",
+    # {value} is on or off, as typed.
+    "dewpoint_set": "Dew point line set to {value}",
+    "dewpoint_auto": "Dew point line set to auto (off by default)",
 
     # `linecast dates`.  gregorian and solar-hijri are the choices, as
     # typed; the Solar Hijri calendar is Iran's civil calendar.
@@ -2068,6 +2073,7 @@ DOCTOR = {
     "units": "units",
     "wind": "wind",
     "clock": "clock",
+    "dewpoint": "dew point",
     "week": "week",
     "dates": "dates",
     "digits": "digits",

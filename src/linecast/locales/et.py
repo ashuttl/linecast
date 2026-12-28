@@ -1029,7 +1029,7 @@ CLI = {
     "blurb_wind": "{choices}: tuulekiiruse ühik muudest ühikutest olenemata",
     "blurb_clock": "12- või 24-tunnine kell",
     "blurb_week": "{choices}: nädala esimene päev Kuu kalendrivaates",
-    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
+    "blurb_dewpoint": "{choices}: kastepunkt tuhmi joonena tunnigraafiku temperatuurikõvera taga",
     "blurb_dates": "{choices}: kuupäevade kalender (pärsia keeles vaikimisi solar-hijri)",
     "blurb_digits": ("latin (0-9) või native: millega arve kirjutatakse (pärsia keeles "
                      "vaikimisi native, ۰-۹)"),
@@ -1103,7 +1103,7 @@ CLI = {
                                 "Vaikimisi: auto, mis on climate, kui aken on selleks piisavalt "
                                 "kõrge"),
     "weather_no_shading_help": "ilma päeva ja öö varjutuseta tunnigraafiku taustal",
-    "weather_dewpoint_help": "show the dew point line on the hourly chart",
+    "weather_dewpoint_help": "kastepunkt tuhmi joonena tunnigraafiku temperatuurikõvera taga",
     "weather_year_help": ("ava aastavaade: kõrgeimad ja madalaimad temperatuurid ning sademed "
                           "võrreldes viimase kümne aastaga (v vahetab vaadet: prognoos / kuu / aasta)"),
     "weather_month_help": ("ava selle kuu tunnitemperatuurid (nooled sirvivad kuid; m vahetab: "
@@ -1334,12 +1334,16 @@ CLI = {
     "week_help_sunday": "nädal algab kõikjal pühapäeval",
     "week_help_saturday": "nädal algab kõikjal laupäeval",
     "week_help_auto": "kustuta salvestatud nädal ja kasuta riigi tava",
-    "dewpoint_help_auto": "follow the saved setting",
-    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
-    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: riik teadmata, seega monday",
     "week_set": "Nädala alguseks on määratud {week}",
     "week_auto": "Nädala alguseks on määratud auto (järgib riiki)",
+
+    "dewpoint_description": "Näita või määra, kas tunnigraafikul on kastepunkti joon",
+    "dewpoint_help_off": "tunnigraafikul pole kastepunkti joont",
+    "dewpoint_help_on": "kastepunkt tuhmi joonena tunnigraafiku temperatuurikõvera taga",
+    "dewpoint_help_auto": "kustuta salvestatud seade (vaikimisi off)",
+    "dewpoint_set": "Kastepunkti jooneks on määratud {value}",
+    "dewpoint_auto": "Kastepunkti jooneks on määratud auto (vaikimisi off)",
 
     # The Solar Hijri calendar is et.wikipedia's "Iraani kalender"
     "dates_description": "Näita või määra kalender, milles kuupäevi kirjutatakse",
@@ -1506,6 +1510,7 @@ DOCTOR = {
     "units": "ühikud",
     "wind": "tuul",
     "clock": "kell",
+    "dewpoint": "kastepunkt",
     "week": "nädal",
     "dates": "kuupäevad",
     "digits": "numbrid",

@@ -13,6 +13,7 @@ from linecast import _config, _geocode, _runtime
 from linecast._i18n import LANGUAGE_CODES, LocaleTable
 from linecast._parsers import moon_parser, sunshine_parser, weather_parser
 from linecast._runtime import RuntimeConfig, TidesRuntime, WeatherRuntime
+from linecast.cli_i18n import DOCTOR
 from linecast.maps.search import Result
 from linecast.moon.live import MoonApp
 from linecast.sky.live import SkyApp
@@ -499,8 +500,20 @@ class TestWeather:
         self.finish(app)
         assert app.lat == 48.85 and app.data == {"v": "°C"} and app.runtime.metric
 
-    def test_dewpoint_is_in_the_weather_settings(self, app):
-        assert "dewpoint" in app.settings
+    def test_the_dew_point_line_is_turned_on_and_off_in_the_panel(self, app):
+        panel = SettingsPanel(app)
+        pick(panel, "dewpoint", "on")
+        assert app.runtime.dewpoint and sp.value(app, "dewpoint") == "on"
+        pick(panel, "dewpoint", "off")
+        assert not app.runtime.dewpoint and not self.gathered
+
+    def test_every_setting_has_a_value_and_words(self, app):
+        for name in app.settings:
+            assert sp.value(app, name)
+            assert name in DOCTOR["en"]
+            for choice in sp.choices(app, name):
+                assert not sp.describe(name, choice, "en").startswith(f"{name}_help_")
+
 
 def test_the_runtime_takes_each_setting(monkeypatch):
     rt = TidesRuntime(live=True, icons="plain", lang="en", oneline=False)

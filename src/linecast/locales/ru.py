@@ -981,7 +981,7 @@ CLI = {
     "blurb_wind": "{choices}: единицы скорости ветра, независимо от прочих",
     "blurb_clock": "12-часовой или 24-часовой формат",
     "blurb_week": "{choices}: первый день недели в календаре Луны",
-    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
+    "blurb_dewpoint": "{choices}: точка росы бледной линией за почасовой кривой температуры",
     "blurb_dates": "{choices}, для записи дат (в персидском по умолчанию solar-hijri)",
     "blurb_digits": ("latin (0-9) или native, для записи чисел (в персидском по умолчанию "
                      "native, ۰-۹)"),
@@ -1053,7 +1053,7 @@ CLI = {
                                 "По умолчанию: auto, то есть climate, если окно достаточно "
                                 "высокое"),
     "weather_no_shading_help": "без затенения дня и ночи за почасовым графиком",
-    "weather_dewpoint_help": "show the dew point line on the hourly chart",
+    "weather_dewpoint_help": "точка росы бледной линией за почасовой кривой температуры",
     "weather_year_help": ("открыть вид года: максимумы, минимумы и осадки на фоне последних "
                           "десяти лет (v переключает прогноз / месяц / год)"),
     "weather_month_help": ("открыть почасовую температуру этого месяца (стрелки листают месяцы; "
@@ -1286,12 +1286,16 @@ CLI = {
     "week_help_sunday": "неделя везде начинается с воскресенья",
     "week_help_saturday": "неделя везде начинается с субботы",
     "week_help_auto": "сбросить сохранённый день и использовать первый день недели вашей страны",
-    "dewpoint_help_auto": "follow the saved setting",
-    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
-    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: страна неизвестна, поэтому monday",
     "week_set": "Первый день недели задан: {week}",
     "week_auto": "Первый день недели задан: auto (по стране)",
+
+    "dewpoint_description": "Показать или задать линию точки росы на почасовом графике",
+    "dewpoint_help_off": "без линии точки росы на почасовом графике",
+    "dewpoint_help_on": "точка росы бледной линией за почасовой кривой температуры",
+    "dewpoint_help_auto": "сбросить сохранённую настройку (по умолчанию off)",
+    "dewpoint_set": "Линия точки росы задана: {value}",
+    "dewpoint_auto": "Линия точки росы задана: auto (по умолчанию off)",
 
     "dates_description": "Показать или задать календарь, в котором записываются даты",
     "dates_help_gregorian": "григорианские даты на любом языке",
@@ -1457,6 +1461,7 @@ DOCTOR = {
     "units": "единицы",
     "wind": "ветер",
     "clock": "формат времени",
+    "dewpoint": "точка росы",
     "week": "неделя",
     "dates": "даты",
     "digits": "цифры",

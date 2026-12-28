@@ -32,6 +32,7 @@ The dimensions describe the viewport offered to the renderer, rather than an exa
 | `TIDES_UNITS` | Units for tide heights; overrides `LINECAST_UNITS` |
 | `LINECAST_WIND_UNITS` | `km/h`, `m/s`, `mph`, or `kn` for wind speeds in weather and radar, whatever the other units and the language; overrides the saved wind units |
 | `LINECAST_CLOCK` | `12` or `24`; overrides the saved clock |
+| `LINECAST_DEWPOINT` | `off` or `on`, for the dew point line on weather's hourly graph; overrides the saved choice |
 | `LINECAST_WEEK_START` | `monday`, `sunday`, or `saturday`; overrides the saved week |
 | `LINECAST_DATES` | `gregorian` or `solar-hijri`; overrides the saved dates |
 | `LINECAST_DIGITS` | `latin` or `native`; overrides the saved digits |

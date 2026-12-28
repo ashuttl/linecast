@@ -130,6 +130,16 @@ def _wind(value, _choices):
     return _WIND_SPELLINGS.get(str(value or "").strip().lower())
 
 
+def _switch(value, choices):
+    """on and off, and the ways a variable says them: 1, yes and true,
+    0, no and false.  True and False are how JSON would write them."""
+    if isinstance(value, bool):
+        return "on" if value else "off"
+    word = _choice(value, (*choices, "1", "yes", "true", "0", "no", "false"))
+    return {"1": "on", "yes": "on", "true": "on",
+            "0": "off", "no": "off", "false": "off"}.get(word, word)
+
+
 def _dates(value, choices):
     """Case and the separator are forgiven: solar_hijri, Solar-Hijri."""
     return _choice(value.replace("_", "-") if isinstance(value, str) else None, choices)
@@ -194,8 +204,8 @@ SETTINGS = (
     Setting("wind", ("km/h", "m/s", "mph", "kn"), "LINECAST_WIND_UNITS",
             "blurb_wind", _wind),
     Setting("clock", ("12", "24"), "LINECAST_CLOCK", "blurb_clock"),
-    # Show dew point alongside temperature in weather/hourly
-    Setting("dewpoint", ("off", "on"), "LINECAST_DEWPOINT", "blurb_dewpoint"),
+    # The dew point as a second line on weather's hourly graph
+    Setting("dewpoint", ("off", "on"), "LINECAST_DEWPOINT", "blurb_dewpoint", _switch),
     # The day a printed calendar opens the week on. Monday nearly
     # everywhere; Sunday and Saturday where the wall calendars say so,
     # after CLDR's week data. Australia and China are left on Monday,

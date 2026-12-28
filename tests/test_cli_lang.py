@@ -141,7 +141,7 @@ class TestPrinted:
         try:
             out, _err, _code = run("doctor", "--offline", "--lang", "ja")
             assert "\n設定\n" in out
-            assert "  単位      metric (auto)" in out
+            assert "  単位       metric (auto)" in out
             assert "自動（IP による位置）" in out
             out, _err, _code = run("doctor", "--offline", "--json", "--lang", "ja")
             assert '"location": "auto (IP geolocation)"' in out

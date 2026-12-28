@@ -999,7 +999,8 @@ CLI = {
     "blurb_wind": "{choices}: yr uned ar gyfer cyflymder gwynt, beth bynnag yw'r unedau eraill",
     "blurb_clock": "Cloc 12 awr neu 24 awr",
     "blurb_week": "{choices}: lle mae'r wythnos yn dechrau yng ngolwg mis y lleuad",
-    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
+    "blurb_dewpoint": ("{choices}: y gwlithbwynt yn llinell wan y tu ôl i gromlin y tymheredd "
+                       "fesul awr"),
     "blurb_dates": "{choices}, ar gyfer ysgrifennu dyddiadau (solar-hijri yw'r rhagosodiad ym Mherseg)",
     "blurb_digits": ("latin (0-9) neu native, ar gyfer ysgrifennu rhifau (native, ۰-۹, yw'r "
                      "rhagosodiad ym Mherseg)"),
@@ -1070,7 +1071,7 @@ CLI = {
                                 "rhagolwg hwn yn unig (forecast), neu -40 i 50°C (world). "
                                 "Rhagosodiad: auto, sef climate pan fo'r ffenestr yn ddigon tal"),
     "weather_no_shading_help": "dim cysgod dydd a nos y tu ôl i'r graff fesul awr",
-    "weather_dewpoint_help": "show the dew point line on the hourly chart",
+    "weather_dewpoint_help": "y gwlithbwynt yn llinell wan y tu ôl i gromlin y tymheredd fesul awr",
     "weather_year_help": ("agor ar olwg y flwyddyn: y tymereddau uchaf ac isaf a'r dyodiad o'u "
                           "cymharu â'r deng mlynedd diwethaf (mae v yn cylchdroi rhwng rhagolwg / "
                           "mis / blwyddyn)"),
@@ -1313,12 +1314,16 @@ CLI = {
     "week_help_sunday": "dechrau'r wythnos ar ddydd Sul ym mhobman",
     "week_help_saturday": "dechrau'r wythnos ar ddydd Sadwrn ym mhobman",
     "week_help_auto": "clirio'r wythnos a gadwyd a defnyddio un eich gwlad",
-    "dewpoint_help_auto": "follow the saved setting",
-    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
-    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: gwlad anhysbys, felly monday",
     "week_set": "Wythnos wedi'i gosod i ddechrau ar: {week}",
     "week_auto": "Wythnos wedi'i gosod: auto (yn dilyn y wlad)",
+
+    "dewpoint_description": "Dangos neu osod a oes llinell gwlithbwynt ar y graff fesul awr",
+    "dewpoint_help_off": "dim llinell gwlithbwynt ar y graff fesul awr",
+    "dewpoint_help_on": "y gwlithbwynt yn llinell wan y tu ôl i gromlin y tymheredd fesul awr",
+    "dewpoint_help_auto": "clirio'r gosodiad a gadwyd (off yw'r rhagosodiad)",
+    "dewpoint_set": "Llinell gwlithbwynt wedi'i gosod: {value}",
+    "dewpoint_auto": "Llinell gwlithbwynt wedi'i gosod: auto (off yw'r rhagosodiad)",
 
     "dates_description": "Dangos neu osod y calendr ar gyfer ysgrifennu dyddiadau",
     "dates_help_gregorian": "dyddiadau Gregoraidd ym mhob iaith",
@@ -1489,6 +1494,7 @@ DOCTOR = {
     "units": "unedau",
     "wind": "gwynt",
     "clock": "cloc",
+    "dewpoint": "gwlithbwynt",
     "week": "wythnos",
     "dates": "dyddiadau",
     "digits": "digidau",

@@ -875,7 +875,8 @@ CLI = {
     "blurb_wind": "{choices}: l’unità del vento, a prescindere dalle altre",
     "blurb_clock": "12 ore o 24 ore",
     "blurb_week": "{choices}: il giorno d’inizio della settimana nel mese della Luna",
-    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
+    "blurb_dewpoint": ("{choices}: il punto di rugiada in una linea tenue dietro la curva oraria "
+                       "della temperatura"),
     "blurb_dates": "{choices}, per scrivere le date (solar-hijri è il predefinito in persiano)",
     "blurb_digits": ("latin (0-9) o native, per scrivere i numeri (native, ۰-۹, è il predefinito "
                      "in persiano)"),
@@ -948,7 +949,8 @@ CLI = {
                                 "(world). Predefinito: auto, cioè climate quando la finestra è "
                                 "abbastanza alta"),
     "weather_no_shading_help": "nessuna ombreggiatura giorno/notte dietro il grafico orario",
-    "weather_dewpoint_help": "show the dew point line on the hourly chart",
+    "weather_dewpoint_help": ("il punto di rugiada in una linea tenue dietro la curva oraria "
+                              "della temperatura"),
     "weather_year_help": ("apri la vista annuale: massime, minime e precipitazioni a confronto "
                           "con gli ultimi dieci anni (v alterna previsioni / mese / anno)"),
     "weather_month_help": ("apri le temperature orarie di questo mese (le frecce cambiano mese; "
@@ -1196,12 +1198,18 @@ CLI = {
     "week_help_sunday": "inizia la settimana di domenica ovunque",
     "week_help_saturday": "inizia la settimana di sabato ovunque",
     "week_help_auto": "cancella l’impostazione salvata e usa quella del tuo paese",
-    "dewpoint_help_auto": "follow the saved setting",
-    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
-    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: paese sconosciuto, quindi monday",
     "week_set": "Inizio della settimana impostato su {week}",
     "week_auto": "Inizio della settimana impostato su auto (segue il paese)",
+
+    "dewpoint_description": "Mostra o imposta la linea del punto di rugiada sul grafico orario",
+    "dewpoint_help_off": "nessuna linea del punto di rugiada sul grafico orario",
+    "dewpoint_help_on": ("il punto di rugiada in una linea tenue dietro la curva oraria della "
+                         "temperatura"),
+    "dewpoint_help_auto": "cancella il valore salvato (off per impostazione predefinita)",
+    "dewpoint_set": "Linea del punto di rugiada impostata su {value}",
+    "dewpoint_auto": ("Linea del punto di rugiada impostata su auto (off per impostazione "
+                      "predefinita)"),
 
     "dates_description": "Mostra o imposta il calendario in cui sono scritte le date",
     "dates_help_gregorian": "date gregoriane in tutte le lingue",
@@ -1381,6 +1389,7 @@ DOCTOR = {
     "units": "unità",
     "wind": "vento",
     "clock": "orologio",
+    "dewpoint": "punto di rugiada",
     "week": "settimana",
     "dates": "date",
     "digits": "cifre",

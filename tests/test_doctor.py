@@ -80,8 +80,8 @@ class TestOffline:
                                            "label": "Westbrook, Maine", "country": "US"}})
         _, out, _ = _run("--offline", monkeypatch=monkeypatch)
         assert "(exists; location, units)" in out
-        assert "  units     metric (config)" in out
-        assert "  location  (set) (config)" in out
+        assert "  units      metric (config)" in out
+        assert "  location   (set) (config)" in out
         assert "Westbrook" not in out and "43.6800" not in out
 
     def test_dates_and_digits_name_their_source(self, monkeypatch):
@@ -92,8 +92,8 @@ class TestOffline:
         _english_report(monkeypatch, "fa")
         _, out, _ = _run("--offline", monkeypatch=monkeypatch)
         assert "(exists; dates, digits, zzz)" in out
-        assert "  dates     gregorian (config)" in out
-        assert "  digits    latin (config)" in out
+        assert "  dates      gregorian (config)" in out
+        assert "  digits     latin (config)" in out
         monkeypatch.setenv("LINECAST_DIGITS", "native")
         monkeypatch.setenv("LINECAST_DATES", "solar-hijri")
         _, out, _ = _run("--offline", "--json", monkeypatch=monkeypatch)
@@ -116,11 +116,11 @@ class TestOffline:
         monkeypatch.setenv("LINECAST_LANG", "fr")
         _english_report(monkeypatch, "fr")
         _, out, _ = _run("--offline", monkeypatch=monkeypatch)
-        assert "  units     metric (WEATHER_UNITS); tides imperial (TIDES_UNITS)" in out
-        assert "  location  (set) (WEATHER_LOCATION)" in out
-        assert "  language  fr (LINECAST_LANG)" in out
-        assert "  clock     24-hour (auto)" in out
-        assert "  week      monday (auto)" in out
+        assert "  units      metric (WEATHER_UNITS); tides imperial (TIDES_UNITS)" in out
+        assert "  location   (set) (WEATHER_LOCATION)" in out
+        assert "  language   fr (LINECAST_LANG)" in out
+        assert "  clock      24-hour (auto)" in out
+        assert "  week       monday (auto)" in out
         assert "  WEATHER_LOCATION=(set)" in out
         assert "1.5,2.5" not in out
 
@@ -169,7 +169,7 @@ class TestSettingsKeys:
         _, out, _ = _run("--offline", monkeypatch=monkeypatch)
         assert "(exists; location (ignored), " in out
         assert ", calendar (ignored), " in out
-        assert "  calendar  none (auto)" in out
+        assert "  calendar   none (auto)" in out
 
     def test_the_ignored_come_after_the_keys_in_use(self, monkeypatch):
         from linecast import _config
@@ -367,8 +367,8 @@ class TestJson:
         assert set(report["preferences"]) == {
             "units", "units_source", "tides_units", "tides_units_source",
             "wind", "wind_source",
-            "clock", "clock_source", "week", "week_source", "location",
-            "location_source", "language", "language_source",
+            "clock", "clock_source", "dewpoint", "dewpoint_source",
+            "week", "week_source", "location", "location_source", "language", "language_source",
             "calendar", "calendar_source", "culture", "culture_source",
             "hours", "hours_source", "dates", "dates_source",
             "digits", "digits_source"}
@@ -705,10 +705,10 @@ class TestTheLanguagesPunctuation:
         monkeypatch.setitem(cli_i18n.DOCTOR, "ja", {"set": "設定済み"})
         monkeypatch.setenv("WEATHER_LOCATION", "1.5,2.5")
         _, out, _ = _run("--offline", "--lang", "ja", monkeypatch=monkeypatch)
-        assert "  clock     24時間制 (auto)" in out
-        assert "  location  (設定済み) (WEATHER_LOCATION)" in out
+        assert "  clock      24時間制 (auto)" in out
+        assert "  location   (設定済み) (WEATHER_LOCATION)" in out
         # where each came from is code: the flag by its name
-        assert "  language  ja (--lang)" in out
+        assert "  language   ja (--lang)" in out
         _, out, _ = _run("--offline", "--json", "--lang", "ja", monkeypatch=monkeypatch)
         prefs = json.loads(out)["preferences"]
         assert (prefs["clock"], prefs["location"], prefs["language_source"]) == (

@@ -152,7 +152,15 @@ CLI = {
                      "comando com --help para ver as opções."),
     "blurb_sky": "As estrelas, os planetas e a Via Láctea por cima de si, tal como os veria",
     "blurb_doctor": "Onde ficam os ficheiros, o que o terminal suporta, que fornecedores respondem",
+    "blurb_dewpoint": ("{choices}: o ponto de orvalho numa linha discreta atrás da curva horária "
+                       "de temperatura"),
     "blurb_week": "{choices}: o dia em que a semana começa na vista mensal da Lua",
+    "weather_dewpoint_help": ("o ponto de orvalho numa linha discreta atrás da curva horária de "
+                              "temperatura"),
+    "dewpoint_help_on": ("o ponto de orvalho numa linha discreta atrás da curva horária de "
+                         "temperatura"),
+    "dewpoint_help_auto": "apaga o valor guardado (off por predefinição)",
+    "dewpoint_auto": "Linha do ponto de orvalho definida como auto (off por predefinição)",
     "blurb_dates": "{choices}, para escrever as datas (solar-hijri é a predefinição em persa)",
     "blurb_digits": ("latin (0-9) ou native, para escrever os números (native, ۰-۹, é a "
                      "predefinição em persa)"),

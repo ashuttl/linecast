@@ -970,7 +970,8 @@ CLI = {
     "blurb_wind": "{choices}: η μονάδα της ταχύτητας ανέμου, ανεξάρτητα από τις άλλες μονάδες",
     "blurb_clock": "12ωρο ή 24ωρο",
     "blurb_week": "{choices}: η πρώτη ημέρα της εβδομάδας στη μηνιαία προβολή της Σελήνης",
-    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
+    "blurb_dewpoint": ("{choices}: το σημείο δρόσου ως αχνή γραμμή πίσω από την ωριαία καμπύλη "
+                       "θερμοκρασίας"),
     "blurb_dates": "{choices}, για τη γραφή των ημερομηνιών (στα περσικά η προεπιλογή είναι solar-hijri)",
     "blurb_digits": ("latin (0-9) ή native, για τη γραφή των αριθμών (στα περσικά η προεπιλογή "
                      "είναι native, ۰-۹)"),
@@ -1044,7 +1045,8 @@ CLI = {
                                 "(world). Προεπιλογή: auto, δηλαδή climate όταν το παράθυρο έχει "
                                 "αρκετό ύψος"),
     "weather_no_shading_help": "χωρίς σκίαση ημέρας και νύχτας πίσω από το ωριαίο διάγραμμα",
-    "weather_dewpoint_help": "show the dew point line on the hourly chart",
+    "weather_dewpoint_help": ("το σημείο δρόσου ως αχνή γραμμή πίσω από την ωριαία καμπύλη "
+                              "θερμοκρασίας"),
     "weather_year_help": ("άνοιγμα στην προβολή έτους: μέγιστες, ελάχιστες και υετός σε σύγκριση "
                           "με τα τελευταία δέκα έτη (το v εναλλάσσει πρόγνωση / μήνα / έτος)"),
     "weather_month_help": ("άνοιγμα στις ωριαίες θερμοκρασίες του μήνα (τα βέλη αλλάζουν μήνα· το "
@@ -1301,12 +1303,16 @@ CLI = {
     "week_help_sunday": "η εβδομάδα αρχίζει παντού την Κυριακή",
     "week_help_saturday": "η εβδομάδα αρχίζει παντού το Σάββατο",
     "week_help_auto": "διαγραφή της αποθηκευμένης εβδομάδας και χρήση εκείνης της χώρας σας",
-    "dewpoint_help_auto": "follow the saved setting",
-    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
-    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: άγνωστη χώρα, άρα monday",
     "week_set": "Η πρώτη ημέρα της εβδομάδας ορίστηκε: {week}",
     "week_auto": "Η εβδομάδα ορίστηκε σε auto (ακολουθεί τη χώρα)",
+
+    "dewpoint_description": "Εμφάνιση ή ορισμός της γραμμής σημείου δρόσου στο ωριαίο διάγραμμα",
+    "dewpoint_help_off": "χωρίς γραμμή σημείου δρόσου στο ωριαίο διάγραμμα",
+    "dewpoint_help_on": "το σημείο δρόσου ως αχνή γραμμή πίσω από την ωριαία καμπύλη θερμοκρασίας",
+    "dewpoint_help_auto": "διαγραφή της αποθηκευμένης ρύθμισης (προεπιλογή: off)",
+    "dewpoint_set": "Η γραμμή σημείου δρόσου ορίστηκε σε {value}",
+    "dewpoint_auto": "Η γραμμή σημείου δρόσου ορίστηκε σε auto (προεπιλογή: off)",
 
     "dates_description": "Εμφάνιση ή ορισμός του ημερολογίου στο οποίο γράφονται οι ημερομηνίες",
     "dates_help_gregorian": "γρηγοριανές ημερομηνίες σε κάθε γλώσσα",
@@ -1492,6 +1498,7 @@ DOCTOR = {
     "units": "μονάδες",
     "wind": "άνεμος",
     "clock": "ρολόι",
+    "dewpoint": "σημείο δρόσου",
     "week": "εβδομάδα",
     "dates": "ημερομηνίες",
     "digits": "ψηφία",
