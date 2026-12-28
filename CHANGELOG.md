@@ -4,6 +4,8 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 
 ## Unreleased
 
+## 2.16.0 — 2026-12-27
+
 Every live view has a settings panel, opened with `,`. The Moon, sky, and sunshine views let you change location without restarting, as weather, tides, and radar do. The map fills the window while it moves.
 
 When a service is down or has stopped updating, linecast gives the age of what it shows, or leaves it out, instead of showing it as current.
