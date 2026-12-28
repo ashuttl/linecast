@@ -58,7 +58,7 @@ from linecast._log import exits_on_user_error, log_failure
 from linecast.terminal.textwidth import fit, pad, visible_len
 from linecast.terminal.spinner import SPINNER_FRAMES
 
-# display layers, toggled by the s key: precipitation (5-min frames) or
+# display layers, toggled by the v key: precipitation (5-min frames) or
 # the satellite cloud mosaic alone (hourly, deeper timeline)
 LAYERS = ("radar", "sat")
 

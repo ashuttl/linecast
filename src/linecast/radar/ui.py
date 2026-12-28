@@ -252,7 +252,7 @@ class ThemePicker:
         """Route keys to the theme picker; everything else passes through."""
         names = list(themes) if themes else []
         if self.sel is None:
-            if action == 'key:t' and names:
+            if action == 'key:c' and names:
                 self.open(themes, current)
                 return True
             return False
@@ -267,7 +267,7 @@ class ThemePicker:
             self.close()
             if choice != current:
                 self.chosen = choice
-        elif action in ('escape', 'key:t', 'quit'):
+        elif action in ('escape', 'key:c', 'quit'):
             self.close()
         return True  # while the menu is open, no key reaches the map
 

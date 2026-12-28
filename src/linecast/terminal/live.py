@@ -843,7 +843,7 @@ def live_loop(render_fn, interval=60, mouse=False, on_open=None, scroll_step=15,
                let playback proceed. Only consulted while auto_play is on
                and playing.
     intercept: optional callback(action) consulted for every decoded keyboard
-               action ('fwd', 'quit', 'key:t', …; mouse events excluded)
+               action ('up', 'quit', 'key:t', …; mouse events excluded)
                BEFORE the built-in handling. Return truthy to consume the
                action and trigger a re-render — this is how a caller-drawn
                menu takes over the arrow keys.
@@ -1244,13 +1244,26 @@ class _LiveLoop:
             return 'repaint'  # even an unbound key must erase the panel
         return verdict
 
+    def _intercepted(self, action):
+        return bool(self.intercept is not None and action is not None
+                    and self.intercept(action))
+
     def _on_key(self, action):
         """A key, or None for input that decoded as nothing: the view's
         intercept first, then the loop's own -- q, the modal's o, the
-        arrows, space -- then the view's on_action."""
-        if (self.intercept is not None and action is not None
-                and self.intercept(action)):
+        arrows, space -- then the view's on_action.
+
+        An arrow is offered to the view as itself, for a list or a map,
+        and then as the step in time it stands for; space the same way,
+        and then as the return to now."""
+        from linecast.terminal.keys import in_time
+        if self._intercepted(action):
             return 'repaint'
+        meant = 'reset' if action == 'space' and not self.auto_play else in_time(action)
+        if meant != action:
+            action = meant
+            if self._intercepted(action):
+                return 'repaint'
         if action == 'quit':
             # q closes the alert modal before it quits.  Esc does not:
             # the modal opens only with mouse tracking on, and then a bare
@@ -1276,11 +1289,15 @@ class _LiveLoop:
             if self.clamp_offset is not None:
                 self.offset = self.clamp_offset(3660 * DAY * (1 if action == 'last' else -1))
                 return 'repaint'
+        elif action == 'space':
+            self.playing = not self.playing  # play/pause
+            if not self.playing:
+                self.play_frame = 0  # pause returns to the home frame
+            return 'repaint'
         elif action == 'reset':
             if self.auto_play:
-                self.playing = not self.playing  # space = play/pause
-                if not self.playing:
-                    self.play_frame = 0  # pause returns to the home frame
+                self.playing = False
+                self.play_frame = 0
             else:
                 self.offset = 0
             return 'repaint'

@@ -30,7 +30,7 @@ from linecast.terminal.live import (
     window_title,
 )
 from linecast.terminal.framebuffer import get_terminal_size
-from linecast.terminal.keys import PAN_KEYS
+from linecast.terminal.keys import PAN_ARROWS, PAN_KEYS
 from linecast.maps.i18n import ms
 from linecast.maps.motion import Flight, ease_in_out, lon_span
 from linecast.maps.search import (
@@ -58,7 +58,7 @@ COAST_FLOOR = 0.5         # cells a second below which a coast stops
 COAST_CEILING = 4.0       # screens a second a flick may start at
 COAST_GRACE = 0.12        # how stale the last motion may be and still coast
 TRAIL = 0.25              # seconds of drag the flick's speed is read from
-SPIN_RATE = 1.0           # degrees of longitude a second, r
+SPIN_RATE = 1.0           # degrees of longitude a second, space
 # How far a plane may be panned over before it is put down and a new
 # one taken up where the window now is (Camera.eye): the degrees north
 # may lean off the vertical at the window's centre, and the degrees of
@@ -725,36 +725,38 @@ class MapApp(LiveApp):
             self._sky_sugar = False
             self._fit()
             return True
-        if key == 'L':
+        if key == 'f':
             self.show_labels = not self.show_labels
             self._sky_sugar = False
             return True
-        if key == 'S':
+        if key == '1':
             self.sun = not self.sun
             return True
-        if key == 'c':
+        if key == '2':
             self.clouds = not self.clouds
             return True
-        if key == 'r':
-            if self._spin_pending:
-                self._spin_pending = False
-                return True
-            # The screensaver: the planet turns while you watch, about
-            # a degree a second, six minutes to the revolution, riding
-            # the same clock every other motion does.  Only a warm
-            # globe spins — until the planet is warm there is nothing
-            # to re-project without blocking on the network.
-            if self.camera.spinning:
-                self.camera.spin(False)
-                return False
-            gw, hc = self._fit()
-            if (not _globe.is_globe(self.zoom, self.lat)
-                    or not globe_warm(self.zoom, hc, self.view == "street")):
-                return False
-            self.camera.spin(True)
-            self._ticker.start()
-            return False  # the first tick is the repaint
         return False
+
+    def toggle_spin(self):
+        """Space: start the planet turning, or stop it."""
+        self.hint_hidden()
+        if self._spin_pending:
+            self._spin_pending = False
+            return
+        # The screensaver: the planet turns while you watch, about
+        # a degree a second, six minutes to the revolution, riding
+        # the same clock every other motion does.  Only a warm
+        # globe spins — until the planet is warm there is nothing
+        # to re-project without blocking on the network.
+        if self.camera.spinning:
+            self.camera.spin(False)
+            return
+        gw, hc = self._fit()
+        if (not _globe.is_globe(self.zoom, self.lat)
+                or not globe_warm(self.zoom, hc, self.view == "street")):
+            return
+        self.camera.spin(True)
+        self._ticker.start()
 
     def hint_hidden(self):
         """With the header and footer put away there is nothing on
@@ -881,7 +883,7 @@ class MapApp(LiveApp):
         if routes.panel:
             # The directions panel: the keys that move a list walk the
             # maneuvers, hjkl among them, and the map flies along;
-            # the field rows name their own keys, and `D` — its
+            # the field rows name their own keys, and `r` — its
             # opening job done — edits the destination its row
             # promises.  Everything else (wasd, zoom, v, n) still
             # reaches the map underneath.
@@ -892,13 +894,13 @@ class MapApp(LiveApp):
                 if step is not None:
                     self.fly_to_step(step)
                 return True
-            if action == 'key:D':
+            if action == 'key:r':
                 search.start("route")
                 return True
         if action == 'key:/':
             search.start()
             return True
-        if action == 'key:D':
+        if action == 'key:r':
             if routes.press() == "search":
                 search.start("route")
             return True
@@ -906,10 +908,15 @@ class MapApp(LiveApp):
             # o: re-point the origin, panel open or not.
             search.start("origin")
             return True
-        if action == 'key:p':
+        if action == 'key:m':
             return routes.cycle_profile()
+        if action in PAN_ARROWS:
+            return self.on_action(PAN_ARROWS[action])
+        if action == 'space':
+            self.toggle_spin()
+            return True         # or the loop would take it for n
         if action == 'reset':
-            # n / space: the one deliberately destructive key.  The
+            # n: the one deliberately destructive key.  The
             # route goes, and the view flies back to where it opened
             # (the loop's own reset is a time offset maps never reads)
             routes.clear()

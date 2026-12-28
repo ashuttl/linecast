@@ -101,6 +101,8 @@ HELP = {
     "calendar": "vista disc / calendari",
     "months": "canvia de mes",
     "years": "canvia d'any",
+    "days": "canvia de dia",
+    "ends": "inici / final",
     "tide_views": "vista dia / mes / any / composició",
     "tide_views_no_year": "vista dia / mes",
     "tide_times": "l'aigua a aquella hora",
@@ -489,8 +491,8 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "s'està carregant…",
-    "hint": ("espai reprodueix/pausa · desplaça/←→ pas · +/- zoom · arrossega / wasd · c temp · "
-             "W vent · t tema · S satèl·lit · q surt"),
+    "hint": ("espai reprodueix/pausa · desplaça/←→ pas · +/- zoom · arrossega / wasd · 1 temp · "
+             "2 vent · c tema · v satèl·lit · q surt"),
     "theme": "tema",
     "now": "ara",
     # The place first, as the Czech and Russian files have it: "de" would
@@ -510,7 +512,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v vista · / cerca · ? ajuda",
-    "hint_route": "D ruta · n esborra",
+    "hint_route": "r ruta · n esborra",
     "credit_terrain": "Relleu: {source}",
     "credit_lights": "Llums: {source}",
     "credit_clouds": "Núvols: {source}",
@@ -1174,7 +1176,7 @@ CLI = {
     "sky_fov_help": ("quants graus de cel abasta la pantalla, de 6 a 236 (per defecte 110; + i - "
                      "canvien el zoom a la vista)"),
     "sky_culture_help": ("{choices}\nDibuixa les constel·lacions i els noms d'estrelles d'una "
-                         "altra tradició en lloc dels de la UAI; t les recorre a la vista. Per "
+                         "altra tradició en lloc dels de la UAI; c les recorre a la vista. Per "
                          "defecte: el cel propi de la llengua, si en té; 'linecast culture' en "
                          "desa una"),
 
@@ -1190,7 +1192,7 @@ CLI = {
                          "horari de núvols per satèl·lit; S alterna entre tots dos a la vista. "
                          "Per defecte: radar"),
     "radar_layers_help": ("{choices}\nCapes afegides: la temperatura com un tint i el vent com a "
-                          "fletxes; c i W les alternen a la vista. Per defecte: cap"),
+                          "fletxes; 1 i 2 les alternen a la vista. Per defecte: cap"),
     "radar_source_help": ("librewxr, rainviewer o iem (NEXRAD, només als EUA): una sola font per "
                           "a les imatges, en lloc de la triada per al lloc, per comparar què "
                           "mostra cadascuna"),
@@ -1198,12 +1200,12 @@ CLI = {
     # maps --help
     "maps_metric_help": "unitats mètriques: quilòmetres i metres",
     "maps_imperial_help": "unitats imperials: milles i peus",
-    "maps_no_text_help": "amaga la capçalera i el peu (t l'alterna; L controla les etiquetes)",
+    "maps_no_text_help": "amaga la capçalera i el peu (t l'alterna; f controla les etiquetes)",
     "maps_zoom_help": ("graus de latitud que es mostren de dalt a baix (per defecte 0.05 a la "
                        "vista de carrers, 4 a la de relleu)"),
     "maps_view_help": ("street (un mapa de carrers), terrain (el relleu del terreny) o now: el "
                        "globus en relleu amb la llum del dia i els núvols, girant a poc a poc i "
-                       "sense text ni etiquetes (t, L, r els alternen). Per defecte: street"),
+                       "sense text ni etiquetes (t, f, espai els alternen). Per defecte: street"),
     "maps_to_help": "ruta fins a un lloc o 'lat,lng' des de l'origen",
     "maps_from_help": "ruta des d'un lloc o 'lat,lng' (per defecte: la ubicació actual)",
     "maps_profile_help": "{choices}: com es recorre la ruta (per defecte car)",

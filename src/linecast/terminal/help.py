@@ -7,7 +7,7 @@ from linecast.terminal import theme as _theme
 from linecast.terminal.color import RESET, bg, fg
 from linecast.terminal.textwidth import visible_len
 from linecast.terminal.help_i18n import hs
-from linecast.terminal.keys import home_row
+from linecast.terminal.keys import home_row, in_time
 from linecast.terminal.textwidth import fit, glyphs, pad
 from linecast.terminal.box import at, centre, place
 
@@ -82,42 +82,54 @@ def mark(text, lang='en'):
 
 
 CONTROLS = {
-    'weather': [('wheel / ←→ / hl', 'forecast'), ('space / n', 'now'),
+    'weather': [('wheel / ←→ / hl', 'forecast'), ('PgUp PgDn / ^U ^D', 'days'),
+                ('Home End / g G', 'ends'), ('space / n', 'now'),
                 ('hover', 'help_hover'), ('click', 'alert'), ('o', 'browser'),
                 ('r', 'refresh'), ('v', 'weather_views')],
     'weather_year': [('hover', 'help_hover'), ('v', 'weather_views'), ('c', 'bar_colors')],
-    'weather_month': [('wheel / ←→ / hl', 'months'), ('space / n', 'now'),
+    'weather_month': [('wheel / ←→ / hl', 'months'), ('PgUp PgDn / ^U ^D', 'years'),
+                      ('Home End / g G', 'ends'), ('space / n', 'now'),
                       ('hover', 'help_hover'), ('v', 'weather_views'),
                       ('m', 'month_colors'), ('r', 'history_refresh')],
-    'tides': [('wheel / ←→ / hl', 'time30'), ('space / n', 'now'), ('hover', 'help_hover'),
+    'tides': [('wheel / ←→ / hl', 'time30'), ('PgUp PgDn / ^U ^D', 'days'),
+              ('space / n', 'now'), ('hover', 'help_hover'),
               ('v', 'tide_views')],
-    'tides_month': [('wheel / ←→ / hl', 'months'), ('space / n', 'now'),
+    'tides_month': [('wheel / ←→ / hl', 'months'), ('PgUp PgDn / ^U ^D', 'years'),
+                    ('space / n', 'now'),
                     ('hover', 'tide_times'), ('v', 'tide_views')],
     'tides_year': [('wheel / ←→ / hl', 'years'), ('space / n', 'now'),
                    ('hover', 'help_hover'), ('v', 'tide_views')],
-    'tides_makeup': [('wheel / ←→ / hl', 'months'), ('space / n', 'now'),
+    'tides_makeup': [('wheel / ←→ / hl', 'months'), ('PgUp PgDn / ^U ^D', 'years'),
+                     ('space / n', 'now'),
                      ('hover', 'help_hover'), ('v', 'tide_views')],
     # A source that cannot fill a year (tides.providers year_view)
-    'tides_no_year': [('wheel / ←→ / hl', 'time30'), ('space / n', 'now'),
+    'tides_no_year': [('wheel / ←→ / hl', 'time30'), ('PgUp PgDn / ^U ^D', 'days'),
+                      ('space / n', 'now'),
                       ('hover', 'help_hover'), ('v', 'tide_views_no_year')],
-    'tides_month_no_year': [('wheel / ←→ / hl', 'months'), ('space / n', 'now'),
+    'tides_month_no_year': [('wheel / ←→ / hl', 'months'), ('PgUp PgDn / ^U ^D', 'years'),
+                            ('space / n', 'now'),
                             ('hover', 'tide_times'), ('v', 'tide_views_no_year')],
-    'sunshine': [('wheel / ←→ / hl', 'time15'), ('space / n', 'now'),
+    'sunshine': [('wheel / ←→ / hl', 'time15'), ('PgUp PgDn / ^U ^D', 'days'),
+                 ('space / n', 'now'),
                  ('v / y', 'year'), ('t', 'hide_text')],
     'sunshine_year': [('hover', 'sun_times'), ('v / y', 'year'), ('t', 'hide_text')],
-    'moon': [('wheel / ←→ / hl', 'time15'), ('space / n', 'now'),
+    'moon': [('wheel / ←→ / hl', 'time15'), ('PgUp PgDn / ^U ^D', 'days'),
+             ('space / n', 'now'),
              ('drag', 'turn_moon'), ('v', 'calendar'), ('c', 'calendars'),
              ('t', 'hide_text')],
-    'moon_calendar': [('wheel / ←→ / hl', 'months'), ('space / n', 'now'),
+    'moon_calendar': [('wheel / ←→ / hl', 'months'), ('PgUp PgDn / ^U ^D', 'years'),
+                      ('space / n', 'now'),
                       ('hover', 'moon_times'), ('click', 'day'), ('v', 'calendar'),
                       ('c', 'calendars')],
-    'sky': [('drag / wasd / hjkl', 'look'), ('wheel / ←→', 'time15'), ('+ -', 'help_zoom'),
-            ('space / n', 'now'), ('hover', 'help_hover'), ('/', 'help_search'),
-            ('enter', 'target'), ('c', 'figures'), ('t', 'cultures'),
-            ('p', 'play_time'), ('1–8', 'compass'), ('9', 'zenith'), ('m', 'moon')],
-    'radar': [('drag / wasd / hjkl', 'help_pan'), ('wheel / ←→', 'frames'), ('+ -', 'help_zoom'),
-              ('space / n', 'play'), ('hover', 'radar_hover'), ('c', 'temperature'),
-              ('W', 'wind'), ('A', 'alerts'), ('t', 'theme'), ('S', 'satellite')],
+    'sky': [('drag / wasd / hjkl', 'look'), ('wheel / ←→', 'time15'),
+            ('PgUp PgDn / ^U ^D', 'days'), ('+ -', 'help_zoom'), ('n', 'now'),
+            ('space', 'play_time'), ('hover', 'help_hover'), ('/', 'help_search'),
+            ('enter', 'target'), ('f', 'figures'), ('c', 'cultures'),
+            ('1–8', 'compass'), ('9', 'zenith'), ('m', 'moon')],
+    'radar': [('drag / wasd / hjkl', 'help_pan'), ('wheel / ←→', 'frames'),
+              ('+ -', 'help_zoom'), ('n', 'now'), ('space', 'play'),
+              ('hover', 'radar_hover'), ('1', 'temperature'), ('2', 'wind'),
+              ('3', 'alerts'), ('v', 'satellite'), ('c', 'theme')],
 }
 
 
@@ -275,10 +287,14 @@ class HelpPanel:
                 self.page = (self.page + (1 if action[1] & 1 else -1)) % self.pages
             return True  # never click or drag the view through the panel
         if self.pages > 1:
-            action = home_row(action)
-            page = {'fwd': self.page + 1, 'next': self.page + 1, 'far_back': self.page + 1,
-                    'back': self.page - 1, 'prev': self.page - 1, 'far_fwd': self.page - 1,
-                    'first': 0, 'last': -1}.get(action)
+            # Down reads on, as the wheel does; left and right are
+            # taken as in time, so they turn round with the page
+            turn = home_row(action)
+            page = {'down': self.page + 1, 'next': self.page + 1, 'far_back': self.page + 1,
+                    'up': self.page - 1, 'prev': self.page - 1, 'far_fwd': self.page - 1,
+                    'first': 0, 'last': -1}.get(turn)
+            if page is None:
+                page = {'fwd': self.page + 1, 'back': self.page - 1}.get(in_time(turn))
             if page is not None:
                 self.page = page % self.pages
                 return True

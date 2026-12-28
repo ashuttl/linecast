@@ -192,6 +192,8 @@ HELP = {
     "calendar": "disc / calendar view",
     "months": "move by one month",
     "years": "move by one year",
+    "days": "move by one day",
+    "ends": "start / end",
     "tide_views": "day / month / year / makeup view",
     "tide_views_no_year": "day / month view",
     "tide_times": "the water at that hour",
@@ -555,7 +557,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "loading…",
-    "hint": "space play/pause · scroll/←→ step · +/- zoom · drag pan / wasd · c temp · W wind · t theme · S satellite · q quit",
+    "hint": "space play/pause · scroll/←→ step · +/- zoom · drag pan / wasd · 1 temp · 2 wind · c theme · v satellite · q quit",
     "theme": "theme",
     "now": "now",
     "near": "{dist} {unit} {dir} of {name}",
@@ -590,7 +592,7 @@ MAPS = {
     "unit_ft": "ft",
     "unit_mi": "mi",
     "hint": "wasd · v view · / search · ? help",
-    "hint_route": "D directions · n clear",
+    "hint_route": "r directions · n clear",
     # The footer's data credits, and the help panel's: a label in the
     # reader's language, then {source}, the sources' own names and any
     # licence, which stay as they are ("Mapzen/AWS (SRTM, GMTED,
@@ -1525,12 +1527,12 @@ CLI = {
     "sky_fov_help": ("how many degrees of sky across the screen, 6 to 236 (default 110; zoom "
                      "live with + and -)"),
     # The house shape.  The IAU is the International Astronomical Union,
-    # whose constellations are the default; t is a key.
+    # whose constellations are the default; c is a key.
     "sky_culture_help": ("{choices}\nDraws another tradition's constellations and star names "
-                         "in place of the IAU's; t steps through them live. Default: your "
+                         "in place of the IAU's; c steps through them live. Default: your "
                          "language's own sky, if any; 'linecast culture' saves one"),
 
-    # radar --help.  t, S, c and W are keys in the live view.
+    # radar --help.  c, v, 1 and 2 are keys in the live view.
     "radar_metric_help": ("metric units: celsius, km/h (m/s in the languages that use it), "
                           "kilometers"),
     "radar_imperial_help": "imperial units: fahrenheit, mph, miles",
@@ -1543,7 +1545,7 @@ CLI = {
                          "hourly satellite mosaic of clouds; S switches between them live. "
                          "Default: radar"),
     "radar_layers_help": ("{choices}\nAdded to it: the temperature as a tint and the wind as "
-                          "arrows; c and W toggle them live. Default: neither"),
+                          "arrows; 1 and 2 toggle them live. Default: neither"),
     # librewxr, rainviewer and iem are the choices, typed as they are;
     # NEXRAD is the US radar network.
     "radar_source_help": ("librewxr, rainviewer, or iem (NEXRAD, US only): one source for the "
@@ -1553,12 +1555,12 @@ CLI = {
     # maps --help.  t, l and r are keys in the live view.
     "maps_metric_help": "metric units: kilometers and meters",
     "maps_imperial_help": "imperial units: miles and feet",
-    "maps_no_text_help": "hide the header and footer (t toggles; L controls labels)",
+    "maps_no_text_help": "hide the header and footer (t toggles; f controls labels)",
     "maps_zoom_help": ("degrees of latitude shown top-to-bottom (default 0.05 in street view, "
                        "4 in terrain)"),
     # street, terrain and now are the choices, typed as they are.
     "maps_view_help": ("a street map, terrain relief, or now: the terrain globe with daylight "
-                       "and clouds, slowly rotating with text and labels hidden (t, L, r "
+                       "and clouds, slowly rotating with text and labels hidden (t, f, space "
                        "toggle). Default: street"),
     "maps_to_help": "route to a place or 'lat,lng' from the origin",
     "maps_from_help": "route from a place or 'lat,lng' (default: your location)",

@@ -424,13 +424,13 @@ class TestMirroring:
         assert _plain(display("ab ▌")) == "ab ▌"
 
     def test_arrows_follow_the_mirrored_axis(self):
-        from linecast.terminal.keys import _arrow
+        from linecast.terminal.keys import _arrow, in_time
         from linecast.terminal import bidi
         bidi.configure("fa", {})
         bidi.set_mirror(True)
         try:
-            assert (_arrow(b"C"), _arrow(b"D")) == ("back", "fwd")
-            assert (_arrow(b"A"), _arrow(b"B")) == ("fwd", "back")
+            assert (in_time(_arrow(b"C")), in_time(_arrow(b"D"))) == ("back", "fwd")
+            assert (in_time(_arrow(b"A")), in_time(_arrow(b"B"))) == ("fwd", "back")
         finally:
             bidi.set_mirror(False)
             bidi.configure("en", {})

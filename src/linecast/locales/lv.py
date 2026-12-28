@@ -111,6 +111,8 @@ HELP = {
     "calendar": "diska / kalendāra skats",
     "months": "pārvietoties par mēnesi",
     "years": "pārvietoties par gadu",
+    "days": "pārvietoties par dienu",
+    "ends": "sākums / beigas",
     "tide_views": "dienas / mēneša / gada / cēloņu skats",
     "tide_views_no_year": "dienas / mēneša skats",
     "tide_times": "ūdens līmenis tajā stundā",
@@ -504,7 +506,7 @@ LOCATIONS = {
 RADAR = {
     "loading": "ielādē…",
     "hint": ("atstarpe atskaņot/pauze · ritināt/←→ solis · +/- mērogs · vilkt / wasd · "
-             "c temp · W vējš · t motīvs · S satelīts · q iziet"),
+             "1 temp · 2 vējš · c motīvs · v satelīts · q iziet"),
     "theme": "motīvs",
     "now": "tagad",
     # The place first, as the Czech file has it, so its name stands as
@@ -524,7 +526,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v skats · / meklēt · ? palīdzība",
-    "hint_route": "D maršruts · n notīrīt",
+    "hint_route": "r maršruts · n notīrīt",
     "credit_terrain": "Reljefs: {source}",
     "credit_lights": "Gaismas: {source}",
     "credit_clouds": "Mākoņi: {source}",
@@ -1182,7 +1184,7 @@ CLI = {
     "sky_fov_help": ("cik grādu debess ekrāna platumā, no 6 līdz 236 (noklusējums 110; "
                      "tālummaiņa skatā ar + un -)"),
     "sky_culture_help": ("{choices}\nZīmē citas tradīcijas zvaigznājus un zvaigžņu nosaukumus "
-                         "IAU zvaigznāju vietā; t tos pārslēdz skatā. Noklusējums: jūsu valodas "
+                         "IAU zvaigznāju vietā; c tos pārslēdz skatā. Noklusējums: jūsu valodas "
                          "debesis, ja tādas ir; 'linecast culture' saglabā izvēli"),
 
     # radar --help
@@ -1194,19 +1196,19 @@ CLI = {
                          "skatā. Noklusējums: terminal, skala no jūsu termināļa paletes"),
     "radar_layer_help": ("{choices}\nKo rāda karte: lietu un sniegu no radara vai satelītu "
                          "mākoņu mozaīku katru stundu; S tos pārslēdz skatā. Noklusējums: radar"),
-    "radar_layers_help": ("{choices}\nPapildus: temperatūra kā tonējums un vējš kā bultiņas; c "
-                          "un W tos ieslēdz un izslēdz skatā. Noklusējums: neviens"),
+    "radar_layers_help": ("{choices}\nPapildus: temperatūra kā tonējums un vējš kā bultiņas; 1 "
+                          "un 2 tos ieslēdz un izslēdz skatā. Noklusējums: neviens"),
     "radar_source_help": ("librewxr, rainviewer vai iem (NEXRAD, tikai ASV): viens kadru avots, "
                           "nevis vietai izvēlētais, lai salīdzinātu, ko rāda katrs"),
 
     # maps --help
     "maps_metric_help": "metriskās mērvienības: kilometri un metri",
     "maps_imperial_help": "imperiālās mērvienības: jūdzes un pēdas",
-    "maps_no_text_help": "paslēpt galveni un kājeni (t pārslēdz; L pārvalda uzrakstus)",
+    "maps_no_text_help": "paslēpt galveni un kājeni (t pārslēdz; f pārvalda uzrakstus)",
     "maps_zoom_help": ("parādītie platuma grādi no augšas līdz apakšai (noklusējums 0.05 ielu "
                        "skatā, 4 reljefa skatā)"),
     "maps_view_help": ("ielu karte, reljefs vai now: reljefa globuss ar dienasgaismu un "
-                       "mākoņiem, kas lēni griežas, bez teksta un uzrakstiem (t, L, r pārslēdz). "
+                       "mākoņiem, kas lēni griežas, bez teksta un uzrakstiem (t, f, atstarpe pārslēdz). "
                        "Noklusējums: street"),
     "maps_to_help": "maršruts uz vietu vai 'lat,lng' no sākumpunkta",
     "maps_from_help": "maršruts no vietas vai 'lat,lng' (noklusējums: jūsu atrašanās vieta)",

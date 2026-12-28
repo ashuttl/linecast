@@ -96,6 +96,8 @@ HELP = {
     "calendar": "xem đĩa / lịch",
     "months": "lùi hoặc tiến một tháng",
     "years": "lùi hoặc tiến một năm",
+    "days": "lùi hoặc tiến một ngày",
+    "ends": "đầu / cuối",
     "tide_views": "xem theo ngày / tháng / năm / thành phần",
     "tide_views_no_year": "xem theo ngày / tháng",
     "tide_times": "mực nước vào giờ đó",
@@ -354,7 +356,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "đang tải…",
-    "hint": "phím cách phát/dừng · cuộn/←→ từng khung · +/- thu phóng · kéo / wasd · c nhiệt độ · W gió · t chủ đề · S vệ tinh · q thoát",
+    "hint": "phím cách phát/dừng · cuộn/←→ từng khung · +/- thu phóng · kéo / wasd · 1 nhiệt độ · 2 gió · c chủ đề · v vệ tinh · q thoát",
     "theme": "chủ đề",
     "now": "hiện tại",
     "near": "cách {name} {dist} {unit} về phía {dir}",
@@ -371,7 +373,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v chế độ · / tìm · ? trợ giúp",
-    "hint_route": "D chỉ đường · n xóa",
+    "hint_route": "r chỉ đường · n xóa",
     "credit_terrain": "Địa hình: {source}",
     "credit_lights": "Ánh đèn: {source}",
     "credit_clouds": "Mây: {source}",
@@ -987,7 +989,7 @@ CLI = {
     "sky_fov_help": ("bao nhiêu độ bầu trời trên chiều ngang màn hình, 6 đến 236 (mặc định 110; "
                      "thu phóng trực tiếp bằng + và -)"),
     "sky_culture_help": ("{choices}\nVẽ chòm sao và tên sao của một truyền thống khác thay cho của "
-                         "IAU; t chuyển qua từng truyền thống ngay khi xem. Mặc định: bầu trời "
+                         "IAU; c chuyển qua từng truyền thống ngay khi xem. Mặc định: bầu trời "
                          "riêng của ngôn ngữ bạn, nếu có; 'linecast culture' lưu một lựa chọn"),
 
     "radar_metric_help": "hệ mét: độ C, km/h (m/s ở các ngôn ngữ dùng đơn vị này), kilômét",
@@ -997,19 +999,19 @@ CLI = {
                          "terminal, thang màu tạo từ bảng màu của chính terminal bạn"),
     "radar_layer_help": ("{choices}\nNội dung bản đồ: mưa và tuyết từ radar, hoặc ảnh ghép mây vệ "
                          "tinh theo giờ; S chuyển qua lại ngay khi xem. Mặc định: radar"),
-    "radar_layers_help": ("{choices}\nThêm lên trên: nhiệt độ dạng sắc màu và gió dạng mũi tên; c "
-                          "và W bật/tắt ngay khi xem. Mặc định: không có"),
+    "radar_layers_help": ("{choices}\nThêm lên trên: nhiệt độ dạng sắc màu và gió dạng mũi tên; 1 "
+                          "và 2 bật/tắt ngay khi xem. Mặc định: không có"),
     "radar_source_help": ("librewxr, rainviewer hoặc iem (NEXRAD, chỉ ở Mỹ): một nguồn khung hình "
                           "duy nhất, thay cho nguồn được chọn cho nơi đó, để so sánh mỗi nguồn "
                           "hiển thị gì"),
 
     "maps_metric_help": "hệ mét: kilômét và mét",
     "maps_imperial_help": "hệ Anh: dặm và feet",
-    "maps_no_text_help": "ẩn phần đầu và phần cuối (t bật/tắt; L điều khiển nhãn)",
+    "maps_no_text_help": "ẩn phần đầu và phần cuối (t bật/tắt; f điều khiển nhãn)",
     "maps_zoom_help": ("số độ vĩ hiển thị từ trên xuống dưới (mặc định 0.05 ở chế độ đường phố, 4 "
                        "ở địa hình)"),
     "maps_view_help": ("bản đồ đường phố (street), địa hình nổi (terrain), hoặc now: quả địa cầu "
-                       "địa hình với ánh sáng ban ngày và mây, xoay chậm, ẩn chữ và nhãn (t, L, r "
+                       "địa hình với ánh sáng ban ngày và mây, xoay chậm, ẩn chữ và nhãn (t, f, phím cách "
                        "bật/tắt). Mặc định: street"),
     "maps_to_help": "chỉ đường đến một địa điểm hoặc 'lat,lng' từ điểm đi",
     "maps_from_help": "chỉ đường từ một địa điểm hoặc 'lat,lng' (mặc định: vị trí của bạn)",

@@ -112,6 +112,8 @@ HELP = {
     "calendar": "view: disc / kalendaryo",
     "months": "lumipat nang isang buwan",
     "years": "lumipat nang isang taon",
+    "days": "lumipat nang isang araw",
+    "ends": "simula / dulo",
     "tide_views": "view: isang araw / buwanan / taunan / sanhi",
     "tide_views_no_year": "view: isang araw / buwanan",
     "tide_times": "ang tubig sa oras na iyon",
@@ -442,7 +444,7 @@ LOCATIONS = {
 RADAR = {
     "loading": "naglo-load…",
     "hint": ("space i-play/i-pause · scroll/←→ hakbang · +/- zoom · drag ilipat / wasd · "
-             "c temp · W hangin · t tema · S satellite · q umalis"),
+             "1 temp · 2 hangin · c tema · v satellite · q umalis"),
     "theme": "tema",
     "now": "ngayon",
     # "ng" takes a place's name as it stands: "15 km sa NE ng Maynila"
@@ -463,7 +465,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v view · / hanapin · ? tulong",
-    "hint_route": "D direksiyon · n burahin",
+    "hint_route": "r direksiyon · n burahin",
     "credit_terrain": "Anyong-lupa: {source}",
     "credit_lights": "Ilaw: {source}",
     "credit_clouds": "Ulap: {source}",
@@ -1116,7 +1118,7 @@ CLI = {
     "sky_fov_help": ("ilang digri ng langit ang sakop ng screen, 6 hanggang 236 (default 110; "
                      "i-zoom nang live gamit ang + at -)"),
     "sky_culture_help": ("{choices}\nIginuguhit ang mga konstelasyon at pangalan ng bituin ng "
-                         "ibang tradisyon sa halip na sa IAU; isa-isang dinadaanan ng t nang live. "
+                         "ibang tradisyon sa halip na sa IAU; isa-isang dinadaanan ng c nang live. "
                          "Default: ang langit ng wika mo, kung mayroon; nagse-save ng isa ang "
                          "'linecast culture'"),
 
@@ -1132,7 +1134,7 @@ CLI = {
                          "ang mosaic ng ulap mula sa satellite bawat oras; pinapalitan nang live "
                          "ng S. Default: radar"),
     "radar_layers_help": ("{choices}\nIdinaragdag dito: ang temperatura bilang kulay at ang "
-                          "hangin bilang mga arrow; binubuksan at isinasara nang live ng c at W. "
+                          "hangin bilang mga arrow; binubuksan at isinasara nang live ng 1 at 2. "
                           "Default: wala"),
     "radar_source_help": ("librewxr, rainviewer, o iem (NEXRAD, US lamang): isang source para sa "
                           "mga frame, sa halip na ang pinili para sa lugar, para maihambing ang "
@@ -1141,12 +1143,12 @@ CLI = {
     # maps --help
     "maps_metric_help": "metric na yunit: kilometro at metro",
     "maps_imperial_help": "imperial na yunit: milya at talampakan",
-    "maps_no_text_help": "itago ang header at footer (pinapalitan ng t; kinokontrol ng L ang mga label)",
+    "maps_no_text_help": "itago ang header at footer (pinapalitan ng t; kinokontrol ng f ang mga label)",
     "maps_zoom_help": ("digri ng latitud mula itaas hanggang ibaba (default 0.05 sa street view, "
                        "4 sa terrain)"),
     "maps_view_help": ("mapa ng kalye (street), relief ng anyong-lupa (terrain), o now: ang globo "
                        "ng anyong-lupa na may liwanag ng araw at ulap, dahan-dahang umiikot nang "
-                       "nakatago ang teksto at label (pinapalitan ng t, L, r). Default: street"),
+                       "nakatago ang teksto at label (pinapalitan ng t, f, space). Default: street"),
     "maps_to_help": "ruta papunta sa isang lugar o 'lat,lng' mula sa pinagmulan",
     "maps_from_help": "ruta mula sa isang lugar o 'lat,lng' (default: ang lokasyon mo)",
     "maps_profile_help": "{choices}: paano babagtasin ang ruta (default car)",

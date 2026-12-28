@@ -115,7 +115,7 @@ Zoomed all the way out while looking up, the horizon closes into a circle and th
 
 ![the whole August sky at once, the Milky Way across it](../screenshots/sky-allsky.png)
 
-The same view played forward with `p`, an hour a second, from an August afternoon into the night: the Sun and a half Moon cross and set, the sky turns pink and then dark, and the Milky Way comes out as the stars turn round the pole.
+The same view played forward with `space`, an hour a second, from an August afternoon into the night: the Sun and a half Moon cross and set, the sky turns pink and then dark, and the Milky Way comes out as the stars turn round the pole.
 
 ![the whole sky from an August afternoon into the night](../screenshots/sky-time.gif)
 
@@ -209,7 +209,7 @@ The globe as it was when the gallery was refreshed, in daylight alone and with t
   <img src="../screenshots/maps-globe-clouds.png" width="49%" alt="the same globe with the hour's clouds">
 </p>
 
-The same two with the labels hidden by `L` and the text by `t`. The second is what `--view now` opens on, with the planet slowly turning.
+The same two with the labels hidden by `f` and the text by `t`. The second is what `--view now` opens on, with the planet slowly turning.
 
 <p>
   <img src="../screenshots/maps-globe-bare.png" width="49%" alt="the globe in daylight with no labels or text">

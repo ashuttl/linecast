@@ -22,14 +22,14 @@ closes into a circle and the view is the whole dome of the sky, the
 planisphere of the almanacs.
 
 Live, drag to look around and let go to coast; the wheel and the arrows
-move through time; `+` and `-` zoom; `p` plays time at an hour a
-second, then a day, then a week; `c` cycles the constellation figures
+move through time; `+` and `-` zoom; space plays time at an hour a
+second, then a day, then a week; `f` cycles the constellation figures
 and names; `1`–`8` face the compass points in turn and `9` looks
-straight up; `m` faces the Moon; space returns to now. Point at
+straight up; `m` faces the Moon; `n` returns to now. Point at
 anything for its name, or press `/` and type a name or catalogue ID,
 including deep-sky objects such as M31. The view flies to it, or says
 when it will rise.
-`t` opens the traditions: the constellations and star names of
+`c` opens the traditions: the constellations and star names of
 twenty-two cultures besides the IAU's, from the Chinese lunar mansions
 to the Hawaiian star lines. The sky draws the one highlighted; Enter
 keeps it, Escape puts the sky back. `--culture` or `linecast culture`

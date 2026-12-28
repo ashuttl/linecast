@@ -155,7 +155,7 @@ class LocationPicker:
         if self.search.open:
             self.search.handle(action, lat, lon, 7, self.lang)
             return self.search.take_chosen()
-        if action in ('escape', 'quit', 'key:L'):
+        if action in ('escape', 'quit', 'key:p'):
             self.close()
         elif (row := list_row(action, self.sel, len(self.items()))) is not None:
             self.sel = row

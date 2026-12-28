@@ -123,6 +123,8 @@ HELP = {
     "calendar": "ketta / kalendri vaade",
     "months": "liigu kuu kaupa",
     "years": "liigu aasta kaupa",
+    "days": "liigu päeva kaupa",
+    "ends": "algus / lõpp",
     "tide_views": "päeva / kuu / aasta / koostise vaade",
     "tide_views_no_year": "päeva / kuu vaade",
     "tide_times": "veetase sel tunnil",
@@ -493,7 +495,7 @@ LOCATIONS = {
 RADAR = {
     "loading": "laadimine…",
     "hint": ("tühik esita/peata · keri/←→ samm · +/- suum · lohista nihutamiseks / wasd · "
-             "c temp · W tuul · t teema · S satelliit · q välju"),
+             "1 temp · 2 tuul · c teema · v satelliit · q välju"),
     "theme": "teema",
     "now": "praegu",
     # The place first, as it would need an ending after the distance
@@ -513,7 +515,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v vaade · / otsi · ? abi",
-    "hint_route": "D teekond · n tühjenda",
+    "hint_route": "r teekond · n tühjenda",
     "credit_terrain": "Maastik: {source}",
     "credit_lights": "Tuled: {source}",
     "credit_clouds": "Pilved: {source}",
@@ -1148,7 +1150,7 @@ CLI = {
     "sky_fov_help": ("mitu kraadi taevast on ekraani laiuses, 6 kuni 236 (vaikimisi 110; suumi "
                      "vaates klahvidega + ja -)"),
     "sky_culture_help": ("{choices}\nJoonistab IAU omade asemel teise traditsiooni tähtkujud ja "
-                         "tähtede nimed; t sirvib neid vaates. Vaikimisi: teie keele oma taevas, "
+                         "tähtede nimed; c sirvib neid vaates. Vaikimisi: teie keele oma taevas, "
                          "kui see on olemas; 'linecast culture' salvestab valiku"),
 
     "radar_metric_help": ("meetermõõdustik: °C, km/h (m/s neis keeltes, mis seda kasutavad), "
@@ -1160,18 +1162,18 @@ CLI = {
                          "skaala"),
     "radar_layer_help": ("{choices}\nMida kaart näitab: radari vihm ja lumi või tunnine "
                          "satelliidi pilvemosaiik; S vahetab neid vaates. Vaikimisi: radar"),
-    "radar_layers_help": ("{choices}\nLisaks temperatuur toonina ja tuul nooltena; c ja W "
+    "radar_layers_help": ("{choices}\nLisaks temperatuur toonina ja tuul nooltena; 1 ja 2 "
                           "lülitavad neid vaates. Vaikimisi: mitte kumbki"),
     "radar_source_help": ("librewxr, rainviewer või iem (NEXRAD, ainult USA): üks kaadrite "
                           "allikas koha järgi valitu asemel, et võrrelda, mida igaüks näitab"),
 
     "maps_metric_help": "meetermõõdustik: kilomeetrid ja meetrid",
     "maps_imperial_help": "angloameerika ühikud: miilid ja jalad",
-    "maps_no_text_help": "peida päis ja jalus (t lülitab; L juhib silte)",
+    "maps_no_text_help": "peida päis ja jalus (t lülitab; f juhib silte)",
     "maps_zoom_help": ("ülevalt alla näidatavate laiuskraadide arv (vaikimisi tänavavaates "
                        "0.05, maastikul 4)"),
     "maps_view_help": ("tänavakaart, maastiku reljeef või now: aeglaselt pöörlev maakera "
-                       "päevavalguse ja pilvedega, tekst ja sildid peidetud (t, L, r lülitavad). "
+                       "päevavalguse ja pilvedega, tekst ja sildid peidetud (t, f, tühik lülitavad). "
                        "Vaikimisi: street"),
     "maps_to_help": "teekond lähtekohast kohani või punktini 'lat,lng'",
     "maps_from_help": "teekond kohast või punktist 'lat,lng' (vaikimisi: teie asukoht)",

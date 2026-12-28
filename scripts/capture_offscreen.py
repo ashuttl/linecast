@@ -368,7 +368,7 @@ def sky_time(args, theme):
         s.start_recording()
         t0 = time.monotonic()
         time.sleep(1.0)              # a moment of the afternoon first
-        s.send("p")
+        s.send(" ")
         time.sleep(args.hours)
         t1 = time.monotonic()
         s.stop_recording()

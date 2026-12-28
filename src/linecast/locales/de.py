@@ -85,6 +85,8 @@ HELP = {
     "calendar": "Scheibe / Kalender",
     "months": "Monat wechseln",
     "years": "Jahr wechseln",
+    "days": "Tag wechseln",
+    "ends": "Anfang / Ende",
     "tide_views": "Tages- / Monats- / Jahresansicht / Zusammensetzung",
     "tide_views_no_year": "Tages- / Monatsansicht",
     "tide_times": "Wasserstand zu dieser Stunde",
@@ -357,7 +359,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "lädt…",
-    "hint": "Leertaste Play/Pause · scrollen/←→ Schritt · +/- Zoom · Ziehen verschiebt / wasd · c Temp · W Wind · t Thema · S Satellit · q beenden",
+    "hint": "Leertaste Play/Pause · scrollen/←→ Schritt · +/- Zoom · Ziehen verschiebt / wasd · 1 Temp · 2 Wind · c Thema · v Satellit · q beenden",
     "theme": "Thema",
     "now": "jetzt",
     "near": "{dist} {unit} {dir} von {name}",
@@ -374,7 +376,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v Ansicht · / Suche · ? Hilfe",
-    "hint_route": "D Route · n löschen",
+    "hint_route": "r Route · n löschen",
     "credit_terrain": "Gelände: {source}",
     "credit_lights": "Lichter: {source}",
     "credit_clouds": "Wolken: {source}",
@@ -989,7 +991,7 @@ CLI = {
     "sky_fov_help": ("wie viele Grad Himmel die Bildschirmbreite zeigt, 6 bis 236 (Standard 110; "
                      "live zoomen mit + und -)"),
     "sky_culture_help": ("{choices}\nDie Sternbilder und Sternnamen einer anderen Tradition statt "
-                         "derer der IAU zeichnen; t blättert live durch sie. Standard: der "
+                         "derer der IAU zeichnen; c blättert live durch sie. Standard: der "
                          "eigene Himmel der Sprache, falls vorhanden; 'linecast culture' "
                          "speichert eine Wahl"),
 
@@ -1001,18 +1003,18 @@ CLI = {
     "radar_layer_help": ("{choices}\nWas die Karte zeigt: Regen und Schnee vom Radar oder das "
                          "stündliche Satellitenmosaik der Wolken; S wechselt live. Standard: radar"),
     "radar_layers_help": ("{choices}\nZusätzlich: die Temperatur als Färbung und der Wind als "
-                          "Pfeile; c und W schalten sie live um. Standard: keine"),
+                          "Pfeile; 1 und 2 schalten sie live um. Standard: keine"),
     "radar_source_help": ("librewxr, rainviewer oder iem (NEXRAD, nur USA): eine einzige Quelle "
                           "für die Bilder statt der für den Ort gewählten, um zu vergleichen, was "
                           "jede zeigt"),
 
     "maps_metric_help": "metrische Einheiten: Kilometer und Meter",
     "maps_imperial_help": "imperiale Einheiten: Meilen und Fuß",
-    "maps_no_text_help": "Kopf- und Fußzeile ausblenden (t schaltet um; L steuert die Beschriftungen)",
+    "maps_no_text_help": "Kopf- und Fußzeile ausblenden (t schaltet um; f steuert die Beschriftungen)",
     "maps_zoom_help": ("Breitengrade von oben nach unten (Standard 0.05 in der Straßenansicht, 4 im "
                        "Gelände)"),
     "maps_view_help": ("eine Straßenkarte, Geländerelief oder now: der Geländeglobus mit Tageslicht "
-                       "und Wolken, langsam drehend, Text und Beschriftungen ausgeblendet (t, L, r "
+                       "und Wolken, langsam drehend, Text und Beschriftungen ausgeblendet (t, f, Leertaste "
                        "schalten um). Standard: street"),
     "maps_to_help": "Route zu einem Ort oder 'lat,lng' vom Startpunkt aus",
     "maps_from_help": "Route von einem Ort oder 'lat,lng' aus (Standard: der eigene Standort)",

@@ -83,6 +83,8 @@ HELP = {
     "calendar": "vedere disc / calendar",
     "months": "o lună înainte sau înapoi",
     "years": "un an înainte sau înapoi",
+    "days": "o zi înainte sau înapoi",
+    "ends": "început / sfârșit",
     "tide_views": "vedere zi / lună / an / alcătuire",
     "tide_views_no_year": "vedere zi / lună",
     "tide_times": "nivelul apei la acea oră",
@@ -373,7 +375,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "se încarcă…",
-    "hint": "spațiu redare/pauză · scroll/←→ pas · +/- zoom · trage / wasd · c temp · W vânt · t temă · S satelit · q ieși",
+    "hint": "spațiu redare/pauză · scroll/←→ pas · +/- zoom · trage / wasd · 1 temp · 2 vânt · c temă · v satelit · q ieși",
     "theme": "temă",
     "now": "acum",
     "near": "{dist} {unit} {dir} de {name}",
@@ -390,7 +392,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v vedere · / caută · ? ajutor",
-    "hint_route": "D traseu · n șterge",
+    "hint_route": "r traseu · n șterge",
     "credit_terrain": "Teren: {source}",
     "credit_lights": "Lumini: {source}",
     "credit_clouds": "Nori: {source}",
@@ -1005,7 +1007,7 @@ CLI = {
                      "zoom în timp real cu + și -)"),
     # UAI is the IAU's Romanian name
     "sky_culture_help": ("{choices}\nDesenează constelațiile și numele de stele ale altei tradiții "
-                         "în locul celor ale UAI; t le parcurge în timp real. Implicit: cerul "
+                         "în locul celor ale UAI; c le parcurge în timp real. Implicit: cerul "
                          "limbii, dacă are; 'linecast culture' salvează o tradiție"),
 
     "radar_metric_help": ("unități metrice: grade Celsius, km/h (m/s în limbile care o folosesc), "
@@ -1018,19 +1020,19 @@ CLI = {
     "radar_layer_help": ("{choices}\nCe arată harta: ploaia și zăpada de pe radar sau mozaicul orar "
                          "de nori din satelit; S comută între ele în timp real. Implicit: radar"),
     "radar_layers_help": ("{choices}\nAdăugate peste: temperatura ca nuanță și vântul ca săgeți; "
-                          "c și W le comută în timp real. Implicit: niciunul"),
+                          "1 și 2 le comută în timp real. Implicit: niciunul"),
     "radar_source_help": ("librewxr, rainviewer sau iem (NEXRAD, doar SUA): o singură sursă pentru "
                           "cadre, în locul celei alese pentru loc, pentru a compara ce arată "
                           "fiecare"),
 
     "maps_metric_help": "unități metrice: kilometri și metri",
     "maps_imperial_help": "unități imperiale: mile și picioare",
-    "maps_no_text_help": "ascunde antetul și subsolul (t comută; L controlează etichetele)",
+    "maps_no_text_help": "ascunde antetul și subsolul (t comută; f controlează etichetele)",
     "maps_zoom_help": ("grade de latitudine afișate de sus până jos (implicit 0.05 în vederea "
                        "stradală, 4 pentru relief)"),
     "maps_view_help": ("o hartă stradală (street), relieful (terrain) sau now: globul cu relief, "
                        "lumina zilei și norii, rotindu-se încet, cu textul și etichetele ascunse "
-                       "(t, L, r comută). Implicit: street"),
+                       "(t, f, spațiu comută). Implicit: street"),
     "maps_to_help": "traseu până la un loc sau 'lat,lng', de la punctul de plecare",
     "maps_from_help": "traseu de la un loc sau 'lat,lng' (implicit: locația curentă)",
     "maps_profile_help": "{choices}: modul de deplasare pe traseu (implicit car)",

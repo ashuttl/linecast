@@ -104,6 +104,8 @@ HELP = {
     "calendar": "korong / naptár nézet",
     "months": "léptetés hónaponként",
     "years": "léptetés évenként",
+    "days": "léptetés naponként",
+    "ends": "eleje / vége",
     "tide_views": "nap / hónap / év / összetétel nézet",
     "tide_views_no_year": "nap / hónap nézet",
     "tide_times": "vízállás abban az órában",
@@ -503,7 +505,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "betöltés…",
-    "hint": "szóköz lejátszás/szünet · görgetés/←→ léptetés · +/- nagyítás · húzás / wasd mozgatás · c hőmérséklet · W szél · t téma · S műhold · q kilépés",
+    "hint": "szóköz lejátszás/szünet · görgetés/←→ léptetés · +/- nagyítás · húzás / wasd mozgatás · 1 hőmérséklet · 2 szél · c téma · v műhold · q kilépés",
     "theme": "téma",
     "now": "most",
     # "Budapesttől 12 km-re északkeletre" would put -tól on the place;
@@ -528,7 +530,7 @@ MAPS = {
     "unit_ft": "láb",
     "unit_mi": "mérföld",
     "hint": "wasd · v nézet · / keresés · ? súgó",
-    "hint_route": "D útvonal · n törlés",
+    "hint_route": "r útvonal · n törlés",
     "credit_terrain": "Domborzat: {source}",
     "credit_lights": "Fények: {source}",
     "credit_clouds": "Felhők: {source}",
@@ -1171,7 +1173,7 @@ CLI = {
     "sky_fov_help": ("hány fok égbolt látszik a képernyőn keresztben, 6 és 236 között "
                      "(alapértelmezés 110; nagyítás menet közben a + és a - billentyűvel)"),
     "sky_culture_help": ("{choices}\nEgy másik hagyomány csillagképei és csillagnevei az IAU-é "
-                         "helyett; a t lépteti őket. Alapértelmezés: a nyelv saját égboltja, ha "
+                         "helyett; a c lépteti őket. Alapértelmezés: a nyelv saját égboltja, ha "
                          "van; a 'linecast culture' elmenti a választást"),
 
     "radar_metric_help": ("metrikus egységek: Celsius, km/h (az ezt használó nyelveken m/s), "
@@ -1185,7 +1187,7 @@ CLI = {
                          "felhők óránkénti műholdas mozaikját; az S vált közöttük. "
                          "Alapértelmezés: radar"),
     "radar_layers_help": ("{choices}\nRáadásként: a hőmérséklet színezésként és a szél "
-                          "nyilakként; a c és a W ki- és bekapcsolja őket. Alapértelmezés: egyik "
+                          "nyilakként; az 1 és a 2 ki- és bekapcsolja őket. Alapértelmezés: egyik "
                           "sem"),
     "radar_source_help": ("librewxr, rainviewer vagy iem (NEXRAD, csak az USA-ban): egyetlen "
                           "forrás a képekhez a helyhez választott helyett, hogy összevethető "
@@ -1193,11 +1195,11 @@ CLI = {
 
     "maps_metric_help": "metrikus egységek: kilométer és méter",
     "maps_imperial_help": "angolszász egységek: mérföld és láb",
-    "maps_no_text_help": "a fejléc és a lábléc elrejtése (a t vált; az L a feliratokat kezeli)",
+    "maps_no_text_help": "a fejléc és a lábléc elrejtése (a t vált; az f a feliratokat kezeli)",
     "maps_zoom_help": ("fentről lefelé látható szélességi fokok (alapértelmezés utcanézetben "
                        "0.05, domborzaton 4)"),
     "maps_view_help": ("utcatérkép, domborzat vagy now: a domborzati földgömb napfénnyel és "
-                       "felhőkkel, lassan forogva, rejtett szöveggel és feliratokkal (a t, L, r "
+                       "felhőkkel, lassan forogva, rejtett szöveggel és feliratokkal (a t, f, szóköz "
                        "vált). Alapértelmezés: street"),
     "maps_to_help": "útvonal a kiindulási ponttól egy helyig vagy 'lat,lng' pontig",
     "maps_from_help": "útvonal egy helytől vagy 'lat,lng' ponttól (alapértelmezés: a saját hely)",

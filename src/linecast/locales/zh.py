@@ -84,6 +84,8 @@ HELP = {
     "calendar": "月面 / 月历",
     "months": "移动月份",
     "years": "移动年份",
+    "days": "前后移动一天",
+    "ends": "开头 / 结尾",
     "tide_views": "日视图 / 月视图 / 年视图 / 构成视图",
     "tide_views_no_year": "日视图 / 月视图",
     "tide_times": "该时刻的潮位",
@@ -350,7 +352,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "加载中…",
-    "hint": "空格 播放/暂停 · 滚动/←→ 单帧 · +/- 缩放 · 拖动平移 / wasd · c 气温 · W 风 · t 主题 · S 卫星 · q 退出",
+    "hint": "空格 播放/暂停 · 滚动/←→ 单帧 · +/- 缩放 · 拖动平移 / wasd · 1 气温 · 2 风 · c 主题 · v 卫星 · q 退出",
     "theme": "主题",
     "now": "当前",
     "near": "{name}{dir} {dist} {unit}",
@@ -367,7 +369,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v 视图 · / 搜索 · ? 帮助",
-    "hint_route": "D 路线 · n 清除",
+    "hint_route": "r 路线 · n 清除",
     "credit_terrain": "地形：{source}",
     "credit_lights": "灯光：{source}",
     "credit_clouds": "云层：{source}",
@@ -974,7 +976,7 @@ CLI = {
                         "（默认：月亮在天上时朝向月亮，否则朝向一颗亮行星，再否则朝南）"),
     "sky_at_help": "按名称或星表编号打开某个天体（织女一、木星、猎户座、M31），并缩放到合适大小",
     "sky_fov_help": "屏幕横向显示的天空度数，6 到 236（默认 110；实时视图中用 + 和 - 缩放）",
-    "sky_culture_help": ("{choices}\n用另一种文化的星座和星名代替 IAU 的；t 可实时切换。"
+    "sky_culture_help": ("{choices}\n用另一种文化的星座和星名代替 IAU 的；c 可实时切换。"
                          "默认：你的语言自有的星空（如有）；可用 'linecast culture' 保存设置"),
 
     "radar_metric_help": "公制单位：摄氏度、km/h（在使用 m/s 的语言中为 m/s）、公里",
@@ -984,17 +986,17 @@ CLI = {
                          "默认：terminal，即由终端自身调色板生成的色阶"),
     "radar_layer_help": ("{choices}\n地图显示的内容：雷达探测到的雨雪，或逐小时的卫星云图拼图；"
                          "S 可实时切换。默认：radar"),
-    "radar_layers_help": ("{choices}\n叠加的内容：以色调表示气温，以箭头表示风；c 和 W 可实时开关。"
+    "radar_layers_help": ("{choices}\n叠加的内容：以色调表示气温，以箭头表示风；1 和 2 可实时开关。"
                           "默认：都不叠加"),
     "radar_source_help": ("librewxr, rainviewer 或 iem（NEXRAD，仅限美国）：雷达图只用这一个数据源，"
                           "而不是为该地点选定的数据源，以便比较各数据源的显示"),
 
     "maps_metric_help": "公制单位：公里和米",
     "maps_imperial_help": "英制单位：英里和英尺",
-    "maps_no_text_help": "隐藏页眉和页脚（t 切换；L 控制标签）",
+    "maps_no_text_help": "隐藏页眉和页脚（t 切换；f 控制标签）",
     "maps_zoom_help": "从上到下显示的纬度范围，以度为单位（街道视图默认 0.05，地形视图默认 4）",
     "maps_view_help": ("street 为街道地图，terrain 为地形晕渲，now 为带昼夜和云层、"
-                       "缓慢旋转的地形地球仪，隐藏文字和标签（t、L、r 切换）。默认：street"),
+                       "缓慢旋转的地形地球仪，隐藏文字和标签（t、f、空格 切换）。默认：street"),
     "maps_to_help": "从起点到某个地点或 'lat,lng' 的路线",
     "maps_from_help": "从某个地点或 'lat,lng' 出发的路线（默认：你的位置）",
     "maps_profile_help": "{choices}：路线的出行方式（默认 car）",

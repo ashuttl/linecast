@@ -114,6 +114,8 @@ HELP = {
     "calendar": "kotúč / kalendár",
     "months": "o mesiac dopredu alebo dozadu",
     "years": "o rok dopredu alebo dozadu",
+    "days": "o deň dopredu alebo dozadu",
+    "ends": "začiatok / koniec",
     "tide_views": "zobrazenie dňa / mesiaca / roka / zloženia",
     "tide_views_no_year": "zobrazenie dňa / mesiaca",
     "tide_times": "hladina v tú hodinu",
@@ -490,7 +492,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "načítava sa…",
-    "hint": "medzerník prehrať/pauza · koliesko/←→ krok · +/- zoom · ťahanie / wasd · c teplota · W vietor · t motív · S družica · q koniec",
+    "hint": "medzerník prehrať/pauza · koliesko/←→ krok · +/- zoom · ťahanie / wasd · 1 teplota · 2 vietor · c motív · v družica · q koniec",
     "theme": "motív",
     "now": "teraz",
     # "12 km SV od Bratislavy" would put the genitive on the place name;
@@ -509,7 +511,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v zobrazenie · / hľadať · ? pomocník",
-    "hint_route": "D trasa · n zmazať",
+    "hint_route": "r trasa · n zmazať",
     "credit_terrain": "Terén: {source}",
     "credit_lights": "Svetlá: {source}",
     "credit_clouds": "Oblačnosť: {source}",
@@ -1163,7 +1165,7 @@ CLI = {
                     "Orión, M31), priblížený tak, aby sa zmestil"),
     "sky_fov_help": ("koľko stupňov oblohy zaberá šírka obrazovky, 6 až 236 (predvolené 110; za "
                      "behu približujú + a -)"),
-    "sky_culture_help": ("{choices}\nKreslí súhvezdia a mená hviezd inej tradície namiesto IAU; t "
+    "sky_culture_help": ("{choices}\nKreslí súhvezdia a mená hviezd inej tradície namiesto IAU; c "
                          "medzi nimi prepína za behu. Predvolené: vlastná obloha vášho jazyka, ak "
                          "nejakú má; uloží ju 'linecast culture'"),
 
@@ -1176,15 +1178,15 @@ CLI = {
     "radar_layer_help": ("{choices}\nČo mapa ukazuje: dážď a sneh z radaru, alebo hodinovú "
                          "družicovú mozaiku oblačnosti; S medzi nimi prepína za behu. "
                          "Predvolené: radar"),
-    "radar_layers_help": ("{choices}\nNavyše: teplota ako farebný nádych a vietor ako šípky; c a "
-                          "W ich prepínajú za behu. Predvolené: žiadna"),
+    "radar_layers_help": ("{choices}\nNavyše: teplota ako farebný nádych a vietor ako šípky; 1 a "
+                          "2 ich prepínajú za behu. Predvolené: žiadna"),
     "radar_source_help": ("librewxr, rainviewer alebo iem (NEXRAD, len USA): jediný zdroj snímok "
                           "namiesto zdroja vybraného pre dané miesto, na porovnanie, čo ktorý "
                           "ukazuje"),
 
     "maps_metric_help": "metrické jednotky: kilometre a metre",
     "maps_imperial_help": "imperiálne jednotky: míle a stopy",
-    "maps_no_text_help": "skryje hlavičku a pätu (prepína t; popisy ovláda L)",
+    "maps_no_text_help": "skryje hlavičku a pätu (prepína t; popisy ovláda f)",
     # The default is the value as typed, with its point
     "maps_zoom_help": ("koľko stupňov zemepisnej šírky vidno zhora nadol (predvolené 0.05 v mape "
                        "ulíc, 4 v teréne)"),
@@ -1192,7 +1194,7 @@ CLI = {
     # own words
     "maps_view_help": ("mapa ulíc (street), terénny reliéf (terrain), alebo now: terénny glóbus s "
                        "denným svetlom a oblačnosťou, pomaly sa otáčajúci, so skrytým textom a "
-                       "popismi (prepínajú t, L, r). Predvolené: street"),
+                       "popismi (prepínajú t, f, medzerník). Predvolené: street"),
     "maps_to_help": "trasa na miesto alebo 'lat,lng' z východiskového bodu",
     "maps_from_help": "trasa z miesta alebo 'lat,lng' (predvolené: vaša poloha)",
     "maps_profile_help": "{choices}: spôsob dopravy na trase (predvolené car)",

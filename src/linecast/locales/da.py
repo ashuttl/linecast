@@ -82,6 +82,8 @@ HELP = {
     "calendar": "skive / kalender",
     "months": "skift måned",
     "years": "skift år",
+    "days": "skift dag",
+    "ends": "start / slut",
     "tide_views": "dags- / måneds- / årsvisning / sammensætning",
     "tide_views_no_year": "dags- / månedsvisning",
     "tide_times": "vandstanden i den time",
@@ -353,7 +355,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "indlæser…",
-    "hint": "mellemrum afspil/pause · rul/←→ trin · +/- zoom · træk for at flytte / wasd · c temp · W vind · t tema · S satellit · q afslut",
+    "hint": "mellemrum afspil/pause · rul/←→ trin · +/- zoom · træk for at flytte / wasd · 1 temp · 2 vind · c tema · v satellit · q afslut",
     "theme": "tema",
     "now": "nu",
     "near": "{dist} {unit} {dir} for {name}",
@@ -370,7 +372,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v visning · / søg · ? hjælp",
-    "hint_route": "D rute · n ryd",
+    "hint_route": "r rute · n ryd",
     "credit_terrain": "Terræn: {source}",
     "credit_lights": "Lys: {source}",
     "credit_clouds": "Skyer: {source}",
@@ -978,7 +980,7 @@ CLI = {
     "sky_fov_help": ("hvor mange grader af himlen skærmen spænder over, 6 til 236 (standard "
                      "110; zoom direkte med + og -)"),
     "sky_culture_help": ("{choices}\nTegner en anden traditions stjernebilleder og "
-                         "stjernenavne i stedet for IAU's; t bladrer i dem direkte. Standard: "
+                         "stjernenavne i stedet for IAU's; c bladrer i dem direkte. Standard: "
                          "dit sprogs egen himmel, hvis det har en; 'linecast culture' gemmer "
                          "et valg"),
 
@@ -992,18 +994,18 @@ CLI = {
                          "timevise satellitmosaik af skyer; S skifter mellem dem direkte. "
                          "Standard: radar"),
     "radar_layers_help": ("{choices}\nLagt ovenpå: temperaturen som farvetone og vinden som "
-                          "pile; c og W slår dem til og fra direkte. Standard: ingen af dem"),
+                          "pile; 1 og 2 slår dem til og fra direkte. Standard: ingen af dem"),
     "radar_source_help": ("librewxr, rainviewer eller iem (NEXRAD, kun USA): én kilde til "
                           "billederne i stedet for den der er valgt til stedet, for at "
                           "sammenligne hvad hver af dem viser"),
 
     "maps_metric_help": "metriske enheder: kilometer og meter",
     "maps_imperial_help": "imperiske enheder: miles og fod",
-    "maps_no_text_help": "skjul top- og bundlinjen (t slår til/fra; L styrer etiketter)",
+    "maps_no_text_help": "skjul top- og bundlinjen (t slår til/fra; f styrer etiketter)",
     "maps_zoom_help": ("breddegrader vist fra top til bund (standard 0.05 i gadevisning, 4 i "
                        "terræn)"),
     "maps_view_help": ("et gadekort, terrænrelief eller now: terrænglobussen med dagslys og "
-                       "skyer, der langsomt drejer, med tekst og etiketter skjult (t, L, r "
+                       "skyer, der langsomt drejer, med tekst og etiketter skjult (t, f, mellemrum "
                        "slår til/fra). Standard: street"),
     "maps_to_help": "rute til et sted eller 'lat,lng' fra startpunktet",
     "maps_from_help": "rute fra et sted eller 'lat,lng' (standard: din position)",

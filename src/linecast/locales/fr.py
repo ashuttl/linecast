@@ -83,6 +83,8 @@ HELP = {
     "calendar": "vue disque / calendrier",
     "months": "changer de mois",
     "years": "changer d’année",
+    "days": "changer de jour",
+    "ends": "début / fin",
     "tide_views": "vue jour / mois / année / composition",
     "tide_views_no_year": "vue jour / mois",
     "tide_times": "la hauteur d’eau à cette heure",
@@ -391,7 +393,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "chargement…",
-    "hint": "espace lecture/pause · défiler/←→ pas à pas · +/- zoom · glisser pour déplacer / wasd · c temp · W vent · t thème · S satellite · q quitter",
+    "hint": "espace lecture/pause · défiler/←→ pas à pas · +/- zoom · glisser pour déplacer / wasd · 1 temp · 2 vent · c thème · v satellite · q quitter",
     "theme": "thème",
     "now": "maintenant",
     "near": "à {dist} {unit} au {dir} de {name}",
@@ -408,7 +410,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v vue · / recherche · ? aide",
-    "hint_route": "D itinéraire · n effacer",
+    "hint_route": "r itinéraire · n effacer",
     "credit_terrain": "Relief\u00a0: {source}",
     "credit_lights": "Lumières\u00a0: {source}",
     "credit_clouds": "Nuages\u00a0: {source}",
@@ -1032,7 +1034,7 @@ CLI = {
     "sky_fov_help": ("nombre de degrés de ciel sur la largeur de l’écran, de 6 à 236 (110 par "
                      "défaut, zoom en direct avec + et -)"),
     "sky_culture_help": ("{choices}\nDessiner les constellations et les noms d’étoiles d’une "
-                         "autre tradition à la place de ceux de l’UAI. La touche t les fait "
+                         "autre tradition à la place de ceux de l’UAI. La touche c les fait "
                          "défiler en direct. Par défaut\u00a0: le ciel de votre langue, s’il y "
                          "en a un ('linecast culture' en enregistre un)"),
 
@@ -1047,7 +1049,7 @@ CLI = {
                          "ou la mosaïque satellite horaire des nuages (S bascule en direct). Par "
                          "défaut\u00a0: radar"),
     "radar_layers_help": ("{choices}\nEn surimpression\u00a0: la température en teinte et le "
-                          "vent en flèches (c et W les activent en direct). Par défaut\u00a0: "
+                          "vent en flèches (1 et 2 les activent en direct). Par défaut\u00a0: "
                           "aucun"),
     "radar_source_help": ("librewxr, rainviewer ou iem (NEXRAD, États-Unis uniquement)\u00a0: une "
                           "seule source pour les images, au lieu de celle choisie pour le lieu, "
@@ -1055,13 +1057,13 @@ CLI = {
 
     "maps_metric_help": "unités métriques\u00a0: kilomètres et mètres",
     "maps_imperial_help": "unités impériales\u00a0: miles et pieds",
-    "maps_no_text_help": "masquer l’en-tête et le pied de page (t bascule, L gère les étiquettes)",
+    "maps_no_text_help": "masquer l’en-tête et le pied de page (t bascule, f gère les étiquettes)",
     "maps_zoom_help": ("degrés de latitude affichés de haut en bas (par défaut 0.05 en vue plan, "
                        "4 en relief)"),
     # The choices' names added, since the French words are not them
     "maps_view_help": ("street (plan des rues), terrain (relief) ou now\u00a0: le globe en relief "
                        "avec le jour et les nuages, en lente rotation, texte et étiquettes "
-                       "masqués (t, L, r basculent). Par défaut\u00a0: street"),
+                       "masqués (t, f, espace basculent). Par défaut\u00a0: street"),
     "maps_to_help": "itinéraire vers un lieu ou 'lat,lng' depuis le départ",
     "maps_from_help": "itinéraire depuis un lieu ou 'lat,lng' (par défaut\u00a0: votre position)",
     "maps_profile_help": "{choices}\u00a0: mode de déplacement (car par défaut)",

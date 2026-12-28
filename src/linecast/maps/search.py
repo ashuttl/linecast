@@ -268,7 +268,7 @@ def _parse_latlon(text):
 
 def resolve_place(query: str | None, lang: str = "en",
                   near: tuple[float, float] | None = None) -> Result | None:
-    """Resolve one query to a single place, for --to and the `d` prompt.
+    """Resolve one query to a single place, for --to and the `r` prompt.
 
     Coordinates parse without asking anyone.  Otherwise Photon first
     when there is a view to bias toward (it is the better matcher for

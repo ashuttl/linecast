@@ -38,14 +38,16 @@ class TestAdvertisedKeys:
     None for a letter it does not know, so a key a view handles and the
     help lists is still dead until it is decoded here too."""
 
-    GESTURES = {"wheel", "hover", "click", "drag", "space", "enter", "←→"}
+    GESTURES = {"wheel", "hover", "click", "drag", "space", "enter", "←→", "←↓↑→"}
+    PAGING = {"PgUp": b"\033[5~", "PgDn": b"\033[6~", "Home": b"\033[H", "End": b"\033[F",
+              "^U": b"\x15", "^D": b"\x04"}
 
     def _marks(self):
         from linecast.maps.ui import HELP_KEYS
         from linecast.terminal.help import CONTROLS
         marks = [mark for rows in CONTROLS.values() for mark, _ in rows]
         marks += [entry[0] for entry in HELP_KEYS if entry]
-        return marks + ["L", "/"]   # the weather and tides location menu
+        return marks + ["p", "/"]   # the location menu
 
     def test_every_listed_key_decodes(self, pipe):
         dead = []
@@ -53,8 +55,10 @@ class TestAdvertisedKeys:
             for part in mark.replace(" / ", " ").split():
                 if part in self.GESTURES:
                     continue
-                for key in "12345678" if part == "1–8" else part:
-                    if _key(pipe, key.encode()) is None:
+                keys = ([self.PAGING[part]] if part in self.PAGING else
+                        [key.encode() for key in ("12345678" if part == "1–8" else part)])
+                for key in keys:
+                    if _key(pipe, key) is None:
                         dead.append(f"{key} (listed as {mark!r})")
         assert not dead, "listed in help but never decoded: " + ", ".join(dead)
 
@@ -110,9 +114,9 @@ class TestTextMode:
         assert _key(pipe, b"\xe6", text=True) is None
 
     def test_arrows_still_navigate_while_typing(self, pipe):
-        assert _key(pipe, b"\033[A", text=True) == "fwd"
+        assert _key(pipe, b"\033[A", text=True) == "up"
         os.write(pipe[1], b"\033[B")
-        assert read_key(pipe[0], text=True) == "back"
+        assert read_key(pipe[0], text=True) == "down"
 
     def test_mouse_still_decodes_while_typing(self, pipe):
         assert _key(pipe, b"\033[<0;12;7M", text=True) == \
@@ -120,9 +124,9 @@ class TestTextMode:
 
 
 class TestNewBindings:
-    @pytest.mark.parametrize('key', 'wasdWSD')
-    def test_pan_keys_and_shifted_actions_preserve_case(self, pipe, key):
-        assert _key(pipe, key.encode()) == 'key:' + key
+    @pytest.mark.parametrize('key', 'wasdWASDpPlLfF')
+    def test_a_letter_needs_no_shift_and_minds_no_caps_lock(self, pipe, key):
+        assert _key(pipe, key.encode()) == 'key:' + key.lower()
         assert _key(pipe, key.encode(), text=True) == 'char:' + key
 
     def test_moon_shortcut_and_question_mark(self, pipe):
@@ -134,8 +138,8 @@ class TestNewBindings:
     def test_new_maps_keys(self, pipe):
         for data, action in ((b"v", "key:v"), (b"V", "key:v"),
                              (b"p", "key:p"), (b"P", "key:p"),
-                             (b"d", "key:d"), (b"D", "key:D"),
-                             (b"l", "key:l"), (b"L", "key:L"),
+                             (b"d", "key:d"), (b"D", "key:d"),
+                             (b"l", "key:l"), (b"L", "key:l"),
                              (b"r", "key:r"), (b"R", "key:r"),
                              (b"/", "key:/"), (b"?", "key:?")):
             os.write(pipe[1], data)
@@ -143,7 +147,7 @@ class TestNewBindings:
 
     def test_existing_bindings_untouched(self, pipe):
         for data, action in ((b"q", "quit"), (b"o", "open"),
-                             (b" ", "reset"), (b"+", "key:+"),
+                             (b" ", "space"), (b"+", "key:+"),
                              (b"t", "key:t"), (b"s", "key:s"),
                              (b"\r", "key:enter")):
             os.write(pipe[1], data)
@@ -170,7 +174,7 @@ class TestEscapeThenASequence:
     def test_an_arrow_after_esc_is_not_lost(self, pipe):
         r, _w = pipe
         assert _key(pipe, b"\033\033[A") == "escape"
-        assert read_key(r) == "fwd"
+        assert read_key(r) == "up"
 
     def test_two_escs_are_two(self, pipe):
         r, _w = pipe
@@ -226,9 +230,9 @@ class TestNonLatinLayouts:
 
     @pytest.mark.parametrize("ch, action", [
         ("Й", "quit"),       # Russian shifted q
-        ("Ц", "key:W"),      # Russian shifted w keeps its capital
-        ("Ы", "key:S"),      # Russian shifted s
-        ("\u064b", "key:W"),  # Arabic fathatan, shifted w
+        ("Ц", "key:w"),      # Russian shifted w
+        ("Ы", "key:s"),      # Russian shifted s
+        ("\u064b", "key:w"),  # Arabic fathatan, shifted w
         ("ㅃ", "quit"),      # Korean shifted q
     ])
     def test_shifted_positions(self, pipe, ch, action):

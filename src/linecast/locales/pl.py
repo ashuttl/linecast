@@ -85,6 +85,8 @@ HELP = {
     "calendar": "tarcza / kalendarz",
     "months": "zmień miesiąc",
     "years": "zmień rok",
+    "days": "zmień dzień",
+    "ends": "początek / koniec",
     "tide_views": "widok dnia / miesiąca / roku / składowych",
     "tide_views_no_year": "widok dnia / miesiąca",
     "tide_times": "woda o tej godzinie",
@@ -411,7 +413,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "ładowanie…",
-    "hint": "spacja odtwarzaj/pauza · przewiń/←→ krok · +/- zoom · przeciągnij aby przesunąć / wasd · c temp · W wiatr · t motyw · S satelita · q wyjście",
+    "hint": "spacja odtwarzaj/pauza · przewiń/←→ krok · +/- zoom · przeciągnij aby przesunąć / wasd · 1 temp · 2 wiatr · c motyw · v satelita · q wyjście",
     "theme": "motyw",
     "now": "teraz",
     "near": "{dist} {unit} na {dir} od {name}",
@@ -428,7 +430,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v widok · / szukaj · ? pomoc",
-    "hint_route": "D trasa · n wyczyść",
+    "hint_route": "r trasa · n wyczyść",
     # "Głębokość jezior:" is too wide for the footer; batymetria is the
     # word for the measured depths of water
     "credit_terrain": "Teren: {source}",
@@ -1057,7 +1059,7 @@ CLI = {
     "sky_fov_help": ("ile stopni nieba mieści się na szerokości ekranu, od 6 do 236 (domyślnie "
                      "110; na żywo zmieniają je + i -)"),
     "sky_culture_help": ("{choices}\nRysuje gwiazdozbiory i nazwy gwiazd innej tradycji zamiast "
-                         "IAU; t przełącza je na żywo. Domyślnie: niebo twojego języka, jeśli ma "
+                         "IAU; c przełącza je na żywo. Domyślnie: niebo twojego języka, jeśli ma "
                          "własne; 'linecast culture' zapisuje wybór"),
 
     "radar_metric_help": ("jednostki metryczne: stopnie Celsjusza, km/h (m/s w językach, które "
@@ -1070,13 +1072,13 @@ CLI = {
     "radar_layer_help": ("{choices}\nCo pokazuje mapa: deszcz i śnieg z radaru albo godzinową "
                          "mozaikę satelitarną chmur; S przełącza je na żywo. Domyślnie: radar"),
     "radar_layers_help": ("{choices}\nDodatkowo: temperatura jako zabarwienie i wiatr jako "
-                          "strzałki; c i W przełączają je na żywo. Domyślnie: żadna"),
+                          "strzałki; 1 i 2 przełączają je na żywo. Domyślnie: żadna"),
     "radar_source_help": ("librewxr, rainviewer lub iem (NEXRAD, tylko USA): jedno źródło klatek "
                           "zamiast wybranego dla miejsca, by porównać, co pokazuje każde"),
 
     "maps_metric_help": "jednostki metryczne: kilometry i metry",
     "maps_imperial_help": "jednostki imperialne: mile i stopy",
-    "maps_no_text_help": "ukrywa nagłówek i stopkę (przełącza t; etykietami steruje L)",
+    "maps_no_text_help": "ukrywa nagłówek i stopkę (przełącza t; etykietami steruje f)",
     # The default is the value as typed, with its point
     "maps_zoom_help": ("ile stopni szerokości geograficznej widać od góry do dołu (domyślnie 0.05 "
                        "w widoku ulic, 4 w terenie)"),
@@ -1084,7 +1086,7 @@ CLI = {
     # own words
     "maps_view_help": ("mapa ulic (street), rzeźba terenu (terrain) lub now: globus z terenem, "
                        "światłem dnia i chmurami, powoli obracający się, z ukrytym tekstem i "
-                       "etykietami (przełączają t, L, r). Domyślnie: street"),
+                       "etykietami (przełączają t, f, spacja). Domyślnie: street"),
     "maps_to_help": "trasa do miejsca lub 'lat,lng' z punktu startowego",
     "maps_from_help": "trasa z miejsca lub 'lat,lng' (domyślnie: twoja lokalizacja)",
     "maps_profile_help": "{choices}: sposób podróży (domyślnie car)",

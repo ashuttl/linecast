@@ -16,7 +16,7 @@ from linecast.sky.live import SkyApp
 from linecast.maps.live import MapApp
 from linecast.terminal import bidi as _bidi
 from linecast.terminal import help as _help
-from linecast.terminal.keys import HALF_PAGE, home_row, list_row, read_key
+from linecast.terminal.keys import HALF_PAGE, home_row, in_time, list_row, read_key
 from linecast.terminal.live import DAY
 from linecast.terminal.picker import Picker
 
@@ -38,7 +38,11 @@ def decode(data, text=False):
 class TestDecoding:
     @pytest.mark.parametrize("data, action", [
         (b"h", "key:h"), (b"j", "key:j"), (b"k", "key:k"), (b"l", "key:l"),
-        (b"L", "key:L"), (b"g", "first"), (b"G", "last"),
+        (b"H", "key:h"), (b"J", None),      # J would cost Persian its q
+        (b"g", "first"), (b"G", "last"),
+        (b"\033[H", "first"), (b"\033[F", "last"), (b"\033OH", "first"), (b"\033OF", "last"),
+        (b"\033[1~", "first"), (b"\033[4~", "last"),
+        (b"\033[5~", "far_fwd"), (b"\033[6~", "far_back"),
         (b"\x04", "far_back"), (b"\x15", "far_fwd"),
         (b"\t", "next"), (b"\033[Z", "prev"),
     ])
@@ -58,14 +62,15 @@ class TestDecoding:
 
     def test_h_and_l_turn_round_with_the_arrows(self, monkeypatch):
         monkeypatch.setattr(_bidi, "mirrored", lambda: True)
-        assert [home_row("key:" + key) for key in "hjkl"] == ["fwd", "back", "fwd", "back"]
+        assert [in_time(home_row("key:" + key)) for key in "hjkl"] == ["fwd", "back", "fwd", "back"]
 
 
 class TestLists:
     @pytest.mark.parametrize("action, row", [
-        ("key:j", 6), ("back", 6), ("next", 6), ("key:k", 4), ("fwd", 4), ("prev", 4),
+        ("key:j", 6), ("down", 6), ("back", 6), ("next", 6),
+        ("key:k", 4), ("up", 4), ("fwd", 4), ("prev", 4),
         ("first", 0), ("last", 19), ("far_back", 5 + HALF_PAGE), ("far_fwd", 0),
-        ("key:enter", None), ("key:v", None), (None, None),
+        ("left", None), ("right", None), ("key:enter", None), (None, None),
     ])
     def test_the_row_a_key_moves_to(self, action, row):
         assert list_row(action, 5, 20) == row
@@ -84,7 +89,7 @@ class TestLists:
             assert picker.handle(action, None) and picker.value == value
 
     def test_the_radar_themes(self, radar):
-        radar.intercept("key:t")
+        radar.intercept("key:c")
         start = radar.picker.sel
         radar.intercept("key:j")
         assert radar.picker.sel == start + 1
@@ -94,13 +99,13 @@ class TestLists:
     @pytest.mark.parametrize("make", [moon, sky, sunshine])
     def test_the_location_menu(self, make):
         app = make()
-        app.on_action("L")
+        app.on_action("p")
         rows = len(app.locations.items())
         app.intercept("last")
         assert app.locations.sel == rows - 1
         app.intercept("next")
         assert app.locations.sel == 0
-        app.intercept("key:L")
+        app.intercept("key:p")
         assert not app.menu_open
 
     def test_search_results_take_tab(self):
@@ -121,6 +126,7 @@ class TestLists:
         assert routes.step_key("last") is steps[-1]
         assert routes.step_key("next") is steps[-1]    # arriving is not departing
         assert routes.step_key("first") is steps[0]
+        assert routes.step_key("key:l") is None        # not the map's either
         assert routes.step_key("key:w") is False       # still the map's
 
     def test_the_help_pages(self):
@@ -128,7 +134,9 @@ class TestLists:
         panel.handle("key:?")
         panel.render(40, 8)
         assert panel.pages > 2
-        for action, page in (("key:l", 1), ("last", panel.pages - 1), ("first", 0)):
+        for action, page in (
+                ("key:l", 1), ("key:j", 2), ("up", 1), ("left", 0),
+                ("last", panel.pages - 1), ("first", 0)):
             assert panel.handle(action) and panel.page == page
 
 
@@ -213,3 +221,61 @@ class TestPanning:
         app.on_action(home)
         app.on_action(wasd)
         assert pans[0] == pans[1]
+
+    def test_the_arrows_pan_a_map_and_step_time_in_the_sky(self, monkeypatch):
+        import test_maps_live
+        app = test_maps_live.make()
+        pans = []
+        monkeypatch.setattr(app.camera, "pan_by", lambda *way: pans.append(way))
+        monkeypatch.setattr(app._ticker, "start", lambda: None)
+        for action in ("left", "down", "up", "right"):
+            assert app.intercept(action)
+        for key in "aswd":
+            app.on_action(key)
+        assert pans[:4] == pans[4:] and len(set(pans)) == 4
+        above = sky()
+        assert not above.intercept("up")      # the loop asks again, in time
+        assert above.intercept("fwd") and above.minutes == above.scroll_step
+
+
+class TestSpace:
+    """Space plays what plays, and elsewhere returns to now as n does."""
+
+    def test_a_view_of_time(self, monkeypatch):
+        offsets = TestTimelines().offsets(monkeypatch, ["up", "space", "up", "reset"])
+        assert offsets == [0, 15, 0, 15, 0]
+
+    def test_an_animation(self, monkeypatch):
+        frames, _, _ = test_help.run_loop(
+            monkeypatch, ["space", "space", "up", "reset", "quit"], auto_play=True)
+        assert [f["playing"] for f in frames] == [True, False, True, False, False]
+        assert frames[3]["play_frame"] != 0 and frames[4]["play_frame"] == 0
+
+    def test_the_map_does_not_fly_home(self):
+        import test_maps_live
+        app = test_maps_live.make()
+        assert app.intercept("space") and not app.camera.flying()
+
+    def test_the_sky(self, monkeypatch):
+        app = sky()
+        monkeypatch.setattr(app._ticker, "start", lambda: None)
+        assert app.intercept("space") and app.speed
+        app.intercept("reset")
+        assert app.speed is None
+
+
+def test_a_key_means_one_thing_in_every_view():
+    """The panels' letters: one description each, but for the few whose
+    views word the same thing their own way."""
+    from linecast.maps.ui import HELP_KEYS
+    said = {}
+    for rows in (*_help.CONTROLS.values(), [e for e in HELP_KEYS if e]):
+        for mark, word in rows:
+            for key in mark.split(" / "):
+                if len(key) == 1 and key.isalpha():
+                    said.setdefault(key, set()).add(word)
+    assert not [key for key in said if key.isupper()]    # none needs shift
+    assert said["t"] == {"hide_text"}
+    assert said["c"] == {"bar_colors", "calendars", "cultures", "theme"}
+    assert said["f"] == {"figures", "help_labels"}
+    assert said["n"] == {"now", "help_reset"}

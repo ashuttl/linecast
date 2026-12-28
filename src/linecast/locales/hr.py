@@ -113,6 +113,8 @@ HELP = {
     "calendar": "disk / kalendar",
     "months": "pomak za jedan mjesec",
     "years": "pomak za jednu godinu",
+    "days": "pomak za jedan dan",
+    "ends": "početak / kraj",
     "tide_views": "prikaz dana / mjeseca / godine / sastava",
     "tide_views_no_year": "prikaz dana / mjeseca",
     "tide_times": "razina mora u taj sat",
@@ -464,7 +466,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "učitavanje…",
-    "hint": "razmaknica pokreni/pauza · kotačić/←→ korak · +/- zum · povlačenje/wasd pomak · c temp. · W vjetar · t tema · S satelit · q izlaz",
+    "hint": "razmaknica pokreni/pauza · kotačić/←→ korak · +/- zum · povlačenje/wasd pomak · 1 temp. · 2 vjetar · c tema · v satelit · q izlaz",
     "theme": "tema",
     "now": "sada",
     # "12 km SI od Zagreba" would put the genitive on the place name;
@@ -485,7 +487,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v prikaz · / traži · ? pomoć",
-    "hint_route": "D ruta · n obriši",
+    "hint_route": "r ruta · n obriši",
     "credit_terrain": "Reljef: {source}",
     "credit_lights": "Svjetla: {source}",
     "credit_clouds": "Oblaci: {source}",
@@ -1156,7 +1158,7 @@ CLI = {
     "sky_fov_help": ("koliko stupnjeva neba zauzima širina zaslona, od 6 do 236 (zadano 110; "
                      "uživo zumiraju + i -)"),
     "sky_culture_help": ("{choices}\nCrta zviježđa i imena zvijezda druge tradicije umjesto "
-                         "IAU-ovih; t ih izmjenjuje uživo. Zadano: vlastito nebo vašeg jezika, "
+                         "IAU-ovih; c ih izmjenjuje uživo. Zadano: vlastito nebo vašeg jezika, "
                          "ako ga ima; 'linecast culture' sprema odabir"),
 
     "radar_metric_help": ("metričke jedinice: Celzijevi stupnjevi, km/h (m/s u jezicima koji ih "
@@ -1167,15 +1169,15 @@ CLI = {
                          "uživo. Zadano: terminal, ljestvica iz vlastite palete vašeg terminala"),
     "radar_layer_help": ("{choices}\nŠto karta prikazuje: kišu i snijeg s radara ili satelitski "
                          "mozaik oblaka po satima; S ih izmjenjuje uživo. Zadano: radar"),
-    "radar_layers_help": ("{choices}\nDodaci: temperatura kao nijansa i vjetar kao strelice; c i "
-                          "W ih uključuju i isključuju uživo. Zadano: ništa"),
+    "radar_layers_help": ("{choices}\nDodaci: temperatura kao nijansa i vjetar kao strelice; 1 i "
+                          "2 ih uključuju i isključuju uživo. Zadano: ništa"),
     "radar_source_help": ("librewxr, rainviewer ili iem (NEXRAD, samo SAD): jedan izvor snimki "
                           "umjesto onoga odabranog za mjesto, za usporedbu onoga što svaki "
                           "prikazuje"),
 
     "maps_metric_help": "metričke jedinice: kilometri i metri",
     "maps_imperial_help": "imperijalne jedinice: milje i stope",
-    "maps_no_text_help": "skriva zaglavlje i podnožje (t prebacuje; L upravlja oznakama)",
+    "maps_no_text_help": "skriva zaglavlje i podnožje (t prebacuje; f upravlja oznakama)",
     # The default is the value as typed, with its point
     "maps_zoom_help": ("koliko stupnjeva geografske širine stane od vrha do dna (zadano 0.05 u "
                        "karti ulica, 4 u reljefu)"),
@@ -1183,7 +1185,7 @@ CLI = {
     # own words
     "maps_view_help": ("karta ulica (street), reljef (terrain) ili now: reljefni globus s dnevnim "
                        "svjetlom i oblacima, koji se polako okreće, sa skrivenim tekstom i "
-                       "oznakama (t, L, r prebacuju). Zadano: street"),
+                       "oznakama (t, f, razmaknica prebacuju). Zadano: street"),
     "maps_to_help": "ruta do mjesta ili 'lat,lng' od polazišta",
     "maps_from_help": "ruta od mjesta ili 'lat,lng' (zadano: vaša lokacija)",
     "maps_profile_help": "{choices}: način putovanja na ruti (zadano car)",

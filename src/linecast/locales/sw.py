@@ -83,6 +83,8 @@ HELP = {
     "calendar": "mwonekano wa mwezi / kalenda",
     "months": "sogeza kwa mwezi mmoja",
     "years": "sogeza kwa mwaka mmoja",
+    "days": "sogeza kwa siku moja",
+    "ends": "mwanzo / mwisho",
     "tide_views": "mwonekano wa siku / mwezi / mwaka / muundo",
     "tide_views_no_year": "mwonekano wa siku / mwezi",
     "tide_times": "kimo cha maji saa hiyo",
@@ -413,7 +415,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "inapakia…",
-    "hint": "space cheza/sitisha · ←→ hatua · +/- kuza · buruta / wasd · c joto · W upepo · t mandhari · S setilaiti · q toka",
+    "hint": "space cheza/sitisha · ←→ hatua · +/- kuza · buruta / wasd · 1 joto · 2 upepo · c mandhari · v setilaiti · q toka",
     "theme": "mandhari",
     "now": "sasa",
     "near": "{dist} {unit} {dir} mwa {name}",
@@ -432,7 +434,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v mwonekano · / tafuta · ? msaada",
-    "hint_route": "D maelekezo · n futa",
+    "hint_route": "r maelekezo · n futa",
     "credit_terrain": "Mandhari: {source}",
     "credit_lights": "Taa: {source}",
     "credit_clouds": "Mawingu: {source}",
@@ -1106,7 +1108,7 @@ CLI = {
     "sky_fov_help": ("nyuzi ngapi za anga kwenye upana wa skrini, 6 hadi 236 (chaguomsingi 110; "
                      "kuza moja kwa moja kwa + na -)"),
     "sky_culture_help": ("{choices}\nHuchora makundinyota na majina ya nyota ya mapokeo mengine "
-                         "badala ya yale ya IAU; t huyapitia moja kwa moja. Chaguomsingi: anga ya "
+                         "badala ya yale ya IAU; c huyapitia moja kwa moja. Chaguomsingi: anga ya "
                          "lugha yako, ikiwa ipo; 'linecast culture' huhifadhi moja"),
 
     "radar_metric_help": ("vipimo vya kimetriki: selsiasi, km/saa (m/s katika lugha zinazoitumia), "
@@ -1120,7 +1122,7 @@ CLI = {
                          "picha za setilaiti za mawingu za kila saa; S hubadili moja kwa moja. "
                          "Chaguomsingi: radar"),
     "radar_layers_help": ("{choices}\nVinavyoongezwa juu yake: halijoto kama rangi hafifu na "
-                          "upepo kama mishale; c na W huviwasha na kuvizima moja kwa moja. "
+                          "upepo kama mishale; 1 na 2 huviwasha na kuvizima moja kwa moja. "
                           "Chaguomsingi: hakuna"),
     "radar_source_help": ("librewxr, rainviewer au iem (NEXRAD, Marekani pekee): chanzo kimoja cha "
                           "picha, badala ya kile kilichochaguliwa kwa mahali hapo, ili kulinganisha "
@@ -1128,14 +1130,14 @@ CLI = {
 
     "maps_metric_help": "vipimo vya kimetriki: kilomita na mita",
     "maps_imperial_help": "vipimo vya kiingereza: maili na futi",
-    "maps_no_text_help": "ficha sehemu ya juu na ya chini (t hubadili; L hudhibiti majina)",
+    "maps_no_text_help": "ficha sehemu ya juu na ya chini (t hubadili; f hudhibiti majina)",
     "maps_zoom_help": ("nyuzi za latitudo zinazoonyeshwa kutoka juu hadi chini (chaguomsingi 0.05 "
                        "kwa mitaa, 4 kwa mandhari)"),
     # The choices beside their sense, since street and terrain are
     # typed as they are
     "maps_view_help": ("street (ramani ya mitaa), terrain (mandhari ya ardhi) au now: dunia ya "
                        "mandhari yenye mwanga wa mchana na mawingu, ikizunguka polepole huku "
-                       "maandishi na majina yamefichwa (t, L, r hubadili). Chaguomsingi: street"),
+                       "maandishi na majina yamefichwa (t, f, space hubadili). Chaguomsingi: street"),
     "maps_to_help": "njia kwenda mahali au 'lat,lng' kutoka mwanzo",
     "maps_from_help": "njia kutoka mahali au 'lat,lng' (chaguomsingi: eneo lako)",
     "maps_profile_help": "{choices}: namna ya kusafiri njiani (chaguomsingi car)",

@@ -115,6 +115,8 @@ HELP = {
     "calendar": "amharc diosca / féilire",
     "months": "bog mí amháin",
     "years": "bog bliain amháin",
+    "days": "bog lá amháin",
+    "ends": "tús / deireadh",
     "tide_views": "amharc lae / míosa / bliana / comhdhéanaimh",
     "tide_views_no_year": "amharc lae / míosa",
     "tide_times": "an t-uisce ag an uair sin",
@@ -486,7 +488,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "á luchtú…",
-    "hint": "spás seinn/sos · scrollaigh/←→ céim · +/- zúmáil · tarraing peanáil / wasd · c teocht · W gaoth · t téama · S satailít · q scoir",
+    "hint": "spás seinn/sos · scrollaigh/←→ céim · +/- zúmáil · tarraing peanáil / wasd · 1 teocht · 2 gaoth · c téama · v satailít · q scoir",
     "theme": "téama",
     "now": "anois",
     # "12 km SW de Ghaillimh" would lenite the place's name; the place
@@ -508,7 +510,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v amharc · / cuardaigh · ? cabhair",
-    "hint_route": "D treoracha · n glan",
+    "hint_route": "r treoracha · n glan",
     "credit_terrain": "Tír-raon: {source}",
     "credit_lights": "Soilse: {source}",
     "credit_clouds": "Scamaill: {source}",
@@ -1147,7 +1149,7 @@ CLI = {
     "sky_fov_help": ("cé mhéad céim den spéir trasna an scáileáin, 6 go 236 (réamhshocrú 110; "
                      "zúmáil beo le + agus -)"),
     "sky_culture_help": ("{choices}\nTarraingítear réaltbhuíonta agus ainmneacha réaltaí "
-                         "traidisiúin eile in áit cinn an IAU; téann t tríothu beo. "
+                         "traidisiúin eile in áit cinn an IAU; téann c tríothu beo. "
                          "Réamhshocrú: spéir do theanga féin, más ann di; sábhálann 'linecast "
                          "culture' ceann acu"),
 
@@ -1161,19 +1163,19 @@ CLI = {
                          "radar, nó mósáic satailíte de na scamaill in aghaidh na huaire; athraíonn "
                          "S eatarthu beo. Réamhshocrú: radar"),
     "radar_layers_help": ("{choices}\nCurtha leis: an teocht mar imir agus an ghaoth mar shaigheada; "
-                          "scoránaíonn c agus W iad beo. Réamhshocrú: gan ceachtar acu"),
+                          "scoránaíonn 1 agus 2 iad beo. Réamhshocrú: gan ceachtar acu"),
     "radar_source_help": ("librewxr, rainviewer nó iem (NEXRAD, SAM amháin): foinse amháin do na "
                           "frámaí, in áit na foinse a roghnaíodh don áit, chun an rud a thaispeánann "
                           "gach ceann a chur i gcomparáid"),
 
     "maps_metric_help": "aonaid mhéadracha: ciliméadair agus méadair",
     "maps_imperial_help": "aonaid impiriúla: mílte agus troithe",
-    "maps_no_text_help": "folaigh an ceanntásc agus an buntásc (scoránaíonn t iad; rialaíonn L na lipéid)",
+    "maps_no_text_help": "folaigh an ceanntásc agus an buntásc (scoránaíonn t iad; rialaíonn f na lipéid)",
     "maps_zoom_help": ("céimeanna domhanleithid ó bharr go bun (réamhshocrú 0.05 san amharc "
                        "sráide, 4 sa tír-raon)"),
     "maps_view_help": ("léarscáil sráide, faoiseamh tír-raoin, nó now: cruinne an tír-raoin le "
                        "solas an lae agus scamaill, ag casadh go mall gan téacs ná lipéid "
-                       "(scoránaíonn t, L, r iad). Réamhshocrú: street"),
+                       "(scoránaíonn t, f, spás iad). Réamhshocrú: street"),
     "maps_to_help": "bealach chuig áit nó 'lat,lng' ón bpointe tosaigh",
     "maps_from_help": "bealach ó áit nó 'lat,lng' (réamhshocrú: do shuíomh)",
     "maps_profile_help": "{choices}: conas an bealach a thaisteal (réamhshocrú car)",

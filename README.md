@@ -71,7 +71,7 @@ If you installed linecast, open the live forecast:
 linecast weather
 ```
 
-Press `L` or click the place name to change location, then `/` to search. Press `?` for the keys and `q` to quit. Without a saved location, linecast guesses from your IP address, which can be off on a VPN or over SSH.
+Press `p` or click the place name to change location, then `/` to search. Press `?` for the keys and `q` to quit. Without a saved location, linecast guesses from your IP address, which can be off on a VPN or over SSH.
 
 To use a location for one run:
 
@@ -115,7 +115,7 @@ The [gallery](docs/gallery.md) shows each one in more of its states.
 
 An hourly chart on the scale of a typical year where you are, so a mild day looks mild, with a forecast in words. Click an alert to read it. Press `v` to cycle through the forecast, month, and year views.
 
-Press `L` or click the place name to change location, and `/` to search for a new one. The menu keeps your ten most recent places, and can save the one on screen as the default for every view.
+Press `p` or click the place name to change location, and `/` to search for a new one. The menu keeps your ten most recent places, and can save the one on screen as the default for every view.
 
 The month shows hourly temperatures, with days down the chart and hours across it. Sunrise and sunset trace the changing daylight. Press `m` to compare each hour with the ten-year average, and hover for the numbers. Open it with `--month`, or start with the comparison using `--month-departure`.
 
@@ -177,7 +177,7 @@ Press `t` to hide the text and show only the Moon, or launch with `--no-text`. Y
 
 ### Sky
 
-The sky over you, now or at any hour: the 8,404 stars the naked eye can see, and nearly 117,000 as you zoom in. Drag to look around, `/` to find a star or planet, `t` to choose among 22 [sky cultures](docs/cultures.md).
+The sky over you, now or at any hour: the 8,404 stars the naked eye can see, and nearly 117,000 as you zoom in. Drag to look around, `/` to find a star or planet, `c` to choose among 22 [sky cultures](docs/cultures.md).
 
 ![Orion on a January evening over Westbrook, Maine, with Jupiter in Gemini](screenshots/sky.png)
 
@@ -188,13 +188,13 @@ The whole August sky, and a January evening drawn the Hawaiian way:
   <img src="screenshots/sky-hawaiian.png" width="49%" alt="the same January sky in the Hawaiian tradition, with the star compass along the horizon">
 </p>
 
-Press `-` a few times and the view lies back until the horizon closes into a circle overhead, with the whole sky inside it, the way the almanacs print it. Press `p` to play time forward. This is an August afternoon and night over Westbrook, Maine, at an hour a second:
+Press `-` a few times and the view lies back until the horizon closes into a circle overhead, with the whole sky inside it, the way the almanacs print it. Press `space` to play time forward. This is an August afternoon and night over Westbrook, Maine, at an hour a second:
 
 ![the whole sky from an August afternoon into the night: the Sun and a half Moon crossing, the sunset turning the sky pink, the stars and the Milky Way coming out, and the sky turning](screenshots/sky-time.gif)
 
 ### Tides
 
-Tides from national and regional services in the US, Canada, Queensland, Hong Kong, Japan, and Norway, with about 1,200 additional gauges and global predictions elsewhere. `--nearby` lists stations. Press `L` or click the station name to change location, and `/` to search for a new one.
+Tides from national and regional services in the US, Canada, Queensland, Hong Kong, Japan, and Norway, with about 1,200 additional gauges and global predictions elsewhere. `--nearby` lists stations. Press `p` or click the station name to change location, and `/` to search for a new one.
 
 ![tide chart](screenshots/tides.png)
 
@@ -211,15 +211,15 @@ Press `v` once more, or start with `linecast tides --makeup`, to see what moves 
 
 ### Radar
 
-The last hour and the next, with US warnings on top. `S` switches to satellite, `t` changes the colors. Press `c` for temperature or `W` for wind, and hover over the map to read them. Press `L` or click the place name to change location, and `/` to search for a new one. Real radar comes from wherever it is published openly: North America, Europe, and parts of East and Southeast Asia. Everywhere else a precipitation model fills in, and it looks like one.
+The last hour and the next, with US warnings on top. `v` switches to satellite, `c` changes the colors. Press `1` for temperature or `2` for wind, and hover over the map to read them. Press `p` or click the place name to change location, and `/` to search for a new one. Real radar comes from wherever it is published openly: North America, Europe, and parts of East and Southeast Asia. Everywhere else a precipitation model fills in, and it looks like one.
 
 ![animated radar forecast](screenshots/radar.gif)
 
 ### Maps
 
-Streets or terrain; press `v` to switch, `/` to search, `D` for directions. Zoom out to the globe, and press `S` for daylight and `c` for clouds. Press `t` to hide the header, footer, and crosshairs and fill the terminal with the map; `--no-text` starts that way. `L` toggles map labels independently.
+Streets or terrain; press `v` to switch, `/` to search, `r` for directions. Zoom out to the globe, and press `1` for daylight and `2` for clouds. Press `t` to hide the header, footer, and crosshairs and fill the terminal with the map; `--no-text` starts that way. `f` toggles map labels independently.
 
-`linecast maps --view now` opens a full-terminal globe with daylight and clouds, text and labels hidden, slowly rotating. Press `t` to restore the header and footer, `L` for labels, or `r` to stop or resume rotation. Zoom in to the ground and the text and labels come back on their own; the daylight and clouds belong to the planet and fade out as you zoom in past continental scale.
+`linecast maps --view now` opens a full-terminal globe with daylight and clouds, text and labels hidden, slowly rotating. Press `t` to restore the header and footer, `f` for labels, or `space` to stop or resume rotation. Zoom in to the ground and the text and labels come back on their own; the daylight and clouds belong to the planet and fade out as you zoom in past continental scale.
 
 <p align="center">
   <img src="screenshots/maps-street.png" width="49%" alt="street map of Portland, Maine">

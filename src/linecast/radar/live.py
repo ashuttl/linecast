@@ -80,7 +80,7 @@ class RadarApp(LocationMenu, LiveApp):
         self.lat, self.lon = view_lat(lat), lon  # the view centre; pans
         self.region = _in_conus(lat, lon)
         self.layers = set(layers)
-        self.alerts = True             # warning outlines; A toggles them
+        self.alerts = True             # warning outlines; 3 toggles them
         self.layer = layer
         self.theme = theme             # active theme id (the picker updates it)
         self.pan_preview = (0, 0)      # live cell offset while a drag is in progress
@@ -179,14 +179,14 @@ class RadarApp(LocationMenu, LiveApp):
             dcol, drow = {'w': (0, hc * 0.1), 'a': (gw * 0.1, 0),
                          's': (0, -hc * 0.1), 'd': (-gw * 0.1, 0)}[key]
             return self.on_drag(dcol, drow, True)
-        if key in ('c', 'W'):
+        if key in ('1', '2'):
             self.layers.symmetric_difference_update(
-                {'temp' if key == 'c' else 'wind'})
+                {'temp' if key == '1' else 'wind'})
             return True
-        if key == 'A':
+        if key == '3':
             self.alerts = not self.alerts
             return True
-        if key == 'S':
+        if key == 'v':
             # cycle layers; a no-op on sources without a cloud mosaic
             if not _sat_timeline():
                 return False

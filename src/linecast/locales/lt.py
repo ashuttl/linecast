@@ -130,6 +130,8 @@ HELP = {
     "calendar": "disko / kalendoriaus rodinys",
     "months": "keisti mėnesį",
     "years": "keisti metus",
+    "days": "keisti dieną",
+    "ends": "pradžia / pabaiga",
     "tide_views": "dienos / mėnesio / metų / sudėties rodinys",
     "tide_views_no_year": "dienos / mėnesio rodinys",
     "tide_times": "vanduo tą valandą",
@@ -492,7 +494,7 @@ LOCATIONS = {
 RADAR = {
     "loading": "įkeliama…",
     "hint": ("tarpas leisti/pauzė · slinkti/←→ žingsnis · +/- mastelis · vilkti / wasd · "
-             "c temp. · W vėjas · t tema · S palydovas · q išeiti"),
+             "1 temp. · 2 vėjas · c tema · v palydovas · q išeiti"),
     "theme": "tema",
     "now": "dabar",
     # The place first, as the Czech and Russian files have it, so its name
@@ -512,7 +514,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v rodinys · / paieška · ? pagalba",
-    "hint_route": "D maršrutas · n išvalyti",
+    "hint_route": "r maršrutas · n išvalyti",
     "credit_terrain": "Reljefas: {source}",
     "credit_lights": "Šviesos: {source}",
     "credit_clouds": "Debesys: {source}",
@@ -1215,7 +1217,7 @@ CLI = {
                      "110; mastelį keičia + ir -)"),
     # TAS, Tarptautinė astronomijos sąjunga
     "sky_culture_help": ("{choices}\nPiešia kitos tradicijos žvaigždynus ir žvaigždžių vardus "
-                         "vietoj TAS; t juos perjungia. Numatytoji: jūsų kalbos dangus, jei toks "
+                         "vietoj TAS; c juos perjungia. Numatytoji: jūsų kalbos dangus, jei toks "
                          "yra; 'linecast culture' išsaugo pasirinkimą"),
 
     "radar_metric_help": ("metriniai vienetai: Celsijaus laipsniai, km/h (m/s kalbose, kurios "
@@ -1227,19 +1229,19 @@ CLI = {
     "radar_layer_help": ("{choices}\nKą rodo žemėlapis: radaro lietų ir sniegą arba valandinę "
                          "palydovinę debesų mozaiką; S juos perjungia. Numatytasis: radar"),
     "radar_layers_help": ("{choices}\nPapildomai: temperatūra kaip atspalvis ir vėjas kaip "
-                          "rodyklės; c ir W juos perjungia. Numatytasis: nė vienas"),
+                          "rodyklės; 1 ir 2 juos perjungia. Numatytasis: nė vienas"),
     "radar_source_help": ("librewxr, rainviewer arba iem (NEXRAD, tik JAV): vienas kadrų "
                           "šaltinis vietoj parinkto vietai, kad būtų galima palyginti, ką rodo "
                           "kiekvienas"),
 
     "maps_metric_help": "metriniai vienetai: kilometrai ir metrai",
     "maps_imperial_help": "imperiniai vienetai: mylios ir pėdos",
-    "maps_no_text_help": "slėpti antraštę ir poraštę (t perjungia; L valdo užrašus)",
+    "maps_no_text_help": "slėpti antraštę ir poraštę (t perjungia; f valdo užrašus)",
     "maps_zoom_help": ("kiek platumos laipsnių rodoma iš viršaus į apačią (numatytasis 0.05 "
                        "gatvių rodinyje, 4 reljefo)"),
     "maps_view_help": ("street (gatvių žemėlapis), terrain (reljefas) arba now: reljefo gaublys "
                        "su dienos šviesa ir debesimis, lėtai besisukantis, be teksto ir užrašų "
-                       "(t, L, r perjungia). Numatytasis: street"),
+                       "(t, f, tarpas perjungia). Numatytasis: street"),
     "maps_to_help": "maršrutas iki vietos arba 'lat,lng' nuo pradžios taško",
     "maps_from_help": "maršrutas nuo vietos arba 'lat,lng' (numatytasis: jūsų vieta)",
     "maps_profile_help": "{choices}: kaip keliauti maršrutu (numatytasis car)",

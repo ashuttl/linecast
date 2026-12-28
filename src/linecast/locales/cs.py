@@ -102,6 +102,8 @@ HELP = {
     "calendar": "kotouč / kalendář",
     "months": "o měsíc vpřed nebo zpět",
     "years": "o rok vpřed nebo zpět",
+    "days": "o den vpřed nebo zpět",
+    "ends": "začátek / konec",
     "tide_views": "zobrazení dne / měsíce / roku / složení",
     "tide_views_no_year": "zobrazení dne / měsíce",
     "tide_times": "hladina v tu hodinu",
@@ -422,7 +424,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "načítání…",
-    "hint": "mezerník přehrát/pauza · kolečko/←→ krok · +/- zoom · tažení / wasd · c teplota · W vítr · t motiv · S družice · q konec",
+    "hint": "mezerník přehrát/pauza · kolečko/←→ krok · +/- zoom · tažení / wasd · 1 teplota · 2 vítr · c motiv · v družice · q konec",
     "theme": "motiv",
     "now": "nyní",
     # "12 km SV od Prahy" would put the genitive on the place name;
@@ -442,7 +444,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v zobrazení · / hledat · ? nápověda",
-    "hint_route": "D trasa · n smazat",
+    "hint_route": "r trasa · n smazat",
     # "Hloubky jezer:" is a cell too wide for the footer; batymetrie is
     # the word for the measured depths of water
     "credit_terrain": "Terén: {source}",
@@ -1088,7 +1090,7 @@ CLI = {
                     "Orion, M31), přiblížený tak, aby se vešel"),
     "sky_fov_help": ("kolik stupňů oblohy zabírá šířka obrazovky, 6 až 236 (výchozí 110; za "
                      "běhu přibližují + a -)"),
-    "sky_culture_help": ("{choices}\nKreslí souhvězdí a jména hvězd jiné tradice namísto IAU; t "
+    "sky_culture_help": ("{choices}\nKreslí souhvězdí a jména hvězd jiné tradice namísto IAU; c "
                          "mezi nimi přepíná za běhu. Výchozí: vlastní obloha vašeho jazyka, "
                          "pokud nějakou má; uloží ji 'linecast culture'"),
 
@@ -1101,14 +1103,14 @@ CLI = {
     "radar_layer_help": ("{choices}\nCo mapa ukazuje: déšť a sníh z radaru, nebo hodinovou "
                          "družicovou mozaiku oblačnosti; S mezi nimi přepíná za běhu. Výchozí: "
                          "radar"),
-    "radar_layers_help": ("{choices}\nNavíc: teplota jako barevný nádech a vítr jako šipky; c a W "
+    "radar_layers_help": ("{choices}\nNavíc: teplota jako barevný nádech a vítr jako šipky; 1 a 2 "
                           "je přepínají za běhu. Výchozí: žádná"),
     "radar_source_help": ("librewxr, rainviewer nebo iem (NEXRAD, jen USA): jediný zdroj snímků "
                           "místo zdroje vybraného pro dané místo, pro srovnání, co který ukazuje"),
 
     "maps_metric_help": "metrické jednotky: kilometry a metry",
     "maps_imperial_help": "imperiální jednotky: míle a stopy",
-    "maps_no_text_help": "skryje záhlaví a zápatí (přepíná t; popisky ovládá L)",
+    "maps_no_text_help": "skryje záhlaví a zápatí (přepíná t; popisky ovládá f)",
     # The default is the value as typed, with its point
     "maps_zoom_help": ("kolik stupňů zeměpisné šířky je vidět shora dolů (výchozí 0.05 v mapě "
                        "ulic, 4 v terénu)"),
@@ -1116,7 +1118,7 @@ CLI = {
     # own words
     "maps_view_help": ("mapa ulic (street), terénní reliéf (terrain), nebo now: terénní glóbus s "
                        "denním světlem a oblačností, pomalu se otáčející, se skrytým textem a "
-                       "popisky (přepínají t, L, r). Výchozí: street"),
+                       "popisky (přepínají t, f, mezerník). Výchozí: street"),
     "maps_to_help": "trasa do místa nebo 'lat,lng' z výchozího bodu",
     "maps_from_help": "trasa z místa nebo 'lat,lng' (výchozí: vaše poloha)",
     "maps_profile_help": "{choices}: způsob dopravy na trase (výchozí car)",

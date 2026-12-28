@@ -28,6 +28,7 @@ from linecast.maps import style
 from linecast.terminal.box import CARET, REVERSE, REVERSE_OFF, at, panel_row
 from linecast.terminal.color import RESET, fg
 from linecast.terminal.textwidth import fit, pad, visible_len
+from linecast.terminal.keys import HALF_PAGE, home_row, list_row
 from linecast.terminal.live import nudge
 from linecast.maps.i18n import ms
 from linecast.terminal.help_i18n import hs, is_help_word
@@ -122,20 +123,12 @@ class SearchState:
         elif action == 'key:kill':
             self.query = ""
             self._arm(lat, lon, zoom, lang)
-        elif action in ('back', 'next'):
-            # live_loop's time-scrub names: 'back' is the down arrow,
-            # and in a vertical list down must move down.
-            self._move(1)
-        elif action in ('fwd', 'prev'):
-            self._move(-1)
+        elif (row := list_row(action, self.sel, len(self.results))) is not None:
+            self.sel = row
         elif isinstance(action, str) and action.startswith('char:'):
             self.query += action[5:]
             self._arm(lat, lon, zoom, lang)
         return True
-
-    def _move(self, step):
-        if self.results:
-            self.sel = (self.sel + step) % len(self.results)
 
     def submit(self, lang="en"):
         """Enter: take the highlighted result, or go and find one."""
@@ -274,9 +267,9 @@ class RouteState:
     """Directions: the two endpoints, how we are travelling, the one
     request allowed to be in flight, and the directions panel.
 
-    One mental model for the `D` key: *directions.*  It opens the
+    One mental model for the `r` key: *directions.*  It opens the
     panel, and the panel's own rows say the rest — `o` edits the
-    origin, `D` the destination, `p` the way of travelling — so the
+    origin, `r` the destination, `m` the way of travelling — so the
     keys are discovered by reading the thing they act on.  The origin
     defaults to the home marker; nothing has to be picked before the
     first route.
@@ -289,7 +282,7 @@ class RouteState:
         self.dest = None        # (lat, lon, label)
         self.route = None
         self.status = ""        # "" | "pending" | "none" | "error"
-        self.panel = False      # the directions panel (the D key)
+        self.panel = False      # the directions panel (the r key)
         self.step = None        # focused step index, or None
         self.panel_rows = None  # (width, {row: action}) of the last draw
         self.gen = 0
@@ -319,7 +312,7 @@ class RouteState:
         self.gen += 1
 
     def press(self):
-        """The `D` key, panel closed: open it, and supply whatever it
+        """The `r` key, panel closed: open it, and supply whatever it
         is missing — a destination ("search"), or a route (request).
         Opening focuses nothing — the first arrow press does, so the
         map never moves on a key that only shows a panel."""
@@ -332,7 +325,7 @@ class RouteState:
         return True
 
     def cycle_profile(self):
-        """The `p` key: the next way of travelling, and go again."""
+        """The `m` key: the next way of travelling, and go again."""
         i = PROFILES.index(self.profile) + 1
         self.profile = PROFILES[i % len(PROFILES)]
         if self.dest is not None:
@@ -358,13 +351,13 @@ class RouteState:
 
     def step_key(self, action):
         """Move the focused step as *action* moves a list, and return
-        it.  False for a key that moves none."""
-        from linecast.terminal.keys import HALF_PAGE, home_row
+        it, or None where there is no step to go to.  False for a key
+        that is not a list's."""
         action = home_row(action)
-        # live_loop's time-scrub names: 'back' is the down arrow, which
-        # walks down the list -- onward through the maneuvers.  Enter
-        # steps onward too.
-        delta = {'fwd': -1, 'prev': -1, 'back': 1, 'next': 1, 'key:enter': 1,
+        if action in ('left', 'right'):
+            return None     # h and l go with j and k, and move nothing
+        # Down the list is onward through the maneuvers, and so is Enter
+        delta = {'up': -1, 'prev': -1, 'down': 1, 'next': 1, 'key:enter': 1,
                  'far_fwd': -HALF_PAGE, 'far_back': HALF_PAGE}.get(action)
         if delta is not None:
             return self.step_move(delta)
@@ -543,9 +536,9 @@ def directions_overlay(state, cols, rows, lang="en", home_label=""):
                  f" · {_fmt_duration(route.duration_s, lang)}")
     out = [
         field(2, "o", labels[0], _point_label(state.origin, home_label)),
-        field(3, "D", labels[1], _point_label(state.dest) or "…",
+        field(3, "r", labels[1], _point_label(state.dest) or "…",
               placeholder=state.dest is None),
-        field(4, "p", labels[2], mode),
+        field(4, "m", labels[2], mode),
     ]
     acts = {2: 'from', 3: 'to', 4: 'mode'}
 
@@ -586,21 +579,21 @@ def directions_overlay(state, cols, rows, lang="en", home_label=""):
 # Every key that does something, in the order you learn them. The
 # shared panel adds the way out in its bottom border.
 HELP_KEYS = (
-    ("drag / wasd / hjkl", 'help_pan'),
+    ("drag / ←↓↑→ / wasd / hjkl", 'help_pan'),
     ("wheel", 'help_zoom_pointer'),
     ("hover", 'help_hover'),
     ("+ -", 'help_zoom'),
     ("n", 'help_reset'),
     None,
     ("v", 'help_view'),
-    ("L", 'help_labels'),
+    ("f", 'help_labels'),
     ("t", 'hide_text'),
-    ("S c", 'help_sky'),
-    ("r", 'help_spin'),
+    ("1 2", 'help_sky'),
+    ("space", 'help_spin'),
     ("/", 'help_search'),
-    ("D", 'help_directions'),
+    ("r", 'help_directions'),
     ("o", 'help_origin'),
-    ("p", 'help_profile'),
+    ("m", 'help_profile'),
     None,
     ("?", 'help_keys'),
     ("q", 'help_quit'),

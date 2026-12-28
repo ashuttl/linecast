@@ -60,34 +60,34 @@ class TestActions:
         assert app.moving is False
         assert app.layers == set() and app.layer == 'radar'
 
-    def test_c_and_shift_w_toggle_the_condition_layers(self, app):
-        assert app.on_action('c') is True
+    def test_1_and_2_toggle_the_condition_layers(self, app):
+        assert app.on_action('1') is True
         assert app.layers == {"temp"}
-        assert app.on_action('W') is True
+        assert app.on_action('2') is True
         assert app.layers == {"temp", "wind"}
-        assert app.on_action('c') is True
+        assert app.on_action('1') is True
         assert app.layers == {"wind"}
 
-    def test_shift_a_toggles_the_warning_outlines(self, app, monkeypatch):
+    def test_3_toggles_the_warning_outlines(self, app, monkeypatch):
         seen = []
         monkeypatch.setattr(_radar_live, "render_radar",
                             lambda *a, **k: seen.append(k["alerts"]) or ("f", False))
         app.render()
-        assert app.on_action('A') is True
+        assert app.on_action('3') is True
         app.render()
-        assert app.on_action('A') is True
+        assert app.on_action('3') is True
         app.render()
         assert seen == [True, False, True]
         assert app.layers == set()
 
-    def test_shift_s_cycles_the_layer_only_with_a_satellite_timeline(
+    def test_v_cycles_the_layer_only_with_a_satellite_timeline(
             self, app, monkeypatch):
-        assert app.on_action('S') is False
+        assert app.on_action('v') is False
         assert app.layer == "radar"
         monkeypatch.setattr(_radar_live, "_sat_timeline", lambda: ["hourly"])
-        assert app.on_action('S') is True
+        assert app.on_action('v') is True
         assert app.layer == "sat"
-        assert app.on_action('S') is True
+        assert app.on_action('v') is True
         assert app.layer == "radar"
 
     def test_zoom_keys_clamp_and_stop_repainting_at_the_limit(self, app):
@@ -107,16 +107,16 @@ class TestActions:
 
 
 class TestThemePicker:
-    def test_t_opens_only_when_the_source_has_themes(self, app, monkeypatch):
+    def test_c_opens_only_when_the_source_has_themes(self, app, monkeypatch):
         rf.use(FakeSource(None))
-        assert app.intercept('key:t') is False
+        assert app.intercept('key:c') is False
         assert not app.picker.is_open
         rf.use(FakeSource(THEMES, "rainbow"))
-        assert app.intercept('key:t') is True
+        assert app.intercept('key:c') is True
         assert app.picker.is_open and app.picker.sel == 1
 
     def test_the_highlight_wraps_both_ways(self, app):
-        app.intercept('key:t')
+        app.intercept('key:c')
         assert app.picker.sel == 0
         assert app.intercept('fwd') is True
         assert app.picker.sel == 2
@@ -129,7 +129,7 @@ class TestThemePicker:
 
     def test_enter_applies_a_different_theme_and_closes(self, app):
         old = rf.source()
-        app.intercept('key:t')
+        app.intercept('key:c')
         app.intercept('back')
         assert app.intercept('key:enter') is True
         assert not app.picker.is_open
@@ -139,29 +139,29 @@ class TestThemePicker:
 
     def test_enter_on_the_current_theme_fetches_nothing(self, app):
         old = rf.source()
-        app.intercept('key:t')
+        app.intercept('key:c')
         assert app.intercept('key:enter') is True
         assert not app.picker.is_open
         assert old.swapped == []
         assert rf.source() is old
         assert app.theme == "classic"
 
-    @pytest.mark.parametrize("action", ['escape', 'key:t', 'quit'])
-    def test_escape_t_and_quit_close_it(self, app, action):
-        app.intercept('key:t')
+    @pytest.mark.parametrize("action", ['escape', 'key:c', 'quit'])
+    def test_escape_c_and_quit_close_it(self, app, action):
+        app.intercept('key:c')
         assert app.intercept(action) is True
         assert not app.picker.is_open
 
     def test_every_key_is_consumed_while_open(self, app):
-        app.intercept('key:t')
-        assert app.intercept('key:c') is True
+        app.intercept('key:c')
+        assert app.intercept('key:v') is True
         assert app.intercept('space') is True
         assert app.picker.is_open
 
     def test_the_wheel_moves_the_open_menu_not_the_frames(self, app):
         # closed, the loop's own wheel handling steps the frames
         assert app.on_wheel(1, 10, 10) is NotImplemented
-        app.intercept('key:t')
+        app.intercept('key:c')
         assert app.on_wheel(-1, 10, 10) is True
         assert app.picker.sel == 1
         assert app.on_wheel(1, 10, 10) is True
@@ -170,7 +170,7 @@ class TestThemePicker:
         assert 'on_wheel' in app.hooks()
 
     def test_a_source_that_lost_its_themes_closes_it(self, app, monkeypatch):
-        app.intercept('key:t')
+        app.intercept('key:c')
         rf.use(FakeSource(None))
         assert app.intercept('fwd') is True
         assert not app.picker.is_open
@@ -178,7 +178,7 @@ class TestThemePicker:
     def test_the_picker_alone_reports_a_choice_once(self):
         picker = ThemePicker()
         assert picker.handle('fwd', THEMES, "classic") is False
-        picker.handle('key:t', THEMES, "mono")
+        picker.handle('key:c', THEMES, "mono")
         assert picker.sel == 2
         picker.handle('fwd', THEMES, "mono")
         picker.handle('key:enter', THEMES, "mono")
@@ -336,7 +336,7 @@ class TestRender:
         seen = {}
         monkeypatch.setattr(_radar_live, "render_radar",
                             lambda *a, **k: seen.update(k) or ("f", False))
-        app.intercept('key:t')
+        app.intercept('key:c')
         app.intercept('back')
         app.render()
         assert seen["theme_menu"] == (["Classic", "Rainbow", "Mono"], 1)
@@ -468,9 +468,9 @@ class TestLocations:
         from linecast.maps.search import Result
         return Result(name, "Australia", lat, lon, "city")
 
-    def test_l_and_slash_open_the_menu_and_it_takes_the_keys(self, app):
-        assert app.on_action('L') and app.locations.open
-        assert app.intercept('key:t') is True      # not the theme picker's
+    def test_p_and_slash_open_the_menu_and_it_takes_the_keys(self, app):
+        assert app.on_action('p') and app.locations.open
+        assert app.intercept('key:c') is True      # not the theme picker's
         assert not app.picker.is_open
         assert app.intercept('escape') is True and not app.locations.active
         assert app.on_action('/') and app.text_mode()
@@ -525,13 +525,13 @@ class TestLocations:
         assert app.on_click(70, 10) and not app.locations.active
 
     def test_a_click_closes_the_theme_picker_first(self, app):
-        app.intercept('key:t')
+        app.intercept('key:c')
         assert app.on_click(1, 1)
         assert not app.picker.is_open and not app.locations.active
 
     def test_the_map_stays_put_under_the_menu(self, app):
         centre = (app.lat, app.lon)
-        app.on_action('L')
+        app.on_action('p')
         assert app.on_drag(5, 3, True) is False
         assert app.on_wheel(1, 10, 10) is True     # the menu's highlight
         assert (app.lat, app.lon) == centre
@@ -539,7 +539,7 @@ class TestLocations:
     def test_a_menu_opened_over_a_drag_ends_it(self, app):
         app.on_drag(3, 1, False)
         centre = (app.lat, app.lon)
-        app.on_action('L')
+        app.on_action('p')
         assert app.on_drag(6, 2, False) is True   # the drag's last frame
         assert not app.moving and (app.lat, app.lon) == centre
         assert app.on_drag(6, 2, True) is False
@@ -552,7 +552,7 @@ class TestLocations:
         monkeypatch.setattr(_radar_live, "render_radar",
                             lambda *a, **k: seen.append(k) or ("f", False))
         app.render(mouse_pos=(4, 4))
-        app.on_action('L')
+        app.on_action('p')
         app.render(mouse_pos=(4, 4))
         assert [k["mouse_pos"] for k in seen] == [(4, 4), None]
         assert seen[0]["menu"] == "" and "Add location" in seen[1]["menu"]

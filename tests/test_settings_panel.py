@@ -230,7 +230,7 @@ def test_a_place_with_no_name_takes_the_geocoders(geocoder):
 class TestPanel:
     def test_its_key_opens_and_closes_it_and_others_pass_while_it_is_closed(self):
         panel = started(moon, runtime()).settings_panel()
-        for action in ("key:enter", "escape", "quit", "fwd", "key:L", None, ("mouse", 0, 1, 1, 0)):
+        for action in ("key:enter", "escape", "quit", "fwd", "key:p", None, ("mouse", 0, 1, 1, 0)):
             assert panel.handle(action) is False
         press(panel, "key:,")
         assert panel.open

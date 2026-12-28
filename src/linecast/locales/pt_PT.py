@@ -87,7 +87,7 @@ LOCATIONS = {
 
 RADAR = {
              "loading": "a carregar…",
-             "hint": "espaço reproduzir/pausar · deslocar/←→ passo · +/- zoom · arrastar para mover / wasd · c temp · W vento · t tema · S satélite · q sair",
+             "hint": "espaço reproduzir/pausar · deslocar/←→ passo · +/- zoom · arrastar para mover / wasd · 1 temp · 2 vento · c tema · v satélite · q sair",
 }
 
 
@@ -227,7 +227,7 @@ CLI = {
     "sky_fov_help": ("quantos graus de céu cabem na largura do ecrã, de 6 a 236 (predefinição 110; "
                      "+ e - mudam o zoom na vista)"),
     "sky_culture_help": ("{choices}\nDesenha as constelações e os nomes de estrelas de outra "
-                         "tradição no lugar dos da UAI; t alterna entre elas na vista. "
+                         "tradição no lugar dos da UAI; c alterna entre elas na vista. "
                          "Predefinição: o céu do seu idioma, se houver; 'linecast culture' guarda "
                          "uma"),
     "radar_metric_help": ("unidades métricas: graus Celsius, km/h (m/s nos idiomas que o usam), "
@@ -240,14 +240,14 @@ CLI = {
                          "horário de nuvens por satélite; S alterna entre eles na vista. "
                          "Predefinição: radar"),
     "radar_layers_help": ("{choices}\nCamadas sobrepostas: a temperatura como uma tonalidade e o "
-                          "vento como setas; c e W ligam e desligam cada uma na vista. "
+                          "vento como setas; 1 e 2 ligam e desligam cada uma na vista. "
                           "Predefinição: nenhuma"),
     "maps_metric_help": "unidades métricas: quilómetros e metros",
     "maps_zoom_help": ("graus de latitude mostrados de cima a baixo (predefinição 0.05 na vista de "
                        "ruas, 4 na de relevo)"),
     "maps_view_help": ("street (um mapa de ruas), terrain (o relevo do terreno) ou now: o globo em "
                        "relevo com a luz do dia e as nuvens, a rodar devagar, sem texto nem "
-                       "rótulos (t, L, r alternam). Predefinição: street"),
+                       "rótulos (t, f, espaço alternam). Predefinição: street"),
     "maps_from_help": "rota a partir de um lugar ou 'lat,lng' (predefinição: a sua localização)",
     "maps_profile_help": "{choices}: como percorrer a rota (predefinição car)",
     "completion_epilog": ("Bash e zsh: source <(linecast completion bash). Fish: linecast "

@@ -85,6 +85,8 @@ HELP = {
     "calendar": "skífa / dagatal",
     "months": "skipta um mánuð",
     "years": "skipta um ár",
+    "days": "skipta um dag",
+    "ends": "byrjun / endir",
     "tide_views": "dags- / mánaðar- / árssýn / samsetning",
     "tide_views_no_year": "dags- / mánaðarsýn",
     "tide_times": "sjávarhæð á þeirri klukkustund",
@@ -369,7 +371,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "hleð…",
-    "hint": "bil spila/hlé · skruna/←→ skref · +/- aðdráttur · draga til að færa / wasd · c hiti · W vindur · t þema · S gervitungl · q hætta",
+    "hint": "bil spila/hlé · skruna/←→ skref · +/- aðdráttur · draga til að færa / wasd · 1 hiti · 2 vindur · c þema · v gervitungl · q hætta",
     "theme": "þema",
     "now": "núna",
     "near": "{dist} {unit} {dir} af {name}",
@@ -386,7 +388,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v sýn · / leit · ? hjálp",
-    "hint_route": "D leið · n hreinsa",
+    "hint_route": "r leið · n hreinsa",
     "credit_terrain": "Landslag: {source}",
     "credit_lights": "Ljós: {source}",
     "credit_clouds": "Ský: {source}",
@@ -1011,7 +1013,7 @@ CLI = {
     "sky_fov_help": ("hve margar gráður af himninum ná yfir skjáinn, 6 til 236 (sjálfgefið 110; "
                      "aðdráttur með + og - í lifandi sýn)"),
     "sky_culture_help": ("{choices}\nSýnir stjörnumerki og stjörnuheiti annarrar hefðar í stað "
-                         "IAU; t flettir milli þeirra. Sjálfgefið: himinn tungumálsins, ef "
+                         "IAU; c flettir milli þeirra. Sjálfgefið: himinn tungumálsins, ef "
                          "einhver; 'linecast culture' vistar val"),
 
     "radar_metric_help": "metrakerfi: selsíus, km/h (m/s á þeim tungumálum sem nota það), kílómetrar",
@@ -1023,19 +1025,19 @@ CLI = {
     "radar_layer_help": ("{choices}\nHvað kortið sýnir: regn og snjó úr ratsjá, eða skýjamynd úr "
                          "gervitunglum á klukkustundar fresti; S skiptir á milli. Sjálfgefið: "
                          "radar"),
-    "radar_layers_help": ("{choices}\nTil viðbótar: hitinn sem litblær og vindurinn sem örvar; c "
-                          "og W kveikja og slökkva á þeim. Sjálfgefið: hvorugt"),
+    "radar_layers_help": ("{choices}\nTil viðbótar: hitinn sem litblær og vindurinn sem örvar; 1 "
+                          "og 2 kveikja og slökkva á þeim. Sjálfgefið: hvorugt"),
     "radar_source_help": ("librewxr, rainviewer eða iem (NEXRAD, aðeins Bandaríkin): ein "
                           "uppspretta myndanna, í stað þeirrar sem valin er fyrir staðinn, til að "
                           "bera saman það sem hver sýnir"),
 
     "maps_metric_help": "metrakerfi: kílómetrar og metrar",
     "maps_imperial_help": "engilsaxneskar einingar: mílur og fet",
-    "maps_no_text_help": "fela haus og fót (t víxlar; L stýrir merkingum)",
+    "maps_no_text_help": "fela haus og fót (t víxlar; f stýrir merkingum)",
     "maps_zoom_help": ("breiddargráður sem sjást frá efri til neðri brúnar (sjálfgefið 0.05 í "
                        "götukorti, 4 í landslagi)"),
     "maps_view_help": ("götukort, landslag eða now: landslagshnöttur með dagsbirtu og skýjum sem "
-                       "snýst hægt, án texta og merkinga (t, L, r víxla). Sjálfgefið: street"),
+                       "snýst hægt, án texta og merkinga (t, f, bilslá víxla). Sjálfgefið: street"),
     "maps_to_help": "leið frá upphafsstað til staðar eða 'lat,lng'",
     "maps_from_help": "leið frá stað eða 'lat,lng' (sjálfgefið: staðsetning þín)",
     "maps_profile_help": "{choices}: ferðamáti á leiðinni (sjálfgefið car)",

@@ -84,6 +84,8 @@ HELP = {
     "calendar": "月面 / 月曆",
     "months": "移動月份",
     "years": "移動年份",
+    "days": "前後移動一天",
+    "ends": "開頭 / 結尾",
     "tide_views": "日視圖 / 月視圖 / 年視圖 / 構成視圖",
     "tide_views_no_year": "日視圖 / 月視圖",
     "tide_times": "該時刻的潮位",
@@ -347,7 +349,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "載入中…",
-    "hint": "空白鍵 播放/暫停 · 捲動/←→ 逐格 · +/- 縮放 · 拖曳平移 / wasd · c 氣溫 · W 風 · t 主題 · S 衛星 · q 離開",
+    "hint": "空白鍵 播放/暫停 · 捲動/←→ 逐格 · +/- 縮放 · 拖曳平移 / wasd · 1 氣溫 · 2 風 · c 主題 · v 衛星 · q 離開",
     "theme": "主題",
     "now": "現在",
     "near": "{name}{dir} {dist} {unit}",
@@ -364,7 +366,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v 視圖 · / 搜尋 · ? 說明",
-    "hint_route": "D 路線 · n 清除",
+    "hint_route": "r 路線 · n 清除",
     "credit_terrain": "地形：{source}",
     "credit_lights": "燈光：{source}",
     "credit_clouds": "雲層：{source}",
@@ -972,7 +974,7 @@ CLI = {
                         "（預設：月亮在天上時朝向月亮，否則朝向一顆亮行星，再否則朝南）"),
     "sky_at_help": "依名稱或星表編號開啟某個天體（織女一、木星、獵戶座、M31），並縮放到合適大小",
     "sky_fov_help": "螢幕橫向顯示的天空度數，6 到 236（預設 110；即時檢視中用 + 和 - 縮放）",
-    "sky_culture_help": ("{choices}\n用另一種文化的星座和星名代替 IAU 的；t 可即時切換。"
+    "sky_culture_help": ("{choices}\n用另一種文化的星座和星名代替 IAU 的；c 可即時切換。"
                          "預設：你的語言自有的星空（如有）；可用 'linecast culture' 儲存設定"),
 
     "radar_metric_help": "公制單位：攝氏、km/h（在使用 m/s 的語言中為 m/s）、公里",
@@ -982,17 +984,17 @@ CLI = {
                          "預設：terminal，即由終端機自身調色盤產生的色階"),
     "radar_layer_help": ("{choices}\n地圖顯示的內容：雷達偵測到的雨雪，或逐小時的衛星雲圖拼接圖；"
                          "S 可即時切換。預設：radar"),
-    "radar_layers_help": ("{choices}\n疊加的內容：以色調表示氣溫，以箭頭表示風；c 和 W 可即時開關。"
+    "radar_layers_help": ("{choices}\n疊加的內容：以色調表示氣溫，以箭頭表示風；1 和 2 可即時開關。"
                           "預設：都不疊加"),
     "radar_source_help": ("librewxr, rainviewer 或 iem（NEXRAD，僅限美國）：雷達圖只用這一個資料來源，"
                           "而不是為該地點選定的資料來源，以便比較各資料來源的顯示"),
 
     "maps_metric_help": "公制單位：公里和公尺",
     "maps_imperial_help": "英制單位：英里和英尺",
-    "maps_no_text_help": "隱藏頁首和頁尾（t 切換；L 控制標籤）",
+    "maps_no_text_help": "隱藏頁首和頁尾（t 切換；f 控制標籤）",
     "maps_zoom_help": "由上到下顯示的緯度範圍，以度為單位（街道檢視預設 0.05，地形檢視預設 4）",
     "maps_view_help": ("street 為街道地圖，terrain 為地形陰影，now 為帶晝夜和雲層、"
-                       "緩慢旋轉的地形地球儀，隱藏文字和標籤（t、L、r 切換）。預設：street"),
+                       "緩慢旋轉的地形地球儀，隱藏文字和標籤（t、f、空白鍵 切換）。預設：street"),
     "maps_to_help": "從起點到某個地點或 'lat,lng' 的路線",
     "maps_from_help": "從某個地點或 'lat,lng' 出發的路線（預設：你的位置）",
     "maps_profile_help": "{choices}：路線的交通方式（預設 car）",

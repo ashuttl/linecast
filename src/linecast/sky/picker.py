@@ -1,4 +1,4 @@
-"""The sky's tradition picker: `t` opens a panel listing the IAU sky and
+"""The sky's tradition picker: `c` opens a panel listing the IAU sky and
 the twenty-two cultures (terminal.picker), and the sky draws whichever is
 highlighted, so the figures and names change as the arrows move.
 """
@@ -20,7 +20,7 @@ def choices(lang):
 
 class CulturePicker(_picker.Picker):
     def __init__(self, lang):
-        super().__init__("t", lambda: choices(lang))
+        super().__init__("c", lambda: choices(lang))
 
 
 def picker_overlay(state, cols, rows, runtime):

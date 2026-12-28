@@ -82,6 +82,8 @@ HELP = {
     "calendar": "cakram / kalender",
     "months": "pindah bulan",
     "years": "pindah tahun",
+    "days": "pindah hari",
+    "ends": "awal / akhir",
     "tide_views": "tampilan hari / bulan / tahun / komposisi",
     "tide_views_no_year": "tampilan hari / bulan",
     "tide_times": "tinggi air pada jam itu",
@@ -347,7 +349,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "memuat…",
-    "hint": "spasi putar/jeda · gulir/←→ langkah · +/- zoom · seret untuk geser / wasd · c suhu · W angin · t tema · S satelit · q keluar",
+    "hint": "spasi putar/jeda · gulir/←→ langkah · +/- zoom · seret untuk geser / wasd · 1 suhu · 2 angin · c tema · v satelit · q keluar",
     "theme": "tema",
     "now": "sekarang",
     "near": "{dist} {unit} di {dir} {name}",
@@ -364,7 +366,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v tampilan · / cari · ? bantuan",
-    "hint_route": "D rute · n hapus",
+    "hint_route": "r rute · n hapus",
     "credit_terrain": "Medan: {source}",
     "credit_lights": "Lampu: {source}",
     "credit_clouds": "Awan: {source}",
@@ -987,7 +989,7 @@ CLI = {
     "sky_fov_help": ("berapa derajat langit selebar layar, 6 hingga 236 (bawaan 110; perbesar "
                      "langsung dengan + dan -)"),
     "sky_culture_help": ("{choices}\nMenggambar rasi bintang dan nama bintang tradisi lain sebagai "
-                         "pengganti milik IAU; t berpindah antartradisi secara langsung. Bawaan: "
+                         "pengganti milik IAU; c berpindah antartradisi secara langsung. Bawaan: "
                          "langit bahasa Anda sendiri, jika ada; 'linecast culture' menyimpan "
                          "pilihan"),
 
@@ -1001,7 +1003,7 @@ CLI = {
                          "mosaik awan satelit per jam; S beralih di antara keduanya secara "
                          "langsung. Bawaan: radar"),
     "radar_layers_help": ("{choices}\nDitambahkan di atasnya: suhu sebagai rona dan angin sebagai "
-                          "panah; c dan W menyalakan atau mematikannya secara langsung. Bawaan: "
+                          "panah; 1 dan 2 menyalakan atau mematikannya secara langsung. Bawaan: "
                           "tidak keduanya"),
     "radar_source_help": ("librewxr, rainviewer, atau iem (NEXRAD, hanya AS): satu sumber citra, "
                           "alih-alih yang dipilih untuk tempat itu, untuk membandingkan tampilan "
@@ -1009,13 +1011,13 @@ CLI = {
 
     "maps_metric_help": "satuan metrik: kilometer dan meter",
     "maps_imperial_help": "satuan imperial: mil dan kaki",
-    "maps_no_text_help": ("sembunyikan baris atas dan bawah (t: tampilkan/sembunyikan; L mengatur "
+    "maps_no_text_help": ("sembunyikan baris atas dan bawah (t: tampilkan/sembunyikan; f mengatur "
                           "label)"),
     "maps_zoom_help": ("derajat lintang yang ditampilkan dari atas ke bawah (bawaan 0.05 di "
                        "tampilan jalan, 4 di medan)"),
     "maps_view_help": ("peta jalan (street), relief medan (terrain), atau now: bola dunia medan "
                        "dengan siang hari dan awan, berputar perlahan dengan teks dan label "
-                       "tersembunyi (t, L, r menampilkannya). Bawaan: street"),
+                       "tersembunyi (t, f, spasi menampilkannya). Bawaan: street"),
     "maps_to_help": "rute ke suatu tempat atau 'lat,lng' dari titik awal",
     "maps_from_help": "rute dari suatu tempat atau 'lat,lng' (bawaan: lokasi Anda)",
     "maps_profile_help": "{choices}: cara menempuh rute (bawaan car)",

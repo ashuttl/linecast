@@ -82,6 +82,8 @@ HELP = {
     "calendar": "schijf / kalender",
     "months": "maand verschuiven",
     "years": "jaar verschuiven",
+    "days": "dag verschuiven",
+    "ends": "begin / einde",
     "tide_views": "dag- / maand- / jaarweergave / samenstelling",
     "tide_views_no_year": "dag- / maandweergave",
     "tide_times": "waterstand op dat uur",
@@ -354,7 +356,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "laden…",
-    "hint": "spatie afspelen/pauze · scrollen/←→ stap · +/- zoom · slepen om te verschuiven / wasd · c temp · W wind · t thema · S satelliet · q stoppen",
+    "hint": "spatie afspelen/pauze · scrollen/←→ stap · +/- zoom · slepen om te verschuiven / wasd · 1 temp · 2 wind · c thema · v satelliet · q stoppen",
     "theme": "thema",
     "now": "nu",
     "near": "{dist} {unit} ten {dir} van {name}",
@@ -371,7 +373,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v weergave · / zoeken · ? help",
-    "hint_route": "D route · n wissen",
+    "hint_route": "r route · n wissen",
     "credit_terrain": "Terrein: {source}",
     "credit_lights": "Lichten: {source}",
     "credit_clouds": "Wolken: {source}",
@@ -978,7 +980,7 @@ CLI = {
     "sky_fov_help": ("hoeveel graden hemel het scherm breed is, 6 tot 236 (standaard 110; live "
                      "zoomen met + en -)"),
     "sky_culture_help": ("{choices}\nDe sterrenbeelden en sterrennamen van een andere traditie "
-                         "tekenen in plaats van die van de IAU; t bladert er live door. "
+                         "tekenen in plaats van die van de IAU; c bladert er live door. "
                          "Standaard: de eigen hemel van je taal, als die er een heeft; 'linecast "
                          "culture' slaat er een op"),
 
@@ -990,18 +992,18 @@ CLI = {
     "radar_layer_help": ("{choices}\nWat de kaart toont: regen en sneeuw van de radar, of het "
                          "satellietmozaïek van wolken per uur; S wisselt live. Standaard: radar"),
     "radar_layers_help": ("{choices}\nDaarbovenop: de temperatuur als tint en de wind als pijlen; "
-                          "c en W schakelen ze live. Standaard: geen van beide"),
+                          "1 en 2 schakelen ze live. Standaard: geen van beide"),
     "radar_source_help": ("librewxr, rainviewer of iem (NEXRAD, alleen VS): één bron voor de "
                           "beelden, in plaats van die voor de plaats gekozen is, om te vergelijken "
                           "wat elk toont"),
 
     "maps_metric_help": "metrische eenheden: kilometers en meters",
     "maps_imperial_help": "imperiale eenheden: mijlen en voet",
-    "maps_no_text_help": "kop- en voettekst verbergen (t schakelt; L regelt de labels)",
+    "maps_no_text_help": "kop- en voettekst verbergen (t schakelt; f regelt de labels)",
     "maps_zoom_help": ("breedtegraden van boven naar onder (standaard 0.05 in de straatweergave, 4 "
                        "in terrein)"),
     "maps_view_help": ("een stratenkaart, terreinreliëf, of now: de terreinglobe met daglicht en "
-                       "wolken, langzaam draaiend, met tekst en labels verborgen (t, L, r "
+                       "wolken, langzaam draaiend, met tekst en labels verborgen (t, f, spatie "
                        "schakelen). Standaard: street"),
     "maps_to_help": "route naar een plaats of 'lat,lng' vanaf het vertrekpunt",
     "maps_from_help": "route vanaf een plaats of 'lat,lng' (standaard: je locatie)",

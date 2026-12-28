@@ -84,6 +84,8 @@ HELP = {
     "calendar": "vista disco / calendario",
     "months": "cambia mese",
     "years": "cambia anno",
+    "days": "cambia giorno",
+    "ends": "inizio / fine",
     "tide_views": "vista giorno / mese / anno / composizione",
     "tide_views_no_year": "vista giorno / mese",
     "tide_times": "il livello dell’acqua a quell’ora",
@@ -374,7 +376,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "caricamento…",
-    "hint": "spazio riproduci/pausa · scorrere/←→ passo · +/- zoom · trascina per spostare / wasd · c temp · W vento · t tema · S satellite · q esci",
+    "hint": "spazio riproduci/pausa · scorrere/←→ passo · +/- zoom · trascina per spostare / wasd · 1 temp · 2 vento · c tema · v satellite · q esci",
     "theme": "tema",
     "now": "ora",
     "near": "{dist} {unit} a {dir} di {name}",
@@ -391,7 +393,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v vista · / cerca · ? aiuto",
-    "hint_route": "D percorso · n cancella",
+    "hint_route": "r percorso · n cancella",
     "credit_terrain": "Rilievo: {source}",
     "credit_lights": "Luci: {source}",
     "credit_clouds": "Nuvole: {source}",
@@ -1005,7 +1007,7 @@ CLI = {
     "sky_fov_help": ("quanti gradi di cielo da un lato all’altro dello schermo, da 6 a 236 "
                      "(predefinito 110; zoom dal vivo con + e -)"),
     "sky_culture_help": ("{choices}\nDisegna le costellazioni e i nomi delle stelle di un’altra "
-                         "tradizione al posto di quelli dell’UAI; t le scorre dal vivo. "
+                         "tradizione al posto di quelli dell’UAI; c le scorre dal vivo. "
                          "Predefinito: il cielo della tua lingua, se esiste; 'linecast culture' "
                          "ne salva uno"),
 
@@ -1020,20 +1022,20 @@ CLI = {
                          "mosaico satellitare orario delle nuvole; S passa dall’uno all’altro "
                          "dal vivo. Predefinito: radar"),
     "radar_layers_help": ("{choices}\nIn aggiunta: la temperatura come tinta e il vento come "
-                          "frecce; c e W li attivano dal vivo. Predefinito: nessuno"),
+                          "frecce; 1 e 2 li attivano dal vivo. Predefinito: nessuno"),
     "radar_source_help": ("librewxr, rainviewer o iem (NEXRAD, solo USA): una sola fonte per i "
                           "fotogrammi, invece di quella scelta per il luogo, per confrontare ciò "
                           "che mostra ciascuna"),
 
     "maps_metric_help": "unità metriche: chilometri e metri",
     "maps_imperial_help": "unità imperiali: miglia e piedi",
-    "maps_no_text_help": "nascondi intestazione e piè di pagina (t alterna; L gestisce le etichette)",
+    "maps_no_text_help": "nascondi intestazione e piè di pagina (t alterna; f gestisce le etichette)",
     "maps_zoom_help": ("gradi di latitudine mostrati dall’alto in basso (predefinito 0.05 nella "
                        "vista stradale, 4 nel rilievo)"),
     # The choices' names added, since the Italian words are not them
     "maps_view_help": ("street (mappa stradale), terrain (rilievo) o now: il globo in rilievo "
                        "con luce del giorno e nuvole, in lenta rotazione, con testo ed etichette "
-                       "nascosti (t, L, r li alternano). Predefinito: street"),
+                       "nascosti (t, f, spazio li alternano). Predefinito: street"),
     "maps_to_help": "percorso verso un luogo o 'lat,lng' dalla partenza",
     "maps_from_help": "percorso da un luogo o 'lat,lng' (predefinito: la tua posizione)",
     "maps_profile_help": "{choices}: come percorrere l’itinerario (predefinito car)",

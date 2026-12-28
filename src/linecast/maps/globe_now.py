@@ -1,7 +1,7 @@
 """The sky over the map: daylight and clouds, as they are right now.
 
-Two independent facts, two independent toggles — `s` shades the map
-into tonight's darkness and lights its cities, `c` lays this hour's
+Two independent facts, two independent toggles — `1` shades the map
+into tonight's darkness and lights its cities, `2` lays this hour's
 clouds over it — and both compose with either register, flat or globe.
 Nothing here animates: every repaint draws the newest satellite mosaic
 and the sun's actual position, and a slow nudge in maps/view.py (every half

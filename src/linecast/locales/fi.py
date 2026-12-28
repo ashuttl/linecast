@@ -87,6 +87,8 @@ HELP = {
     "calendar": "kiekko / kalenteri",
     "months": "vaihda kuukautta",
     "years": "vaihda vuotta",
+    "days": "vaihda päivää",
+    "ends": "alku / loppu",
     "tide_views": "päivä- / kuukausi- / vuosi- / koostumusnäkymä",
     "tide_views_no_year": "päivä- / kuukausinäkymä",
     "tide_times": "vedenkorkeus sinä tuntina",
@@ -419,7 +421,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "ladataan…",
-    "hint": "välilyönti toista/tauko · vieritä/←→ askel · +/- zoomaus · vedä siirtääksesi / wasd · c lämpö · W tuuli · t teema · S satelliitti · q lopeta",
+    "hint": "välilyönti toista/tauko · vieritä/←→ askel · +/- zoomaus · vedä siirtääksesi / wasd · 1 lämpö · 2 tuuli · c teema · v satelliitti · q lopeta",
     "theme": "teema",
     "now": "nyt",
     "near": "{dist} {unit} {dir} kohteesta {name}",
@@ -436,7 +438,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v näkymä · / haku · ? ohje",
-    "hint_route": "D reitti · n tyhjennä",
+    "hint_route": "r reitti · n tyhjennä",
     "credit_terrain": "Maasto: {source}",
     "credit_lights": "Valot: {source}",
     "credit_clouds": "Pilvet: {source}",
@@ -1066,7 +1068,7 @@ CLI = {
     "sky_fov_help": ("kuinka monta astetta taivasta ruudun poikki näkyy, 6–236 (oletus 110; "
                      "zoomaa näkymässä näppäimillä + ja -)"),
     "sky_culture_help": ("{choices}\nPiirtää toisen perinteen tähdistöt ja tähtien nimet IAU:n "
-                         "tähdistöjen sijaan; t selaa niitä näkymässä. Oletus: kielesi oma "
+                         "tähdistöjen sijaan; c selaa niitä näkymässä. Oletus: kielesi oma "
                          "taivas, jos sellainen on; 'linecast culture' tallentaa valinnan"),
 
     "radar_metric_help": ("metriset yksiköt: celsius, km/h (m/s niillä kielillä, jotka käyttävät "
@@ -1078,18 +1080,18 @@ CLI = {
     "radar_layer_help": ("{choices}\nMitä kartta näyttää: tutkan havaitseman sateen ja lumen tai "
                          "tunnittaisen satelliittikuvan pilvistä; S vaihtaa niiden välillä. "
                          "Oletus: radar"),
-    "radar_layers_help": ("{choices}\nLisäksi lämpötila sävynä ja tuuli nuolina; c ja W kytkevät "
+    "radar_layers_help": ("{choices}\nLisäksi lämpötila sävynä ja tuuli nuolina; 1 ja 2 kytkevät "
                           "ne päälle ja pois. Oletus: ei kumpaakaan"),
     "radar_source_help": ("librewxr, rainviewer tai iem (NEXRAD, vain Yhdysvallat): yksi kuvien "
                           "lähde paikan mukaan valitun sijaan, jotta lähteitä voi verrata"),
 
     "maps_metric_help": "metriset yksiköt: kilometrit ja metrit",
     "maps_imperial_help": "angloamerikkalaiset yksiköt: mailit ja jalat",
-    "maps_no_text_help": "piilota ylä- ja alatunniste (t vaihtaa; L ohjaa nimiöitä)",
+    "maps_no_text_help": "piilota ylä- ja alatunniste (t vaihtaa; f ohjaa nimiöitä)",
     "maps_zoom_help": ("näytettävien leveysasteiden määrä ylhäältä alas (oletus katukartassa "
                        "0.05, maastossa 4)"),
     "maps_view_help": ("katukartta, maaston korkokuva tai now: hitaasti pyörivä maapallo "
-                       "päivänvalon ja pilvien kera, tekstit ja nimiöt piilotettuina (t, L, r "
+                       "päivänvalon ja pilvien kera, tekstit ja nimiöt piilotettuina (t, f, välilyönti "
                        "vaihtavat). Oletus: street"),
     "maps_to_help": "reitti lähtöpaikasta paikkaan tai pisteeseen 'lat,lng'",
     "maps_from_help": "reitti paikasta tai pisteestä 'lat,lng' (oletus: oma sijaintisi)",

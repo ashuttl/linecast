@@ -83,6 +83,8 @@ HELP = {
     "calendar": "달 표면 / 달력",
     "months": "월 이동",
     "years": "연도 이동",
+    "days": "하루 이동",
+    "ends": "처음 / 끝",
     "tide_views": "일간 / 월간 / 연간 / 구성 보기",
     "tide_views_no_year": "일간 / 월간 보기",
     "tide_times": "그 시각의 조위",
@@ -397,7 +399,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "로딩 중…",
-    "hint": "스페이스 재생/일시정지 · 스크롤/←→ 프레임 · +/- 줌 · 드래그로 이동 / wasd · c 기온 · W 바람 · t 테마 · S 위성 · q 종료",
+    "hint": "스페이스 재생/일시정지 · 스크롤/←→ 프레임 · +/- 줌 · 드래그로 이동 / wasd · 1 기온 · 2 바람 · c 테마 · v 위성 · q 종료",
     "theme": "테마",
     "now": "현재",
     "near": "{name} {dir}쪽 {dist} {unit}",
@@ -414,7 +416,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v 보기 · / 검색 · ? 도움말",
-    "hint_route": "D 경로 · n 지우기",
+    "hint_route": "r 경로 · n 지우기",
     "credit_terrain": "지형: {source}",
     "credit_lights": "야간 조명: {source}",
     "credit_clouds": "구름: {source}",
@@ -1029,7 +1031,7 @@ CLI = {
     "sky_at_help": "이름이나 목록 번호로 천체를 열고 화면에 맞게 확대 (베가, 목성, 오리온자리, M31)",
     "sky_fov_help": "화면 가로에 담을 하늘의 각도, 6~236도 (기본값 110, 실시간으로 +와 -로 확대·축소)",
     "sky_culture_help": ("{choices}\nIAU 별자리 대신 다른 전통의 별자리와 별 이름을 그림. 실시간으로 "
-                         "t를 눌러 차례로 전환. 기본값: 언어 고유의 하늘이 있으면 그것. "
+                         "c를 눌러 차례로 전환. 기본값: 언어 고유의 하늘이 있으면 그것. "
                          "'linecast culture' 명령으로 저장"),
 
     # radar --help
@@ -1040,18 +1042,18 @@ CLI = {
                          "terminal, 터미널 자체 팔레트로 만든 색 단계"),
     "radar_layer_help": ("{choices}\n지도에 표시할 것: 레이더로 본 비와 눈, 또는 1시간마다 갱신되는 "
                          "구름 위성 모자이크. 실시간으로 S를 눌러 전환. 기본값: radar"),
-    "radar_layers_help": ("{choices}\n겹쳐 표시할 것: 기온은 색조로, 바람은 화살표로. 실시간으로 c와 "
-                          "W로 켜고 끔. 기본값: 없음"),
+    "radar_layers_help": ("{choices}\n겹쳐 표시할 것: 기온은 색조로, 바람은 화살표로. 실시간으로 1와 "
+                          "2로 켜고 끔. 기본값: 없음"),
     "radar_source_help": ("librewxr, rainviewer 또는 iem (NEXRAD, 미국만): 장소에 맞춰 고른 제공자 "
                           "대신 이 제공자의 영상을 사용 (비교용)"),
 
     # maps --help
     "maps_metric_help": "미터법: 킬로미터와 미터",
     "maps_imperial_help": "야드파운드법: 마일과 피트",
-    "maps_no_text_help": "머리말과 꼬리말 숨기기 (t로 전환, L로 라벨 조절)",
+    "maps_no_text_help": "머리말과 꼬리말 숨기기 (t로 전환, f로 라벨 조절)",
     "maps_zoom_help": "위아래로 보여 줄 위도 범위 (도, 기본값: 거리 보기 0.05, 지형 보기 4)",
     "maps_view_help": ("street는 거리 지도, terrain은 지형 기복, now는 낮과 밤, 구름을 담은 지형 "
-                       "지구본을 글자와 라벨 없이 천천히 돌리는 보기 (t, L, r로 전환). 기본값: "
+                       "지구본을 글자와 라벨 없이 천천히 돌리는 보기 (t, f, 스페이스로 전환). 기본값: "
                        "street"),
     "maps_to_help": "출발지에서 장소 또는 'lat,lng'까지의 경로",
     "maps_from_help": "장소 또는 'lat,lng'에서 출발하는 경로 (기본값: 현재 위치)",

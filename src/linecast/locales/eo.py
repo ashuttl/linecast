@@ -81,6 +81,8 @@ HELP = {
     "calendar": "disko / kalendaro",
     "months": "movi je unu monato",
     "years": "movi je unu jaro",
+    "days": "movi je unu tago",
+    "ends": "komenco / fino",
     "tide_views": "taga / monata / jara / konsista vido",
     "tide_views_no_year": "taga / monata vido",
     "tide_times": "la akvonivelo je tiu horo",
@@ -370,7 +372,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "ŝargas…",
-    "hint": "spaco ludi/paŭzi · rulumo/←→ paŝi · +/- zomi · treni / wasd · c temp · W vento · t etoso · S satelito · q eliri",
+    "hint": "spaco ludi/paŭzi · rulumo/←→ paŝi · +/- zomi · treni / wasd · 1 temp · 2 vento · c etoso · v satelito · q eliri",
     "theme": "etoso",
     "now": "nun",
     "near": "{dist} {unit} {dir} de {name}",
@@ -387,7 +389,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v vido · / serĉi · ? helpo",
-    "hint_route": "D itinero · n forviŝi",
+    "hint_route": "r itinero · n forviŝi",
     "credit_terrain": "Tereno: {source}",
     "credit_lights": "Lumoj: {source}",
     "credit_clouds": "Nuboj: {source}",
@@ -989,7 +991,7 @@ CLI = {
     "sky_fov_help": ("kiom da gradoj da ĉielo trans la ekrano, 6 ĝis 236 (defaŭlte 110; zomu vive "
                      "per + kaj -)"),
     "sky_culture_help": ("{choices}\nDesegnas la konstelaciojn kaj stelnomojn de alia tradicio "
-                         "anstataŭ tiuj de IAU; t paŝas tra ili vive. Defaŭlte: la propra ĉielo de "
+                         "anstataŭ tiuj de IAU; c paŝas tra ili vive. Defaŭlte: la propra ĉielo de "
                          "via lingvo, se ĝi havas; 'linecast culture' konservas unu"),
 
     "radar_metric_help": ("metraj unuoj: celsiaj gradoj, km/h (m/s en la lingvoj, kiuj uzas ĝin), "
@@ -1003,19 +1005,19 @@ CLI = {
                          "horan satelitan mozaikon de nuboj; S alternas inter ili vive. Defaŭlte: "
                          "radar"),
     "radar_layers_help": ("{choices}\nAldonataj: la temperaturo kiel nuanco kaj la vento kiel "
-                          "sagoj; c kaj W ŝaltas ilin vive. Defaŭlte: neniu"),
+                          "sagoj; 1 kaj 2 ŝaltas ilin vive. Defaŭlte: neniu"),
     "radar_source_help": ("librewxr, rainviewer aŭ iem (NEXRAD, nur Usono): unu fonto por la "
                           "bildoj, anstataŭ tiu elektita por la loko, por kompari, kion ĉiu "
                           "montras"),
 
     "maps_metric_help": "metraj unuoj: kilometroj kaj metroj",
     "maps_imperial_help": "imperiaj unuoj: mejloj kaj futoj",
-    "maps_no_text_help": "kaŝi la kapon kaj la piedon (t alternas; L regas la etikedojn)",
+    "maps_no_text_help": "kaŝi la kapon kaj la piedon (t alternas; f regas la etikedojn)",
     "maps_zoom_help": ("gradoj de latitudo montrataj de supre ĝis malsupre (defaŭlte 0.05 en la "
                        "strata vido, 4 en la tereno)"),
     "maps_view_help": ("stratmapo (street), terena reliefo (terrain), aŭ now: la terena globo kun "
                        "taglumo kaj nuboj, malrapide turniĝanta, kun teksto kaj etikedoj kaŝitaj "
-                       "(t, L, r alternas). Defaŭlte: street"),
+                       "(t, f, spaco alternas). Defaŭlte: street"),
     "maps_to_help": "itinero al loko aŭ 'lat,lng' de la deirpunkto",
     "maps_from_help": "itinero de loko aŭ 'lat,lng' (defaŭlte: via loko)",
     "maps_profile_help": "{choices}: kiel vojaĝi la itineron (defaŭlte car)",

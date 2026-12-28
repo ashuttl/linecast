@@ -382,9 +382,9 @@ class TestKeys:
 
     def test_the_toggles(self):
         app = make()
-        assert app.on_action('L') and app.show_labels is False
-        assert app.on_action('S') and app.sun is True
-        assert app.on_action('c') and app.clouds is True
+        assert app.on_action('f') and app.show_labels is False
+        assert app.on_action('1') and app.sun is True
+        assert app.on_action('2') and app.clouds is True
 
     @pytest.mark.parametrize("apart", [True, False])
     def test_a_zoom_step_asks_for_the_view_it_is_going_to(self, monkeypatch,
@@ -428,29 +428,29 @@ class TestKeys:
     def test_an_unknown_key_does_nothing(self):
         assert make().on_action('x') is False
 
-    def test_r_spins_only_a_warm_globe(self, monkeypatch):
+    def test_space_spins_only_a_warm_globe(self, monkeypatch):
         # the spin rides the camera's clock now, so what r starts is
         # the ticker rather than a thread of its own
         app = make(zoom=1.0)
-        assert app.on_action('r') is False and not app.camera.spinning
+        assert app.intercept('space') and not app.camera.spinning
         app.zoom = _globe.ZOOM_DEG
-        assert app.on_action('r') is False and not app.camera.spinning
+        assert app.intercept('space') and not app.camera.spinning
         monkeypatch.setattr(_globe, "warm", lambda zoom, h: h == HC * 4)
-        assert app.on_action('r') is False
+        assert app.intercept('space')
         assert app.camera.spinning and app.camera.moving()
         assert FakeThread.started[-1].target == app._ticker.run
 
     def test_the_spin_turns_the_planet_a_degree_a_second(self, monkeypatch):
         monkeypatch.setattr(_globe, "warm", lambda zoom, h: True)
         app = make(zoom=_globe.ZOOM_DEG, lon=0.0)
-        app.on_action('r')
+        app.intercept('space')
         app.camera.clock.advance(2.0)
         assert app.camera.view()[1] == pytest.approx(-2.0)
 
     def test_the_spin_waits_while_a_drag_is_in_hand(self, monkeypatch):
         monkeypatch.setattr(_globe, "warm", lambda zoom, h: True)
         app = make(zoom=60.0, lat=0.0, lon=0.0)
-        app.on_action('r')
+        app.intercept('space')
         app.on_drag(0, 0, False)
         app.camera.clock.advance(1.0)
         assert app.camera.view()[1] == 0.0
@@ -461,19 +461,19 @@ class TestKeys:
     def test_a_zoom_back_inside_the_hand_off_parks_the_spin(self, monkeypatch):
         monkeypatch.setattr(_globe, "warm", lambda zoom, h: True)
         app = make(zoom=_globe.ZOOM_DEG)
-        app.on_action('r')
+        app.intercept('space')
         assert app.camera.spinning
         app.zoom_to(1.0)
         settle(app)
         assert not app.camera.spinning and not app.camera.moving()
 
-    def test_r_parks_a_spin_already_running(self, monkeypatch):
+    def test_space_parks_a_spin_already_running(self, monkeypatch):
         monkeypatch.setattr(_globe, "warm", lambda zoom, h: True)
         app = make(zoom=_globe.ZOOM_DEG)
-        app.on_action('r')
-        assert app.on_action('r') is False
+        app.intercept('space')
+        assert app.intercept('space')
         assert not app.camera.spinning and not app.camera.moving()
-        app.on_action('r')
+        app.intercept('space')
         assert app.camera.spinning
 
     def test_stop_parks_the_camera(self):
@@ -716,9 +716,9 @@ class TestIntercept:
         assert app.intercept('open') is True
         assert app.search.purpose == "origin"
 
-    def test_d_opens_the_panel_and_asks_for_a_destination(self):
+    def test_r_opens_the_panel_and_asks_for_a_destination(self):
         app = make()
-        assert app.intercept('key:D') is True
+        assert app.intercept('key:r') is True
         assert app.routes.panel and app.search.purpose == "route"
 
     def test_the_panel_takes_the_arrows_and_the_map_flies_along(self):
@@ -729,7 +729,7 @@ class TestIntercept:
                  {"location": (5.0, 3.5), "distance_m": 100.0}]
         app.routes.route = types.SimpleNamespace(steps=steps)
         app.routes.panel = True
-        assert app.intercept('back') is True
+        assert app.intercept('down') is True
         assert app.routes.step == 0
         assert app.camera.moving()
         settle(app)
@@ -739,15 +739,15 @@ class TestIntercept:
         settle(app)
         assert app.routes.step == 1 and (app.lat, app.lon) == (3.5, 5.0)
         assert app.zoom == 0.004  # the floor of a short step
-        assert app.intercept('fwd') is True and app.routes.step == 0
-        assert app.intercept('key:D') is True
+        assert app.intercept('up') is True and app.routes.step == 0
+        assert app.intercept('key:r') is True
         assert app.search.open and app.search.purpose == "route"
         app.search.close()
         assert app.intercept('escape') is True and not app.routes.panel
 
-    def test_p_cycles_the_profile(self):
+    def test_m_cycles_the_profile(self):
         app = make()
-        assert app.intercept('key:p') is True
+        assert app.intercept('key:m') is True
         assert app.routes.profile == _maps_route.PROFILES[1]
 
     def test_reset_clears_the_routes_and_lets_the_loop_recentre(self):
@@ -833,10 +833,10 @@ class TestRender:
         app.camera.spin(True)
         app.render()
         assert frames[-1]["rotation_labels"] is not None
-        app.on_action("L")
+        app.on_action("f")
         app.render()
         assert frames[-1]["rotation_labels"] is None
-        app.on_action("L")
+        app.on_action("f")
         app.render()
         assert frames[-1]["rotation_labels"] is not None
         app.on_drag(0, 0, False)
@@ -1411,7 +1411,7 @@ def test_text_toggle_preserves_the_label_preference(frames):
     app.render()
     assert frames[-1]["show_text"] is False
     assert app.show_labels is True
-    app.on_action("L")
+    app.on_action("f")
     assert app.on_action("t") is True
     app.render()
     assert frames[-1]["show_text"] is True
@@ -1476,13 +1476,13 @@ class TestLaunchSpin:
         app.camera.clock.advance(1)
         app.render()
         assert app.lon == pytest.approx(before - _maps_live.SPIN_RATE)
-        app.on_action("r")
+        app.intercept('space')
         app.render()
         assert not app.camera.spinning
 
-    def test_r_cancels_before_texture_arrives(self, monkeypatch, frames):
+    def test_space_cancels_before_texture_arrives(self, monkeypatch, frames):
         app = make(zoom=120, spin=True)
-        assert app.on_action("r") is True
+        assert app.intercept('space')
         monkeypatch.setattr(_maps_live, "globe_warm", lambda *a: True)
         app.render()
         assert not app.camera.spinning and not app._spin_pending
@@ -1563,10 +1563,10 @@ class TestNowSugar:
         app.render()
         assert app.text is False and app.show_labels is False
 
-    def test_l_pressed_first_keeps_the_readers_choice(self, frames):
+    def test_f_pressed_first_keeps_the_readers_choice(self, frames):
         app = self._now()
-        app.on_action("L")
-        app.on_action("L")
+        app.on_action("f")
+        app.on_action("f")
         app.camera.jump_to(43.68, -70.37, 1.0)
         app.render()
         assert app.show_labels is False

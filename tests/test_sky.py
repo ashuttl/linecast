@@ -966,10 +966,10 @@ class TestCamera:
         app = SkyApp(lambda: NIGHT, LAT, LNG, _runtime(live=True))
         seen = []
         for _ in range(len(SPEEDS) + 1):
-            app.on_action("p")
+            app.intercept("space")
             seen.append(app.speed)
         assert seen == [*SPEEDS, None]
-        app.on_action("p")
+        app.intercept("space")
         app.intercept("reset")
         assert app.speed is None and app.minutes == 0 and app.played == 0.0
         app.stop()
@@ -998,7 +998,7 @@ class TestCamera:
                 self.__dict__["_played"] = value
 
         app = Racing(lambda: NIGHT, LAT, LNG, _runtime(live=True))
-        app.on_action("p")
+        app.intercept("space")
         app._play_mark -= 1.0
         app._step()
         loop[0].join()
@@ -1340,10 +1340,10 @@ class TestCultures:
         out = _strip(_frame(NIGHT, 100, 30, view=view, lang="zh"))
         assert sky.culture_title("chinese", "zh") in out
 
-    def test_t_opens_the_traditions_on_the_current_one(self):
+    def test_c_opens_the_traditions_on_the_current_one(self):
         from linecast.sky.live import SkyApp
         app = SkyApp(lambda: NIGHT, LAT, LNG, _runtime(live=True), culture="norse")
-        assert app.intercept("key:t") is True
+        assert app.intercept("key:c") is True
         assert app.picker.open
         assert app.picker.rows[app.picker.sel] == ("norse", "Norse")
         assert app.picker.rows[0] == (None, "IAU")
@@ -1355,7 +1355,7 @@ class TestCultures:
     def test_the_highlight_previews_and_enter_keeps_it(self):
         from linecast.sky.live import SkyApp
         app = SkyApp(lambda: NIGHT, LAT, LNG, _runtime(live=True))
-        app.intercept("key:t")
+        app.intercept("key:c")
         assert app.picker.sel == 0 and app.culture is None
         assert app.intercept("back") is True
         first = app.picker.rows[1][0]
@@ -1371,28 +1371,28 @@ class TestCultures:
         assert app.culture == last
         app.stop()
 
-    def test_escape_puts_the_sky_back_and_t_keeps_what_is_shown(self):
+    def test_escape_puts_the_sky_back_and_c_keeps_what_is_shown(self):
         from linecast.sky.live import SkyApp
         app = SkyApp(lambda: NIGHT, LAT, LNG, _runtime(live=True), culture="maori")
-        app.intercept("key:t")
+        app.intercept("key:c")
         app.intercept("back")
         assert app.culture != "maori"
         assert app.intercept("escape") is True
         assert not app.picker.open and app.culture == "maori"
-        app.intercept("key:t")
+        app.intercept("key:c")
         app.on_wheel(-1, 0, 0)                     # wheel down moves down
         shown = app.culture
         assert shown != "maori"
-        assert app.intercept("key:t") is True
+        assert app.intercept("key:c") is True
         assert not app.picker.open and app.culture == shown
         app.stop()
 
     def test_the_open_panel_takes_every_key_and_the_drag(self):
         from linecast.sky.live import SkyApp
         app = SkyApp(lambda: NIGHT, LAT, LNG, _runtime(live=True))
-        app.intercept("key:t")
+        app.intercept("key:c")
         assert app.intercept("key:/") is True and not app.search.open
-        assert app.intercept("key:c") is True
+        assert app.intercept("key:f") is True
         assert app.on_drag(5, 0, False) is False
         assert app.picker.open
         app.stop()

@@ -245,9 +245,9 @@ def scenario_globe(s):
                                            if t_settle else None)
     # spin for 4 s
     t0 = s.now()
-    s.send(b"r")
+    s.send(b" ")
     s.pump(4.0)
-    s.send(b"r")
+    s.send(b" ")
     t1 = s.now()
     out["spin"] = frame_stats(s.frames, t0, t1)
     s.pump(1.0)

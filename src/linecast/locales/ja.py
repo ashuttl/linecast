@@ -85,6 +85,8 @@ HELP = {
     "calendar": "月面 / カレンダー",
     "months": "月を移動",
     "years": "年を移動",
+    "days": "日を移動",
+    "ends": "最初 / 最後",
     "tide_views": "日表示 / 月表示 / 年表示 / 内訳表示",
     "tide_views_no_year": "日表示 / 月表示",
     "tide_times": "その時刻の潮位",
@@ -362,7 +364,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "読み込み中…",
-    "hint": "スペース 再生/一時停止 · スクロール/←→ コマ送り · +/- ズーム · ドラッグで移動 / wasd · c 気温 · W 風 · t テーマ · S 衛星 · q 終了",
+    "hint": "スペース 再生/一時停止 · スクロール/←→ コマ送り · +/- ズーム · ドラッグで移動 / wasd · 1 気温 · 2 風 · c テーマ · v 衛星 · q 終了",
     "theme": "テーマ",
     "now": "現在",
     "near": "{name}の{dir} {dist} {unit}",
@@ -379,7 +381,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v 表示 · / 検索 · ? ヘルプ",
-    "hint_route": "D 経路 · n 消去",
+    "hint_route": "r 経路 · n 消去",
     "credit_terrain": "地形：{source}",
     "credit_lights": "夜間光：{source}",
     "credit_clouds": "雲：{source}",
@@ -1001,7 +1003,7 @@ CLI = {
     "sky_at_help": "名前またはカタログ番号で天体を開き、全体が収まるように拡大（ベガ、木星、オリオン座、M31）",
     "sky_fov_help": "画面の横幅に収める空の角度、6〜236度（既定 110。表示中は+と-で拡大縮小）",
     "sky_culture_help": ("{choices}\nIAUの星座の代わりに、別の伝統の星座と星の名前を描く。"
-                         "表示中はtで順に切り替え。既定：言語に固有の星空があればそれ。"
+                         "表示中はcで順に切り替え。既定：言語に固有の星空があればそれ。"
                          "'linecast culture' で保存"),
 
     # radar --help
@@ -1013,17 +1015,17 @@ CLI = {
     "radar_layer_help": ("{choices}\n地図に表示するもの：レーダーによる雨と雪、または1時間ごとの"
                          "雲の衛星モザイク。表示中はSで切り替え。既定：radar"),
     "radar_layers_help": ("{choices}\n重ねて表示するもの：気温を色合いで、風を矢印で。表示中は"
-                          "cとWで切り替え。既定：なし"),
+                          "1と2で切り替え。既定：なし"),
     "radar_source_help": ("librewxr, rainviewer, または iem（NEXRAD、米国のみ）：場所に応じて"
                           "選ばれる提供元の代わりに、この提供元の画像を使う（見え方の比較用）"),
 
     # maps --help
     "maps_metric_help": "メートル法：キロメートルとメートル",
     "maps_imperial_help": "ヤード・ポンド法：マイルとフィート",
-    "maps_no_text_help": "ヘッダーとフッターを隠す（tで切り替え、Lでラベルを操作）",
+    "maps_no_text_help": "ヘッダーとフッターを隠す（tで切り替え、fでラベルを操作）",
     "maps_zoom_help": "上下に表示する緯度の幅（度、既定は街路表示で 0.05、地形表示で 4）",
     "maps_view_help": ("street は街路地図、terrain は地形の起伏、now は昼夜と雲を映した地形の"
-                       "地球儀を、文字とラベルを隠してゆっくり回す表示（t、L、rで切り替え）。"
+                       "地球儀を、文字とラベルを隠してゆっくり回す表示（t、f、スペースで切り替え）。"
                        "既定：street"),
     "maps_to_help": "出発地から、地名または 'lat,lng' までの経路",
     "maps_from_help": "地名または 'lat,lng' からの経路（既定：現在地）",

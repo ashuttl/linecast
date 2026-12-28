@@ -106,6 +106,8 @@ HELP = {
     "calendar": "golwg disg / calendr",
     "months": "symud fesul mis",
     "years": "symud fesul blwyddyn",
+    "days": "symud fesul diwrnod",
+    "ends": "dechrau / diwedd",
     "tide_views": "golwg diwrnod / mis / blwyddyn / cyfansoddiad",
     "tide_views_no_year": "golwg diwrnod / mis",
     "tide_times": "y dŵr ar yr awr honno",
@@ -467,7 +469,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "yn llwytho…",
-    "hint": "bylchwr chwarae/oedi · sgrolio/←→ cam · +/- chwyddo · llusgo i symud / wasd · c tymheredd · W gwynt · t thema · S lloeren · q gadael",
+    "hint": "bylchwr chwarae/oedi · sgrolio/←→ cam · +/- chwyddo · llusgo i symud / wasd · 1 tymheredd · 2 gwynt · c thema · v lloeren · q gadael",
     "theme": "thema",
     "now": "nawr",
     # "12 km i'r GDdw o Gaerdydd" would mutate the place name; the place
@@ -487,7 +489,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v golwg · / chwilio · ? cymorth",
-    "hint_route": "D cyfarwyddiadau · n clirio",
+    "hint_route": "r cyfarwyddiadau · n clirio",
     "credit_terrain": "Tirwedd: {source}",
     "credit_lights": "Goleuadau: {source}",
     "credit_clouds": "Cymylau: {source}",
@@ -1125,7 +1127,7 @@ CLI = {
     "sky_fov_help": ("sawl gradd o awyr ar draws y sgrin, 6 i 236 (rhagosodiad 110; chwyddo'n fyw "
                      "gyda + a -)"),
     "sky_culture_help": ("{choices}\nLlunio cytserau ac enwau sêr traddodiad arall yn lle rhai'r "
-                         "IAU; mae t yn camu drwyddynt yn fyw. Rhagosodiad: awyr eich iaith chi, os "
+                         "IAU; mae c yn camu drwyddynt yn fyw. Rhagosodiad: awyr eich iaith chi, os "
                          "oes un; mae 'linecast culture' yn cadw un"),
 
     "radar_metric_help": ("unedau metrig: celsius, km/a (m/s yn yr ieithoedd sy'n ei ddefnyddio), "
@@ -1138,18 +1140,18 @@ CLI = {
                          "fosaig lloeren fesul awr o'r cymylau; mae S yn newid rhyngddynt yn fyw. "
                          "Rhagosodiad: radar"),
     "radar_layers_help": ("{choices}\nWedi'u hychwanegu ato: y tymheredd fel arlliw a'r gwynt fel "
-                          "saethau; mae c a W yn eu toglo'n fyw. Rhagosodiad: dim un"),
+                          "saethau; mae 1 a 2 yn eu toglo'n fyw. Rhagosodiad: dim un"),
     "radar_source_help": ("librewxr, rainviewer neu iem (NEXRAD, UDA yn unig): un ffynhonnell ar "
                           "gyfer y fframiau, yn lle'r un a ddewiswyd ar gyfer y lle, i gymharu'r "
                           "hyn y mae pob un yn ei ddangos"),
 
     "maps_metric_help": "unedau metrig: cilometrau a metrau",
     "maps_imperial_help": "unedau imperial: milltiroedd a throedfeddi",
-    "maps_no_text_help": "cuddio'r pennyn a'r troedyn (mae t yn toglo; mae L yn rheoli'r labeli)",
+    "maps_no_text_help": "cuddio'r pennyn a'r troedyn (mae t yn toglo; mae f yn rheoli'r labeli)",
     "maps_zoom_help": ("graddau lledred o'r brig i'r gwaelod (rhagosodiad 0.05 yn y golwg "
                        "strydoedd, 4 yn y dirwedd)"),
     "maps_view_help": ("map strydoedd, tirwedd mewn cerfwedd, neu now: glôb y dirwedd gyda golau "
-                       "dydd a chymylau, yn troi'n araf heb destun na labeli (mae t, L, r yn "
+                       "dydd a chymylau, yn troi'n araf heb destun na labeli (mae t, f, bylchwr yn "
                        "toglo). Rhagosodiad: street"),
     "maps_to_help": "llwybr i le neu 'lat,lng' o'r man cychwyn",
     "maps_from_help": "llwybr o le neu 'lat,lng' (rhagosodiad: eich lleoliad chi)",

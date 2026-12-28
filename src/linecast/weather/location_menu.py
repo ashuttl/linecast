@@ -24,7 +24,7 @@ def _help_case(label, lang):
 
 
 class LocationMenu:
-    """The location menu of a live view, mixed in before LiveApp: `l` or
+    """The location menu of a live view, mixed in before LiveApp: `p` or
     a click on the place opens it, `/` opens it on the search, and a
     place chosen from it loads in the background while the view keeps
     painting the place it has.  Weather, tides and radar have it, and
@@ -133,7 +133,7 @@ class LocationMenu:
         """The menu's keys, at the top of the help panel, in the menu's
         own words."""
         lang = self.runtime.lang
-        return [('L', _help_case(ls('locations', lang), lang)),
+        return [('p', _help_case(ls('locations', lang), lang)),
                 ('/', _help_case(ls('add', lang), lang))]
 
     def setting_taken(self, name):
@@ -174,7 +174,7 @@ class LocationMenu:
         return False
 
     def on_action(self, key):
-        if key == "L":
+        if key == "p":
             self.locations.start()
             return True
         if key == "/":

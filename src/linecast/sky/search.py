@@ -21,6 +21,7 @@ from linecast.terminal import theme as _theme
 from linecast.terminal.box import CARET, REVERSE, REVERSE_OFF, panel_row
 from linecast.terminal.color import fg
 from linecast.terminal.textwidth import fit, pad, visible_len
+from linecast.terminal.keys import list_row
 from linecast.terminal.live import nudge
 from linecast.terminal.theme import ensure_contrast, surface_bg
 from linecast.astro.ephemeris import mat_apply
@@ -395,10 +396,10 @@ class SkySearch:
         elif action == "key:kill":
             self.query = ""
             self._update()
-        elif action in ("back", "next"):
-            self._move(1)
-        elif action in ("fwd", "prev"):
-            self._move(-1)
+        elif (row := list_row(action, self.sel, len(self.results))) is not None:
+            if row != self.sel:
+                self.note, self.jump = "", None
+            self.sel = row
         elif isinstance(action, str) and action.startswith("char:"):
             self.query += action[5:]
             self._update()
@@ -408,13 +409,6 @@ class SkySearch:
         self.results = search(self.query, self.pool())
         self.sel = 0
         self.note, self.jump = "", None
-
-    def _move(self, step):
-        if self.results:
-            selected = (self.sel + step) % len(self.results)
-            if selected != self.sel:
-                self.note, self.jump = "", None
-            self.sel = selected
 
 
 def search_overlay(state, cols, rows, runtime):

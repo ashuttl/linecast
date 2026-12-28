@@ -83,6 +83,8 @@ HELP = {
     "calendar": "skiva / kalender",
     "months": "byt månad",
     "years": "byt år",
+    "days": "byt dag",
+    "ends": "början / slut",
     "tide_views": "dags- / månads- / årsvy / sammansättning",
     "tide_views_no_year": "dags- / månadsvy",
     "tide_times": "vattenståndet den timmen",
@@ -354,7 +356,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "laddar…",
-    "hint": "mellanslag spela/paus · rulla/←→ steg · +/- zoom · dra för att flytta / wasd · c temp · W vind · t tema · S satellit · q avsluta",
+    "hint": "mellanslag spela/paus · rulla/←→ steg · +/- zoom · dra för att flytta / wasd · 1 temp · 2 vind · c tema · v satellit · q avsluta",
     "theme": "tema",
     "now": "nu",
     "near": "{dist} {unit} {dir} om {name}",
@@ -371,7 +373,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v vy · / sök · ? hjälp",
-    "hint_route": "D rutt · n rensa",
+    "hint_route": "r rutt · n rensa",
     "credit_terrain": "Terräng: {source}",
     "credit_lights": "Ljus: {source}",
     "credit_clouds": "Moln: {source}",
@@ -984,7 +986,7 @@ CLI = {
     "sky_fov_help": ("hur många grader av himlen skärmen spänner över, 6 till 236 (standard "
                      "110; zooma direkt med + och -)"),
     "sky_culture_help": ("{choices}\nRitar en annan traditions stjärnbilder och stjärnnamn i "
-                         "stället för IAU:s; t bläddrar mellan dem direkt. Standard: språkets "
+                         "stället för IAU:s; c bläddrar mellan dem direkt. Standard: språkets "
                          "egen himmel, om det har en; 'linecast culture' sparar ett val"),
 
     "radar_metric_help": ("metriska enheter: celsius, km/h (m/s på de språk som använder det), "
@@ -997,19 +999,19 @@ CLI = {
     "radar_layer_help": ("{choices}\nVad kartan visar: regn och snö från radar, eller "
                          "satellitmosaiken av moln timme för timme; S växlar mellan dem direkt. "
                          "Standard: radar"),
-    "radar_layers_help": ("{choices}\nOvanpå: temperaturen som färgton och vinden som pilar; c "
-                          "och W slår på och av dem direkt. Standard: ingen av dem"),
+    "radar_layers_help": ("{choices}\nOvanpå: temperaturen som färgton och vinden som pilar; 1 "
+                          "och 2 slår på och av dem direkt. Standard: ingen av dem"),
     "radar_source_help": ("librewxr, rainviewer eller iem (NEXRAD, bara USA): en källa för "
                           "bilderna i stället för den som valts för platsen, för att jämföra "
                           "vad var och en visar"),
 
     "maps_metric_help": "metriska enheter: kilometer och meter",
     "maps_imperial_help": "imperiska enheter: engelska mil och fot",
-    "maps_no_text_help": "dölj sidhuvud och sidfot (t växlar; L styr etiketter)",
+    "maps_no_text_help": "dölj sidhuvud och sidfot (t växlar; f styr etiketter)",
     "maps_zoom_help": ("breddgrader som visas uppifrån och ned (standard 0.05 i gatuvy, 4 i "
                        "terräng)"),
     "maps_view_help": ("en gatukarta, terrängrelief eller now: terränggloben med dagsljus och "
-                       "moln, som långsamt roterar med text och etiketter dolda (t, L, r "
+                       "moln, som långsamt roterar med text och etiketter dolda (t, f, mellanslag "
                        "växlar). Standard: street"),
     "maps_to_help": "rutt till en plats eller 'lat,lng' från startpunkten",
     "maps_from_help": "rutt från en plats eller 'lat,lng' (standard: din position)",

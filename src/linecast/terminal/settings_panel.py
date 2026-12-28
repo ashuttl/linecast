@@ -200,7 +200,7 @@ def choose(app, name, choice):
 
 def keep(name, choice):
     """Take a choice made with the view's own key, the moon's `c` or the
-    sky's `t`, so the panel shows it and can save it."""
+    sky's, so the panel shows it and can save it."""
     _config.SESSION[name] = choice or "none"
 
 

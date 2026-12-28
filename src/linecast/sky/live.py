@@ -51,7 +51,7 @@ FLY_EASE = 0.6            # seconds for a key to face somewhere
 PAN_EASE = 0.22           # seconds for a keyboard nudge to land
 PAN_FRACTION = 0.08       # fraction of the field of view per press
 ALT_MIN, ALT_MAX = -12.0, 90.0    # how far a drag may pull past the edges
-SPEEDS = (3600.0, 86400.0, 7 * 86400.0)   # p cycles through, then off
+SPEEDS = (3600.0, 86400.0, 7 * 86400.0)   # space cycles through, then off
 
 
 def _wrap(az):
@@ -456,12 +456,27 @@ class SkyApp(PlaceMenu, LiveApp):
         if action in ("far_fwd", "far_back"):
             self.minutes += DAY if action == "far_fwd" else -DAY
             return True
+        if action == "space":
+            self.play()
+            return True
         if action == "reset":
             with self._clock_lock:
                 self.minutes, self.played, self.speed = 0, 0.0, None
                 self._play_mark = None
             return True
         return False
+
+    def play(self):
+        """Space: play time forward, faster at each press, then stop."""
+        with self._clock_lock:
+            if self.speed is None:
+                self.speed = SPEEDS[0]
+            else:
+                i = SPEEDS.index(self.speed) + 1 if self.speed in SPEEDS else 0
+                self.speed = SPEEDS[i] if i < len(SPEEDS) else None
+            self._play_mark = time.monotonic() if self.speed is not None else None
+        if self.speed is not None:
+            self._ticker.start()
 
     def on_click(self, col, row):
         if self.search.open or self.picker.open:
@@ -492,19 +507,8 @@ class SkyApp(PlaceMenu, LiveApp):
             changed = cam.zoom(1.0 / ZOOM_STEP)
         elif key == "-":
             changed = cam.zoom(ZOOM_STEP)
-        elif key == "c":
+        elif key == "f":
             cam.figures = (cam.figures + 2) % 3   # 2 → 1 → 0 → 2
-            return True
-        elif key == "p":
-            with self._clock_lock:
-                if self.speed is None:
-                    self.speed = SPEEDS[0]
-                else:
-                    i = SPEEDS.index(self.speed) + 1 if self.speed in SPEEDS else 0
-                    self.speed = SPEEDS[i] if i < len(SPEEDS) else None
-                self._play_mark = time.monotonic() if self.speed is not None else None
-            if self.speed is not None:
-                self._ticker.start()
             return True
         elif key == "m":
             from datetime import timezone

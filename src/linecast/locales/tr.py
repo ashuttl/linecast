@@ -83,6 +83,8 @@ HELP = {
     "calendar": "disk / takvim görünümü",
     "months": "bir ay kaydır",
     "years": "bir yıl kaydır",
+    "days": "bir gün kaydır",
+    "ends": "başlangıç / son",
     "tide_views": "gün / ay / yıl / bileşim görünümü",
     "tide_views_no_year": "gün / ay görünümü",
     "tide_times": "o saatteki su seviyesi",
@@ -397,7 +399,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "yükleniyor…",
-    "hint": "boşluk oynat/duraklat · kaydırma/←→ adımla · +/- yakınlaştır · sürükle / wasd · c sıcaklık · W rüzgar · t tema · S uydu · q çık",
+    "hint": "boşluk oynat/duraklat · kaydırma/←→ adımla · +/- yakınlaştır · sürükle / wasd · 1 sıcaklık · 2 rüzgar · c tema · v uydu · q çık",
     "theme": "tema",
     "now": "şimdi",
     # "12 km NE of Paris" would put the genitive on the place name;
@@ -417,7 +419,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v görünüm · / ara · ? yardım",
-    "hint_route": "D yol tarifi · n temizle",
+    "hint_route": "r yol tarifi · n temizle",
     "credit_terrain": "Arazi: {source}",
     "credit_lights": "Işıklar: {source}",
     "credit_clouds": "Bulutlar: {source}",
@@ -1063,7 +1065,7 @@ CLI = {
     "sky_fov_help": ("ekranın bir ucundan öbürüne kaç derece gökyüzü, 6 ile 236 arası (varsayılan "
                      "110; canlı görünümde + ve - ile yakınlaştırın)"),
     "sky_culture_help": ("{choices}\nIAU takımyıldızları yerine başka bir geleneğin "
-                         "takımyıldızlarını ve yıldız adlarını çizer; t canlı görünümde aralarında "
+                         "takımyıldızlarını ve yıldız adlarını çizer; c canlı görünümde aralarında "
                          "geçer. Varsayılan: varsa dilinizin kendi gökyüzü; 'linecast culture' "
                          "birini kaydeder"),
 
@@ -1077,20 +1079,20 @@ CLI = {
                          "saatlik uydu mozaiği; S canlı görünümde aralarında geçer. Varsayılan: "
                          "radar"),
     "radar_layers_help": ("{choices}\nÜstüne eklenenler: renk tonu olarak sıcaklık, oklar olarak "
-                          "rüzgar; c ve W canlı görünümde açar/kapatır. Varsayılan: hiçbiri"),
+                          "rüzgar; 1 ve 2 canlı görünümde açar/kapatır. Varsayılan: hiçbiri"),
     "radar_source_help": ("librewxr, rainviewer veya iem (NEXRAD, yalnızca ABD): kareler için, yere "
                           "göre seçilen yerine tek bir kaynak; her birinin ne gösterdiğini "
                           "karşılaştırmak için"),
 
     "maps_metric_help": "metrik birimler: kilometre ve metre",
     "maps_imperial_help": "emperyal birimler: mil ve fit",
-    "maps_no_text_help": "üst ve alt bilgiyi gizle (t açar/kapatır; L etiketleri denetler)",
+    "maps_no_text_help": "üst ve alt bilgiyi gizle (t açar/kapatır; f etiketleri denetler)",
     "maps_zoom_help": ("yukarıdan aşağıya gösterilen enlem derecesi (varsayılan sokak görünümünde "
                        "0.05, arazide 4)"),
     # The choices beside their sense, since street and terrain are
     # typed as they are
     "maps_view_help": ("street (sokak haritası), terrain (arazi kabartması) ya da now: gün ışığı ve "
-                       "bulutlarla, metin ve etiketler gizli, yavaşça dönen arazi küresi (t, L, r "
+                       "bulutlarla, metin ve etiketler gizli, yavaşça dönen arazi küresi (t, f, boşluk "
                        "açar/kapatır). Varsayılan: street"),
     "maps_to_help": "başlangıç noktasından bir yere ya da 'lat,lng' noktasına rota",
     "maps_from_help": "bir yerden ya da 'lat,lng' noktasından rota (varsayılan: konumunuz)",

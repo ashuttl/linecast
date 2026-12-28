@@ -82,6 +82,8 @@ HELP = {
     "calendar": "vista disco / calendário",
     "months": "mudar de mês",
     "years": "mudar de ano",
+    "days": "mudar de dia",
+    "ends": "início / fim",
     "tide_views": "vista dia / mês / ano / composição",
     "tide_views_no_year": "vista dia / mês",
     "tide_times": "o nível da água nessa hora",
@@ -386,7 +388,7 @@ LOCATIONS = {
 
 RADAR = {
     "loading": "carregando…",
-    "hint": "espaço reproduzir/pausar · rolar/←→ passo · +/- zoom · arrastar para mover / wasd · c temp · W vento · t tema · S satélite · q sair",
+    "hint": "espaço reproduzir/pausar · rolar/←→ passo · +/- zoom · arrastar para mover / wasd · 1 temp · 2 vento · c tema · v satélite · q sair",
     "theme": "tema",
     "now": "agora",
     "near": "{dist} {unit} a {dir} de {name}",
@@ -403,7 +405,7 @@ RADAR = {
 
 MAPS = {
     "hint": "wasd · v vista · / buscar · ? ajuda",
-    "hint_route": "D rota · n limpar",
+    "hint_route": "r rota · n limpar",
     "credit_terrain": "Relevo: {source}",
     "credit_lights": "Luzes: {source}",
     "credit_clouds": "Nuvens: {source}",
@@ -1020,7 +1022,7 @@ CLI = {
     "sky_fov_help": ("quantos graus de céu cabem na largura da tela, de 6 a 236 (padrão 110; + e - "
                      "mudam o zoom na visualização)"),
     "sky_culture_help": ("{choices}\nDesenha as constelações e os nomes de estrelas de outra "
-                         "tradição no lugar dos da UAI; t alterna entre elas na visualização. "
+                         "tradição no lugar dos da UAI; c alterna entre elas na visualização. "
                          "Padrão: o céu do seu idioma, se houver; 'linecast culture' salva uma"),
 
     # radar --help
@@ -1035,7 +1037,7 @@ CLI = {
                          "horário de nuvens por satélite; S alterna entre eles na visualização. "
                          "Padrão: radar"),
     "radar_layers_help": ("{choices}\nCamadas sobrepostas: a temperatura como uma tonalidade e o "
-                          "vento como setas; c e W ligam e desligam cada uma na visualização. "
+                          "vento como setas; 1 e 2 ligam e desligam cada uma na visualização. "
                           "Padrão: nenhuma"),
     "radar_source_help": ("librewxr, rainviewer ou iem (NEXRAD, só EUA): uma única fonte para as "
                           "imagens, em vez da escolhida para o local, para comparar o que cada uma "
@@ -1044,12 +1046,12 @@ CLI = {
     # maps --help
     "maps_metric_help": "unidades métricas: quilômetros e metros",
     "maps_imperial_help": "unidades imperiais: milhas e pés",
-    "maps_no_text_help": "oculta o cabeçalho e o rodapé (t alterna; L controla os rótulos)",
+    "maps_no_text_help": "oculta o cabeçalho e o rodapé (t alterna; f controla os rótulos)",
     "maps_zoom_help": ("graus de latitude mostrados de cima a baixo (padrão 0.05 na visualização "
                        "de ruas, 4 na de relevo)"),
     "maps_view_help": ("street (um mapa de ruas), terrain (o relevo do terreno) ou now: o globo em "
                        "relevo com a luz do dia e as nuvens, girando devagar, sem texto nem "
-                       "rótulos (t, L, r alternam). Padrão: street"),
+                       "rótulos (t, f, espaço alternam). Padrão: street"),
     "maps_to_help": "rota até um lugar ou 'lat,lng' a partir da origem",
     "maps_from_help": "rota a partir de um lugar ou 'lat,lng' (padrão: a sua localização)",
     "maps_profile_help": "{choices}: como percorrer a rota (padrão car)",

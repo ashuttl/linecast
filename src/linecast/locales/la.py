@@ -113,6 +113,8 @@ HELP = {
     "calendar": "discus / calendarium",
     "months": "singulis mensibus move",
     "years": "singulis annis move",
+    "days": "singulis diebus move",
+    "ends": "initium / finis",
     # The makeup view is the tide's causes
     "tide_views": "dies / mensis / annus / causae",
     "tide_views_no_year": "dies / mensis",
@@ -503,8 +505,8 @@ LOCATIONS = {
 # eight points, and its names for them are the winds.
 RADAR = {
     "loading": "oneratur…",
-    "hint": ("spatium age/siste · rota/←→ gradus · +/- amplifica · trahe / wasd · c temp · "
-             "W ventus · t thema · S satelles · q exi"),
+    "hint": ("spatium age/siste · rota/←→ gradus · +/- amplifica · trahe / wasd · 1 temp · "
+             "2 ventus · c thema · v satelles · q exi"),
     "theme": "thema",
     "now": "nunc",
     "near": "{name}: {dist} {unit} ad {dir}",
@@ -523,7 +525,7 @@ RADAR = {
 # Map tiles are tesserae, the tiles of a mosaic
 MAPS = {
     "hint": "wasd · v conspectus · / quaere · ? auxilium",
-    "hint_route": "D iter · n dele",
+    "hint_route": "r iter · n dele",
     "credit_terrain": "Terra: {source}",
     "credit_lights": "Lumina: {source}",
     "credit_clouds": "Nubes: {source}",
@@ -1160,7 +1162,7 @@ CLI = {
     "sky_fov_help": ("quot gradus caeli fenestra in latitudinem complectatur, a 6 ad 236 "
                      "(praefinitum 110; + et - in conspectu vivo amplificant)"),
     "sky_culture_help": ("{choices}\nConstellationes et nomina stellarum alterius traditionis pro "
-                         "eis IAU pingit; t eas in conspectu vivo percurrit. Praefinitum: caelum "
+                         "eis IAU pingit; c eas in conspectu vivo percurrit. Praefinitum: caelum "
                          "linguae tuae, si quod habet; 'linecast culture' unam servat"),
 
     "radar_metric_help": ("unitates metricae: gradus Celsii, km/h (m/s in linguis quae eo "
@@ -1173,20 +1175,20 @@ CLI = {
     "radar_layer_help": ("{choices}\nQuid tabula ostendat: pluviam et nivem ex radar, vel "
                          "imaginem nubium horariam ex satellite; S inter eas in conspectu vivo "
                          "vertit. Praefinitum: radar"),
-    "radar_layers_help": ("{choices}\nAdduntur: temperatura ut color et ventus ut sagittae; c et "
-                          "W ea in conspectu vivo vertunt. Praefinitum: neutrum"),
+    "radar_layers_help": ("{choices}\nAdduntur: temperatura ut color et ventus ut sagittae; 1 et "
+                          "2 ea in conspectu vivo vertunt. Praefinitum: neutrum"),
     "radar_source_help": ("librewxr, rainviewer vel iem (NEXRAD, in Civitatibus Foederatis "
                           "tantum): unus fons imaginum, pro eo qui loco electus est, ut conferas "
                           "quid quisque ostendat"),
 
     "maps_metric_help": "unitates metricae: chiliometra et metra",
     "maps_imperial_help": "unitates imperiales: miliaria et pedes",
-    "maps_no_text_help": "caput et calcem cela (t vertit; L nomina regit)",
+    "maps_no_text_help": "caput et calcem cela (t vertit; f nomina regit)",
     "maps_zoom_help": ("gradus latitudinis a summo ad imum ostensi (praefinitum 0.05 in conspectu "
                        "viarum, 4 in terra)"),
     "maps_view_help": ("tabula viarum (street), forma terrae (terrain), vel now: globus terrae cum "
-                       "luce diei et nubibus, lente se vertens, textu et nominibus celatis (t, L, "
-                       "r vertunt). Praefinitum: street"),
+                       "luce diei et nubibus, lente se vertens, textu et nominibus celatis (t, f, "
+                       "spatium vertunt). Praefinitum: street"),
     "maps_to_help": "iter ad locum vel 'lat,lng' ab initio itineris",
     "maps_from_help": "iter a loco vel 'lat,lng' (praefinitum: locus tuus)",
     "maps_profile_help": "{choices}: quo modo iter fiat (praefinitum car)",

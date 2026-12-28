@@ -67,42 +67,51 @@ def wheel_code(cb):
 
 
 def _arrow(final):
-    """An arrow key's action: up and right go forward, down and left
-    back -- left and right the other way round in a view laid out from
-    the right, where time runs leftward."""
-    if _bidi.mirrored():
-        return {b'A': 'fwd', b'B': 'back', b'C': 'back', b'D': 'fwd'}.get(final)
-    return {b'A': 'fwd', b'B': 'back', b'C': 'fwd', b'D': 'back'}.get(final)
+    """The arrow key a sequence ending in *final* is, or None."""
+    return {b'A': 'up', b'B': 'down', b'C': 'right', b'D': 'left'}.get(final)
+
+
+# Home, End, Page Up and Page Down, by what comes after the CSI or SS3.
+# They do what g, G, ctrl-U and ctrl-D do.
+_PAGING = {b'H': 'first', b'F': 'last', b'1~': 'first', b'4~': 'last',
+           b'7~': 'first', b'8~': 'last', b'5~': 'far_fwd', b'6~': 'far_back'}
+
+
+def in_time(action):
+    """What an arrow does in a view of time: up and right go forward,
+    down and left back -- left and right the other way round in a view
+    laid out from the right, where time runs leftward.  Any other action
+    is itself."""
+    ahead, behind = ('left', 'right') if _bidi.mirrored() else ('right', 'left')
+    return {'up': 'fwd', 'down': 'back', ahead: 'fwd', behind: 'back'}.get(action, action)
 
 
 # The keys a view answers to outside a text field, byte to action; any
 # other byte is dropped.  A key a view handles and its help lists must be
-# here too, or it never reaches on_action.  A letter reads the same in
-# either case, except W, A, S, D and L: lower-case wasd and hjkl move,
-# and the shifted letters keep the view actions moving displaced.  G is
-# the other end from g.  H, J and K are left unbound: Urdu's layout has
-# ض on J, and a key the views use there would stop ض quitting for
-# Persian and Arabic (see terminal.keylayouts).  A digit is itself.
+# here too, or it never reaches on_action.
+#
+# Nothing but ? needs shift: a letter reads the same in either case, so
+# caps lock does no harm.  G is the exception, the other end from g, and
+# the End key does the same.  J is left unbound: Urdu's layout has ض on
+# it, and a key the views use there would stop ض quitting for Persian and
+# Arabic (see terminal.keylayouts).
+#
+# A key means one thing wherever it is used: p the places, v the next
+# view, c the view's list of choices, t the text, n now or home, f the
+# figures or features named and drawn, space whatever plays.  hjkl and
+# wasd move, and the digits are a map's layers, or in the sky the compass.
 KEYS = {
     b'q': 'quit', b'Q': 'quit',
     b'o': 'open', b'O': 'open',
-    b'n': 'reset', b'N': 'reset', b' ': 'reset',
+    b'n': 'reset', b'N': 'reset', b' ': 'space',
     b'+': 'key:+', b'=': 'key:+',
     b'-': 'key:-', b'_': 'key:-',
-    b't': 'key:t', b'T': 'key:t',
-    b'c': 'key:c', b'C': 'key:c',
-    b'w': 'key:w', b'a': 'key:a', b's': 'key:s', b'd': 'key:d',
-    b'W': 'key:W', b'A': 'key:A', b'S': 'key:S', b'D': 'key:D',
-    b'v': 'key:v', b'V': 'key:v',
-    b'p': 'key:p', b'P': 'key:p',
-    b'h': 'key:h', b'j': 'key:j', b'k': 'key:k', b'l': 'key:l',
-    b'L': 'key:L',
+    **{case.encode(): 'key:' + letter for letter in 'acdfhklmprstvwy'
+       for case in (letter, letter.upper())},
+    b'j': 'key:j',
     b'g': 'first', b'G': 'last',
     b'\x04': 'far_back', b'\x15': 'far_fwd',   # ctrl-D, ctrl-U
     b'\t': 'next',
-    b'm': 'key:m', b'M': 'key:m',
-    b'y': 'key:y', b'Y': 'key:y',
-    b'r': 'key:r', b'R': 'key:r',
     b'/': 'key:/', b'?': 'key:?', b',': 'key:,',
     b'\r': 'key:enter', b'\n': 'key:enter',
     **{digit.encode(): 'key:' + digit for digit in '0123456789'},
@@ -111,6 +120,9 @@ KEYS = {
 
 # The wasd key each home-row key stands for in a view that pans.
 PAN_KEYS = {'h': 'a', 'j': 's', 'k': 'w', 'l': 'd'}
+
+# The same for the arrows, in a view with no time for them to move.
+PAN_ARROWS = {'left': 'a', 'down': 's', 'up': 'w', 'right': 'd'}
 
 # The keys that move a timeline: for a view with none, to take them all.
 SCRUBS = ('fwd', 'back', 'far_fwd', 'far_back', 'first', 'last')
@@ -123,8 +135,8 @@ HALF_PAGE = 8
 def home_row(action):
     """The arrow a home-row key stands for, as vi has them: h, j, k and l
     are left, down, up and right.  Any other action is itself."""
-    final = {'key:h': b'D', 'key:j': b'B', 'key:k': b'A', 'key:l': b'C'}.get(action)
-    return action if final is None else _arrow(final)
+    return {'key:h': 'left', 'key:j': 'down',
+            'key:k': 'up', 'key:l': 'right'}.get(action, action)
 
 
 def list_row(action, sel, count):
@@ -133,9 +145,9 @@ def list_row(action, sel, count):
     to the first; half a page stops at the ends."""
     action = home_row(action)
     end = max(0, count - 1)
-    if action in ('fwd', 'prev'):    # 'fwd' is the up arrow
+    if action in ('up', 'fwd', 'prev'):       # 'fwd' is the wheel, turned up
         return (sel - 1) % (end + 1)
-    if action in ('back', 'next'):
+    if action in ('down', 'back', 'next'):
         return (sel + 1) % (end + 1)
     return {'first': 0, 'last': end,
             'far_fwd': max(0, sel - HALF_PAGE),
@@ -250,13 +262,13 @@ def _read_escape(fd):
             return 'ack'
         if final == b'Z':
             return 'prev'   # shift-Tab
-        return _arrow(final)
+        return _arrow(final) or _PAGING.get(bytes(seq))
 
     if b2 == b'O':
         # SS3 sequence (some terminals use for arrows)
         b3 = _read_byte_timeout(fd, 0.15)
         if b3 is not None:
-            return _arrow(b3)
+            return _arrow(b3) or _PAGING.get(b3)
     return 'escape'
 
 
