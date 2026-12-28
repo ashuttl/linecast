@@ -9,7 +9,7 @@ or panel over a frame.  The loop supports:
 - Immediate re-render on terminal resize
 - Frames paced to the terminal: the next waits until the last was read
 - Re-inking in place when the terminal's colour theme changes
-- Keyboard navigation (arrows, q to quit, n to reset)
+- Keyboard navigation (arrows or hjkl, q to quit, n to reset)
 - Mouse wheel scrubbing
 - Alert modal interaction (click to open, scroll to read, q/click to dismiss)
 
@@ -68,6 +68,8 @@ _ACK_FIRST_WAIT_S = 0.25
 # pointer had left the window: a view left open on the desk should not
 # keep a chip up because the pointer came to rest over it.
 _HOVER_IDLE_S = 7.0
+
+DAY = 1440   # minutes ctrl-D and ctrl-U move a timeline
 
 # An idle loop sleeps until something is due rather than waking ten times
 # a second to look: the theme's watch file is looked at this often, the
@@ -801,7 +803,7 @@ def live_loop(render_fn, interval=60, mouse=False, on_open=None, scroll_step=15,
               auto_play=False, play_interval=0.6, on_action=None, on_drag=None,
               intercept=None, play_gate=None, on_wheel=None, text_mode=None,
               on_click=None, help_panel=None, settings_panel=None, clamp_offset=None,
-              title=None):
+              title=None, pans=False):
     """Run render_fn() in a loop on the alternate screen buffer.
 
     render_fn: callable(offset_minutes=0) returning display_string, or
@@ -870,6 +872,8 @@ def live_loop(render_fn, interval=60, mouse=False, on_open=None, scroll_step=15,
                 It owns `?` and input while open, without changing the
                 view's state. Text fields still receive a literal
                 question mark.
+    pans: if True, h, j, k and l reach intercept and on_action as keys,
+          for a view that pans with them.  Otherwise they are the arrows.
     title: optional callable() returning the window title, asked after
            each render and sent to the terminal when it has changed.
            The terminal's own title is put back when the loop ends.
@@ -886,7 +890,8 @@ def live_loop(render_fn, interval=60, mouse=False, on_open=None, scroll_step=15,
               help_panel=help_panel, settings_panel=settings_panel,
               on_open=on_open, on_action=on_action,
               on_drag=on_drag, on_click=on_click, on_wheel=on_wheel,
-              intercept=intercept, text_mode=text_mode, title=title).run()
+              intercept=intercept, text_mode=text_mode, title=title,
+              pans=pans).run()
 
 
 class _LiveLoop:
@@ -906,13 +911,14 @@ class _LiveLoop:
     def __init__(self, render_fn, *, interval, mouse, scroll_step, clamp_offset,
                  auto_play, play_interval, play_gate, help_panel, on_open,
                  on_action, on_drag, on_click, on_wheel, intercept, text_mode,
-                 title=None, settings_panel=None):
+                 title=None, settings_panel=None, pans=False):
         self.render_fn = render_fn
         self.interval = interval
         self.mouse = mouse
         self.scroll_step = scroll_step
         self.clamp_offset = clamp_offset
         self.auto_play = auto_play
+        self.pans = pans
         self.play_interval = play_interval
         self.play_gate = play_gate
         # The panels that take the input while open; one is, at most
@@ -1169,17 +1175,17 @@ class _LiveLoop:
         hold the paint while more input is waiting."""
         return 'coalesce' if _term.wait_readable(self.term.fd, 0) else 'repaint'
 
-    def _scrub(self, step):
+    def _scrub(self, step, minutes=None):
         """An arrow or a wheel notch, `step` +1 forward or -1 back: a
-        frame of the animation, which pauses it, or scroll_step minutes
-        of time."""
+        frame of the animation, which pauses it, or *minutes* of time,
+        scroll_step unless given."""
         if self.auto_play:
             self.playing = False
             self.play_frame += step
         else:
             if self.clamp_offset is not None:
                 self.offset = self.clamp_offset(self.offset)
-            self.offset += step * self.scroll_step
+            self.offset += step * (self.scroll_step if minutes is None else minutes)
             if self.clamp_offset is not None:
                 self.offset = self.clamp_offset(self.offset)
 
@@ -1197,13 +1203,15 @@ class _LiveLoop:
         settings panel has the input while it is open; the rest goes to _on_key or, for the
         mouse, _on_mouse.
         """
-        from linecast.terminal.keys import read_key
+        from linecast.terminal.keys import home_row, read_key
         settings = self.settings_panel
         if any(panel.open for panel in self.panels):
             text = settings is not None and settings.typing()
         else:
             text = bool(self.text_mode is not None and self.text_mode())
         action = read_key(self.term.fd, text=text)
+        if not self.pans:
+            action = home_row(action)
         if isinstance(action, tuple) and action[0] == 'mouse' and _bidi.mirrored():
             # The view laid this frame out from the left and the pass
             # drew it from the right: the pointer goes back the same way
@@ -1259,6 +1267,15 @@ class _LiveLoop:
         elif action in ('fwd', 'back'):
             self._scrub(1 if action == 'fwd' else -1)
             return self._coalesce_or_repaint()  # rapid scrolling
+        elif action in ('far_fwd', 'far_back'):
+            if not self.auto_play:
+                self._scrub(1 if action == 'far_fwd' else -1, DAY)
+                return self._coalesce_or_repaint()
+        elif action in ('first', 'last'):
+            # Only a view with bounds has ends to go to
+            if self.clamp_offset is not None:
+                self.offset = self.clamp_offset(3660 * DAY * (1 if action == 'last' else -1))
+                return 'repaint'
         elif action == 'reset':
             if self.auto_play:
                 self.playing = not self.playing  # space = play/pause
@@ -1392,6 +1409,7 @@ class LiveApp:
     scroll_step = 15     # minutes per wheel notch or arrow, when scrubbing
     auto_play = False    # an animation loop rather than a time scrub
     play_interval = 0.6  # seconds per frame while playing
+    pans = False         # hjkl pan the view, rather than being the arrows
 
     HOOKS = ("on_action", "on_drag", "on_wheel", "intercept", "on_click",
              "on_open", "play_gate", "text_mode", "clamp_offset")
@@ -1677,7 +1695,7 @@ class LiveApp:
                       scroll_step=self.scroll_step, auto_play=self.auto_play,
                       play_interval=self.play_interval, help_panel=self.help_panel(),
                       settings_panel=self.settings_panel(),
-                      title=self._title_hook(), **self.hooks())
+                      title=self._title_hook(), pans=self.pans, **self.hooks())
         finally:
             self.clear_flash()
             self.stop()

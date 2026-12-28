@@ -1145,11 +1145,11 @@ CLI = {
 
     "maps_metric_help": "unedau metrig: cilometrau a metrau",
     "maps_imperial_help": "unedau imperial: milltiroedd a throedfeddi",
-    "maps_no_text_help": "cuddio'r pennyn a'r troedyn (mae t yn toglo; mae l yn rheoli'r labeli)",
+    "maps_no_text_help": "cuddio'r pennyn a'r troedyn (mae t yn toglo; mae L yn rheoli'r labeli)",
     "maps_zoom_help": ("graddau lledred o'r brig i'r gwaelod (rhagosodiad 0.05 yn y golwg "
                        "strydoedd, 4 yn y dirwedd)"),
     "maps_view_help": ("map strydoedd, tirwedd mewn cerfwedd, neu now: glôb y dirwedd gyda golau "
-                       "dydd a chymylau, yn troi'n araf heb destun na labeli (mae t, l, r yn "
+                       "dydd a chymylau, yn troi'n araf heb destun na labeli (mae t, L, r yn "
                        "toglo). Rhagosodiad: street"),
     "maps_to_help": "llwybr i le neu 'lat,lng' o'r man cychwyn",
     "maps_from_help": "llwybr o le neu 'lat,lng' (rhagosodiad: eich lleoliad chi)",

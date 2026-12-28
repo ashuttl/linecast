@@ -395,9 +395,9 @@ class SkySearch:
         elif action == "key:kill":
             self.query = ""
             self._update()
-        elif action == "back":
+        elif action in ("back", "next"):
             self._move(1)
-        elif action == "fwd":
+        elif action in ("fwd", "prev"):
             self._move(-1)
         elif isinstance(action, str) and action.startswith("char:"):
             self.query += action[5:]

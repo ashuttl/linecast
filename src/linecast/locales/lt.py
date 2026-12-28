@@ -1234,12 +1234,12 @@ CLI = {
 
     "maps_metric_help": "metriniai vienetai: kilometrai ir metrai",
     "maps_imperial_help": "imperiniai vienetai: mylios ir pėdos",
-    "maps_no_text_help": "slėpti antraštę ir poraštę (t perjungia; l valdo užrašus)",
+    "maps_no_text_help": "slėpti antraštę ir poraštę (t perjungia; L valdo užrašus)",
     "maps_zoom_help": ("kiek platumos laipsnių rodoma iš viršaus į apačią (numatytasis 0.05 "
                        "gatvių rodinyje, 4 reljefo)"),
     "maps_view_help": ("street (gatvių žemėlapis), terrain (reljefas) arba now: reljefo gaublys "
                        "su dienos šviesa ir debesimis, lėtai besisukantis, be teksto ir užrašų "
-                       "(t, l, r perjungia). Numatytasis: street"),
+                       "(t, L, r perjungia). Numatytasis: street"),
     "maps_to_help": "maršrutas iki vietos arba 'lat,lng' nuo pradžios taško",
     "maps_from_help": "maršrutas nuo vietos arba 'lat,lng' (numatytasis: jūsų vieta)",
     "maps_profile_help": "{choices}: kaip keliauti maršrutu (numatytasis car)",

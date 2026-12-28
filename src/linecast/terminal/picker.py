@@ -10,6 +10,7 @@ scrolls, keeping the highlight in view.
 
 from linecast.terminal import live as _live
 from linecast.terminal.color import bg, fg
+from linecast.terminal.keys import list_row
 from linecast.terminal.theme import surface_bg
 
 
@@ -63,10 +64,9 @@ class Picker:
                 self.start(current)
                 return True
             return False
-        if action == "fwd":
-            self.move(-1)
-        elif action == "back":
-            self.move(1)
+        row = list_row(action, self.sel, len(self.rows))
+        if row is not None:
+            self.move(row - self.sel)
         elif action in ("key:enter", self.key):
             self.value = self.rows[self.sel][0]
             self.close()

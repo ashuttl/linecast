@@ -997,11 +997,11 @@ CLI = {
 
     "maps_metric_help": "metrische eenheden: kilometers en meters",
     "maps_imperial_help": "imperiale eenheden: mijlen en voet",
-    "maps_no_text_help": "kop- en voettekst verbergen (t schakelt; l regelt de labels)",
+    "maps_no_text_help": "kop- en voettekst verbergen (t schakelt; L regelt de labels)",
     "maps_zoom_help": ("breedtegraden van boven naar onder (standaard 0.05 in de straatweergave, 4 "
                        "in terrein)"),
     "maps_view_help": ("een stratenkaart, terreinreliëf, of now: de terreinglobe met daglicht en "
-                       "wolken, langzaam draaiend, met tekst en labels verborgen (t, l, r "
+                       "wolken, langzaam draaiend, met tekst en labels verborgen (t, L, r "
                        "schakelen). Standaard: street"),
     "maps_to_help": "route naar een plaats of 'lat,lng' vanaf het vertrekpunt",
     "maps_from_help": "route vanaf een plaats of 'lat,lng' (standaard: je locatie)",

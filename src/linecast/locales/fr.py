@@ -1055,13 +1055,13 @@ CLI = {
 
     "maps_metric_help": "unités métriques\u00a0: kilomètres et mètres",
     "maps_imperial_help": "unités impériales\u00a0: miles et pieds",
-    "maps_no_text_help": "masquer l’en-tête et le pied de page (t bascule, l gère les étiquettes)",
+    "maps_no_text_help": "masquer l’en-tête et le pied de page (t bascule, L gère les étiquettes)",
     "maps_zoom_help": ("degrés de latitude affichés de haut en bas (par défaut 0.05 en vue plan, "
                        "4 en relief)"),
     # The choices' names added, since the French words are not them
     "maps_view_help": ("street (plan des rues), terrain (relief) ou now\u00a0: le globe en relief "
                        "avec le jour et les nuages, en lente rotation, texte et étiquettes "
-                       "masqués (t, l, r basculent). Par défaut\u00a0: street"),
+                       "masqués (t, L, r basculent). Par défaut\u00a0: street"),
     "maps_to_help": "itinéraire vers un lieu ou 'lat,lng' depuis le départ",
     "maps_from_help": "itinéraire depuis un lieu ou 'lat,lng' (par défaut\u00a0: votre position)",
     "maps_profile_help": "{choices}\u00a0: mode de déplacement (car par défaut)",

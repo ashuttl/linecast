@@ -209,7 +209,7 @@ The globe as it was when the gallery was refreshed, in daylight alone and with t
   <img src="../screenshots/maps-globe-clouds.png" width="49%" alt="the same globe with the hour's clouds">
 </p>
 
-The same two with the labels hidden by `l` and the text by `t`. The second is what `--view now` opens on, with the planet slowly turning.
+The same two with the labels hidden by `L` and the text by `t`. The second is what `--view now` opens on, with the planet slowly turning.
 
 <p>
   <img src="../screenshots/maps-globe-bare.png" width="49%" alt="the globe in daylight with no labels or text">

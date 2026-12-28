@@ -1084,13 +1084,13 @@ CLI = {
 
     "maps_metric_help": "metrik birimler: kilometre ve metre",
     "maps_imperial_help": "emperyal birimler: mil ve fit",
-    "maps_no_text_help": "üst ve alt bilgiyi gizle (t açar/kapatır; l etiketleri denetler)",
+    "maps_no_text_help": "üst ve alt bilgiyi gizle (t açar/kapatır; L etiketleri denetler)",
     "maps_zoom_help": ("yukarıdan aşağıya gösterilen enlem derecesi (varsayılan sokak görünümünde "
                        "0.05, arazide 4)"),
     # The choices beside their sense, since street and terrain are
     # typed as they are
     "maps_view_help": ("street (sokak haritası), terrain (arazi kabartması) ya da now: gün ışığı ve "
-                       "bulutlarla, metin ve etiketler gizli, yavaşça dönen arazi küresi (t, l, r "
+                       "bulutlarla, metin ve etiketler gizli, yavaşça dönen arazi küresi (t, L, r "
                        "açar/kapatır). Varsayılan: street"),
     "maps_to_help": "başlangıç noktasından bir yere ya da 'lat,lng' noktasına rota",
     "maps_from_help": "bir yerden ya da 'lat,lng' noktasından rota (varsayılan: konumunuz)",

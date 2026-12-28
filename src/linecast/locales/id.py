@@ -1009,13 +1009,13 @@ CLI = {
 
     "maps_metric_help": "satuan metrik: kilometer dan meter",
     "maps_imperial_help": "satuan imperial: mil dan kaki",
-    "maps_no_text_help": ("sembunyikan baris atas dan bawah (t: tampilkan/sembunyikan; l mengatur "
+    "maps_no_text_help": ("sembunyikan baris atas dan bawah (t: tampilkan/sembunyikan; L mengatur "
                           "label)"),
     "maps_zoom_help": ("derajat lintang yang ditampilkan dari atas ke bawah (bawaan 0.05 di "
                        "tampilan jalan, 4 di medan)"),
     "maps_view_help": ("peta jalan (street), relief medan (terrain), atau now: bola dunia medan "
                        "dengan siang hari dan awan, berputar perlahan dengan teks dan label "
-                       "tersembunyi (t, l, r menampilkannya). Bawaan: street"),
+                       "tersembunyi (t, L, r menampilkannya). Bawaan: street"),
     "maps_to_help": "rute ke suatu tempat atau 'lat,lng' dari titik awal",
     "maps_from_help": "rute dari suatu tempat atau 'lat,lng' (bawaan: lokasi Anda)",
     "maps_profile_help": "{choices}: cara menempuh rute (bawaan car)",

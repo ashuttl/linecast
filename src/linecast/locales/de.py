@@ -1008,11 +1008,11 @@ CLI = {
 
     "maps_metric_help": "metrische Einheiten: Kilometer und Meter",
     "maps_imperial_help": "imperiale Einheiten: Meilen und Fuß",
-    "maps_no_text_help": "Kopf- und Fußzeile ausblenden (t schaltet um; l steuert die Beschriftungen)",
+    "maps_no_text_help": "Kopf- und Fußzeile ausblenden (t schaltet um; L steuert die Beschriftungen)",
     "maps_zoom_help": ("Breitengrade von oben nach unten (Standard 0.05 in der Straßenansicht, 4 im "
                        "Gelände)"),
     "maps_view_help": ("eine Straßenkarte, Geländerelief oder now: der Geländeglobus mit Tageslicht "
-                       "und Wolken, langsam drehend, Text und Beschriftungen ausgeblendet (t, l, r "
+                       "und Wolken, langsam drehend, Text und Beschriftungen ausgeblendet (t, L, r "
                        "schalten um). Standard: street"),
     "maps_to_help": "Route zu einem Ort oder 'lat,lng' vom Startpunkt aus",
     "maps_from_help": "Route von einem Ort oder 'lat,lng' aus (Standard: der eigene Standort)",

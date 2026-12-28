@@ -1167,11 +1167,11 @@ CLI = {
 
     "maps_metric_help": "meetermõõdustik: kilomeetrid ja meetrid",
     "maps_imperial_help": "angloameerika ühikud: miilid ja jalad",
-    "maps_no_text_help": "peida päis ja jalus (t lülitab; l juhib silte)",
+    "maps_no_text_help": "peida päis ja jalus (t lülitab; L juhib silte)",
     "maps_zoom_help": ("ülevalt alla näidatavate laiuskraadide arv (vaikimisi tänavavaates "
                        "0.05, maastikul 4)"),
     "maps_view_help": ("tänavakaart, maastiku reljeef või now: aeglaselt pöörlev maakera "
-                       "päevavalguse ja pilvedega, tekst ja sildid peidetud (t, l, r lülitavad). "
+                       "päevavalguse ja pilvedega, tekst ja sildid peidetud (t, L, r lülitavad). "
                        "Vaikimisi: street"),
     "maps_to_help": "teekond lähtekohast kohani või punktini 'lat,lng'",
     "maps_from_help": "teekond kohast või punktist 'lat,lng' (vaikimisi: teie asukoht)",

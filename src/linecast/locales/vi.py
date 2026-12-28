@@ -1005,11 +1005,11 @@ CLI = {
 
     "maps_metric_help": "hệ mét: kilômét và mét",
     "maps_imperial_help": "hệ Anh: dặm và feet",
-    "maps_no_text_help": "ẩn phần đầu và phần cuối (t bật/tắt; l điều khiển nhãn)",
+    "maps_no_text_help": "ẩn phần đầu và phần cuối (t bật/tắt; L điều khiển nhãn)",
     "maps_zoom_help": ("số độ vĩ hiển thị từ trên xuống dưới (mặc định 0.05 ở chế độ đường phố, 4 "
                        "ở địa hình)"),
     "maps_view_help": ("bản đồ đường phố (street), địa hình nổi (terrain), hoặc now: quả địa cầu "
-                       "địa hình với ánh sáng ban ngày và mây, xoay chậm, ẩn chữ và nhãn (t, l, r "
+                       "địa hình với ánh sáng ban ngày và mây, xoay chậm, ẩn chữ và nhãn (t, L, r "
                        "bật/tắt). Mặc định: street"),
     "maps_to_help": "chỉ đường đến một địa điểm hoặc 'lat,lng' từ điểm đi",
     "maps_from_help": "chỉ đường từ một địa điểm hoặc 'lat,lng' (mặc định: vị trí của bạn)",

@@ -1005,11 +1005,11 @@ CLI = {
 
     "maps_metric_help": "metriske enheter: kilometer og meter",
     "maps_imperial_help": "imperiske enheter: miles og fot",
-    "maps_no_text_help": "skjul topp- og bunnlinjen (t slår av/på; l styrer etiketter)",
+    "maps_no_text_help": "skjul topp- og bunnlinjen (t slår av/på; L styrer etiketter)",
     "maps_zoom_help": ("breddegrader vist fra topp til bunn (standard 0.05 i gatevisning, 4 i "
                        "terreng)"),
     "maps_view_help": ("et gatekart, terrengrelieff eller now: terrengglobusen med dagslys og "
-                       "skyer, som roterer langsomt med tekst og etiketter skjult (t, l, r "
+                       "skyer, som roterer langsomt med tekst og etiketter skjult (t, L, r "
                        "slår av/på). Standard: street"),
     "maps_to_help": "rute til et sted eller 'lat,lng' fra startpunktet",
     "maps_from_help": "rute fra et sted eller 'lat,lng' (standard: din posisjon)",

@@ -1184,7 +1184,7 @@ CLI = {
 
     "maps_metric_help": "metrické jednotky: kilometre a metre",
     "maps_imperial_help": "imperiálne jednotky: míle a stopy",
-    "maps_no_text_help": "skryje hlavičku a pätu (prepína t; popisy ovláda l)",
+    "maps_no_text_help": "skryje hlavičku a pätu (prepína t; popisy ovláda L)",
     # The default is the value as typed, with its point
     "maps_zoom_help": ("koľko stupňov zemepisnej šírky vidno zhora nadol (predvolené 0.05 v mape "
                        "ulíc, 4 v teréne)"),
@@ -1192,7 +1192,7 @@ CLI = {
     # own words
     "maps_view_help": ("mapa ulíc (street), terénny reliéf (terrain), alebo now: terénny glóbus s "
                        "denným svetlom a oblačnosťou, pomaly sa otáčajúci, so skrytým textom a "
-                       "popismi (prepínajú t, l, r). Predvolené: street"),
+                       "popismi (prepínajú t, L, r). Predvolené: street"),
     "maps_to_help": "trasa na miesto alebo 'lat,lng' z východiskového bodu",
     "maps_from_help": "trasa z miesta alebo 'lat,lng' (predvolené: vaša poloha)",
     "maps_profile_help": "{choices}: spôsob dopravy na trase (predvolené car)",

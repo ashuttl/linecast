@@ -122,11 +122,11 @@ class SearchState:
         elif action == 'key:kill':
             self.query = ""
             self._arm(lat, lon, zoom, lang)
-        elif action == 'back':
+        elif action in ('back', 'next'):
             # live_loop's time-scrub names: 'back' is the down arrow,
             # and in a vertical list down must move down.
             self._move(1)
-        elif action == 'fwd':
+        elif action in ('fwd', 'prev'):
             self._move(-1)
         elif isinstance(action, str) and action.startswith('char:'):
             self.query += action[5:]
@@ -356,6 +356,26 @@ class RouteState:
             self.step = max(0, min(len(steps) - 1, self.step + delta))
         return steps[self.step]
 
+    def step_key(self, action):
+        """Move the focused step as *action* moves a list, and return
+        it.  False for a key that moves none."""
+        from linecast.terminal.keys import HALF_PAGE, home_row
+        action = home_row(action)
+        # live_loop's time-scrub names: 'back' is the down arrow, which
+        # walks down the list -- onward through the maneuvers.  Enter
+        # steps onward too.
+        delta = {'fwd': -1, 'prev': -1, 'back': 1, 'next': 1, 'key:enter': 1,
+                 'far_fwd': -HALF_PAGE, 'far_back': HALF_PAGE}.get(action)
+        if delta is not None:
+            return self.step_move(delta)
+        if action not in ('first', 'last'):
+            return False
+        steps = self.route.steps if self.route is not None else []
+        if not steps:
+            return None
+        self.step = 0 if action == 'first' else len(steps) - 1
+        return steps[self.step]
+
     def request(self):
         """Fetch off the loop: the client's own throttle sleeps, and it
         must never sleep in the keyboard thread."""
@@ -566,14 +586,14 @@ def directions_overlay(state, cols, rows, lang="en", home_label=""):
 # Every key that does something, in the order you learn them. The
 # shared panel adds the way out in its bottom border.
 HELP_KEYS = (
-    ("drag / wasd", 'help_pan'),
+    ("drag / wasd / hjkl", 'help_pan'),
     ("wheel", 'help_zoom_pointer'),
     ("hover", 'help_hover'),
     ("+ -", 'help_zoom'),
     ("n", 'help_reset'),
     None,
     ("v", 'help_view'),
-    ("l", 'help_labels'),
+    ("L", 'help_labels'),
     ("t", 'hide_text'),
     ("S c", 'help_sky'),
     ("r", 'help_spin'),

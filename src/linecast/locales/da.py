@@ -999,11 +999,11 @@ CLI = {
 
     "maps_metric_help": "metriske enheder: kilometer og meter",
     "maps_imperial_help": "imperiske enheder: miles og fod",
-    "maps_no_text_help": "skjul top- og bundlinjen (t slår til/fra; l styrer etiketter)",
+    "maps_no_text_help": "skjul top- og bundlinjen (t slår til/fra; L styrer etiketter)",
     "maps_zoom_help": ("breddegrader vist fra top til bund (standard 0.05 i gadevisning, 4 i "
                        "terræn)"),
     "maps_view_help": ("et gadekort, terrænrelief eller now: terrænglobussen med dagslys og "
-                       "skyer, der langsomt drejer, med tekst og etiketter skjult (t, l, r "
+                       "skyer, der langsomt drejer, med tekst og etiketter skjult (t, L, r "
                        "slår til/fra). Standard: street"),
     "maps_to_help": "rute til et sted eller 'lat,lng' fra startpunktet",
     "maps_from_help": "rute fra et sted eller 'lat,lng' (standard: din position)",

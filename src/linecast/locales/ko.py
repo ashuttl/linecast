@@ -1048,10 +1048,10 @@ CLI = {
     # maps --help
     "maps_metric_help": "미터법: 킬로미터와 미터",
     "maps_imperial_help": "야드파운드법: 마일과 피트",
-    "maps_no_text_help": "머리말과 꼬리말 숨기기 (t로 전환, l로 라벨 조절)",
+    "maps_no_text_help": "머리말과 꼬리말 숨기기 (t로 전환, L로 라벨 조절)",
     "maps_zoom_help": "위아래로 보여 줄 위도 범위 (도, 기본값: 거리 보기 0.05, 지형 보기 4)",
     "maps_view_help": ("street는 거리 지도, terrain은 지형 기복, now는 낮과 밤, 구름을 담은 지형 "
-                       "지구본을 글자와 라벨 없이 천천히 돌리는 보기 (t, l, r로 전환). 기본값: "
+                       "지구본을 글자와 라벨 없이 천천히 돌리는 보기 (t, L, r로 전환). 기본값: "
                        "street"),
     "maps_to_help": "출발지에서 장소 또는 'lat,lng'까지의 경로",
     "maps_from_help": "장소 또는 'lat,lng'에서 출발하는 경로 (기본값: 현재 위치)",

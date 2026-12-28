@@ -1020,10 +1020,10 @@ CLI = {
     # maps --help
     "maps_metric_help": "メートル法：キロメートルとメートル",
     "maps_imperial_help": "ヤード・ポンド法：マイルとフィート",
-    "maps_no_text_help": "ヘッダーとフッターを隠す（tで切り替え、lでラベルを操作）",
+    "maps_no_text_help": "ヘッダーとフッターを隠す（tで切り替え、Lでラベルを操作）",
     "maps_zoom_help": "上下に表示する緯度の幅（度、既定は街路表示で 0.05、地形表示で 4）",
     "maps_view_help": ("street は街路地図、terrain は地形の起伏、now は昼夜と雲を映した地形の"
-                       "地球儀を、文字とラベルを隠してゆっくり回す表示（t、l、rで切り替え）。"
+                       "地球儀を、文字とラベルを隠してゆっくり回す表示（t、L、rで切り替え）。"
                        "既定：street"),
     "maps_to_help": "出発地から、地名または 'lat,lng' までの経路",
     "maps_from_help": "地名または 'lat,lng' からの経路（既定：現在地）",

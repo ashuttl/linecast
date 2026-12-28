@@ -1181,11 +1181,11 @@ CLI = {
 
     "maps_metric_help": "unitates metricae: chiliometra et metra",
     "maps_imperial_help": "unitates imperiales: miliaria et pedes",
-    "maps_no_text_help": "caput et calcem cela (t vertit; l nomina regit)",
+    "maps_no_text_help": "caput et calcem cela (t vertit; L nomina regit)",
     "maps_zoom_help": ("gradus latitudinis a summo ad imum ostensi (praefinitum 0.05 in conspectu "
                        "viarum, 4 in terra)"),
     "maps_view_help": ("tabula viarum (street), forma terrae (terrain), vel now: globus terrae cum "
-                       "luce diei et nubibus, lente se vertens, textu et nominibus celatis (t, l, "
+                       "luce diei et nubibus, lente se vertens, textu et nominibus celatis (t, L, "
                        "r vertunt). Praefinitum: street"),
     "maps_to_help": "iter ad locum vel 'lat,lng' ab initio itineris",
     "maps_from_help": "iter a loco vel 'lat,lng' (praefinitum: locus tuus)",

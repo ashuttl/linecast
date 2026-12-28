@@ -469,7 +469,7 @@ class TestLocations:
         return Result(name, "Australia", lat, lon, "city")
 
     def test_l_and_slash_open_the_menu_and_it_takes_the_keys(self, app):
-        assert app.on_action('l') and app.locations.open
+        assert app.on_action('L') and app.locations.open
         assert app.intercept('key:t') is True      # not the theme picker's
         assert not app.picker.is_open
         assert app.intercept('escape') is True and not app.locations.active
@@ -531,7 +531,7 @@ class TestLocations:
 
     def test_the_map_stays_put_under_the_menu(self, app):
         centre = (app.lat, app.lon)
-        app.on_action('l')
+        app.on_action('L')
         assert app.on_drag(5, 3, True) is False
         assert app.on_wheel(1, 10, 10) is True     # the menu's highlight
         assert (app.lat, app.lon) == centre
@@ -539,7 +539,7 @@ class TestLocations:
     def test_a_menu_opened_over_a_drag_ends_it(self, app):
         app.on_drag(3, 1, False)
         centre = (app.lat, app.lon)
-        app.on_action('l')
+        app.on_action('L')
         assert app.on_drag(6, 2, False) is True   # the drag's last frame
         assert not app.moving and (app.lat, app.lon) == centre
         assert app.on_drag(6, 2, True) is False
@@ -552,7 +552,7 @@ class TestLocations:
         monkeypatch.setattr(_radar_live, "render_radar",
                             lambda *a, **k: seen.append(k) or ("f", False))
         app.render(mouse_pos=(4, 4))
-        app.on_action('l')
+        app.on_action('L')
         app.render(mouse_pos=(4, 4))
         assert [k["mouse_pos"] for k in seen] == [(4, 4), None]
         assert seen[0]["menu"] == "" and "Add location" in seen[1]["menu"]

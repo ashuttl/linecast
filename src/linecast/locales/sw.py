@@ -1128,14 +1128,14 @@ CLI = {
 
     "maps_metric_help": "vipimo vya kimetriki: kilomita na mita",
     "maps_imperial_help": "vipimo vya kiingereza: maili na futi",
-    "maps_no_text_help": "ficha sehemu ya juu na ya chini (t hubadili; l hudhibiti majina)",
+    "maps_no_text_help": "ficha sehemu ya juu na ya chini (t hubadili; L hudhibiti majina)",
     "maps_zoom_help": ("nyuzi za latitudo zinazoonyeshwa kutoka juu hadi chini (chaguomsingi 0.05 "
                        "kwa mitaa, 4 kwa mandhari)"),
     # The choices beside their sense, since street and terrain are
     # typed as they are
     "maps_view_help": ("street (ramani ya mitaa), terrain (mandhari ya ardhi) au now: dunia ya "
                        "mandhari yenye mwanga wa mchana na mawingu, ikizunguka polepole huku "
-                       "maandishi na majina yamefichwa (t, l, r hubadili). Chaguomsingi: street"),
+                       "maandishi na majina yamefichwa (t, L, r hubadili). Chaguomsingi: street"),
     "maps_to_help": "njia kwenda mahali au 'lat,lng' kutoka mwanzo",
     "maps_from_help": "njia kutoka mahali au 'lat,lng' (chaguomsingi: eneo lako)",
     "maps_profile_help": "{choices}: namna ya kusafiri njiani (chaguomsingi car)",

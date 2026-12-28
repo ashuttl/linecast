@@ -1085,11 +1085,11 @@ CLI = {
 
     "maps_metric_help": "metriset yksiköt: kilometrit ja metrit",
     "maps_imperial_help": "angloamerikkalaiset yksiköt: mailit ja jalat",
-    "maps_no_text_help": "piilota ylä- ja alatunniste (t vaihtaa; l ohjaa nimiöitä)",
+    "maps_no_text_help": "piilota ylä- ja alatunniste (t vaihtaa; L ohjaa nimiöitä)",
     "maps_zoom_help": ("näytettävien leveysasteiden määrä ylhäältä alas (oletus katukartassa "
                        "0.05, maastossa 4)"),
     "maps_view_help": ("katukartta, maaston korkokuva tai now: hitaasti pyörivä maapallo "
-                       "päivänvalon ja pilvien kera, tekstit ja nimiöt piilotettuina (t, l, r "
+                       "päivänvalon ja pilvien kera, tekstit ja nimiöt piilotettuina (t, L, r "
                        "vaihtavat). Oletus: street"),
     "maps_to_help": "reitti lähtöpaikasta paikkaan tai pisteeseen 'lat,lng'",
     "maps_from_help": "reitti paikasta tai pisteestä 'lat,lng' (oletus: oma sijaintisi)",

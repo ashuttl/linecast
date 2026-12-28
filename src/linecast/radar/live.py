@@ -15,6 +15,7 @@ from linecast.radar import frames as _frames
 from linecast.radar import sources as _sources
 from linecast.terminal.framebuffer import get_terminal_size
 from linecast._geo import wrap_lon
+from linecast.terminal.keys import PAN_KEYS
 from linecast.terminal.live import LiveApp, nudge, print_frame, window_title
 from linecast.radar.frames import N_FRAMES, _sat_timeline
 from linecast.radar.i18n import rs
@@ -66,6 +67,7 @@ class RadarApp(LocationMenu, LiveApp):
     mouse = True
     auto_play = True
     play_interval = 0.2     # animation frame rate (~5 fps)
+    pans = True
 
     help_view = 'radar'
 
@@ -170,6 +172,7 @@ class RadarApp(LocationMenu, LiveApp):
     def on_action(self, key):
         if super().on_action(key):
             return True
+        key = PAN_KEYS.get(key, key)
         if key in ('w', 'a', 's', 'd'):
             cols, rows = get_terminal_size()
             gw, hc = max(20, cols), max(8, rows - 2)

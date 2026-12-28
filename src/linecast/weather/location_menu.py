@@ -133,7 +133,7 @@ class LocationMenu:
         """The menu's keys, at the top of the help panel, in the menu's
         own words."""
         lang = self.runtime.lang
-        return [('l', _help_case(ls('locations', lang), lang)),
+        return [('L', _help_case(ls('locations', lang), lang)),
                 ('/', _help_case(ls('add', lang), lang))]
 
     def setting_taken(self, name):
@@ -174,7 +174,7 @@ class LocationMenu:
         return False
 
     def on_action(self, key):
-        if key == "l":
+        if key == "L":
             self.locations.start()
             return True
         if key == "/":

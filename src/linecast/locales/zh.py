@@ -991,10 +991,10 @@ CLI = {
 
     "maps_metric_help": "公制单位：公里和米",
     "maps_imperial_help": "英制单位：英里和英尺",
-    "maps_no_text_help": "隐藏页眉和页脚（t 切换；l 控制标签）",
+    "maps_no_text_help": "隐藏页眉和页脚（t 切换；L 控制标签）",
     "maps_zoom_help": "从上到下显示的纬度范围，以度为单位（街道视图默认 0.05，地形视图默认 4）",
     "maps_view_help": ("street 为街道地图，terrain 为地形晕渲，now 为带昼夜和云层、"
-                       "缓慢旋转的地形地球仪，隐藏文字和标签（t、l、r 切换）。默认：street"),
+                       "缓慢旋转的地形地球仪，隐藏文字和标签（t、L、r 切换）。默认：street"),
     "maps_to_help": "从起点到某个地点或 'lat,lng' 的路线",
     "maps_from_help": "从某个地点或 'lat,lng' 出发的路线（默认：你的位置）",
     "maps_profile_help": "{choices}：路线的出行方式（默认 car）",

@@ -1025,12 +1025,12 @@ CLI = {
 
     "maps_metric_help": "unități metrice: kilometri și metri",
     "maps_imperial_help": "unități imperiale: mile și picioare",
-    "maps_no_text_help": "ascunde antetul și subsolul (t comută; l controlează etichetele)",
+    "maps_no_text_help": "ascunde antetul și subsolul (t comută; L controlează etichetele)",
     "maps_zoom_help": ("grade de latitudine afișate de sus până jos (implicit 0.05 în vederea "
                        "stradală, 4 pentru relief)"),
     "maps_view_help": ("o hartă stradală (street), relieful (terrain) sau now: globul cu relief, "
                        "lumina zilei și norii, rotindu-se încet, cu textul și etichetele ascunse "
-                       "(t, l, r comută). Implicit: street"),
+                       "(t, L, r comută). Implicit: street"),
     "maps_to_help": "traseu până la un loc sau 'lat,lng', de la punctul de plecare",
     "maps_from_help": "traseu de la un loc sau 'lat,lng' (implicit: locația curentă)",
     "maps_profile_help": "{choices}: modul de deplasare pe traseu (implicit car)",

@@ -1553,12 +1553,12 @@ CLI = {
     # maps --help.  t, l and r are keys in the live view.
     "maps_metric_help": "metric units: kilometers and meters",
     "maps_imperial_help": "imperial units: miles and feet",
-    "maps_no_text_help": "hide the header and footer (t toggles; l controls labels)",
+    "maps_no_text_help": "hide the header and footer (t toggles; L controls labels)",
     "maps_zoom_help": ("degrees of latitude shown top-to-bottom (default 0.05 in street view, "
                        "4 in terrain)"),
     # street, terrain and now are the choices, typed as they are.
     "maps_view_help": ("a street map, terrain relief, or now: the terrain globe with daylight "
-                       "and clouds, slowly rotating with text and labels hidden (t, l, r "
+                       "and clouds, slowly rotating with text and labels hidden (t, L, r "
                        "toggle). Default: street"),
     "maps_to_help": "route to a place or 'lat,lng' from the origin",
     "maps_from_help": "route from a place or 'lat,lng' (default: your location)",

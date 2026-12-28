@@ -1175,7 +1175,7 @@ CLI = {
 
     "maps_metric_help": "metričke jedinice: kilometri i metri",
     "maps_imperial_help": "imperijalne jedinice: milje i stope",
-    "maps_no_text_help": "skriva zaglavlje i podnožje (t prebacuje; l upravlja oznakama)",
+    "maps_no_text_help": "skriva zaglavlje i podnožje (t prebacuje; L upravlja oznakama)",
     # The default is the value as typed, with its point
     "maps_zoom_help": ("koliko stupnjeva geografske širine stane od vrha do dna (zadano 0.05 u "
                        "karti ulica, 4 u reljefu)"),
@@ -1183,7 +1183,7 @@ CLI = {
     # own words
     "maps_view_help": ("karta ulica (street), reljef (terrain) ili now: reljefni globus s dnevnim "
                        "svjetlom i oblacima, koji se polako okreće, sa skrivenim tekstom i "
-                       "oznakama (t, l, r prebacuju). Zadano: street"),
+                       "oznakama (t, L, r prebacuju). Zadano: street"),
     "maps_to_help": "ruta do mjesta ili 'lat,lng' od polazišta",
     "maps_from_help": "ruta od mjesta ili 'lat,lng' (zadano: vaša lokacija)",
     "maps_profile_help": "{choices}: način putovanja na ruti (zadano car)",

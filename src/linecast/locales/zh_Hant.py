@@ -989,10 +989,10 @@ CLI = {
 
     "maps_metric_help": "公制單位：公里和公尺",
     "maps_imperial_help": "英制單位：英里和英尺",
-    "maps_no_text_help": "隱藏頁首和頁尾（t 切換；l 控制標籤）",
+    "maps_no_text_help": "隱藏頁首和頁尾（t 切換；L 控制標籤）",
     "maps_zoom_help": "由上到下顯示的緯度範圍，以度為單位（街道檢視預設 0.05，地形檢視預設 4）",
     "maps_view_help": ("street 為街道地圖，terrain 為地形陰影，now 為帶晝夜和雲層、"
-                       "緩慢旋轉的地形地球儀，隱藏文字和標籤（t、l、r 切換）。預設：street"),
+                       "緩慢旋轉的地形地球儀，隱藏文字和標籤（t、L、r 切換）。預設：street"),
     "maps_to_help": "從起點到某個地點或 'lat,lng' 的路線",
     "maps_from_help": "從某個地點或 'lat,lng' 出發的路線（預設：你的位置）",
     "maps_profile_help": "{choices}：路線的交通方式（預設 car）",

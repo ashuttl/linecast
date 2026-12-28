@@ -18,7 +18,7 @@ from linecast._log import log_failure
 from linecast._runtime import run_flag
 from linecast.astro.hours import resolve_hours, system_of
 from linecast.terminal.framebuffer import get_terminal_size
-from linecast.terminal.live import LiveApp, nudge, window_title
+from linecast.terminal.live import DAY, LiveApp, nudge, window_title
 from linecast.terminal.textwidth import visible_len
 from linecast.sunshine.solar import day_offset
 from linecast.sunshine.i18n import clock_label
@@ -160,6 +160,10 @@ class SunshineApp(PlaceMenu, LiveApp):
             return self.step(1)
         if action == "back":
             return self.step(-1)
+        if action in ("far_fwd", "far_back"):
+            if not self.year:
+                self.minutes += DAY if action == "far_fwd" else -DAY
+            return True
         if action == "reset":
             self.minutes = 0
             return True

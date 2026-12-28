@@ -1202,11 +1202,11 @@ CLI = {
     # maps --help
     "maps_metric_help": "metriskās mērvienības: kilometri un metri",
     "maps_imperial_help": "imperiālās mērvienības: jūdzes un pēdas",
-    "maps_no_text_help": "paslēpt galveni un kājeni (t pārslēdz; l pārvalda uzrakstus)",
+    "maps_no_text_help": "paslēpt galveni un kājeni (t pārslēdz; L pārvalda uzrakstus)",
     "maps_zoom_help": ("parādītie platuma grādi no augšas līdz apakšai (noklusējums 0.05 ielu "
                        "skatā, 4 reljefa skatā)"),
     "maps_view_help": ("ielu karte, reljefs vai now: reljefa globuss ar dienasgaismu un "
-                       "mākoņiem, kas lēni griežas, bez teksta un uzrakstiem (t, l, r pārslēdz). "
+                       "mākoņiem, kas lēni griežas, bez teksta un uzrakstiem (t, L, r pārslēdz). "
                        "Noklusējums: street"),
     "maps_to_help": "maršruts uz vietu vai 'lat,lng' no sākumpunkta",
     "maps_from_help": "maršruts no vietas vai 'lat,lng' (noklusējums: jūsu atrašanās vieta)",

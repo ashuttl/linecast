@@ -16,6 +16,7 @@ import time as _t
 
 from linecast import _config
 from linecast.terminal import live as _live
+from linecast.terminal.keys import SCRUBS
 from linecast.terminal.textwidth import visible_len
 from linecast.terminal.framebuffer import get_terminal_size
 from linecast._i18n import GEOCODER_UNTRANSLATED
@@ -485,12 +486,17 @@ class WeatherApp(LocationMenu, _live.LiveApp):
         if self.month_view:
             if action in ("fwd", "back"):
                 return self._step_month(1 if action == "fwd" else -1)
+            if action in ("far_fwd", "far_back"):
+                return self._step_month(12 if action == "far_fwd" else -12)
+            if action in ("first", "last"):
+                # more months than there are, stopped at the first or last
+                return self._step_month(9999 if action == "last" else -9999)
             if action == "reset":
                 self.months = 0
                 return True
         # The year view scrubs nothing; the arrows would move the
         # forecast behind it.
-        return self.year_view and action in ("fwd", "back")
+        return self.year_view and action in SCRUBS
 
     def on_wheel(self, direction, col, row):
         if self.month_view and not self.locations.active:

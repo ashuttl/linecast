@@ -1076,7 +1076,7 @@ CLI = {
 
     "maps_metric_help": "jednostki metryczne: kilometry i metry",
     "maps_imperial_help": "jednostki imperialne: mile i stopy",
-    "maps_no_text_help": "ukrywa nagłówek i stopkę (przełącza t; etykietami steruje l)",
+    "maps_no_text_help": "ukrywa nagłówek i stopkę (przełącza t; etykietami steruje L)",
     # The default is the value as typed, with its point
     "maps_zoom_help": ("ile stopni szerokości geograficznej widać od góry do dołu (domyślnie 0.05 "
                        "w widoku ulic, 4 w terenie)"),
@@ -1084,7 +1084,7 @@ CLI = {
     # own words
     "maps_view_help": ("mapa ulic (street), rzeźba terenu (terrain) lub now: globus z terenem, "
                        "światłem dnia i chmurami, powoli obracający się, z ukrytym tekstem i "
-                       "etykietami (przełączają t, l, r). Domyślnie: street"),
+                       "etykietami (przełączają t, L, r). Domyślnie: street"),
     "maps_to_help": "trasa do miejsca lub 'lat,lng' z punktu startowego",
     "maps_from_help": "trasa z miejsca lub 'lat,lng' (domyślnie: twoja lokalizacja)",
     "maps_profile_help": "{choices}: sposób podróży (domyślnie car)",

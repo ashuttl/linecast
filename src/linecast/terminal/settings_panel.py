@@ -21,6 +21,7 @@ from linecast.cli_i18n import cs, ds
 from linecast.terminal import live as _live
 from linecast.terminal.color import bg, fg
 from linecast.terminal.help_i18n import hs
+from linecast.terminal.keys import list_row
 from linecast.terminal.textwidth import fit, pad, visible_len
 from linecast.terminal.theme import surface_bg
 
@@ -309,8 +310,8 @@ class SettingsPanel:
             return True
         if isinstance(action, tuple):
             self._mouse(*action[1:])
-        elif action in ("fwd", "back"):
-            self._move(-1 if action == "fwd" else 1)
+        elif (row := list_row(action, self.sel, len(self.rows()))) is not None:
+            self.sel = row
         elif action == "key:enter":
             self._enter()
         elif action == "escape" and self.name is not None:

@@ -1027,13 +1027,13 @@ CLI = {
 
     "maps_metric_help": "unità metriche: chilometri e metri",
     "maps_imperial_help": "unità imperiali: miglia e piedi",
-    "maps_no_text_help": "nascondi intestazione e piè di pagina (t alterna; l gestisce le etichette)",
+    "maps_no_text_help": "nascondi intestazione e piè di pagina (t alterna; L gestisce le etichette)",
     "maps_zoom_help": ("gradi di latitudine mostrati dall’alto in basso (predefinito 0.05 nella "
                        "vista stradale, 4 nel rilievo)"),
     # The choices' names added, since the Italian words are not them
     "maps_view_help": ("street (mappa stradale), terrain (rilievo) o now: il globo in rilievo "
                        "con luce del giorno e nuvole, in lenta rotazione, con testo ed etichette "
-                       "nascosti (t, l, r li alternano). Predefinito: street"),
+                       "nascosti (t, L, r li alternano). Predefinito: street"),
     "maps_to_help": "percorso verso un luogo o 'lat,lng' dalla partenza",
     "maps_from_help": "percorso da un luogo o 'lat,lng' (predefinito: la tua posizione)",
     "maps_profile_help": "{choices}: come percorrere l’itinerario (predefinito car)",

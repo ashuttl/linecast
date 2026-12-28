@@ -1168,12 +1168,12 @@ CLI = {
 
     "maps_metric_help": "aonaid mhéadracha: ciliméadair agus méadair",
     "maps_imperial_help": "aonaid impiriúla: mílte agus troithe",
-    "maps_no_text_help": "folaigh an ceanntásc agus an buntásc (scoránaíonn t iad; rialaíonn l na lipéid)",
+    "maps_no_text_help": "folaigh an ceanntásc agus an buntásc (scoránaíonn t iad; rialaíonn L na lipéid)",
     "maps_zoom_help": ("céimeanna domhanleithid ó bharr go bun (réamhshocrú 0.05 san amharc "
                        "sráide, 4 sa tír-raon)"),
     "maps_view_help": ("léarscáil sráide, faoiseamh tír-raoin, nó now: cruinne an tír-raoin le "
                        "solas an lae agus scamaill, ag casadh go mall gan téacs ná lipéid "
-                       "(scoránaíonn t, l, r iad). Réamhshocrú: street"),
+                       "(scoránaíonn t, L, r iad). Réamhshocrú: street"),
     "maps_to_help": "bealach chuig áit nó 'lat,lng' ón bpointe tosaigh",
     "maps_from_help": "bealach ó áit nó 'lat,lng' (réamhshocrú: do shuíomh)",
     "maps_profile_help": "{choices}: conas an bealach a thaisteal (réamhshocrú car)",

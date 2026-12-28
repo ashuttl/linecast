@@ -1141,12 +1141,12 @@ CLI = {
     # maps --help
     "maps_metric_help": "metric na yunit: kilometro at metro",
     "maps_imperial_help": "imperial na yunit: milya at talampakan",
-    "maps_no_text_help": "itago ang header at footer (pinapalitan ng t; kinokontrol ng l ang mga label)",
+    "maps_no_text_help": "itago ang header at footer (pinapalitan ng t; kinokontrol ng L ang mga label)",
     "maps_zoom_help": ("digri ng latitud mula itaas hanggang ibaba (default 0.05 sa street view, "
                        "4 sa terrain)"),
     "maps_view_help": ("mapa ng kalye (street), relief ng anyong-lupa (terrain), o now: ang globo "
                        "ng anyong-lupa na may liwanag ng araw at ulap, dahan-dahang umiikot nang "
-                       "nakatago ang teksto at label (pinapalitan ng t, l, r). Default: street"),
+                       "nakatago ang teksto at label (pinapalitan ng t, L, r). Default: street"),
     "maps_to_help": "ruta papunta sa isang lugar o 'lat,lng' mula sa pinagmulan",
     "maps_from_help": "ruta mula sa isang lugar o 'lat,lng' (default: ang lokasyon mo)",
     "maps_profile_help": "{choices}: paano babagtasin ang ruta (default car)",

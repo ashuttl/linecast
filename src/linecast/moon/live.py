@@ -29,7 +29,7 @@ from linecast.terminal.settings_panel import keep
 from linecast.terminal import bidi as _bidi
 from linecast.terminal.framebuffer import get_terminal_size
 from linecast.terminal.textwidth import fit
-from linecast.terminal.live import LiveApp, nudge, window_title
+from linecast.terminal.live import DAY, LiveApp, nudge, window_title
 from linecast.weather.location_menu import PlaceMenu
 
 
@@ -193,6 +193,14 @@ class MoonApp(PlaceMenu, LiveApp):
             self.minutes += self.scroll_step * n
         return True
 
+    def leap(self, n):
+        """n years of the calendar, or n days of the disc."""
+        if self.month:
+            self.months += 12 * n
+        else:
+            self.minutes += DAY * n
+        return True
+
     def intercept(self, action):
         if super().intercept(action):
             return True
@@ -205,6 +213,8 @@ class MoonApp(PlaceMenu, LiveApp):
             return self.step(1)
         if action == "back":
             return self.step(-1)
+        if action in ("far_fwd", "far_back"):
+            return self.leap(1 if action == "far_fwd" else -1)
         if action == "reset":
             if self.month:
                 self.months = 0

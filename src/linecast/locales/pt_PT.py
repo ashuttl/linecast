@@ -247,7 +247,7 @@ CLI = {
                        "ruas, 4 na de relevo)"),
     "maps_view_help": ("street (um mapa de ruas), terrain (o relevo do terreno) ou now: o globo em "
                        "relevo com a luz do dia e as nuvens, a rodar devagar, sem texto nem "
-                       "rótulos (t, l, r alternam). Predefinição: street"),
+                       "rótulos (t, L, r alternam). Predefinição: street"),
     "maps_from_help": "rota a partir de um lugar ou 'lat,lng' (predefinição: a sua localização)",
     "maps_profile_help": "{choices}: como percorrer a rota (predefinição car)",
     "completion_epilog": ("Bash e zsh: source <(linecast completion bash). Fish: linecast "

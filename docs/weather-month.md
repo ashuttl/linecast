@@ -18,7 +18,7 @@ linecast weather --month --print
 | Space / `n` | Current month |
 | Hover | Temperature, baseline average, and difference at that time |
 | `r` | Retry or refresh the hourly archive, using a fresh cache when available |
-| `l` or click the place | Change location |
+| `L` or click the place | Change location |
 | `?` | Help |
 
 Days run down the chart and local clock hours across it. In a short terminal, each row holds two days, with the first in the upper half and the second in the lower half; hovering reads both. The numbers at the right are the lowest and highest hourly temperatures in the row. When the chart shows departures, the number at the right is how far the row ran from its average, the mean of its hours' departures, in whole degrees and in the departure colors; it shows in windows from 60 columns wide, the two temperatures from 74. The braille lines mark sunrise and sunset, and the diamond marks now when viewing the current month. Legend temperatures are rounded to whole degrees; hover keeps tenths.

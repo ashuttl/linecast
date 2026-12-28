@@ -1010,12 +1010,12 @@ CLI = {
 
     "maps_metric_help": "metraj unuoj: kilometroj kaj metroj",
     "maps_imperial_help": "imperiaj unuoj: mejloj kaj futoj",
-    "maps_no_text_help": "kaŝi la kapon kaj la piedon (t alternas; l regas la etikedojn)",
+    "maps_no_text_help": "kaŝi la kapon kaj la piedon (t alternas; L regas la etikedojn)",
     "maps_zoom_help": ("gradoj de latitudo montrataj de supre ĝis malsupre (defaŭlte 0.05 en la "
                        "strata vido, 4 en la tereno)"),
     "maps_view_help": ("stratmapo (street), terena reliefo (terrain), aŭ now: la terena globo kun "
                        "taglumo kaj nuboj, malrapide turniĝanta, kun teksto kaj etikedoj kaŝitaj "
-                       "(t, l, r alternas). Defaŭlte: street"),
+                       "(t, L, r alternas). Defaŭlte: street"),
     "maps_to_help": "itinero al loko aŭ 'lat,lng' de la deirpunkto",
     "maps_from_help": "itinero de loko aŭ 'lat,lng' (defaŭlte: via loko)",
     "maps_profile_help": "{choices}: kiel vojaĝi la itineron (defaŭlte car)",

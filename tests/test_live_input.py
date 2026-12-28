@@ -45,7 +45,7 @@ class TestAdvertisedKeys:
         from linecast.terminal.help import CONTROLS
         marks = [mark for rows in CONTROLS.values() for mark, _ in rows]
         marks += [entry[0] for entry in HELP_KEYS if entry]
-        return marks + ["l", "/"]   # the weather and tides location menu
+        return marks + ["L", "/"]   # the weather and tides location menu
 
     def test_every_listed_key_decodes(self, pipe):
         dead = []
@@ -135,7 +135,7 @@ class TestNewBindings:
         for data, action in ((b"v", "key:v"), (b"V", "key:v"),
                              (b"p", "key:p"), (b"P", "key:p"),
                              (b"d", "key:d"), (b"D", "key:D"),
-                             (b"l", "key:l"), (b"L", "key:l"),
+                             (b"l", "key:l"), (b"L", "key:L"),
                              (b"r", "key:r"), (b"R", "key:r"),
                              (b"/", "key:/"), (b"?", "key:?")):
             os.write(pipe[1], data)
@@ -204,7 +204,7 @@ class TestNonLatinLayouts:
 
     @pytest.mark.parametrize("ch, action", [
         ("ض", "quit"),       # Persian and Arabic, on q
-        ("م", "key:l"),      # Persian, on l: the location
+        ("م", "key:l"),      # Persian, on l
         ("ر", "key:v"),      # Persian, on v
         ("ف", "key:t"),      # Persian, on t
         ("۲", "key:2"),      # Persian digit, on 2

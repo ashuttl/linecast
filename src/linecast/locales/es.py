@@ -1023,12 +1023,12 @@ CLI = {
     # maps --help
     "maps_metric_help": "unidades métricas: kilómetros y metros",
     "maps_imperial_help": "unidades imperiales: millas y pies",
-    "maps_no_text_help": "oculta el encabezado y el pie (t lo alterna; l controla las etiquetas)",
+    "maps_no_text_help": "oculta el encabezado y el pie (t lo alterna; L controla las etiquetas)",
     "maps_zoom_help": ("grados de latitud que se muestran de arriba abajo (por defecto 0.05 en la "
                        "vista de calles, 4 en la de relieve)"),
     "maps_view_help": ("street (un mapa de calles), terrain (el relieve del terreno) o now: el "
                        "globo en relieve con la luz del día y las nubes, girando despacio y sin "
-                       "texto ni etiquetas (t, l, r los alternan). Por defecto: street"),
+                       "texto ni etiquetas (t, L, r los alternan). Por defecto: street"),
     "maps_to_help": "ruta hasta un lugar o 'lat,lng' desde el origen",
     "maps_from_help": "ruta desde un lugar o 'lat,lng' (por defecto: su ubicación)",
     "maps_profile_help": "{choices}: cómo recorrer la ruta (por defecto car)",

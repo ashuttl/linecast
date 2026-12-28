@@ -71,7 +71,7 @@ If you installed linecast, open the live forecast:
 linecast weather
 ```
 
-Press `l` or click the place name to change location, then `/` to search. Press `?` for the keys and `q` to quit. Without a saved location, linecast guesses from your IP address, which can be off on a VPN or over SSH.
+Press `L` or click the place name to change location, then `/` to search. Press `?` for the keys and `q` to quit. Without a saved location, linecast guesses from your IP address, which can be off on a VPN or over SSH.
 
 To use a location for one run:
 
@@ -115,7 +115,7 @@ The [gallery](docs/gallery.md) shows each one in more of its states.
 
 An hourly chart on the scale of a typical year where you are, so a mild day looks mild, with a forecast in words. Click an alert to read it. Press `v` to cycle through the forecast, month, and year views.
 
-Press `l` or click the place name to change location, and `/` to search for a new one. The menu keeps your ten most recent places, and can save the one on screen as the default for every view.
+Press `L` or click the place name to change location, and `/` to search for a new one. The menu keeps your ten most recent places, and can save the one on screen as the default for every view.
 
 The month shows hourly temperatures, with days down the chart and hours across it. Sunrise and sunset trace the changing daylight. Press `m` to compare each hour with the ten-year average, and hover for the numbers. Open it with `--month`, or start with the comparison using `--month-departure`.
 
@@ -194,7 +194,7 @@ Press `-` a few times and the view lies back until the horizon closes into a cir
 
 ### Tides
 
-Tides from national and regional services in the US, Canada, Queensland, Hong Kong, Japan, and Norway, with about 1,200 additional gauges and global predictions elsewhere. `--nearby` lists stations. Press `l` or click the station name to change location, and `/` to search for a new one.
+Tides from national and regional services in the US, Canada, Queensland, Hong Kong, Japan, and Norway, with about 1,200 additional gauges and global predictions elsewhere. `--nearby` lists stations. Press `L` or click the station name to change location, and `/` to search for a new one.
 
 ![tide chart](screenshots/tides.png)
 
@@ -211,15 +211,15 @@ Press `v` once more, or start with `linecast tides --makeup`, to see what moves 
 
 ### Radar
 
-The last hour and the next, with US warnings on top. `S` switches to satellite, `t` changes the colors. Press `c` for temperature or `W` for wind, and hover over the map to read them. Press `l` or click the place name to change location, and `/` to search for a new one. Real radar comes from wherever it is published openly: North America, Europe, and parts of East and Southeast Asia. Everywhere else a precipitation model fills in, and it looks like one.
+The last hour and the next, with US warnings on top. `S` switches to satellite, `t` changes the colors. Press `c` for temperature or `W` for wind, and hover over the map to read them. Press `L` or click the place name to change location, and `/` to search for a new one. Real radar comes from wherever it is published openly: North America, Europe, and parts of East and Southeast Asia. Everywhere else a precipitation model fills in, and it looks like one.
 
 ![animated radar forecast](screenshots/radar.gif)
 
 ### Maps
 
-Streets or terrain; press `v` to switch, `/` to search, `D` for directions. Zoom out to the globe, and press `S` for daylight and `c` for clouds. Press `t` to hide the header, footer, and crosshairs and fill the terminal with the map; `--no-text` starts that way. `l` toggles map labels independently.
+Streets or terrain; press `v` to switch, `/` to search, `D` for directions. Zoom out to the globe, and press `S` for daylight and `c` for clouds. Press `t` to hide the header, footer, and crosshairs and fill the terminal with the map; `--no-text` starts that way. `L` toggles map labels independently.
 
-`linecast maps --view now` opens a full-terminal globe with daylight and clouds, text and labels hidden, slowly rotating. Press `t` to restore the header and footer, `l` for labels, or `r` to stop or resume rotation. Zoom in to the ground and the text and labels come back on their own; the daylight and clouds belong to the planet and fade out as you zoom in past continental scale.
+`linecast maps --view now` opens a full-terminal globe with daylight and clouds, text and labels hidden, slowly rotating. Press `t` to restore the header and footer, `L` for labels, or `r` to stop or resume rotation. Zoom in to the ground and the text and labels come back on their own; the daylight and clouds belong to the planet and fade out as you zoom in past continental scale.
 
 <p align="center">
   <img src="screenshots/maps-street.png" width="49%" alt="street map of Portland, Maine">

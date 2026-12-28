@@ -14,6 +14,7 @@ import threading
 from linecast.terminal import live as _live
 from linecast.terminal import theme as _theme
 from linecast.terminal.color import fg, bg, RESET
+from linecast.terminal.keys import list_row
 from linecast._timefmt import fmt_time_dt
 from linecast.terminal.theme import ensure_contrast
 from linecast.terminal.glyphs import arrow_toward
@@ -258,10 +259,9 @@ class ThemePicker:
         if not names:  # source lost its themes (fallback) — just close
             self.close()
             return True
-        if action == 'fwd':
-            self.sel = (self.sel - 1) % len(names)
-        elif action == 'back':
-            self.sel = (self.sel + 1) % len(names)
+        row = list_row(action, self.sel, len(names))
+        if row is not None:
+            self.sel = row
         elif action == 'key:enter':
             choice = themes[names[self.sel]]
             self.close()

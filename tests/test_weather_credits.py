@@ -157,7 +157,7 @@ class TestPanel:
             app = WeatherApp({"v": 1}, [], None, 35.7, 139.7, SimpleNamespace(lang="ja"),
                              location_name="新宿区", country="JP")
         rows = lines_of(app.help_panel().render(160, 50))
-        assert any(row.startswith('│ ホイール / ←→  ') for row in rows)
+        assert any(row.startswith('│ ホイール / ←→ / hl  ') for row in rows)
         assert any('クリック' in row for row in rows)
         assert not any('wheel' in row or 'click' in row for row in rows)
         assert any('気象データ提供：Open-Meteo' in row for row in rows)

@@ -308,7 +308,7 @@ def test_wheel_moves_panel_selection_and_otherwise_defers():
     view = app()
     assert view.on_wheel(1, 80, 1) is NotImplemented
     view.locations.recent.remember(place())
-    view.on_action('l')
+    view.on_action('L')
     assert view.on_wheel(-1, 80, 2) is True
     assert view.locations.sel == 1
     view.on_action('/')
@@ -387,7 +387,7 @@ def test_save_default_uses_displayed_place_and_preserves_other_settings():
     view = app()
     # A remembered place is different from the displayed location being saved.
     view.locations.recent.remember(place())
-    view.on_action('l')
+    view.on_action('L')
     view.locations.sel = next(i for i, (key, _) in enumerate(view.locations.items())
                               if key == 'save')
     with patch.object(_weather_live, 'gather') as gather:
@@ -409,7 +409,7 @@ def test_save_default_click_and_write_failure_leave_old_default_intact():
     old = dict(lat=1, lng=2, label='Old default', country='FR')
     _config.write_config({'location': old})
     view = app()
-    view.on_action('l')
+    view.on_action('L')
     view.locations.overlay(80, 24, (43, -70))
     row = next(row for row, key in view.locations.hits.items() if key == 'save')
     with patch.object(_config, 'write_config', side_effect=PermissionError), \

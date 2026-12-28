@@ -1031,11 +1031,11 @@ CLI = {
 
     "maps_metric_help": "metrakerfi: kílómetrar og metrar",
     "maps_imperial_help": "engilsaxneskar einingar: mílur og fet",
-    "maps_no_text_help": "fela haus og fót (t víxlar; l stýrir merkingum)",
+    "maps_no_text_help": "fela haus og fót (t víxlar; L stýrir merkingum)",
     "maps_zoom_help": ("breiddargráður sem sjást frá efri til neðri brúnar (sjálfgefið 0.05 í "
                        "götukorti, 4 í landslagi)"),
     "maps_view_help": ("götukort, landslag eða now: landslagshnöttur með dagsbirtu og skýjum sem "
-                       "snýst hægt, án texta og merkinga (t, l, r víxla). Sjálfgefið: street"),
+                       "snýst hægt, án texta og merkinga (t, L, r víxla). Sjálfgefið: street"),
     "maps_to_help": "leið frá upphafsstað til staðar eða 'lat,lng'",
     "maps_from_help": "leið frá stað eða 'lat,lng' (sjálfgefið: staðsetning þín)",
     "maps_profile_help": "{choices}: ferðamáti á leiðinni (sjálfgefið car)",

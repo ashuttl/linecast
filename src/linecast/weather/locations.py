@@ -6,6 +6,7 @@ from linecast.terminal import theme as _theme
 from linecast._cache import read_stale, write_cache
 from linecast.terminal.box import REVERSE, REVERSE_OFF, at
 from linecast.terminal.color import RESET, bg, fg
+from linecast.terminal.keys import list_row
 from linecast.terminal.textwidth import pad, visible_len
 from linecast.terminal.textwidth import fit
 from linecast.maps.i18n import ms
@@ -154,10 +155,10 @@ class LocationPicker:
         if self.search.open:
             self.search.handle(action, lat, lon, 7, self.lang)
             return self.search.take_chosen()
-        if action in ('escape', 'quit', 'key:l'):
+        if action in ('escape', 'quit', 'key:L'):
             self.close()
-        elif action in ('fwd', 'back'):
-            self.sel = (self.sel + (1 if action == 'back' else -1)) % len(self.items())
+        elif (row := list_row(action, self.sel, len(self.items()))) is not None:
+            self.sel = row
         elif action == 'key:enter':
             return self.choose(self.items()[self.sel][0])
         elif action == 'key:/':

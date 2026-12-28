@@ -1193,11 +1193,11 @@ CLI = {
 
     "maps_metric_help": "metrikus egységek: kilométer és méter",
     "maps_imperial_help": "angolszász egységek: mérföld és láb",
-    "maps_no_text_help": "a fejléc és a lábléc elrejtése (a t vált; az l a feliratokat kezeli)",
+    "maps_no_text_help": "a fejléc és a lábléc elrejtése (a t vált; az L a feliratokat kezeli)",
     "maps_zoom_help": ("fentről lefelé látható szélességi fokok (alapértelmezés utcanézetben "
                        "0.05, domborzaton 4)"),
     "maps_view_help": ("utcatérkép, domborzat vagy now: a domborzati földgömb napfénnyel és "
-                       "felhőkkel, lassan forogva, rejtett szöveggel és feliratokkal (a t, l, r "
+                       "felhőkkel, lassan forogva, rejtett szöveggel és feliratokkal (a t, L, r "
                        "vált). Alapértelmezés: street"),
     "maps_to_help": "útvonal a kiindulási ponttól egy helyig vagy 'lat,lng' pontig",
     "maps_from_help": "útvonal egy helytől vagy 'lat,lng' ponttól (alapértelmezés: a saját hely)",

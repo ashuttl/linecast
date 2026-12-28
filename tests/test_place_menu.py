@@ -115,7 +115,7 @@ def test_a_country_not_found_does_not_stop_the_move(make, monkeypatch):
 def test_the_open_menu_owns_the_keys_the_wheel_and_the_pointer(make):
     app = make()
     quiet = app.render()
-    assert app.on_action("l") is True and app.menu_open
+    assert app.on_action("L") is True and app.menu_open
     body, _, menu = app.render(mouse_pos=(50, 10)).partition("\x00")
     assert body == quiet and "Add location" in plain(menu)
     assert "\x1b[?1003l" in menu                 # no torn motion read as ESC
@@ -216,7 +216,7 @@ class TestSky:
         app = sky()
         assert app.intercept("key:/") is True
         assert app.search.open and not app.menu_open
-        assert [key for key, _word in app.help_rows()] == ["l"]
+        assert [key for key, _word in app.help_rows()] == ["L"]
 
 
 class TestSunshine:
@@ -260,14 +260,14 @@ class TestTheMenuAboveTheStatusLine:
         app = sky()
         go(app)
         assert "Sydney ▲" in plain(app.render())
-        app.on_action("l")
+        app.on_action("L")
         rows = self.rows_of(app.render().partition("\x00")[2])
         assert rows == list(range(rows[0], 30)) and rows[0] > 15
 
     def test_a_click_chooses_the_row_it_is_on(self):
         app = sky()
         go(app)
-        app.on_action("l")
+        app.on_action("L")
         app.render()
         row = next(n for n, item in app.locations.hits.items() if item == "add")
         app.on_click(5, row)
@@ -280,5 +280,5 @@ class TestTheMenuAboveTheStatusLine:
 
     def test_the_other_views_menus_still_hang_from_the_top(self):
         app = moon(away=True)
-        app.on_action("l")
+        app.on_action("L")
         assert self.rows_of(app.render().partition("\x00")[2])[0] == 2

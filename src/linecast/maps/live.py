@@ -30,6 +30,7 @@ from linecast.terminal.live import (
     window_title,
 )
 from linecast.terminal.framebuffer import get_terminal_size
+from linecast.terminal.keys import PAN_KEYS
 from linecast.maps.i18n import ms
 from linecast.maps.motion import Flight, ease_in_out, lon_span
 from linecast.maps.search import (
@@ -72,7 +73,7 @@ ARC_MAX = 12.0
 # is at 83.7°.  Not the pole itself: a column of the window is
 # 1/cos(lat) degrees of longitude, which has no value there.
 LAT_LIMIT = 85.0
-PAN_STEP = 0.1            # of the map, per w/a/s/d press
+PAN_STEP = 0.1            # of the map, per wasd or hjkl press
 
 
 class Camera:
@@ -556,6 +557,7 @@ class MapApp(LiveApp):
 
     interval = 3600  # elevation doesn't change; repaint on input only
     mouse = True
+    pans = True
 
     help_view = 'maps'
 
@@ -701,6 +703,7 @@ class MapApp(LiveApp):
     def on_action(self, key):
         if key not in ('t', 'q'):
             self.hint_hidden()
+        key = PAN_KEYS.get(key, key)
         if key in ('w', 'a', 's', 'd'):
             gw, hc = self._fit()
             dcol, drow = {'w': (0, hc * PAN_STEP), 'a': (gw * PAN_STEP, 0),
@@ -722,7 +725,7 @@ class MapApp(LiveApp):
             self._sky_sugar = False
             self._fit()
             return True
-        if key == 'l':
+        if key == 'L':
             self.show_labels = not self.show_labels
             self._sky_sugar = False
             return True
@@ -876,19 +879,16 @@ class MapApp(LiveApp):
             return search.handle(action, self.lat, self.lon, z,
                                  self.runtime.lang)
         if routes.panel:
-            # The directions panel: arrows walk the maneuvers and
-            # the map flies along; the field rows name their own
-            # keys, and `D` — its opening job done — edits the
-            # destination its row promises.  Everything else
-            # (zoom, v, n) still reaches the map underneath.
+            # The directions panel: the keys that move a list walk the
+            # maneuvers, hjkl among them, and the map flies along;
+            # the field rows name their own keys, and `D` — its
+            # opening job done — edits the destination its row
+            # promises.  Everything else (wasd, zoom, v, n) still
+            # reaches the map underneath.
             if action in ('escape', 'quit'):
                 return routes.close_panel()
-            if action in ('fwd', 'back', 'key:enter'):
-                # live_loop's time-scrub names: 'back' is the down
-                # arrow, which walks down the list — onward through
-                # the maneuvers.  Enter steps onward too.
-                step = routes.step_move(
-                    -1 if action == 'fwd' else 1)
+            step = routes.step_key(action)
+            if step is not False:
                 if step is not None:
                     self.fly_to_step(step)
                 return True

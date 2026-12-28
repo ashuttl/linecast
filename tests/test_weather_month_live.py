@@ -197,3 +197,16 @@ def test_alternate_flags_reject_incompatible_output_before_any_fetch(flag, outpu
         live._main()
     assert error.value.code == 2
     gather.assert_not_called()
+
+
+def test_a_year_at_a_time_and_the_ends(app):
+    app.month_view = True
+    assert app.intercept('far_back') and shown(app) == '2025-10-01'
+    assert app.intercept('first') and shown(app) == '2016-01-01'
+    assert app.intercept('last') and shown(app) == '2026-10-01'
+
+
+def test_the_year_view_keeps_the_scrubbing_keys_from_the_forecast(app):
+    app.year_view = True
+    assert all(app.intercept(action) for action in
+               ('fwd', 'back', 'far_fwd', 'far_back', 'first', 'last'))

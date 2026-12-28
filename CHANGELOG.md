@@ -4,6 +4,8 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 
 ## Unreleased
 
+- All live views: The home-row keys `h` `j` `k` `l` work as the arrow keys do, and in maps, radar, and sky they pan. `Ctrl+U` and `Ctrl+D` move forward and back a day, or a year in the month views. `g` and `G` go to the start and end of a list or the forecast, and `Tab` and `Shift+Tab` move through a list. Suggested by [@piersolenski](https://github.com/piersolenski) in [#195](https://github.com/ashuttl/linecast/issues/195).
+- All live views: The key that opens the location menu is now `L`, and in maps `L` shows and hides the labels. Both were `l`.
 - Moon: The solar terms of the Chinese, Korean, Japanese, and Vietnamese calendars are more accurate. They came about ten minutes early, which could put a term on the day before, and gave Korea's leap month of 2017 as the sixth instead of the fifth. By [@ardazeybek-dev](https://github.com/ardazeybek-dev) in [#192](https://github.com/ashuttl/linecast/pull/192).
 - Weather: The dew point can be shown as a dim line behind the hourly temperature. It is off by default; turn it on with `linecast dewpoint on`, `--dewpoint`, or in the settings panel. While it is on, the popup under the pointer gives the dew point at each hour. By [@fsarud](https://github.com/fsarud) in [#193](https://github.com/ashuttl/linecast/pull/193).
 - Weather: The dew point is no longer colored as a temperature in the header, the popup under the pointer, and `--oneline`.

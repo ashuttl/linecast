@@ -1005,11 +1005,11 @@ CLI = {
 
     "maps_metric_help": "metriska enheter: kilometer och meter",
     "maps_imperial_help": "imperiska enheter: engelska mil och fot",
-    "maps_no_text_help": "dölj sidhuvud och sidfot (t växlar; l styr etiketter)",
+    "maps_no_text_help": "dölj sidhuvud och sidfot (t växlar; L styr etiketter)",
     "maps_zoom_help": ("breddgrader som visas uppifrån och ned (standard 0.05 i gatuvy, 4 i "
                        "terräng)"),
     "maps_view_help": ("en gatukarta, terrängrelief eller now: terränggloben med dagsljus och "
-                       "moln, som långsamt roterar med text och etiketter dolda (t, l, r "
+                       "moln, som långsamt roterar med text och etiketter dolda (t, L, r "
                        "växlar). Standard: street"),
     "maps_to_help": "rutt till en plats eller 'lat,lng' från startpunkten",
     "maps_from_help": "rutt från en plats eller 'lat,lng' (standard: din position)",

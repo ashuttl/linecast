@@ -382,7 +382,7 @@ class TestKeys:
 
     def test_the_toggles(self):
         app = make()
-        assert app.on_action('l') and app.show_labels is False
+        assert app.on_action('L') and app.show_labels is False
         assert app.on_action('S') and app.sun is True
         assert app.on_action('c') and app.clouds is True
 
@@ -833,10 +833,10 @@ class TestRender:
         app.camera.spin(True)
         app.render()
         assert frames[-1]["rotation_labels"] is not None
-        app.on_action("l")
+        app.on_action("L")
         app.render()
         assert frames[-1]["rotation_labels"] is None
-        app.on_action("l")
+        app.on_action("L")
         app.render()
         assert frames[-1]["rotation_labels"] is not None
         app.on_drag(0, 0, False)
@@ -1411,7 +1411,7 @@ def test_text_toggle_preserves_the_label_preference(frames):
     app.render()
     assert frames[-1]["show_text"] is False
     assert app.show_labels is True
-    app.on_action("l")
+    app.on_action("L")
     assert app.on_action("t") is True
     app.render()
     assert frames[-1]["show_text"] is True
@@ -1565,8 +1565,8 @@ class TestNowSugar:
 
     def test_l_pressed_first_keeps_the_readers_choice(self, frames):
         app = self._now()
-        app.on_action("l")
-        app.on_action("l")
+        app.on_action("L")
+        app.on_action("L")
         app.camera.jump_to(43.68, -70.37, 1.0)
         app.render()
         assert app.show_labels is False

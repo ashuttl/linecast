@@ -24,7 +24,8 @@ from linecast._runtime import run_flag
 from linecast.maps.motion import ease_in_out
 from linecast.moon.disc import ease_out_back
 from linecast.terminal import live as _live
-from linecast.terminal.live import LiveApp, window_title
+from linecast.terminal.keys import PAN_KEYS
+from linecast.terminal.live import DAY, LiveApp, window_title
 from linecast.sky.scene import (
     FIGURES_DEFAULT, FOV_DEFAULT, FOV_MAX, FOV_MIN, Scene, View, default_view,
     focal_length,
@@ -245,6 +246,7 @@ class SkyApp(PlaceMenu, LiveApp):
     interval = 60
     mouse = True
     scroll_step = 15
+    pans = True
 
     help_view = 'sky'
 
@@ -451,6 +453,9 @@ class SkyApp(PlaceMenu, LiveApp):
         if action == "back":
             self.minutes -= self.scroll_step
             return True
+        if action in ("far_fwd", "far_back"):
+            self.minutes += DAY if action == "far_fwd" else -DAY
+            return True
         if action == "reset":
             with self._clock_lock:
                 self.minutes, self.played, self.speed = 0, 0.0, None
@@ -478,6 +483,7 @@ class SkyApp(PlaceMenu, LiveApp):
         if super().on_action(key):
             return True
         cam = self.camera
+        key = PAN_KEYS.get(key, key)
         if key in ("w", "a", "s", "d"):
             horizontal, vertical = {"w": (0, 1), "a": (-1, 0),
                                     "s": (0, -1), "d": (1, 0)}[key]

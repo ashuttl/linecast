@@ -78,9 +78,11 @@ def _arrow(final):
 # The keys a view answers to outside a text field, byte to action; any
 # other byte is dropped.  A key a view handles and its help lists must be
 # here too, or it never reaches on_action.  A letter reads the same in
-# either case, except W, A, S and D: lower-case wasd pans, and the
-# shifted letters keep the view actions panning displaced.  A digit is
-# itself.
+# either case, except W, A, S, D and L: lower-case wasd and hjkl move,
+# and the shifted letters keep the view actions moving displaced.  G is
+# the other end from g.  H, J and K are left unbound: Urdu's layout has
+# ض on J, and a key the views use there would stop ض quitting for
+# Persian and Arabic (see terminal.keylayouts).  A digit is itself.
 KEYS = {
     b'q': 'quit', b'Q': 'quit',
     b'o': 'open', b'O': 'open',
@@ -93,7 +95,11 @@ KEYS = {
     b'W': 'key:W', b'A': 'key:A', b'S': 'key:S', b'D': 'key:D',
     b'v': 'key:v', b'V': 'key:v',
     b'p': 'key:p', b'P': 'key:p',
-    b'l': 'key:l', b'L': 'key:l',
+    b'h': 'key:h', b'j': 'key:j', b'k': 'key:k', b'l': 'key:l',
+    b'L': 'key:L',
+    b'g': 'first', b'G': 'last',
+    b'\x04': 'far_back', b'\x15': 'far_fwd',   # ctrl-D, ctrl-U
+    b'\t': 'next',
     b'm': 'key:m', b'M': 'key:m',
     b'y': 'key:y', b'Y': 'key:y',
     b'r': 'key:r', b'R': 'key:r',
@@ -101,6 +107,39 @@ KEYS = {
     b'\r': 'key:enter', b'\n': 'key:enter',
     **{digit.encode(): 'key:' + digit for digit in '0123456789'},
 }
+
+
+# The wasd key each home-row key stands for in a view that pans.
+PAN_KEYS = {'h': 'a', 'j': 's', 'k': 'w', 'l': 'd'}
+
+# The keys that move a timeline: for a view with none, to take them all.
+SCRUBS = ('fwd', 'back', 'far_fwd', 'far_back', 'first', 'last')
+
+# How far ctrl-D and ctrl-U move in a list: about half of one that fills
+# a small terminal.
+HALF_PAGE = 8
+
+
+def home_row(action):
+    """The arrow a home-row key stands for, as vi has them: h, j, k and l
+    are left, down, up and right.  Any other action is itself."""
+    final = {'key:h': b'D', 'key:j': b'B', 'key:k': b'A', 'key:l': b'C'}.get(action)
+    return action if final is None else _arrow(final)
+
+
+def list_row(action, sel, count):
+    """The row a key moves a list's highlight to from *sel*, or None for
+    a key that moves none.  An arrow or Tab goes round from the last row
+    to the first; half a page stops at the ends."""
+    action = home_row(action)
+    end = max(0, count - 1)
+    if action in ('fwd', 'prev'):    # 'fwd' is the up arrow
+        return (sel - 1) % (end + 1)
+    if action in ('back', 'next'):
+        return (sel + 1) % (end + 1)
+    return {'first': 0, 'last': end,
+            'far_fwd': max(0, sel - HALF_PAGE),
+            'far_back': min(end, sel + HALF_PAGE)}.get(action)
 
 
 def _read_byte_timeout(fd, timeout):
@@ -209,6 +248,8 @@ def _read_escape(fd):
             # A cursor position report: the terminal has reached the
             # query the loop sent after its last frame (or a probe's).
             return 'ack'
+        if final == b'Z':
+            return 'prev'   # shift-Tab
         return _arrow(final)
 
     if b2 == b'O':
@@ -229,8 +270,9 @@ def read_key(fd, text=False):
     With text=True (a caller-drawn input field is open), printable input
     comes back as 'char:<c>' — including multi-byte UTF-8, assembled from
     continuation bytes — plus 'key:backspace' / 'key:kill' (ctrl-U) /
-    'key:enter' for editing. Escape sequences (arrows, mouse) decode
-    exactly as before, so list navigation keeps working while typing.
+    'key:enter' for editing. Tab and escape sequences (arrows, mouse)
+    decode as they do outside it, so list navigation keeps working while
+    typing.
 
     Without it, a letter typed under a non-Latin layout acts as the Latin
     key it sits on (see terminal.keylayouts): Persian ض and Russian й are q.
@@ -258,6 +300,8 @@ def read_key(fd, text=False):
             return 'key:enter'
         if b == b'\x15':  # ctrl-U
             return 'key:kill'
+        if b == b'\t':
+            return 'next'
         o = b[0]
         if o < 0x20:
             return None

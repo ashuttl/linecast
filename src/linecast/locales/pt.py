@@ -1044,12 +1044,12 @@ CLI = {
     # maps --help
     "maps_metric_help": "unidades métricas: quilômetros e metros",
     "maps_imperial_help": "unidades imperiais: milhas e pés",
-    "maps_no_text_help": "oculta o cabeçalho e o rodapé (t alterna; l controla os rótulos)",
+    "maps_no_text_help": "oculta o cabeçalho e o rodapé (t alterna; L controla os rótulos)",
     "maps_zoom_help": ("graus de latitude mostrados de cima a baixo (padrão 0.05 na visualização "
                        "de ruas, 4 na de relevo)"),
     "maps_view_help": ("street (um mapa de ruas), terrain (o relevo do terreno) ou now: o globo em "
                        "relevo com a luz do dia e as nuvens, girando devagar, sem texto nem "
-                       "rótulos (t, l, r alternam). Padrão: street"),
+                       "rótulos (t, L, r alternam). Padrão: street"),
     "maps_to_help": "rota até um lugar ou 'lat,lng' a partir da origem",
     "maps_from_help": "rota a partir de um lugar ou 'lat,lng' (padrão: a sua localização)",
     "maps_profile_help": "{choices}: como percorrer a rota (padrão car)",

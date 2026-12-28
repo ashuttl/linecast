@@ -18,6 +18,7 @@ from datetime import datetime, timedelta
 
 from linecast.terminal.framebuffer import get_terminal_size
 from linecast.terminal import live as _live
+from linecast.terminal.keys import SCRUBS
 from linecast._location import country_for_defaults, location_overridden, resolve_location
 from linecast._plaintext import plain_text
 from linecast._runtime import TidesRuntime, set_current
@@ -486,6 +487,11 @@ class TidesApp(LocationMenu, _live.LiveApp):
         # time scrub stays where it was left.
         if action in ("fwd", "back"):
             return self._step(1 if action == "fwd" else -1)
+        if action in SCRUBS:
+            # a year at a time through the months; the years have no more
+            if self.view != "year" and action in ("far_fwd", "far_back"):
+                return self._step(12 if action == "far_fwd" else -12)
+            return True
         if action == "reset":
             self.months = self.years = 0
             return True

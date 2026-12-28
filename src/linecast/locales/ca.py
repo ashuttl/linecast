@@ -1198,12 +1198,12 @@ CLI = {
     # maps --help
     "maps_metric_help": "unitats mètriques: quilòmetres i metres",
     "maps_imperial_help": "unitats imperials: milles i peus",
-    "maps_no_text_help": "amaga la capçalera i el peu (t l'alterna; l controla les etiquetes)",
+    "maps_no_text_help": "amaga la capçalera i el peu (t l'alterna; L controla les etiquetes)",
     "maps_zoom_help": ("graus de latitud que es mostren de dalt a baix (per defecte 0.05 a la "
                        "vista de carrers, 4 a la de relleu)"),
     "maps_view_help": ("street (un mapa de carrers), terrain (el relleu del terreny) o now: el "
                        "globus en relleu amb la llum del dia i els núvols, girant a poc a poc i "
-                       "sense text ni etiquetes (t, l, r els alternen). Per defecte: street"),
+                       "sense text ni etiquetes (t, L, r els alternen). Per defecte: street"),
     "maps_to_help": "ruta fins a un lloc o 'lat,lng' des de l'origen",
     "maps_from_help": "ruta des d'un lloc o 'lat,lng' (per defecte: la ubicació actual)",
     "maps_profile_help": "{choices}: com es recorre la ruta (per defecte car)",
