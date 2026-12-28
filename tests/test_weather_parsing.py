@@ -6,6 +6,7 @@ its response format, these tests will catch the breakage.
 
 import json
 import os
+import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -2420,6 +2421,27 @@ class TestBomAlerts:
         # no buoy at sea, nothing deleted
         assert len(locations) == 7
         assert locations[0] == [-37.8139, 144.975, "VIC_PW007 VIC_FW007 VIC_ME001 VIC_ME004"]
+
+    def test_a_district_with_no_forecast_location(self, tmp_path, monkeypatch):
+        ftp = self._serve(tmp_path, monkeypatch)
+        frost = (FIXTURES / "bom_cap_frost_vic.xml").read_text(encoding="utf-8")
+        ftp.files["/anon/gen/fwo/IDW30000.cap.xml"] = re.sub(
+            r"VIC_[A-Z]{2}\d+", "WA_FW062", frost).encode()
+        # Tjuntjuntjara and Ilkurlka, in South Interior
+        assert len(self._alerts(-29.339, 127.096)) == 1
+        assert len(self._alerts(-28.351, 127.517)) == 1
+        # Kalgoorlie, and Oak Valley over the border
+        assert self._alerts(-30.749, 121.466) == []
+        assert self._alerts(-29.4, 130.74) == []
+
+    def test_an_unlisted_district_is_added_to_the_nearest_location_s(self, monkeypatch):
+        from linecast.weather.alert_feeds import bom
+        monkeypatch.setattr(bom, "_locations", lambda timeout: [
+            [-31.68, 128.88, "WA_PW005 WA_FW082"]])
+        assert bom._area_codes(-29.339, 127.096, 5) == {"WA_PW005", "WA_FW082", "WA_FW062"}
+        assert bom._area_codes(-31.7, 128.9, 5) == {"WA_PW005", "WA_FW082"}
+        monkeypatch.setattr(bom, "_locations", lambda timeout: None)
+        assert bom._area_codes(-29.339, 127.096, 5) == set()
 
     def test_the_name_is_the_headline_s(self):
         from linecast.weather.alert_feeds import bom

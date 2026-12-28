@@ -53,6 +53,15 @@ _STATE_LETTERS = {"NSW": "N", "ACT": "N", "NT": "D", "QLD": "Q", "SA": "S",
 _NEAR_KM = 15
 _KM_PER_NM = 1.852
 
+# The fire weather districts with no forecast location in them, which
+# no point would otherwise be given, each as a rough box: (south, west,
+# north, east). Most sides are state borders. A box covers about 95% of
+# its district, and a seventh of it lies in the districts around.
+_UNLISTED_DISTRICTS = {
+    "WA_FW062": (-30.3, 123.4, -26.7, 129.0),  # South Interior
+    "NT_FW016": (-26.0, 135.5, -22.0, 138.0),  # Simpson East
+}
+
 _SEVERITIES = ("Extreme", "Severe", "Moderate", "Minor")
 
 
@@ -146,8 +155,9 @@ def _retrieve(ftp, path, limit):
 
 def _area_codes(lat, lng, timeout):
     """The area codes of the districts around a point: those of the
-    nearest of the Bureau's forecast locations, and of any other within
-    _NEAR_KM farther. Empty when the table could not be had.
+    nearest of the Bureau's forecast locations, of any other within
+    _NEAR_KM farther, and of any of _UNLISTED_DISTRICTS it is in. Empty
+    when the table could not be had.
 
     The district boundaries are published too, but at 4.6 MB, and 14
     for the fire districts, they are more than a client should fetch
@@ -163,8 +173,12 @@ def _area_codes(lat, lng, timeout):
     distances = [(haversine_nm(lat, lng, la, ln) * _KM_PER_NM, codes)
                  for la, ln, codes in locations]
     nearest = min(km for km, _codes in distances)
-    return {code for km, codes in distances if km <= nearest + _NEAR_KM
-            for code in codes.split()}
+    found = {code for km, codes in distances if km <= nearest + _NEAR_KM
+             for code in codes.split()}
+    found.update(code for code, (south, west, north, east)
+                 in _UNLISTED_DISTRICTS.items()
+                 if south <= lat <= north and west <= lng <= east)
+    return found
 
 
 def _locations(timeout):
