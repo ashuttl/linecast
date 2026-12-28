@@ -537,6 +537,7 @@ def _prepare_hourly_window(hourly, now, graph_w, offset_minutes=0, cols_per_hour
         **{key: hourly[key][start_idx:end_idx + 1]
            for key in ("humidex", "wind_chill") if key in hourly},
         "humidity": window_humidity,
+        "all_dews": dew_points,
         "dew_points": window_dew,
         "uv": window_uv,
         "cloud": window_cloud,
@@ -1517,12 +1518,12 @@ def render_hourly(data, width, n_braille_rows=2, n_precip_rows=0, now=None, runt
     # The curve is scaled to the whole forecast, so it holds still while
     # scrolling; --temp-range can widen that to the climate or the world.
     scale_range = window.get("all_temp_range")
-    if dewpoint and window.get("dew_points"):
-        dws = [d for d in window["dew_points"] if d is not None]
+    if dewpoint and window.get("all_dews"):
+        dws = [d for d in window["all_dews"] if d is not None]
         if dws and scale_range:
             lo, hi = scale_range
             scale_range = (min(lo, min(dws)), max(hi, max(dws)))
-    value_range = temperature_scale(runtime, historical, window.get("all_temp_range"),
+    value_range = temperature_scale(runtime, historical, scale_range,
                                      n_rows=n_braille_rows)
 
     midnight_cols, _noon_cols, midnight_day_names = _compute_time_markers(
