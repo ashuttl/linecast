@@ -181,15 +181,17 @@ def notable_wind(wind, gusts, runtime):
 
 def notable_moisture(humidity, dew_point, runtime, deg):
     """The air's moisture when it is worth a mention, as (string key,
-    reading drawn in its ink): the dew point when it is uncomfortably
+    reading): the dew point when it is uncomfortably
     high (60°F, about 15°C, or more), else the humidity when the air is
     very damp or very dry.  None when neither is notable, or either
-    reading is missing.  `deg` follows the dew point's figure."""
+    reading is missing.  `deg` follows the dew point's figure, which is
+    left in the text's ink: the temperature colors are for how warm the
+    air is, and it is not that."""
     if humidity is None or dew_point is None:
         return None
     dew_f = dew_point * 9 / 5 + 32 if runtime.celsius else dew_point
     if dew_f >= 60:
-        return "dew_pt", _colored_temp(dew_point, runtime, deg)
+        return "dew_pt", f"{round(dew_point)}{deg}"
     if humidity >= 70 or humidity <= 25:
         return "humidity", fmt_percent(humidity, runtime)
     return None

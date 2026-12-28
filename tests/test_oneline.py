@@ -100,6 +100,12 @@ class TestWeatherOneline:
         data["current"].update(relative_humidity_2m=85, dew_point_2m=50)
         assert _strip_ansi(weather_oneline(data, "Paris", rt)).endswith("Humidité 85\u00a0%")
 
+    def test_the_dew_point_is_not_colored_as_a_temperature(self, monkeypatch):
+        monkeypatch.setattr("linecast.terminal.color._COLOR_MODE", "truecolor")
+        data = self._sample_data()
+        data["current"].update(relative_humidity_2m=80, dew_point_2m=65)
+        assert "Dew pt 65°F" in weather_oneline(data, "Portland", self._runtime())
+
     def test_localized_description(self):
         rt = self._runtime(lang="fr")
         line = weather_oneline(self._sample_data(), "Paris", rt)

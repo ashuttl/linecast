@@ -6,6 +6,7 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 
 - Moon: The solar terms of the Chinese, Korean, Japanese, and Vietnamese calendars are more accurate. They came about ten minutes early, which could put a term on the day before, and gave Korea's leap month of 2017 as the sixth instead of the fifth. By [@ardazeybek-dev](https://github.com/ardazeybek-dev) in [#192](https://github.com/ashuttl/linecast/pull/192).
 - Weather: The dew point can be shown as a dim line behind the hourly temperature. It is off by default; turn it on with `linecast dewpoint on`, `--dewpoint`, or in the settings panel. By [@fsarud](https://github.com/fsarud) in [#193](https://github.com/ashuttl/linecast/pull/193).
+- Weather: The dew point is no longer colored as a temperature in the header, the popup under the pointer, and `--oneline`.
 - Weather: Fire weather warnings are shown in two remote districts of Australia where they could be missed, South Interior in Western Australia and Simpson East in the Northern Territory.
 
 ## 2.16.0 — 2026-12-27
