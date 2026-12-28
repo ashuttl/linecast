@@ -239,6 +239,7 @@ def weather_parser():
     p.add_argument("--temp-range", dest="temp_range",
                     choices=TEMP_RANGES, default=TEMP_RANGES[0],
                     help="weather_temp_range_help")
+    p.add_argument("--dewpoint", action="store_true", help="weather_dewpoint_help")
     p.add_argument("--no-shading", action="store_true", help="weather_no_shading_help")
     views = p.add_mutually_exclusive_group()
     views.add_argument("--year", action="store_true", help="weather_year_help")

@@ -886,6 +886,7 @@ CLI = {
     "blurb_wind": "{choices}: a unidade da velocidade do vento, sejam quais forem as outras unidades",
     "blurb_clock": "12 horas ou 24 horas",
     "blurb_week": "{choices}: o dia em que a semana começa na visualização mensal da Lua",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}, para escrever as datas (solar-hijri é o padrão em persa)",
     "blurb_digits": ("latin (0-9) ou native, para escrever os números (native, ۰-۹, é o padrão "
                      "em persa)"),
@@ -962,6 +963,7 @@ CLI = {
                                 "(world). Padrão: auto, que é climate quando a janela é alta o "
                                 "bastante"),
     "weather_no_shading_help": "sem o sombreado de dia e noite atrás do gráfico horário",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("abre na visualização anual: máximas, mínimas e precipitação comparadas "
                           "com os últimos dez anos (v alterna previsão / mês / ano)"),
     "weather_month_help": ("abre nas temperaturas horárias deste mês (as setas mudam de mês; m "
@@ -1215,6 +1217,9 @@ CLI = {
     "week_help_sunday": "a semana começa no domingo em toda parte",
     "week_help_saturday": "a semana começa no sábado em toda parte",
     "week_help_auto": "apaga a semana salva e usa a do seu país",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: país desconhecido, portanto monday",
     "week_set": "Início da semana definido como {week}",
     "week_auto": "Início da semana definido como auto (segue o país)",

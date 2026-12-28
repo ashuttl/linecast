@@ -881,6 +881,7 @@ CLI = {
     "blurb_wind": "{choices}: unitatea pentru viteza vântului, indiferent de celelalte unități",
     "blurb_clock": "ceas de 12 sau de 24 de ore",
     "blurb_week": "{choices}: ziua cu care începe săptămâna în calendarul din moon",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}, pentru scrierea datelor (solar-hijri e implicit în persană)",
     "blurb_digits": ("latin (0-9) sau native, pentru scrierea numerelor (native, ۰-۹, e "
                      "implicit în persană)"),
@@ -951,6 +952,7 @@ CLI = {
                                 "doar această prognoză (forecast) sau de la -40 la 50°C (world). "
                                 "Implicit: auto, adică climate când fereastra e destul de înaltă"),
     "weather_no_shading_help": "fără umbrirea de zi și de noapte din spatele graficului orar",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("deschide vederea anuală: maximele, minimele și precipitațiile față de "
                           "ultimii zece ani (v trece prin prognoză / lună / an)"),
     "weather_month_help": ("deschide temperaturile orare ale lunii curente (săgețile răsfoiesc "
@@ -1192,6 +1194,9 @@ CLI = {
     "week_help_sunday": "săptămâna începe duminica, peste tot",
     "week_help_saturday": "săptămâna începe sâmbăta, peste tot",
     "week_help_auto": "șterge setarea salvată și o folosește pe cea a țării",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: țară necunoscută, deci monday",
     "week_set": "Săptămâna a fost setată să înceapă cu {week}",
     "week_auto": "Săptămâna a fost setată la auto (urmează țara)",

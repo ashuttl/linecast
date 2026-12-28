@@ -216,6 +216,22 @@ def resolve_week_start(namespace=None, environ=None, country=_UNSET):
         country = own_country()
     return default_week_start(country), "auto"
 
+def resolve_dewpoint(namespace=None, environ=None):
+    """Whether the dew point overlay is on, and where it came from.
+
+    Returns ("off" | "on", source); source is "flag", "LINECAST_DEWPOINT",
+    "config", or "default".  Precedence: --dewpoint flag,
+    LINECAST_DEWPOINT, the `dewpoint` key in config.json, then "off".
+    """
+    env = _environ(environ)
+    if namespace is not None and getattr(namespace, "dewpoint", False):
+        return "on", "flag"
+    if env_truthy(env.get("LINECAST_DEWPOINT", "")):
+        return "on", "LINECAST_DEWPOINT"
+    value, source = chosen("dewpoint", env)
+    if value is not None:
+        return value, source
+    return "off", "default"
 
 # The locale variables, in the order gettext consults them.  LANGUAGE is
 # a colon-separated list of preferences; the other three name one locale.
@@ -537,6 +553,7 @@ class WeatherRuntime(RuntimeConfig):
     celsius: bool = True
     temp_range: str = "auto"
     shading: bool = True
+    dewpoint: bool = False
     prose: bool = False
 
     _parser = staticmethod(weather_parser)
@@ -564,6 +581,7 @@ class WeatherRuntime(RuntimeConfig):
             height=base.height,
             shading=(not namespace.no_shading
                      and not env_truthy(env.get("WEATHER_NO_SHADING", ""))),
+            dewpoint=resolve_dewpoint(namespace, env)[0] == "on",
             json_mode=base.json_mode,
             prose=namespace.prose,
             wind_choice=base.wind_choice,

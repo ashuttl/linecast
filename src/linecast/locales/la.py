@@ -1040,6 +1040,7 @@ CLI = {
     "blurb_wind": "{choices}: unitas celeritatis venti, quaecumque sunt ceterae unitates",
     "blurb_clock": "horologium 12 vel 24 horarum",
     "blurb_week": "{choices}: quo die hebdomas incipiat in calendario mensis Lunae",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}, ad dies scribendos (solar-hijri in lingua Persica praefinitum est)",
     "blurb_digits": ("latin (0-9) vel native, ad numeros scribendos (native, ۰-۹, in lingua "
                      "Persica praefinitum est)"),
@@ -1110,6 +1111,7 @@ CLI = {
                                 "praedictio sola (forecast), vel a -40 ad 50°C (world). "
                                 "Praefinitum: auto, id est climate, ubi fenestra satis alta est"),
     "weather_no_shading_help": "sine umbris diei et noctis post graphidem horariam",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("aperi in conspectu anni: maximae, minimae, praecipitationes cum decem "
                           "annis praeteritis comparatae (v inter praedictionem, mensem, annum vertit)"),
     "weather_month_help": ("aperi in temperaturis horariis huius mensis (sagittae menses "
@@ -1343,6 +1345,9 @@ CLI = {
     "week_help_sunday": "hebdomas ubique a die Solis incipit",
     "week_help_saturday": "hebdomas ubique a die Saturni incipit",
     "week_help_auto": "hebdomadem servatam dele et eam regionis tuae adhibe",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: regio ignota, ergo monday",
     "week_set": "Initium hebdomadis positum: {week}",
     "week_auto": "Hebdomas posita: auto (regionem sequitur)",

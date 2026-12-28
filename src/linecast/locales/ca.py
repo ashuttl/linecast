@@ -1039,6 +1039,7 @@ CLI = {
     "blurb_wind": "{choices}: la unitat del vent, siguin quines siguin les altres",
     "blurb_clock": "12 hores o 24 hores",
     "blurb_week": "{choices}: el dia en què comença la setmana a la vista mensual de la Lluna",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}, per escriure les dates (solar-hijri és el valor per defecte en persa)",
     "blurb_digits": ("latin (0-9) o native, per escriure els nombres (native, ۰-۹, és el valor "
                      "per defecte en persa)"),
@@ -1114,6 +1115,7 @@ CLI = {
                                 "només aquesta previsió (forecast) o de -40 a 50 °C (world). Per "
                                 "defecte: auto, que és climate quan la finestra és prou alta"),
     "weather_no_shading_help": "sense l'ombrejat de dia i nit darrere el gràfic horari",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("obre a la vista anual: màximes, mínimes i precipitació comparades amb "
                           "els darrers deu anys (v alterna previsió / mes / any)"),
     "weather_month_help": ("obre a les temperatures horàries d'aquest mes (les fletxes canvien de "
@@ -1377,6 +1379,9 @@ CLI = {
     "week_help_sunday": "la setmana comença el diumenge a tot arreu",
     "week_help_saturday": "la setmana comença el dissabte a tot arreu",
     "week_help_auto": "esborra la setmana desada i fa servir la del país",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: país desconegut, per tant monday",
     "week_set": "Inici de setmana definit com a {week}",
     "week_auto": "Inici de setmana definit com a auto (segueix el país)",

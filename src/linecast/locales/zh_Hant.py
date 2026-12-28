@@ -871,6 +871,7 @@ CLI = {
     "blurb_wind": "{choices}：風速單位，不受其他單位影響",
     "blurb_clock": "12 小時制或 24 小時制",
     "blurb_week": "{choices}：月亮月檢視中每週的起始日",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}，日期所用的曆法（波斯語預設 solar-hijri）",
     "blurb_digits": "latin (0-9) 或 native，數字的寫法（波斯語預設 native，即 ۰-۹）",
     "blurb_icons": "{choices}",
@@ -934,6 +935,7 @@ CLI = {
     "weather_temp_range_help": ("氣溫圖的刻度：本地的典型年份（climate）、僅本次預報（forecast），"
                                 "或 -40 至 50°C（world）。預設：auto，視窗夠高時即為 climate"),
     "weather_no_shading_help": "逐小時圖後面不畫晝夜陰影",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("以年檢視開啟：最高氣溫、最低氣溫和降水，與過去十年比較"
                           "（v 在預報 / 月 / 年之間切換）"),
     "weather_month_help": "以本月的逐小時氣溫開啟（方向鍵切換月份；m 在氣溫 / 偏差之間切換）",
@@ -1135,6 +1137,9 @@ CLI = {
     "week_help_sunday": "所有地方都以星期日為一週的開始",
     "week_help_saturday": "所有地方都以星期六為一週的開始",
     "week_help_auto": "清除儲存的起始日，使用你所在國家的習慣",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: 國家不明，因此用 monday",
     "week_set": "每週起始日已設為 {week}",
     "week_auto": "每週起始日已設為 auto（跟隨國家）",

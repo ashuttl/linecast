@@ -1020,6 +1020,7 @@ CLI = {
     "blurb_wind": "{choices}: aonad luas na gaoithe, beag beann ar na haonaid eile",
     "blurb_clock": "Clog 12 uair nó 24 uair",
     "blurb_week": "{choices}: tús na seachtaine in amharc míosa na gealaí",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}, chun dátaí a scríobh (solar-hijri sa Pheirsis)",
     "blurb_digits": "latin (0-9) nó native, chun uimhreacha a scríobh (native, ۰-۹, sa Pheirsis)",
     "blurb_icons": "{choices}",
@@ -1091,6 +1092,7 @@ CLI = {
                                 "Réamhshocrú: auto, is é sin climate nuair atá an fhuinneog ard go "
                                 "leor"),
     "weather_no_shading_help": "gan scáthú lae agus oíche taobh thiar den ghraf in aghaidh na huaire",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("oscail ar amharc na bliana: uasteochtaí, íosteochtaí agus frasaíocht i "
                           "gcomparáid leis na deich mbliana seo caite (téann v trí réamhaisnéis / "
                           "mí / bliain)"),
@@ -1336,6 +1338,9 @@ CLI = {
     "week_help_sunday": "tosaigh an tseachtain Dé Domhnaigh i ngach áit",
     "week_help_saturday": "tosaigh an tseachtain Dé Sathairn i ngach áit",
     "week_help_auto": "glan an tseachtain shábháilte agus úsáid seachtain do thíre",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: tír anaithnid, mar sin monday",
     "week_set": "Socraíodh tús na seachtaine: {week}",
     "week_auto": "Socraíodh an tseachtain: auto (leanann sí an tír)",

@@ -947,6 +947,7 @@ CLI = {
     "blurb_wind": "{choices}: היחידה למהירות רוח, ללא תלות בשאר היחידות",
     "blurb_clock": "שעון 12 שעות או 24 שעות",
     "blurb_week": "{choices}: היום שבו נפתח השבוע בתצוגה החודשית של הירח",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}, לכתיבת תאריכים (solar-hijri הוא ברירת המחדל בפרסית)",
     "blurb_digits": ("latin (0-9) או native, לכתיבת מספרים (native, ۰-۹, הוא ברירת המחדל "
                      "בפרסית)"),
@@ -1013,6 +1014,7 @@ CLI = {
                                 "הזו בלבד (forecast), או -40 עד 50°C (world). ברירת מחדל: auto, "
                                 "כלומר climate כשהחלון גבוה מספיק"),
     "weather_no_shading_help": "ללא הצללת יום ולילה מאחורי הגרף השעתי",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("פתיחה בתצוגת השנה: מקסימום, מינימום ומשקעים מול עשר השנים האחרונות "
                           "(v עובר בין תחזית / חודש / שנה)"),
     "weather_month_help": ("פתיחה בטמפרטורות השעתיות של החודש (החצים מדפדפים בין חודשים; m מחליף "
@@ -1248,6 +1250,9 @@ CLI = {
     "week_help_sunday": "פתיחת השבוע ביום ראשון בכל מקום",
     "week_help_saturday": "פתיחת השבוע בשבת בכל מקום",
     "week_help_auto": "מחיקת השבוע השמור ושימוש בזה של ארצך",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: המדינה לא ידועה, לכן monday",
     "week_set": "השבוע הוגדר להיפתח ב־{week}",
     "week_auto": "השבוע הוגדר ל־auto (לפי המדינה)",

@@ -979,6 +979,7 @@ CLI = {
     "blurb_wind": "{choices}: yunit ng bilis ng hangin, anuman ang ibang yunit",
     "blurb_clock": "12-oras o 24-oras",
     "blurb_week": "{choices}: simula ng linggo sa buwanang view ng moon",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}, sa pagsulat ng petsa (default ang solar-hijri sa Persa)",
     "blurb_digits": ("latin (0-9) o native, sa pagsulat ng numero (default ang native, ۰-۹, "
                      "sa Persa)"),
@@ -1054,6 +1055,7 @@ CLI = {
                                 "ang taya lamang (forecast), o -40 hanggang 50°C (world). "
                                 "Default: auto, na climate kapag sapat ang taas ng window"),
     "weather_no_shading_help": "walang lilim ng araw at gabi sa likod ng graph bawat oras",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("magbukas sa taunang view: pinakamataas, pinakamababa, at ulan kumpara "
                           "sa nakaraang sampung taon (pinapaikot ng v ang taya / buwanan / taunan)"),
     "weather_month_help": ("magbukas sa temperatura bawat oras ngayong buwan (lumilipat ng buwan "
@@ -1311,6 +1313,9 @@ CLI = {
     "week_help_sunday": "simulan ang linggo sa Linggo saanman",
     "week_help_saturday": "simulan ang linggo sa Sabado saanman",
     "week_help_auto": "burahin ang naka-save na linggo at gamitin ang sa bansa mo",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: hindi alam ang bansa, kaya monday",
     "week_set": "Itinakdang magsimula ang linggo sa {week}",
     "week_auto": "Itinakda ang linggo sa auto (sumusunod sa bansa)",

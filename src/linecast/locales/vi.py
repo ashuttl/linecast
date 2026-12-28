@@ -867,6 +867,7 @@ CLI = {
     "blurb_wind": "{choices}: đơn vị tốc độ gió, bất kể các đơn vị khác",
     "blurb_clock": "12 giờ hoặc 24 giờ",
     "blurb_week": "{choices}: ngày bắt đầu tuần trong chế độ xem tháng của moon",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}, để viết ngày tháng (solar-hijri là mặc định trong tiếng Ba Tư)",
     "blurb_digits": ("latin (0-9) hoặc native, để viết số (native, ۰-۹, là mặc định trong tiếng "
                      "Ba Tư)"),
@@ -937,6 +938,7 @@ CLI = {
                                 "riêng dự báo này (forecast), hoặc -40 đến 50°C (world). Mặc "
                                 "định: auto, tức climate khi cửa sổ đủ cao"),
     "weather_no_shading_help": "không tô bóng ngày và đêm phía sau biểu đồ theo giờ",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("mở ở chế độ xem năm: nhiệt độ cao, thấp và lượng mưa so với mười năm "
                           "qua (v chuyển dự báo / tháng / năm)"),
     "weather_month_help": ("mở ở nhiệt độ theo giờ của tháng này (phím mũi tên duyệt các tháng; m "
@@ -1163,6 +1165,9 @@ CLI = {
     "week_help_sunday": "tuần bắt đầu vào Chủ Nhật ở mọi nơi",
     "week_help_saturday": "tuần bắt đầu vào Thứ Bảy ở mọi nơi",
     "week_help_auto": "xóa cài đặt tuần đã lưu và dùng cách của quốc gia bạn",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: không rõ quốc gia, nên dùng monday",
     "week_set": "Đã đặt tuần bắt đầu vào {week}",
     "week_auto": "Đã đặt tuần thành auto (theo quốc gia)",

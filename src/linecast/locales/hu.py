@@ -1047,6 +1047,7 @@ CLI = {
     "blurb_wind": "{choices}: a szélsebesség mértékegysége, a többi egységtől függetlenül",
     "blurb_clock": "12 órás vagy 24 órás",
     "blurb_week": "{choices}: a hét első napja a Hold havi nézetében",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}: a dátumok naptára (perzsa nyelven a solar-hijri az alapértelmezett)",
     "blurb_digits": ("latin (0-9) vagy native: a számok számjegyei (perzsa nyelven a native, ۰-۹, "
                      "az alapértelmezett)"),
@@ -1120,6 +1121,7 @@ CLI = {
                                 "(world). Alapértelmezés: auto, vagyis climate, ha az ablak elég "
                                 "magas hozzá"),
     "weather_no_shading_help": "nappali és éjszakai árnyékolás nélkül az óránkénti grafikon mögött",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("megnyitás az éves nézetben: maximumok, minimumok és csapadék az elmúlt "
                           "tíz év tükrében (a v léptet: előrejelzés / hónap / év)"),
     "weather_month_help": ("megnyitás e hónap óránkénti hőmérsékleteivel (a nyilak a hónapokat "
@@ -1356,6 +1358,9 @@ CLI = {
     "week_help_sunday": "a hét mindenhol vasárnappal kezdődik",
     "week_help_saturday": "a hét mindenhol szombattal kezdődik",
     "week_help_auto": "az elmentett hétkezdés törlése és az ország szokásának használata",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: az ország ismeretlen, ezért monday",
     "week_set": "A hét első napja: {week}",
     "week_auto": "A hét első napja: auto (az országot követi)",

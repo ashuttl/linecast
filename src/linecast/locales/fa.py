@@ -959,6 +959,7 @@ CLI = {
     "blurb_wind": "{choices}: واحد سرعت باد، صرف\u200cنظر از واحدهای دیگر",
     "blurb_clock": "۱۲ ساعته یا ۲۴ ساعته",
     "blurb_week": "{choices}: نخستین روز هفته در نمای تقویم ماه",
+    "blurb_dewpoint": "{choices}: show the dew point line on the hourly chart",
     "blurb_dates": "{choices}، برای نوشتن تاریخ (پیش\u200cفرض فارسی: solar-hijri)",
     "blurb_digits": "latin (0-9) یا native، برای نوشتن عددها (پیش\u200cفرض فارسی: native، ۰ تا ۹)",
     "blurb_icons": "{choices}",
@@ -1028,6 +1029,7 @@ CLI = {
                                 "پیش\u200cبینی (forecast)، یا از -40 تا 50°C (world). پیش\u200cفرض: auto، "
                                 "که اگر پنجره به اندازهٔ کافی بلند باشد climate است"),
     "weather_no_shading_help": "بدون سایهٔ روز و شب در پس\u200cزمینهٔ نمودار ساعتی",
+    "weather_dewpoint_help": "show the dew point line on the hourly chart",
     "weather_year_help": ("باز شدن در نمای سالانه: بیشینه\u200cها، کمینه\u200cها و بارش در مقایسه با ده "
                           "سال گذشته (v میان پیش\u200cبینی / ماه / سال می\u200cچرخد)"),
     "weather_month_help": ("باز شدن در دمای ساعتی این ماه (کلیدهای جهت\u200cنما ماه\u200cها را مرور "
@@ -1272,6 +1274,9 @@ CLI = {
     "week_help_sunday": "آغاز هفته از یکشنبه در همه\u200cجا",
     "week_help_saturday": "آغاز هفته از شنبه در همه\u200cجا",
     "week_help_auto": "پاک کردن هفتهٔ ذخیره\u200cشده و استفاده از هفتهٔ کشور شما",
+    "dewpoint_help_auto": "follow the saved setting",
+    "dewpoint_help_on": "a dim dew point line behind the hourly temperature curve",
+    "dewpoint_help_off": "no dew point line on the hourly chart",
     "week_auto_unknown": "auto: کشور نامشخص، پس monday",
     "week_set": "آغاز هفته روی {week} تنظیم شد",
     "week_auto": "هفته روی auto تنظیم شد (پیرو کشور)",
