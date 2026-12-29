@@ -1190,7 +1190,7 @@ def _(ctx):
 _SET = {"location": ["43.70,-79.40"], "language": ["fr"], "units": ["imperial"],
         "wind": ["knots"], "clock": ["24"], "week": ["sunday"], "dates": ["solar-hijri"],
         "digits": ["latin"], "icons": ["plain"], "calendar": ["hebrew"],
-        "culture": ["norse"], "hours": ["islamic-mwl"]}
+        "culture": ["norse"], "hours": ["islamic-mwl"], "dewpoint": ["on"]}
 _ERRORS = [
     ["nosuch"], ["wether"], ["completion", "tcsh"], ["wind", "--bogus"], ["doctor", "--bogus"],
     ["language", "klingon"], ["weather", "--prose", "--json"], ["weather", "--oneline", "--json"],
