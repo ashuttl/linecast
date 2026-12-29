@@ -13,7 +13,7 @@ from linecast.weather.cover import sky_condition
 from linecast.weather.i18n import _wmo_icons, wmo_label
 from linecast.weather.narrative import comparative_sentence, narrative_text
 from linecast.weather.forecast import (
-    FORECAST_SOURCE, _at, forecast_is_old, local_now, sun_crossings,
+    FORECAST_SOURCE, _at, forecast_is_old, hour_has_passed, local_now, sun_crossings,
 )
 from linecast.weather.alert_feeds import alert_source, alerts_status
 
@@ -40,12 +40,7 @@ def _now_hour_index(times, now):
     floor = now.replace(minute=0, second=0, microsecond=0)
     for i, t in enumerate(times):
         try:
-            stamp = datetime.fromisoformat(t)
-            # When the clocks go back, wall_clock gives two samples the
-            # same stamp. local_now keeps fold set during the second one.
-            if now.fold and stamp == floor and _at(times, i + 1) == t:
-                return i + 1
-            if stamp >= floor:
+            if datetime.fromisoformat(t) >= floor and not hour_has_passed(times, i, now):
                 return i
         except (TypeError, ValueError):
             continue

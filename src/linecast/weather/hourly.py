@@ -15,7 +15,7 @@ from linecast._i18n import is_rtl, lang_of, table_for
 from linecast.weather.historical import temperature_scale
 from linecast.weather.i18n import _s
 from linecast._i18n import FULL_DAY_NAMES
-from linecast.weather.forecast import local_now, sun_crossings, sun_of_day
+from linecast.weather.forecast import hour_has_passed, local_now, sun_crossings, sun_of_day
 from linecast.weather.style import (
     CHART_BG_DAY_RGB,
     CHART_BG_NIGHT_RGB,
@@ -481,7 +481,7 @@ def _prepare_hourly_window(hourly, now, graph_w, offset_minutes=0, cols_per_hour
 
     start_idx = 0
     for i, dt in parsed:
-        if dt >= window_start_dt:
+        if dt >= window_start_dt and not hour_has_passed(times, i, now):
             start_idx = i
             break
 
@@ -572,14 +572,13 @@ def _column_of(dt, window_dts, graph_w):
     n = len(window_dts)
     if n < 2 or dt < window_dts[0] or dt > window_dts[-1]:
         return None
-    i = n - 2
-    for k in range(n - 1):
-        if window_dts[k + 1] > dt:
-            i = k
-            break
-    span = (window_dts[i + 1] - window_dts[i]).total_seconds()
-    frac = (dt - window_dts[i]).total_seconds() / span if span > 0 else 0.0
-    return (i + min(1.0, max(0.0, frac))) / (n - 1) * (graph_w - 1)
+    i = max(k for k in range(n) if window_dts[k] <= dt)
+    # An hour that comes twice has two samples with one stamp, and the
+    # moment's fold says which of them it follows
+    if i and not dt.fold and window_dts[i - 1] == window_dts[i]:
+        i -= 1
+    hours = (dt - window_dts[i]).total_seconds() / 3600
+    return min(n - 1, i + min(1.0, hours)) / (n - 1) * (graph_w - 1)
 
 
 def _compute_time_markers(window_dts, graph_w, runtime=None):

@@ -133,6 +133,19 @@ def wall_clock(data):
     return data
 
 
+def hour_has_passed(times, i, now):
+    """Whether entry i is the first of an hour's two and now is in the
+    second.  When the clocks go back, wall_clock gives both the same
+    stamp, and only local_now's fold says which of them it is."""
+    if not now.fold or _at(times, i + 1) != times[i]:
+        return False
+    try:
+        stamp = datetime.fromisoformat(times[i])
+    except (TypeError, ValueError):
+        return False
+    return stamp == now.replace(minute=0, second=0, microsecond=0)
+
+
 # The hourly series Open-Meteo sums, or judges, over the hour before each
 # stamp.  The weather code is one of them only where it names something
 # falling; fog and cloud are the sky at the stamp itself.
