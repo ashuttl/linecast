@@ -34,13 +34,18 @@ def _icon(code, runtime):
 
 
 def _now_hour_index(times, now):
-    """First dt >= floor(now), or len(times) when the forecast has expired."""
+    """The current hour or the next available one, len(times) if expired."""
     if not times:
         return 0
     floor = now.replace(minute=0, second=0, microsecond=0)
     for i, t in enumerate(times):
         try:
-            if datetime.fromisoformat(t) >= floor:
+            stamp = datetime.fromisoformat(t)
+            # When the clocks go back, wall_clock gives two samples the
+            # same stamp. local_now keeps fold set during the second one.
+            if now.fold and stamp == floor and _at(times, i + 1) == t:
+                return i + 1
+            if stamp >= floor:
                 return i
         except (TypeError, ValueError):
             continue

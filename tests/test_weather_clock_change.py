@@ -92,6 +92,15 @@ class TestWallClock:
         assert data["daily"]["sunset"][2] == "2025-11-03T17:05"
         assert data["current"]["time"] == "2025-11-03T11:00"
 
+    def test_json_starts_at_the_current_hour_when_the_clocks_go_back(self):
+        from linecast.weather.json import build_payload
+        data = wall_clock(_stamped(datetime(2025, 11, 2), 4, -14400))
+        # The two 01:00 samples have temperatures 1 and 2.
+        first = datetime(2025, 11, 2, 1, 30)
+        for now, expected in ((first, [1, 2, 3]), (first.replace(fold=1), [2, 3])):
+            payload = build_payload(data, "Toronto", "CA", _runtime(), now=now)
+            assert [h["temperature"] for h in payload["hourly"]] == expected
+
     def test_the_hour_the_clocks_skip_is_not_in_the_series(self):
         data = _stamped(datetime(2026, 3, 7), 72, -18000)
         wall_clock(data)
