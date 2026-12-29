@@ -166,7 +166,7 @@ from linecast.weather.i18n import (
 )
 from linecast._i18n import DAY_NAMES, FULL_DAY_NAMES
 from linecast.weather.style import TEXT
-from linecast.weather.forecast import _at
+from linecast.weather.forecast import _at, hour_has_passed
 
 
 # ---------------------------------------------------------------------------
@@ -470,7 +470,8 @@ def _hours_ahead(hourly, now, span=24):
             dropped += 1
             bad = exc
             continue
-        if current_hour <= dt <= current_hour + timedelta(hours=span):
+        if (current_hour <= dt <= current_hour + timedelta(hours=span)
+                and not hour_has_passed(times, i, now)):
             window.append((i, dt))
     log_skipped("weather/open-meteo", "hourly times", dropped, len(times), bad)
     return window
@@ -1941,7 +1942,7 @@ def _past_precip(hourly, now, runtime, station=None):
             continue
         # Each hour's figure is what falls from that hour to the next, so
         # the last day is the 24 hours before this one
-        if dt < past_start or dt >= current_hour:
+        if dt < past_start or (dt >= current_hour and not hour_has_passed(times, i, now)):
             continue
         # A null hour holds no measurable precipitation
         p = _at(precip, i) or 0

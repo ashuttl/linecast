@@ -255,6 +255,34 @@ class TestMarkersFollowTheSamples:
         assert window["dts"].count(datetime(2025, 11, 2, 1, 0)) == 2
         self._check(dts, now, sunrise=datetime(2025, 11, 2, 6, 40))
 
+    def test_the_now_line_in_an_hour_that_comes_twice(self):
+        # Half past one, before the clocks go back and after: half way
+        # from the first 01:00 to the second, then from that to 02:00.
+        dts = _wall_clock_series(datetime(2025, 10, 31, 4, tzinfo=timezone.utc), 96)
+        half_past = datetime(2025, 11, 2, 1, 30)
+        wdts = self._window(dts, half_past)["dts"]
+        first = wdts.index(datetime(2025, 11, 2, 1, 0))
+        for now, sample in ((half_past, first), (half_past.replace(fold=1), first + 1)):
+            assert _column_of(now, wdts, WIDTH) == (sample + 0.5) / (len(wdts) - 1) * (WIDTH - 1)
+
+    def test_the_chart_opens_on_the_second_of_the_two_hours(self):
+        dts = _wall_clock_series(datetime(2025, 10, 31, 4, tzinfo=timezone.utc), 96)
+        hourly = _forecast(dts)["hourly"]
+        first = dts.index(datetime(2025, 11, 2, 1, 0))
+        half_past = datetime(2025, 11, 2, 1, 30)
+        for now, sample in ((half_past, first), (half_past.replace(fold=1), first + 1)):
+            window = _prepare_hourly_window(hourly, now, WIDTH)
+            assert window["start_idx"] == sample
+            assert window["offset_minutes"] == 0
+
+    def test_the_now_line_in_the_hour_before_the_clocks_go_forward(self):
+        # 01:30 is half way to the next sample, though that one reads 03:00.
+        dts = _wall_clock_series(datetime(2026, 3, 6, 5, tzinfo=timezone.utc), 96)
+        now = datetime(2026, 3, 8, 1, 30)
+        wdts = self._window(dts, now)["dts"]
+        i = wdts.index(datetime(2026, 3, 8, 1, 0))
+        assert _column_of(now, wdts, WIDTH) == (i + 0.5) / (len(wdts) - 1) * (WIDTH - 1)
+
     def test_an_ordinary_night_is_laid_out_as_before(self):
         # No change in the span: the sample axis and the clock agree, and
         # the now line sits where the old clock-hour formula put it.
@@ -280,6 +308,31 @@ class TestMarkersFollowTheSamples:
         assert _column_of(dts[-1] + timedelta(minutes=1), dts, WIDTH) is None
         assert _column_of(dts[-1], dts, WIDTH) == WIDTH - 1
         assert _column_of(dts[0], dts, WIDTH) == 0
+
+
+class TestProseInAnHourThatComesTwice:
+    """The paragraph takes the hour we are in for the present, and the
+    first of the two for the past once it is over."""
+
+    FIRST = datetime(2025, 11, 2, 1, 30)
+
+    def _hourly(self):
+        dts = _wall_clock_series(datetime(2025, 11, 1, 4, tzinfo=timezone.utc), 72)
+        return dts.index(datetime(2025, 11, 2, 1, 0)), _forecast(dts)["hourly"]
+
+    def test_the_hours_ahead_start_at_the_one_we_are_in(self):
+        from linecast.weather.narrative import _hours_ahead
+        first, hourly = self._hourly()
+        assert _hours_ahead(hourly, self.FIRST)[0][0] == first
+        assert _hours_ahead(hourly, self.FIRST.replace(fold=1))[0][0] == first + 1
+
+    def test_rain_in_the_first_hour_is_past_in_the_second(self):
+        from linecast.weather.narrative import _past_precip
+        first, hourly = self._hourly()
+        hourly["precipitation"][first] = 20.0
+        hourly["weather_code"][first] = 63
+        assert _past_precip(hourly, self.FIRST, _runtime())[0] == ""
+        assert _past_precip(hourly, self.FIRST.replace(fold=1), _runtime())[0] != ""
 
 
 HIST = HistoricalAverages(avg_high=40.0, avg_low=25.0, avg_precip=0.1, years=10)

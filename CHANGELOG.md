@@ -15,6 +15,7 @@ Notable changes, by release. Notes for the next release collect under **Unreleas
 - Weather: The dew point can be shown as a dim line behind the hourly temperature. It is off by default; turn it on with `linecast dewpoint on`, `--dewpoint`, or in the settings panel. While it is on, the popup under the pointer gives the dew point at each hour. By [@fsarud](https://github.com/fsarud) in [#193](https://github.com/ashuttl/linecast/pull/193).
 - Weather: The dew point is no longer colored as a temperature in the header, the popup under the pointer, and `--oneline`.
 - Weather: When the clocks go back, `--json` no longer gives the previous hour's forecast as the current one. By [@kevincommits](https://github.com/kevincommits) in [#197](https://github.com/ashuttl/linecast/pull/197).
+- Weather: On the night the clocks go back, the hourly chart and the written forecast tell the hour that comes twice apart. The line marking now could stand an hour ahead, and the forecast could take the hour just past for the present one.
 - Weather: Fire weather warnings are shown in two remote districts of Australia where they could be missed, South Interior in Western Australia and Simpson East in the Northern Territory.
 
 ## 2.16.0 — 2026-12-27
